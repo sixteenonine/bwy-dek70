@@ -17,6 +17,21 @@
       "url": "https://drive.google.com/drive/folders/1tSdpEq-BS-pVeHRoMoDGDK5kG5cLhAdD"
     },
     {
+      "badge": "ใหม่",
+      "hidden": false,
+      "icon": "link",
+      "id": "vocab500",
+      "image": "img/vocab500-4c3cd066.webp",
+      "imageH": 599,
+      "imageStyle": "cover",
+      "imageW": 720,
+      "note": "",
+      "style": "main",
+      "title": "VOCAB 500",
+      "type": "button",
+      "url": "https://lin.ee/6InmLVq"
+    },
+    {
       "badge": "เฉพาะ iOS",
       "icon": "widget",
       "id": "widget",
