@@ -215,6 +215,24 @@ function page(body) {
 }
 const topbar = right => `<div class="top"><div class="brand"><span class="mark" aria-hidden="true">B</span>BearWithYou <span class="crumb">/ สถิติ</span></div><span class="sp"></span>${right || ""}</div>`;
 
+// หน้าลองทำก่อนซื้อ (links/<สินค้า>/ เช่น /vocab500): exam k1 = <สินค้า>:open | start | done:<คะแนน> | buy:<ปุ่ม>, k2 = แอป
+const EXAM_STEP = [["open", "เปิดหน้า"], ["start", "เริ่มทำ"], ["done", "ทำจบ"], ["buy", "กดซื้อ"]];
+const BUY_AT = { bar: "แถบล่างจอ", quiz: "หลังทำจบ" };
+function examCards(exam) {
+  const part = (r, i) => r.k1.split(":")[i] || "";
+  const products = [...new Set(exam.map(r => part(r, 0)))].filter(p => p && p !== "other");
+  if (!products.length) return card("s12", "หน้าลองทำก่อนซื้อ", `<p class="empty">ยังไม่มีข้อมูล</p>`, { note: "นับจากหน้า bearwithyou.pages.dev/vocab500 (เปิดหน้า → เริ่มทำ → ทำจบ → กดซื้อ)" });
+  return products.map(p => {
+    const rows = exam.filter(r => part(r, 0) === p), n = s => sum(rows.filter(r => part(r, 1) === s)), base = n("open") || 1;
+    const funnel = EXAM_STEP.map(([s, name]) => `<div class="fun"><span>${name}</span><span class="track"><i style="width:${Math.max(1.5, n(s) / base * 100).toFixed(1)}%"></i></span><span class="fn">${fmt(n(s))}</span><span class="fp">${Math.round(n(s) / base * 100)}%</span></div>`).join("");
+    const scores = group(rows.filter(r => part(r, 1) === "done"), r => part(r, 2)).sort((a, b) => +b[0] - +a[0]);
+    const buys = group(rows.filter(r => part(r, 1) === "buy"), r => part(r, 2));
+    const sub = t => `<p class="lead" style="margin:0 0 10px">${t}</p>`;
+    return card("s7", `หน้าลองทำ /${esc(p)}`, funnel, { note: "นับเครื่องละไม่เกิน 1 ครั้งต่อวันต่อขั้น · เปอร์เซ็นต์เทียบกับเปิดหน้า · กดซื้อ = กดปุ่มที่พาไป LINE (ยังไม่ใช่ยอดขายจริง)" }) +
+      card("s5", `/${esc(p)} คะแนนและปุ่มซื้อ`, `${sub("คะแนนที่ได้")}${bars(scores, s => `ได้ ${s} คะแนน`)}<div style="height:16px"></div>${sub("กดซื้อจากปุ่มไหน")}${bars(buys, b => BUY_AT[b] || b)}`, { note: "คะแนนนับรอบแรกที่ทำจบในวันนั้น · ปุ่มซื้อนับปุ่มแรกที่กดในวันนั้น" });
+  }).join("");
+}
+
 // แท็บ "หน้ารวมลิงก์" (bearwithyou.pages.dev): hub k1 = home / home:<ป้าย> (เปิดหน้า) หรือ id ปุ่ม (กด), k2 = แอป · link k1 = ชื่อลิงก์ย่อ
 function linksView({ of, perDay, prevSum, dayList, today, days, quota, warn }) {
   const isOpen = r => r.k1 === "home" || r.k1.startsWith("home:");
@@ -258,6 +276,7 @@ ${tier("รายละเอียดสำคัญ")}
 ${card("s8", "รายวัน", charts + table, { aside: tabs })}
 ${card("s4", "เปิด BearLink จาก", bars(group(opens, srcOf), srcName, appIco), { note: "นับจากลิงก์ bio ที่กดเข้ามา (/tt /ig …) · เข้าตรง = เปิด bearwithyou.pages.dev เฉยๆ ไม่มี /tt /ig" })}
 ${card("s12", "กด", bars(ids.map(([id, list]) => [id, sum(list)]), id => titles.get(id) || id, appIco), { note: "นับเครื่องละไม่เกิน 1 ครั้งต่อปุ่มต่อวัน · แยกตามแอปดูในรายละเอียดเพิ่มเติมด้านล่าง" })}
+${examCards(of("exam"))}
 </div>
 ${tier("เครื่องมือ", "กด Copy ไปใช้ได้เลย")}
 <div class="grid">

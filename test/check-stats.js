@@ -100,6 +100,9 @@ async function serverSide() {
   await post(TT, { ref: "", ev: [["hub", "mock"]] }, env);
   await post(IG, { ref: "", ev: [["link", "mock"]] }, env);
   await post(SA, { ref: "t.co", ev: [["link", "Mock<x>"]] }, env);
+  // หน้าลองทำก่อนซื้อ (links/vocab500/) ส่ง exam มาจากโดเมนหน้ารวมลิงก์
+  await post(TT, { ref: "", ev: [["exam", "vocab500:open"], ["exam", "vocab500:start"], ["exam", "vocab500:done:7"], ["exam", "vocab500:buy:quiz"]] }, env);
+  await post(SA, { ref: "bearwithyou.pages.dev", ev: [["exam", "vocab500:open"], ["exam", "vocab500:buy:bar"]] }, env);
   { // ระบบตรวจลิงก์ของแอปเปิดหน้าเว็บจากศูนย์ข้อมูล: ไม่นับ
     const pre = sum(env.DB.db.prepare("SELECT n FROM daily").all()), pend = [];
     const req = new NodeRequest("https://bwy-widget.pages.dev/api/e", { method: "POST", body: JSON.stringify({ src: "tt", ev: [["hub", "home"]] }), headers: { "user-agent": TT } });
@@ -126,6 +129,7 @@ async function serverSide() {
   ok(sum(rows.filter(r => r.kind === "visit" && r.k1 !== "lemon8")) === 3, "server: ไม่นับบอท");
   ok(get("active", "small:small:dark", "7.8.8:3:tgat") === 1 && get("active", "medium:mediumbar:light", "7.8.8:3:-") === 1 && get("new", "small") === 1 && get("tap", "small") === 1, "server: Widget ใช้งาน (ขนาด ธีม เวอร์ชัน Parameter ในแถวเดียว) เครื่องใหม่ และการแตะ");
   ok(get("hub", "home", "tiktok") === 1 && get("hub", "home:ig", "instagram") === 1 && !rows.some(r => r.kind === "src" && r.k1 === "ig") && get("hub", "mock", "tiktok") === 1 && get("link", "mock", "instagram") === 1 && get("link", "other", "x") === 1, "server: นับหน้ารวมลิงก์ (เปิดหน้า + มาจาก /ig ในแถวเดียว / กดปุ่ม) และลิงก์ย่อ แยกแอป กรองชื่อแปลกเป็น other");
+  ok(get("exam", "vocab500:open") === 2 && get("exam", "vocab500:start", "tiktok") === 1 && get("exam", "vocab500:done:7", "tiktok") === 1 && get("exam", "vocab500:buy:quiz", "tiktok") === 1 && get("exam", "vocab500:buy:bar", "links") === 1, "server: นับหน้าลองทำก่อนซื้อ (เปิดหน้า เริ่มทำ ทำจบพร้อมคะแนน กดซื้อจากปุ่มไหน) แยกแอป");
   const L = await imp("lib/stats.js");
   ok(L.isDatacenter({ asn: 32934, asOrganization: "Facebook, Inc." }) && L.isDatacenter({ asn: 1, asOrganization: "BYTEDANCE" }) && L.isDatacenter({ asn: 396982 }) && !L.isDatacenter({ asn: 45430, asOrganization: "Advanced Wireless Network Company Limited" }) && !L.isDatacenter({ asn: 7470, asOrganization: "TRUE INTERNET Co.,Ltd." }) && !L.isDatacenter({ asn: 13335, asOrganization: "Cloudflare, Inc." }) && !L.isDatacenter(undefined), "server: แยกเครื่องในศูนย์ข้อมูล (Meta / ByteDance / Google) ออกจากเน็ตมือถือไทย (AIS / True) ไม่ตัด Private Relay");
   ok(L.appFromSrc("bio-l8") === "lemon8" && L.appFromSrc("l8") === "lemon8" && L.appFromSrc("tiktok-0120") === "tiktok" && L.appFromSrc("ig") === "instagram" && L.appFromSrc("bio") === "" && L.appFromSrc("") === "", "server: รู้แพลตฟอร์มจากป้ายลิงก์ (bio-l8, l8, tiktok-0120)");
@@ -141,6 +145,7 @@ async function serverSide() {
   ok(html.includes('data-view="links"') && html.includes('id="v-widget"') && html.includes('id="v-links" hidden') && LINKS.buttons.every(b => html.includes(b.title.replace(/&/g, "&amp;"))) && html.includes(`data-url="${LINKS.site}/mock"`) && LINKS.entry.every(e => html.includes(`data-url="${LINKS.site}/${e.name}"`)) && html.includes("/ig Instagram"), "stats: แท็บหน้ารวมลิงก์แยกจาก Widget มียอดกดทุกปุ่ม ที่มา (/ig) ลิงก์แปะ bio และลิงก์ย่อพร้อมปุ่ม Copy");
   const linksTab = await (await call(ST.onRequestGet, "https://bwy-widget.pages.dev/stats?k=test-key-123456&v=links", { env })).text();
   ok(linksTab.includes('id="v-widget" hidden') && /href="\?k=[^"]*&d=14&v=links"/.test(linksTab), "stats: เปิด &v=links ได้แท็บหน้ารวมลิงก์ และเปลี่ยนช่วงวันแล้วยังอยู่แท็บเดิม");
+  ok(linksTab.includes("หน้าลองทำ /vocab500") && /<span>เปิดหน้า<\/span>.*?<span class="fn">2<\/span>/.test(linksTab) && /<span>ทำจบ<\/span>.*?<span class="fn">1<\/span>/.test(linksTab) && linksTab.includes("ได้ 7 คะแนน") && linksTab.includes("หลังทำจบ") && linksTab.includes("แถบล่างจอ"), "stats: แท็บหน้ารวมลิงก์มีการ์ดหน้าลองทำ (เปิดหน้า → ทำจบ คะแนน ปุ่มซื้อ)");
   ok(/class="chg up">\+\d/.test(html) && html.includes('src="/icons/apps/instagram.webp"') && [...new Set(Object.values(ST.APP_ICON || {}))].length >= 10 && Object.values(ST.APP_ICON).every(k => fs.existsSync(path.join(root, "icons/apps", k + ".webp"))), "stats: แถบสรุปบอกเพิ่มวันนี้ (+ สีเขียว) และมี icon แอป (ไฟล์อยู่ครบ)");
   const empty = await call(ST.onRequestGet, "https://bwy-widget.pages.dev/stats?k=test-key-123456", { env: { DB: fakeD1(), STATS_KEY: "test-key-123456" } });
   ok(empty.status === 200 && !/undefined|NaN/.test(await empty.text()), "stats: ฐานข้อมูลว่าง (ยังไม่มีตาราง) ก็เปิดได้");
@@ -198,10 +203,54 @@ function linksSide() {
   ok(/https/.test(bads[0]) && /a-z 0-9/.test(bads[0]) && /ซ้ำ/.test(bads[1]) && /วันเริ่ม/.test(bads[2]), "links: links.json ผิด (ชื่อแปลก / ไม่ใช่ https / ชื่อซ้ำ / วันที่กลับด้าน) สร้างไม่ได้และบอกว่าผิดตรงไหน");
 }
 
+// หน้าลองทำก่อนซื้อ VOCAB 500 (links/vocab500/): แก้เองที่ก้อนข้อมูล JSON ในไฟล์ ไม่ได้สร้างจาก links.json
+function examSide() {
+  const dir = path.join(root, "links/vocab500"), html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+  let D = null;
+  try { D = JSON.parse(html.match(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/)[1]); } catch (e) { /* ด้านล่างแจ้งว่าอ่านไม่ได้ */ }
+  ok(!!D, "vocab500: ก้อนข้อมูล JSON ในหน้าอ่านได้ (ถ้าแดง เช็กเครื่องหมาย , \" { } ที่เพิ่งแก้)");
+  if (!D) return;
+  const C = D.config || {}, Q = D.quiz || [], P = D.pages || [], R = D.results || [];
+  const site = JSON.parse(fs.readFileSync(path.join(root, "links/links.json"), "utf8")).site;
+  ok(C.id === "vocab500" && C.name && /^https:\/\/[^\s"<>]+$/.test(C.buyUrl || "") && Number.isInteger(C.price) && C.price > 0, "vocab500: config ครบ (id ตรงชื่อโฟลเดอร์ ชื่อ ลิงก์ซื้อ https ราคา)");
+  const buyHrefs = [...html.matchAll(/<a [^>]*data-buy="[^"]*"[^>]*>/g)].map(m => (m[0].match(/href="([^"]*)"/) || [])[1]);
+  ok(buyHrefs.length >= 1 && buyHrefs.every(h => h === C.buyUrl), "vocab500: ปุ่มซื้อทุกปุ่มพาไปลิงก์ซื้อใน config (กดได้แม้ JavaScript ไม่ทำงาน)");
+  const shown = k => [...html.matchAll(new RegExp(`data-c="${k}">([^<]*)<`, "g"))].map(m => m[1]);
+  const noScript = html.replace(/<script[\s\S]*?<\/script>/g, "");
+  const chShown = [...noScript.matchAll(/<span data-ch>([^<]*)<\/span>/g)].map(m => m[1].replace(/&amp;/g, "&"));
+  ok(Array.isArray(C.chapters) && C.chapters.length >= 1 && chShown.length === C.chapters.length && chShown.every((v, i) => v === C.chapters[i]), "vocab500: รายชื่อบทที่เขียนไว้ในหน้าตรงกับ config.chapters (จำนวนและลำดับเดียวกัน)");
+  const ptShown = [...noScript.matchAll(/<span data-pt>([^<]*)<\/span>/g)].map(m => m[1].replace(/&amp;/g, "&"));
+  ok(Array.isArray(C.points) && C.points.length >= 1 && ptShown.length === C.points.length && ptShown.every((v, i) => v === C.points[i]), "vocab500: จุดเด่น (เครื่องหมายถูก) ที่เขียนไว้ในหน้าตรงกับ config.points (จำนวนและลำดับเดียวกัน)");
+  ok(/<a [^>]*data-buy="bar"/.test(html) && html.includes('id="bar"'), "vocab500: มีแถบซื้อติดล่างจอ (ปุ่ม data-buy=\"bar\")");
+  ok(shown("price").length && shown("price").every(v => v === String(C.price)) && shown("name").every(v => v === C.name) && shown("count").every(v => v === String(Q.length)) && [...noScript.matchAll(/(\d+)(?:<\/[a-z]+>)?\s*บาท/g)].every(m => m[1] === String(C.price)), "vocab500: ชื่อ ราคา จำนวนข้อ ที่เขียนไว้ในหน้าตรงกับ config");
+  ok(Q.length >= 1 && Q.length <= 20 && Q.every(q => typeof q.q === "string" && q.q.trim() && Array.isArray(q.choices) && q.choices.length === 4 && q.choices.every(c => typeof c === "string" && c.trim()) && new Set(q.choices).size === 4 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4 && typeof q.explain === "string" && q.explain.trim() && (q.q.match(/\*\*[^*]+\*\*/g) || []).length === 1 && !q.q.replace(/\*\*[^*]+\*\*/, "").includes("*")), "vocab500: โจทย์ทุกข้อมีคำตัวหนา **คำ** 1 คำ ตัวเลือก 4 ข้อไม่ซ้ำ ข้อที่ถูก (answer 0–3) และเฉลย");
+  ok(R.length && R[R.length - 1].min === 0 && R.every((r, i) => r.text && (!i || r.min < R[i - 1].min)), "vocab500: ข้อความหลังทำจบครอบคลุมทุกคะแนน (min เรียงจากมากไปน้อย ตัวสุดท้ายเป็น 0)");
+  ok(P.length >= 1 && P.every(p => /^p\/[a-z0-9-]+\.(webp|jpg)$/.test(p.src) && fs.existsSync(path.join(dir, p.src)) && p.w > 0 && p.h > 0 && p.caption), "vocab500: รูปตัวอย่างหน้ามีไฟล์จริงใน p/ พร้อมขนาดและคำบรรยาย");
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+  const files = walk(dir).map(f => path.relative(dir, f).split(path.sep).join("/"));
+  // ไฟล์ที่ใช้ = index.html, og.jpg, รูปตัวอย่างหน้า และรูปที่หน้าเรียกด้วย "/vocab500/..." (ปก รูปของแถม) ซึ่งต้องมีไฟล์จริง
+  const used = [...noScript.matchAll(/"\/vocab500\/([a-z0-9-]+\.(?:webp|jpg|png))"/g)].map(m => m[1]);
+  ok(used.length >= 1 && used.every(f => fs.existsSync(path.join(dir, f))), "vocab500: รูปที่หน้าเรียกใช้ (ปก รูปของแถม) มีไฟล์จริง");
+  const keep = new Set(["index.html", "og.jpg", ...used, ...P.map(p => p.src)]);
+  ok(files.every(f => keep.has(f)), `vocab500: ไม่มีไฟล์ค้างที่ไม่ได้ใช้${files.some(f => !keep.has(f)) ? " (" + files.filter(f => !keep.has(f)).join(", ") + ")" : ""}`);
+  const bytes = files.reduce((a, f) => a + fs.statSync(path.join(dir, f)).size, 0);
+  ok(bytes <= 2.5e6, `vocab500: ทั้งโฟลเดอร์ ${(bytes / 1e6).toFixed(2)} MB (ไม่เกิน 2.5 MB เปิดเร็วบนมือถือ)`);
+  ok(!walk(path.join(root, "links")).some(f => /\.pdf$/i.test(f)), "links: ไม่มีไฟล์ PDF (ไฟล์ข้อสอบเต็มห้ามขึ้นเว็บ)");
+  const og = (html.match(/property="og:image" content="([^"]+)"/) || [])[1] || "";
+  ok(html.includes(`<link rel="canonical" href="${site}/vocab500/">`) && !/ src="(?!\/|https:)/.test(html) && og.startsWith(site + "/") && fs.existsSync(path.join(root, "links", og.slice(site.length + 1))), "vocab500: ลิงก์หลัก (canonical) และรูปตอนแชร์ลิงก์ (og:image) ถูกต้อง มีไฟล์จริง");
+  ok(html.includes('"https://bwy-widget.pages.dev/api/e"') && html.includes('"https://test.bwy-widget.pages.dev/api/e"') && html.includes(String.raw`/^(test\.|localhost$|127\.)/.test(location.hostname)`) && html.includes('once("x:" + ID + ":open")') && html.includes('once("x:" + ID + ":" + (key || step))') && html.includes("navigator.webdriver") && !/cookie|deviceId|uuid/i.test(html.replace(/ไม่มี cookie/g, "")), "vocab500: นับสถิติ (เว็บทดสอบและในเครื่องส่งไปเว็บทดสอบ) เครื่องละไม่เกิน 1 ครั้งต่อวัน ไม่มีรหัสเครื่อง");
+  const LR = require("../tools/links-render.js")();
+  const dirs = fs.readdirSync(path.join(root, "links"), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name);
+  const cfg = JSON.parse(fs.readFileSync(path.join(root, "links/links.json"), "utf8"));
+  ok(dirs.every(d => LR.FOLDERS.includes(d) || LR.RESERVED.includes(d)) && LR.check({ ...cfg, short: [{ name: "vocab500", url: "https://a.b" }] }).errs.some(e => /ชื่อซ้ำกับหน้า/.test(e)), "links: ลิงก์ย่อ / ลิงก์แปะ bio ตั้งชื่อซ้ำกับโฟลเดอร์หน้า (เช่น vocab500) ไม่ได้");
+  ok(!D.placeholder, "vocab500: ไม่มีข้อมูลตัวอย่างค้าง (ใส่โจทย์และรูปจริงแล้ว ลบ \"placeholder\" ออก)");
+}
+
 (async () => {
   await widgetSide();
   await serverSide();
   linksSide();
+  examSide();
   if (failed) { console.log(`\n❌ ไม่ผ่าน ${failed} ข้อ`); process.exit(1); }
   console.log("\n✅ สถิติผ่านทั้งหมด");
 })().catch(e => { console.error(e); process.exit(1); });

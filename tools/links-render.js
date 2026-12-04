@@ -117,6 +117,9 @@ ${(cfg.blocks || []).map(block).filter(Boolean).join("\n")}
   // ตรวจค่าก่อนสร้างหน้า (ผิดตรงไหนบอกเป็นภาษาคน) errs = สร้างไม่ได้, warn = สร้างได้แต่ควรแก้
   const NAME_RE = /^[a-z0-9][a-z0-9-]{0,23}$/; // ต้องผ่าน clean() ของ lib/stats.js และเป็นชื่อไฟล์ได้
   const RESERVED = ["home", "index", "fonts", "404", "og", "icon", "jedi", "links", "api", "stats"];
+  // โฟลเดอร์ใน links/ ที่เป็นหน้าของตัวเอง (เช่น /vocab500 หน้าลองทำก่อนซื้อ) ลิงก์แปะ bio / ลิงก์ย่อ ห้ามใช้ชื่อซ้ำ ไม่งั้น /ชื่อ จะชนกัน
+  // เพิ่มโฟลเดอร์ใหม่ใน links/ ต้องเพิ่มชื่อตรงนี้ด้วย (เทสต์จะเช็กให้)
+  const FOLDERS = ["img", "vocab500"];
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   function check(cfg) {
     const errs = [], warn = [];
@@ -153,6 +156,7 @@ ${(cfg.blocks || []).map(block).filter(Boolean).join("\n")}
     for (const [list, label] of [[cfg.entry || [], "ลิงก์แปะ bio"], [cfg.short || [], "ลิงก์ย่อ"]]) list.forEach(s => {
       const where = `${label} /${s.name || ""}`;
       name(s.name, where);
+      if (FOLDERS.includes(s.name)) errs.push(`${where}: ชื่อซ้ำกับหน้า /${s.name} ที่มีอยู่แล้ว ใช้ชื่ออื่น`);
       if (names.has(s.name)) errs.push(`${where}: ชื่อซ้ำกับลิงก์อื่น`);
       names.add(s.name);
       if (label === "ลิงก์ย่อ") url(s.url, where);
@@ -160,6 +164,6 @@ ${(cfg.blocks || []).map(block).filter(Boolean).join("\n")}
     return { errs, warn };
   }
 
-  return { esc, txt, ICON, LIGHT, DARK, PARTS, renderMain, applySchedule, check, NAME_RE, RESERVED };
+  return { esc, txt, ICON, LIGHT, DARK, PARTS, renderMain, applySchedule, check, NAME_RE, RESERVED, FOLDERS };
 }
 module.exports = linksRender;
