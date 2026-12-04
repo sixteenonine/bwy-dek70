@@ -3,10 +3,12 @@
      แก้เนื้อหาที่ก้อนข้อมูล JSON (id="data") ด้านล่างเท่านั้น (ดู RUNBOOK.md หัวข้อ "หน้าลองทำก่อนซื้อ VOCAB 500")
        config  name = ชื่อสั้น (แถบซื้อด้านล่าง ปุ่มซื้อ), title = ชื่อตัวใหญ่, kicker = บรรทัดเล็กเหนือชื่อ, points = จุดเด่น (มีเครื่องหมายถูก),
                by = ผู้ทำ (**คำ** = ตัวหนา, \n = ขึ้นบรรทัดใหม่), chapters = ชื่อบท, bonus = ของแถม (เว้นว่าง "" = ซ่อนกล่องของแถม), ราคา, ลิงก์ซื้อ
+               was = ราคาเต็มก่อนลด แสดง "(จาก 189.-)" ในแถบซื้อ (ใส่ 0 = ไม่แสดง) · barName = บรรทัดล่างในแถบซื้อ
                (ถ้าแก้ชื่อ/ราคา/จุดเด่น/ชื่อบท แก้ที่เขียนไว้ในหน้าให้ตรงด้วย เทสต์จะเช็กให้)
        quiz    q = โจทย์ (**คำ** = ตัวหนา), choices = ตัวเลือก 4 ข้อ ตามลำดับในเล่ม, answer = ข้อที่ถูก (0 = ข้อแรก),
-               explain = เฉลย/คำแปลตามเฉลยในเล่ม, from = ข้อนี้อยู่ตรงไหนในเล่ม
-       results ข้อความหลังทำจบ ตามคะแนนเป็น % (min)
+               th = คำแปลโจทย์ตามเฉลยในเล่ม (**คำ (word)** = ตัวหนา), explain = คำแปลคำตัวหนาและตัวเลือกตามเฉลยในเล่ม,
+               from = ข้อนี้อยู่ตรงไหนในเล่ม
+       results ข้อความหลังทำจบ ตามคะแนนเป็น % (min) · \n = ขึ้นบรรทัดใหม่
        pages   รูปตัวอย่างหน้า เรียงตามลำดับที่โชว์ (ไฟล์ใน p/) w h = ขนาดรูปจริง, caption = ชื่อหน้า (อ่านออกเสียง/ชื่อรูป)
                ปกเล่มด้านบน = cover.webp (600x848) · รูปชีทของแถม = bonus.webp (300x387 พื้นใส) -->
 <html lang="th">
@@ -42,6 +44,8 @@
     "chapters": ["Personality & Emotions", "Society & Culture", "Business & Economy", "Travel & Hospitality", "Job & Career", "Health & Medicine", "Academic Vocab", "Idioms"],
     "bonus": "แถมฟรีชีท\nidioms 100",
     "price": 99,
+    "was": 189,
+    "barName": "โจทย์ VOCAB 500 ข้อ",
     "buyUrl": "https://lin.ee/6InmLVq"
   },
   "quiz": [
@@ -49,27 +53,31 @@
       "q": "Nina could barely contain her **fury** after discovering that her best friend had secretly shared her private messages with the entire class.",
       "choices": ["pride", "rage", "pity", "joy"],
       "answer": 1,
-      "explain": "fury = ความโกรธเกรี้ยว ความหมายใกล้กับ rage = ความโกรธจัด\n• pride = ความภาคภูมิใจ / ความหยิ่ง\n• pity = ความสงสาร / เรื่องน่าเสียดาย\n• joy = ความสุข / ความปีติยินดี",
+      "th": "นีน่าแทบระงับ**ความโกรธ (fury)** ไว้ไม่อยู่ หลังจากรู้ว่าเพื่อนสนิทแอบนำข้อความส่วนตัวของเธอไปแชร์ให้คนทั้งห้องอ่าน",
+      "explain": "fury = ความโกรธ ความหมายใกล้กับ rage = ความโกรธจัด\n• pride = ความภาคภูมิใจ / ความหยิ่ง\n• pity = ความสงสาร / เรื่องน่าเสียดาย\n• joy = ความสุข / ความปีติยินดี",
       "from": "บทที่ 1 ข้อ 2"
     },
     {
       "q": "We were **astonished** when the quiet student suddenly stood up and delivered the most impressive speech of the year with confidence.",
       "choices": ["insecure", "amazed", "grateful", "terrified"],
       "answer": 1,
-      "explain": "astonished = ตะลึง ความหมายใกล้กับ amazed = ประหลาดใจ / ทึ่ง\n• insecure = ไม่มั่นใจในตัวเอง / ไม่มั่นคง\n• grateful = รู้สึกขอบคุณ\n• terrified = หวาดกลัว",
+      "th": "พวกเราต่างรู้สึก**ตกตะลึง (astonished)** เมื่อนักเรียนที่เงียบขรึมคนหนึ่งจู่ ๆ ก็ลุกขึ้นกล่าวสุนทรพจน์ที่น่าประทับใจมากที่สุดแห่งปีด้วยความมั่นใจ",
+      "explain": "astonished = ตกตะลึง ความหมายใกล้กับ amazed = ประหลาดใจ / ทึ่ง\n• insecure = ไม่มั่นใจในตัวเอง / ไม่มั่นคง\n• grateful = รู้สึกขอบคุณ\n• terrified = หวาดกลัว",
       "from": "บทที่ 1 ข้อ 4"
     },
     {
       "q": "During a tour of the old city jail, the guide described the **cruel** treatment prisoners faced in the past, such as being beaten every day and left without food for weeks.",
       "choices": ["clever", "hectic", "insane", "brutal"],
       "answer": 3,
-      "explain": "cruel = โหดร้าย ความหมายใกล้กับ brutal = โหดร้ายทารุณ / รุนแรงไม่ปรานี\n• clever = ฉลาด / หัวไว / ชาญฉลาด\n• hectic = วุ่นวาย / ยุ่งชุลมุน\n• insane = วิกลจริต / เสียสติ",
+      "th": "ระหว่างเที่ยวชมเรือนจำเก่าของเมือง ไกด์เล่าถึงการปฏิบัติอย่าง**โหดร้าย (cruel)** ที่นักโทษเคยได้รับในอดีต เช่น การถูกทุบตีทุกวันและถูกปล่อยให้อดอาหารเป็นเวลาหลายสัปดาห์",
+      "explain": "cruel = โหดร้าย ความหมายใกล้กับ brutal = โหดร้ายทารุณ / รุนแรงไม่ปรานี\n• clever = ฉลาด / หัวไว\n• hectic = วุ่นวาย / ยุ่งชุลมุน\n• insane = วิกลจริต / เสียสติ",
       "from": "บทที่ 1 ข้อ 7"
     },
     {
       "q": "Since his wife passed away, the retired schoolteacher has felt **lonely** living alone in their once-busy house, so his grandchildren make an effort to visit him every weekend.",
       "choices": ["playful", "homesick", "lonesome", "carefree"],
       "answer": 2,
+      "th": "ตั้งแต่ภรรยาเสียชีวิตไป อดีตครูเกษียณผู้นี้ก็รู้สึก**เหงา (lonely)** ที่ต้องอยู่เพียงลำพังในบ้านที่เคยคึกคัก เหล่าหลาน ๆ จึงพยายามหาเวลามาเยี่ยมเขาทุกสุดสัปดาห์",
       "explain": "lonely = เหงา ความหมายใกล้กับ lonesome = เหงา / โดดเดี่ยว\n• playful = ขี้เล่น / สนุกสนาน\n• homesick = คิดถึงบ้าน\n• carefree = ไร้กังวล / สบายใจ",
       "from": "บทที่ 1 ข้อ 8"
     },
@@ -77,6 +85,7 @@
       "q": "Daniel often felt **jealous** of his twin brother, who consistently earned excellent grades with little effort, while Daniel had to spend hours studying just to keep up with him.",
       "choices": ["greedy", "guilty", "callous", "envious"],
       "answer": 3,
+      "th": "แดเนียลมักรู้สึก**อิจฉา (jealous)** พี่ชายฝาแฝดของเขาที่ได้เกรดดีเยี่ยมตลอดโดยแทบไม่ต้องพยายาม ในขณะที่แดเนียลเองต้องใช้เวลาหลายชั่วโมงในการอ่านหนังสือเพื่อตามให้ทันพี่ชาย",
       "explain": "jealous = อิจฉา ความหมายใกล้กับ envious = อิจฉา\n• greedy = โลภ / ตะกละ\n• guilty = รู้สึกผิด / มีความผิด\n• callous = ใจดำ / ไม่แยแสความรู้สึกผู้อื่น",
       "from": "บทที่ 1 ข้อ 12"
     },
@@ -84,13 +93,15 @@
       "q": "Ben could not help but **grin** from ear to ear when the teacher announced that there would be no homework for the rest of the week.",
       "choices": ["stare", "nod", "smile", "sigh"],
       "answer": 2,
-      "explain": "grin = ยิ้มยิงฟัน ความหมายใกล้กับ smile = ยิ้ม\n• stare = จ้องมอง\n• nod = พยักหน้า\n• sigh = ถอนหายใจ",
+      "th": "เบ็นอดไม่ได้ที่จะ**ยิ้ม (grin)** กว้างจนแก้มแทบปริ เมื่อครูประกาศว่าจะไม่มีการบ้านตลอดช่วงที่เหลือของสัปดาห์นี้",
+      "explain": "grin = ยิ้ม ความหมายใกล้กับ smile = ยิ้ม\n• stare = จ้องมอง\n• nod = พยักหน้า\n• sigh = ถอนหายใจ",
       "from": "บทที่ 1 ข้อ 15"
     },
     {
       "q": "At the national math competition, the youngest contestant solved the final problem in just two minutes, demonstrating a truly **brilliant** mind that amazed every judge in the room.",
       "choices": ["intelligent", "audacious", "depressed", "uncertain"],
       "answer": 0,
+      "th": "ในการแข่งขันคณิตศาสตร์ระดับประเทศ ผู้เข้าแข่งขันที่อายุน้อยที่สุดแก้โจทย์ข้อสุดท้ายได้ในเวลาแค่สองนาที แสดงให้เห็นถึงสติปัญญาที่**ปราดเปรื่อง (brilliant)** ซึ่งสร้างความประหลาดใจให้กับกรรมการทุกคนในห้องนั้น",
       "explain": "brilliant = ปราดเปรื่อง ความหมายใกล้กับ intelligent = ฉลาด / มีสติปัญญา\n• audacious = กล้าบ้าบิ่น / อวดดี\n• depressed = หดหู่ / ซึมเศร้า\n• uncertain = ไม่แน่ใจ / ไม่แน่นอน",
       "from": "บทที่ 1 ข้อ 16"
     },
@@ -98,28 +109,31 @@
       "q": "Weekends at home with nothing fun to do and no friends around often feel **dull** and leave teenagers restless.",
       "choices": ["exotic", "robust", "candid", "boring"],
       "answer": 3,
-      "explain": "dull = น่าเบื่อ ความหมายใกล้กับ boring = น่าเบื่อ\n• exotic = จากต่างแดน / แปลกตา\n• robust = แข็งแรง / ทนทาน\n• candid = ตรงไปตรงมา / เปิดเผย",
+      "th": "วันหยุดสุดสัปดาห์ที่ต้องอยู่บ้านโดยไม่มีอะไรสนุก ๆ ให้ทำ แถมไม่มีเพื่อนอยู่ด้วยมักเป็นช่วงเวลาที่**น่าเบื่อ (dull)** และทำให้วัยรุ่นอยู่ไม่สุข",
+      "explain": "dull = น่าเบื่อ ความหมายใกล้กับ boring = น่าเบื่อ\n• exotic = แปลกตา / มาจากต่างประเทศ\n• robust = แข็งแรง / ทนทาน\n• candid = ตรงไปตรงมา / เปิดเผย",
       "from": "บทที่ 1 ข้อ 17"
     },
     {
       "q": "Tom and Ken have been **loyal** friends since primary school, always supporting each other through difficult times.",
       "choices": ["faithful", "absurd", "radical", "serious"],
       "answer": 0,
-      "explain": "loyal = ภักดี ความหมายใกล้กับ faithful = ซื่อสัตย์ / ภักดี\n• absurd = ไร้สาระ / ไม่สมเหตุสมผล\n• radical = สุดโต่ง / (เปลี่ยนแปลง) ถึงรากถึงโคน\n• serious = จริงจัง / สำคัญ",
+      "th": "ทอมกับเคนเป็นเพื่อนที่**ภักดี (loyal)** ต่อกันมาตั้งแต่สมัยประถม และคอยช่วยเหลือกันเสมอในช่วงเวลาที่ยากลำบาก",
+      "explain": "loyal = ภักดี ความหมายใกล้กับ faithful = ซื่อสัตย์ / ภักดี\n• absurd = ไร้สาระ / ไม่มีเหตุผล\n• radical = สุดโต่ง / รุนแรง\n• serious = ร้ายแรง / จริงจัง",
       "from": "บทที่ 1 ข้อ 23"
     },
     {
       "q": "Alone at midnight on an empty street, the **anxious** backpacker kept looking back, afraid that someone might attack him.",
       "choices": ["haughty", "dubious", "hurried", "worried"],
       "answer": 3,
+      "th": "ขณะอยู่คนเดียวบนถนนที่ว่างเปล่าตอนเที่ยงคืน แบ็คแพ็คเกอร์ผู้**วิตกกังวล (anxious)** เอาแต่หันกลับไปมองข้างหลัง กลัวว่าจะมีคนเข้ามาทำร้าย",
       "explain": "anxious = วิตกกังวล ความหมายใกล้กับ worried = กังวล / เป็นห่วง\n• haughty = หยิ่ง / วางท่า\n• dubious = ไม่แน่ใจ / น่าสงสัย\n• hurried = รีบร้อน",
       "from": "บทที่ 1 ข้อ 24"
     }
   ],
   "results": [
-    { "min": 80, "text": "เก่งมาก! ในเล่มยังมีอีกหลายร้อยข้อให้ท้าทายตัวเองต่อ" },
-    { "min": 50, "text": "ใกล้แล้ว! ฝึกเพิ่มอีกนิด ศัพท์จะติดตัวไปถึงวันสอบ" },
-    { "min": 0, "text": "ไม่เป็นไรเลย เล่มนี้ทำมาเพื่อช่วยตรงนี้ เริ่มฝึกไปด้วยกันนะ" }
+    { "min": 80, "text": "เก่งมาก!\nในเล่มยังมีอีกหลายร้อยข้อให้ท้าทายตัวเองต่อ" },
+    { "min": 50, "text": "ใกล้แล้ว!\nฝึกทำโจทย์เยอะๆ จะยิ่งเก่งขึ้น" },
+    { "min": 0, "text": "ไม่เป็นไรเลย\nคนเราพัฒนาได้ ฝึกทำโจทย์เยอะๆ" }
   ],
   "pages": [
     { "src": "p/01-ca9bb874.webp", "w": 1000, "h": 1414, "caption": "ปก" },
@@ -237,6 +251,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:10px 16px;border-radius:18px;font-weight:600;font-size:1.04rem;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:var(--chip-shadow)}
 .btn.main{background:var(--btn);color:var(--btn-ink);border-color:transparent;box-shadow:var(--btn-shadow)}
 .btn small{font-weight:400;color:var(--btn-sub);font-size:.86rem}
+.btn .sep{flex:none;width:1px;height:1.1em;margin:0 3px;background:currentColor;opacity:.28}
 .btn.lite{background:var(--lite);color:#0B0B0C;border-color:var(--lite-line);box-shadow:var(--lite-shadow)}
 .btn.dark{background:var(--dark);color:#fff;border-color:var(--dark-line);box-shadow:var(--dark-shadow)}
 .btn svg{width:20px;height:20px}
@@ -246,7 +261,8 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 /* ---------- แถบซื้อติดล่างจอ ---------- */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(0,0,0,.35)}
 .bar .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.bar .nm{flex:1;min-width:0;margin:0;line-height:1.3}.bar .nm b{display:block;font-size:1.02rem}.bar .nm>span{color:var(--sub);font-size:.88rem}
+.bar .nm{flex:1;min-width:0;margin:0;line-height:1.3}.bar .nm b{display:block;font-size:1.02rem}.bar .nm>span{display:block;color:var(--sub);font-size:.88rem}
+.bar .was{font-weight:400;color:var(--sub);font-size:.9rem}.bar .was[hidden]{display:none}
 .bar .btn{min-height:48px;padding:8px 20px;font-size:.98rem;border-radius:16px}
 
 /* ---------- ลองทำ ---------- */
@@ -268,11 +284,16 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .fb{margin-top:14px;padding:14px;border-radius:16px;background:var(--chip)}
 .fb .v{margin:0;font-weight:700;font-size:1.02rem}.fb .v.ok{color:var(--ok)}.fb .v.no{color:var(--no)}
 .fb .ex{margin:6px 0 0;white-space:pre-line;font-size:.96rem;line-height:1.6}
+/* คำแปลโจทย์ (ตามเฉลยในเล่ม) อยู่บน แล้วมีเส้นบางๆ คั่นกับคำแปลตัวเลือก */
+.fb .tr{margin:6px 0 0;font-size:.96rem;line-height:1.6}.fb .tr b{font-weight:700}
+.fb .tr + .ex{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .fb .pg{margin:8px 0 0;color:var(--sub);font-size:.84rem}
 .next{margin-top:14px;width:100%}
 .res{text-align:center;padding:6px 4px 2px}
 .res .sc{margin:4px 0 0;font-size:3.2rem;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}.res .sc small{font-size:1.3rem;color:var(--sub);font-weight:600}
-.res .msg{margin:8px auto 16px;max-width:22em;font-size:1.04rem}
+.res .msg{margin:8px auto 16px;max-width:22em;font-size:1.04rem}.res .msg span{display:block;text-wrap:balance}
+/* ปุ่มซื้อหน้าคะแนนต้องกว้าง ~300px ถึงจะอยู่บรรทัดเดียว · จอแคบกว่า 380 แยกเป็น 2 บรรทัด ซ่อนขีดกลาง */
+@media (max-width:379px){.res .btn.main{flex-wrap:wrap;row-gap:0;padding-block:8px}.res .btn.main .sep{display:none}.res .btn.main small{flex-basis:100%}}
 .res .duo{margin-top:10px}
 .res .duo .btn{font-size:.96rem}
 
@@ -363,7 +384,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
 
 <!-- แถบซื้อติดล่างจอ (เจ้าของขอคืน 4 ธ.ค. 69) -->
 <div class="bar" id="bar">
-<div class="in"><p class="nm"><b data-c="name">VOCAB 500</b><span><span data-c="price">99</span> บาท · PDF</span></p>
+<div class="in"><p class="nm"><b><span data-c="price">99</span> บาท <span class="was" id="was">(จาก <span data-c="was">189</span>.-)</span></b><span data-c="barName">โจทย์ VOCAB 500 ข้อ</span></p>
 <a class="btn main" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener">ซื้อผ่าน LINE</a></div>
 </div>
 
@@ -405,8 +426,9 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-buy]"); if (a) track("buy:" + a.getAttribute("data-buy"), "buy"); });
 
   // ---------- ข้อความจาก config ----------
-  var CFG = { name: C.name, title: C.title, kicker: C.kicker, bonus: C.bonus, price: C.price };
+  var CFG = { name: C.name, title: C.title, kicker: C.kicker, bonus: C.bonus, price: C.price, was: C.was, barName: C.barName };
   $$("[data-c]").forEach(function (e) { var v = CFG[e.getAttribute("data-c")]; if (v != null) e.textContent = v; });
+  if (!(C.was > C.price)) $("#was").hidden = true; // ไม่มีราคาเต็ม (หรือไม่ได้ลด) = ไม่แสดง "(จาก ...)"
   $$("a[data-buy]").forEach(function (a) { a.href = C.buyUrl; });
   if (C.points) $$("[data-pt]").forEach(function (e, i) { if (C.points[i]) e.textContent = C.points[i]; });
   if (C.chapters) $$("[data-ch]").forEach(function (e, i) { if (C.chapters[i]) e.textContent = C.chapters[i]; });
@@ -548,6 +570,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     bs.forEach(function (b, j) { b.disabled = true; if (j === q.answer) b.classList.add("ok"); else if (j === i) b.classList.add("no"); });
     var fb = el("div", "fb");
     fb.appendChild(el("p", "v " + (right ? "ok" : "no"), right ? "ถูกต้อง!" : "ยังไม่ใช่ คำตอบคือข้อ " + (q.answer + 1)));
+    if (q.th) { var tr = el("p", "tr"); q.th.split("**").forEach(function (t, i) { tr.appendChild(i % 2 ? el("b", "", t) : document.createTextNode(t)); }); fb.appendChild(tr); }
     if (q.explain) fb.appendChild(el("p", "ex", q.explain));
     if (q.from) fb.appendChild(el("p", "pg", "ข้อนี้อยู่ในเล่ม " + q.from));
     box.appendChild(fb);
@@ -564,11 +587,15 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     var r = el("div", "res");
     r.appendChild(el("p", "", "คุณได้"));
     var sc = el("p", "sc", String(score)); sc.appendChild(el("small", "", " / " + Q.length)); r.appendChild(sc);
-    r.appendChild(el("p", "msg", msg ? msg.text : ""));
+    // แต่ละบรรทัด (\n) เป็นก้อนของตัวเอง ให้จอแคบตัดบรรทัดแบบสมดุลได้ทีละบรรทัด
+    var mp = el("p", "msg"); (msg ? msg.text : "").split("\n").forEach(function (t) { mp.appendChild(el("span", "", t)); }); r.appendChild(mp);
     var buy = el("a", "btn main"); buy.href = C.buyUrl; buy.target = "_blank"; buy.rel = "noopener"; buy.setAttribute("data-buy", "quiz");
-    buy.textContent = "ซื้อ " + C.name + " "; buy.appendChild(el("small", "", C.price + " บาท")); r.appendChild(buy);
+    // "ซื้อ VOCAB 500 | 99 บาท (จาก 189.-)" ขีดกลางจางๆ · ไม่มีราคาเต็ม (was) = ไม่แสดง "(จาก ...)"
+    buy.textContent = "ซื้อ " + C.name;
+    var sep = el("i", "sep"); sep.setAttribute("aria-hidden", "true"); buy.appendChild(sep);
+    buy.appendChild(el("small", "", C.price + " บาท" + (C.was > C.price ? " (จาก " + C.was + ".-)" : ""))); r.appendChild(buy);
     var duo = el("div", "duo");
-    var peek = el("button", "btn", "ดูตัวอย่างหน้า"); peek.type = "button";
+    var peek = el("button", "btn", "ดูตัวอย่างไฟล์"); peek.type = "button";
     peek.addEventListener("click", function () { openLb(0); });
     var again = el("button", "btn", "ทำใหม่"); again.type = "button";
     again.addEventListener("click", function () { qi = 0; score = 0; question(); show(); });
