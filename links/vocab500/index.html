@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <!-- bearwithyou.pages.dev/vocab500 = หน้าลองทำก่อนซื้อ VOCAB 500 (ไฟล์นี้แก้เองได้ ไม่ได้สร้างจาก links.json)
      แก้เนื้อหาที่ก้อนข้อมูล JSON (id="data") ด้านล่างเท่านั้น (ดู RUNBOOK.md หัวข้อ "หน้าลองทำก่อนซื้อ VOCAB 500")
-       config  name = ชื่อสั้น (แถบซื้อด้านล่าง ปุ่มซื้อ), title = ชื่อตัวใหญ่, kicker = บรรทัดเล็กเหนือชื่อ, points = จุดเด่น (มีเครื่องหมายถูก),
+       config  name = ชื่อสั้น (ตอนนี้ไม่ได้ขึ้นในหน้า เทสต์ยังเช็กว่ามี), title = ชื่อตัวใหญ่, kicker = บรรทัดเล็กเหนือชื่อ, points = จุดเด่น (มีเครื่องหมายถูก),
                by = ผู้ทำ (**คำ** = ตัวหนา, \n = ขึ้นบรรทัดใหม่), chapters = ชื่อบท, bonus = ของแถม (เว้นว่าง "" = ซ่อนกล่องของแถม), ราคา, ลิงก์ซื้อ
-               was = ราคาเต็มก่อนลด แสดง "(จาก 189.-)" ในแถบซื้อ (ใส่ 0 = ไม่แสดง) · barName = บรรทัดล่างในแถบซื้อ
+               was = ราคาเต็มก่อนลด แสดง "(จาก 189.-)" ในแถบซื้อ และ "(จากปกติ 189.-)" ในปุ่มหน้าคะแนน (ใส่ 0 = ไม่แสดง) · barName = บรรทัดล่างในแถบซื้อ
                (ถ้าแก้ชื่อ/ราคา/จุดเด่น/ชื่อบท แก้ที่เขียนไว้ในหน้าให้ตรงด้วย เทสต์จะเช็กให้)
        quiz    q = โจทย์ (**คำ** = ตัวหนา), choices = ตัวเลือก 4 ข้อ ตามลำดับในเล่ม, answer = ข้อที่ถูก (0 = ข้อแรก),
                th = คำแปลโจทย์ตามเฉลยในเล่ม (**คำ (word)** = ตัวหนา), explain = คำแปลคำตัวหนาและตัวเลือกตามเฉลยในเล่ม,
@@ -251,7 +251,6 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:10px 16px;border-radius:18px;font-weight:600;font-size:1.04rem;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:var(--chip-shadow)}
 .btn.main{background:var(--btn);color:var(--btn-ink);border-color:transparent;box-shadow:var(--btn-shadow)}
 .btn small{font-weight:400;color:var(--btn-sub);font-size:.86rem}
-.btn .sep{flex:none;width:1px;height:1.1em;margin:0 3px;background:currentColor;opacity:.28}
 .btn.lite{background:var(--lite);color:#0B0B0C;border-color:var(--lite-line);box-shadow:var(--lite-shadow)}
 .btn.dark{background:var(--dark);color:#fff;border-color:var(--dark-line);box-shadow:var(--dark-shadow)}
 .btn svg{width:20px;height:20px}
@@ -264,6 +263,9 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .bar .nm{flex:1;min-width:0;margin:0;line-height:1.3}.bar .nm b{display:block;font-size:1.02rem}.bar .nm>span{display:block;color:var(--sub);font-size:.88rem}
 .bar .was{font-weight:400;color:var(--sub);font-size:.9rem}.bar .was[hidden]{display:none}
 .bar .btn{min-height:48px;padding:8px 20px;font-size:.98rem;border-radius:16px}
+/* ซ่อนใต้จอไว้ก่อน สคริปต์ใส่ .on ตอนเลื่อนลงจนเห็นท้ายรายละเอียด แล้วเลื่อนขึ้นมา */
+.bar{transform:translateY(calc(100% + 28px));visibility:hidden}.bar.on{transform:none;visibility:visible}
+@media (prefers-reduced-motion:no-preference){.bar{transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}.bar.on{transition:transform .45s cubic-bezier(.2,.8,.2,1)}}
 
 /* ---------- ลองทำ ---------- */
 .quiz{padding:16px}
@@ -292,15 +294,17 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .res{text-align:center;padding:6px 4px 2px}
 .res .sc{margin:4px 0 0;font-size:3.2rem;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}.res .sc small{font-size:1.3rem;color:var(--sub);font-weight:600}
 .res .msg{margin:8px auto 16px;max-width:22em;font-size:1.04rem}.res .msg span{display:block;text-wrap:balance}
-/* ปุ่มซื้อหน้าคะแนนต้องกว้าง ~300px ถึงจะอยู่บรรทัดเดียว · จอแคบกว่า 380 แยกเป็น 2 บรรทัด ซ่อนขีดกลาง */
-@media (max-width:379px){.res .btn.main{flex-wrap:wrap;row-gap:0;padding-block:8px}.res .btn.main .sep{display:none}.res .btn.main small{flex-basis:100%}}
+/* ปุ่มซื้อหน้าคะแนน: "รับข้อเสนอ 99 บาท" ตัวหนา + "(จากปกติ 189.-)" ตัวจาง · ปุ่มแคบจนไม่พอ ส่วนตัวจางขึ้นบรรทัดใหม่เอง */
+.res .btn.main{flex-wrap:wrap;column-gap:6px;row-gap:0}.res .btn.main b{font-weight:700}
 .res .duo{margin-top:10px}
 .res .duo .btn{font-size:.96rem}
 
 /* ---------- ดูตัวอย่างหน้าเต็มจอ: ปัดซ้ายขวา · แถบหน้าเล็กด้านล่างบอกว่าอยู่หน้าไหน แตะเพื่อข้ามไปหน้านั้น ---------- */
 /* ปัดหน้าเองด้วยสคริปต์ (ไม่ใช้ scroll-snap ของเบราว์เซอร์ ซึ่งบน iPad/iPhone ค้างครึ่งหน้าได้):
    แถวรูปขยับด้วย transform · ปล่อยนิ้วแล้วค่อยๆ เลื่อนแบบสปริงไปจบที่หน้าเต็มเสมอ (รายละเอียดในสคริปต์ "ดูตัวอย่างหน้าเต็มจอ") */
-.lb{position:fixed;inset:0;z-index:50;background:#0b0b0d;color:#fff;overflow:hidden;overscroll-behavior:contain}
+/* touch-action ต้องอยู่ที่กล่องเต็มจอที่ไม่ขยับ (.lb) ด้วย ไม่ใช่แค่แถวรูปที่เลื่อนไปมา: iPhone/iPad จำว่าห้ามเลื่อนจอเฉพาะตรงที่แถวรูปเคยอยู่
+   พอปัดไปหน้าอื่น ตรงนั้นเลยไม่มีค่านี้ เบราว์เซอร์แย่งนิ้วไปเลื่อนจอ ปัดครั้งต่อไปไม่ขยับ (เจ้าของเจอ 5 ธ.ค. 69) · แถบหน้าเล็ก (.lb-th) เลื่อนได้เองตามปกติ */
+.lb{position:fixed;inset:0;z-index:50;background:#0b0b0d;color:#fff;overflow:hidden;overscroll-behavior:contain;touch-action:pinch-zoom}
 .lb[hidden]{display:none}
 .lb-track{display:flex;height:100%;touch-action:pinch-zoom;will-change:transform;cursor:grab}
 .lb-track.drag{cursor:grabbing}
@@ -382,10 +386,10 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
 </section>
 </main>
 
-<!-- แถบซื้อติดล่างจอ (เจ้าของขอคืน 4 ธ.ค. 69) -->
+<!-- แถบซื้อติดล่างจอ (เจ้าของขอคืน 4 ธ.ค. 69) · ซ่อนไว้ก่อน โผล่ตอนเลื่อนลงถึงท้ายรายละเอียด (เจ้าของขอ 5 ธ.ค. 69) -->
 <div class="bar" id="bar">
 <div class="in"><p class="nm"><b><span data-c="price">99</span> บาท <span class="was" id="was">(จาก <span data-c="was">189</span>.-)</span></b><span data-c="barName">โจทย์ VOCAB 500 ข้อ</span></p>
-<a class="btn main" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener">ซื้อผ่าน LINE</a></div>
+<a class="btn main" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener"><span>รับข้อเสนอ <span data-c="price">99</span>.-</span></a></div>
 </div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ตัวอย่างหน้าในเล่ม">
@@ -526,6 +530,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
     var v = views[name], r = v.getBoundingClientRect();
     if (r.top < 0 || r.top > innerHeight * 0.5) v.scrollIntoView({ block: "start" });
+    barCheck(false);
   }
   function route() { view(location.hash === "#quiz" ? "quiz" : "info"); }
   addEventListener("popstate", route);
@@ -539,6 +544,19 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     else { history.replaceState(null, "", location.pathname + location.search); view("info"); }
   });
   $("#peek").addEventListener("click", function (e) { e.preventDefault(); openLb(0); });
+
+  // ---------- แถบซื้อล่างจอ: ไม่โผล่ตอนเพิ่งเข้าหน้า โผล่เมื่อเลื่อนลงจนเห็นท้ายรายละเอียด แล้วอยู่ต่อ (เจ้าของขอ 5 ธ.ค. 69) ----------
+  // ดูตอนเลื่อนจอเท่านั้น · หน้าที่สั้นจนเลื่อนไม่ได้เลย (จอคอมใหญ่) เห็นท้ายหน้าอยู่แล้ว โผล่เลย ไม่งั้นจะไม่มีปุ่มซื้อ
+  var bar = $("#bar");
+  function barCheck(scrolled) {
+    if (bar.classList.contains("on") || views.info.hidden) return;
+    var flat = document.documentElement.scrollHeight <= innerHeight + 1;
+    if ((scrolled || flat) && views.info.getBoundingClientRect().bottom <= innerHeight + 8) bar.classList.add("on");
+  }
+  addEventListener("scroll", function () { barCheck(true); }, { passive: true });
+  addEventListener("resize", function () { barCheck(false); });
+  addEventListener("load", function () { barCheck(false); });
+  barCheck(false);
 
   // ---------- แบบทดสอบ ----------
   var box = $("#qbox"), qi = 0, score = 0, started = false;
@@ -590,10 +608,10 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     // แต่ละบรรทัด (\n) เป็นก้อนของตัวเอง ให้จอแคบตัดบรรทัดแบบสมดุลได้ทีละบรรทัด
     var mp = el("p", "msg"); (msg ? msg.text : "").split("\n").forEach(function (t) { mp.appendChild(el("span", "", t)); }); r.appendChild(mp);
     var buy = el("a", "btn main"); buy.href = C.buyUrl; buy.target = "_blank"; buy.rel = "noopener"; buy.setAttribute("data-buy", "quiz");
-    // "ซื้อ VOCAB 500 | 99 บาท (จาก 189.-)" ขีดกลางจางๆ · ไม่มีราคาเต็ม (was) = ไม่แสดง "(จาก ...)"
-    buy.textContent = "ซื้อ " + C.name;
-    var sep = el("i", "sep"); sep.setAttribute("aria-hidden", "true"); buy.appendChild(sep);
-    buy.appendChild(el("small", "", C.price + " บาท" + (C.was > C.price ? " (จาก " + C.was + ".-)" : ""))); r.appendChild(buy);
+    // "รับข้อเสนอ 99 บาท" ตัวหนา + "(จากปกติ 189.-)" ตัวจาง (เจ้าของกำหนด 5 ธ.ค. 69) · ไม่มีราคาเต็ม (was) = ไม่แสดง "(จากปกติ ...)"
+    buy.appendChild(el("b", "", "รับข้อเสนอ " + C.price + " บาท"));
+    if (C.was > C.price) buy.appendChild(el("small", "", "(จากปกติ " + C.was + ".-)"));
+    r.appendChild(buy);
     var duo = el("div", "duo");
     var peek = el("button", "btn", "ดูตัวอย่างไฟล์"); peek.type = "button";
     peek.addEventListener("click", function () { openLb(0); });
@@ -673,9 +691,16 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
 
   var pid = null, x0 = 0, y0 = 0, sx = 0, base = 0, from = 0, axis = "", hist = [], dragged = 0;
   lbt.addEventListener("pointerdown", function (e) {
-    if (pid !== null || (e.pointerType === "mouse" && e.button !== 0)) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    // นิ้วที่สองระหว่างปัด = ไม่นับ · แต่ถ้าเป็นการแตะใหม่ (isPrimary) แปลว่าครั้งก่อนจบไปแล้วแม้ไม่ได้รับ pointerup ก็เริ่มใหม่ได้ ปัดไม่ค้าง
+    if (pid !== null && !e.isPrimary) return;
+    lbt.classList.remove("drag");
     pid = e.pointerId; x0 = sx = e.clientX; y0 = e.clientY; axis = ""; hist = [[e.timeStamp, e.clientX]];
   });
+  // กันเบราว์เซอร์เลื่อนจอด้วยนิ้วเดียวในหน้าดูตัวอย่าง (iPhone ถ้าแย่งไปเลื่อนจอจะยกเลิกการปัดกลางทาง) · สองนิ้ว (ซูม) กับแถบหน้าเล็กปล่อยตามปกติ
+  lb.addEventListener("touchmove", function (e) {
+    if (e.cancelable && e.touches.length === 1 && !(e.target.closest && e.target.closest(".lb-th"))) e.preventDefault();
+  }, { passive: false });
   lbt.addEventListener("pointermove", function (e) {
     if (e.pointerId !== pid) return;
     if (!axis) {
