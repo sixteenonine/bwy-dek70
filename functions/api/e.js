@@ -2,10 +2,11 @@
 // body: { src: ป้ายลิงก์ ?src=, ref: โดเมนที่มา, ev: [[ชื่อ, ค่า], ...] }
 //   visit = เปิดหน้า · step = ไปถึงขั้น (1-7, done, theme, options, faq) · copy · appstore · fold = เปิดกล่อง (why, code) · tap = แตะ Widget (หน้า /go/drive)
 //   hub = หน้ารวมลิงก์ (home = เปิดหน้า เก็บเป็น home:<src> ถ้ามาจาก /tt /ig, อื่นๆ = id ปุ่มที่กด) · link = เปิดลิงก์ย่อ (ชื่อลิงก์) มาจากโดเมนหน้ารวมลิงก์ (links/ สร้างด้วย tools/make-links.js)
+//   exam = หน้าลองทำก่อนซื้อ (links/vocab500/) ค่า = <สินค้า>:open | start | done:<คะแนน> | buy:<ปุ่ม>
 // 1 event = เขียน 1 แถว
 import { appFrom, appFromSrc, deviceFrom, isBot, isDatacenter, later, clean, NO_CONTENT } from "../../lib/stats.js";
 
-const KINDS = new Set(["visit", "step", "copy", "appstore", "fold", "tap", "hub", "link"]);
+const KINDS = new Set(["visit", "step", "copy", "appstore", "fold", "tap", "hub", "link", "exam"]);
 
 export async function onRequestPost(context) {
   const { request } = context;
