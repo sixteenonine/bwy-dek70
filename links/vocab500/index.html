@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <!-- bearwithyou.pages.dev/vocab500 = หน้าลองทำก่อนซื้อ VOCAB 500 (ไฟล์นี้แก้เองได้ ไม่ได้สร้างจาก links.json)
      แก้เนื้อหาที่ก้อนข้อมูล JSON (id="data") ด้านล่างเท่านั้น (ดู RUNBOOK.md หัวข้อ "หน้าลองทำก่อนซื้อ VOCAB 500")
-       config  name = ชื่อสั้น (ตอนนี้ไม่ได้ขึ้นในหน้า เทสต์ยังเช็กว่ามี), title = ชื่อตัวใหญ่, kicker = บรรทัดเล็กเหนือชื่อ, points = จุดเด่น (มีเครื่องหมายถูก),
+       config  name = ชื่อสั้น (ตอนนี้ไม่ได้ขึ้นในหน้า เทสต์ยังเช็กว่ามี), title = ชื่อตัวใหญ่, kicker = บรรทัดเล็กเหนือชื่อ,
                by = ผู้ทำ (**คำ** = ตัวหนา, \n = ขึ้นบรรทัดใหม่), chapters = ชื่อบท, bonus = ของแถม (เว้นว่าง "" = ซ่อนกล่องของแถม), ราคา, ลิงก์ซื้อ
                was = ราคาเต็มก่อนลด แสดง "(จาก 189.-)" ในแถบซื้อ และ "(จากปกติ 189.-)" ในปุ่มหน้าคะแนน (ใส่ 0 = ไม่แสดง) · barName = บรรทัดล่างในแถบซื้อ
-               (ถ้าแก้ชื่อ/ราคา/จุดเด่น/ชื่อบท แก้ที่เขียนไว้ในหน้าให้ตรงด้วย เทสต์จะเช็กให้)
+               (ถ้าแก้ชื่อ/ราคา/ชื่อบท แก้ที่เขียนไว้ในหน้าให้ตรงด้วย เทสต์จะเช็กให้)
        quiz    q = โจทย์ (**คำ** = ตัวหนา), choices = ตัวเลือก 4 ข้อ ตามลำดับในเล่ม, answer = ข้อที่ถูก (0 = ข้อแรก),
                th = คำแปลโจทย์ตามเฉลยในเล่ม (**คำ (word)** = ตัวหนา), explain = คำแปลคำตัวหนาและตัวเลือกตามเฉลยในเล่ม,
                from = ข้อนี้อยู่ตรงไหนในเล่ม
@@ -39,13 +39,12 @@
     "name": "VOCAB 500",
     "title": "VOCAB 500 ข้อ",
     "kicker": "รวมโจทย์",
-    "points": ["ฝึกเดาความหมายจากประโยคเต็ม", "ศัพท์และวลีกว่า 2,000+ คำ", "บริบทพบบ่อยในข้อสอบจริง", "เฉลยแปลไทยละเอียด"],
     "by": "ออกแบบโดย พี่เจได **A-level ENG 86.25**\nคณะศึกษาศาสตร์ (TESOL) KKU",
     "chapters": ["Personality & Emotions", "Society & Culture", "Business & Economy", "Travel & Hospitality", "Job & Career", "Health & Medicine", "Academic Vocab", "Idioms"],
     "bonus": "แถมฟรีชีท\nidioms 100",
     "price": 99,
     "was": 189,
-    "barName": "ไฟล์ PDF · ได้ลิงก์ทันทีทาง LINE",
+    "barName": "VOCAB 500 ข้อ (PDF)",
     "buyUrl": "https://lin.ee/6InmLVq"
   },
   "quiz": [
@@ -213,9 +212,6 @@ main{max-width:480px;margin:0 auto;padding:calc(var(--hang) + 24px) max(16px,env
 .kick{margin:0 4px;color:var(--ink);font-size:.95rem;font-weight:400}
 h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing:-.01em}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.pts{list-style:none;margin:18px 4px 0;padding:0;display:grid;gap:5px}
-.pts li{display:flex;align-items:center;gap:9px;font-size:1rem;line-height:1.45}
-.pts svg{flex:none;width:19px;height:19px}.pts circle{fill:var(--ink)}.pts path{fill:none;stroke:var(--paper);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .author{display:flex;align-items:center;gap:12px;margin:20px 4px 0}
 /* รูปผู้ทำ: วงกลมส้มมีคนล้นออกนอกวง (พื้นใส) ไม่ตัดขอบ */
 .author img{flex:none;width:55px;height:60px}
@@ -360,18 +356,12 @@ main>*{max-width:540px}
 <p class="kick" data-c="kicker">รวมโจทย์</p>
 <h1 data-c="title">VOCAB 500 ข้อ</h1>
 <div class="duo">
-<a class="btn lite" href="#quiz" id="try"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>ลองทำฟรี</a>
+<a class="btn lite" href="#quiz" id="try"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>เริ่มทำ</a>
 <a class="btn dark" href="#pages" id="peek"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>ดูตัวอย่าง</a>
 </div>
-<ul class="pts">
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.6 12.4 2.9 2.9 5.9-6.1"/></svg><span data-pt>ฝึกเดาความหมายจากประโยคเต็ม</span></li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.6 12.4 2.9 2.9 5.9-6.1"/></svg><span data-pt>ศัพท์และวลีกว่า 2,000+ คำ</span></li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.6 12.4 2.9 2.9 5.9-6.1"/></svg><span data-pt>บริบทพบบ่อยในข้อสอบจริง</span></li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.6 12.4 2.9 2.9 5.9-6.1"/></svg><span data-pt>เฉลยแปลไทยละเอียด</span></li>
-</ul>
 <div class="author"><img src="/vocab500/author.webp" width="165" height="180" alt=""><p class="by" id="by">ออกแบบโดย พี่เจได <b>A-level ENG 86.25</b>
 คณะศึกษาศาสตร์ (TESOL) KKU</p></div>
-<section class="toc" aria-labelledby="toc-h"><h2 id="toc-h">ตัวอย่างเนื้อหา <span>8 บท</span></h2>
+<section class="toc" aria-labelledby="toc-h"><h2 id="toc-h">ศัพท์กว่า 2,000 + คำ</h2>
 <div class="rail pgs" data-dir="right"><ol class="track" aria-label="ตัวอย่างหน้าในเล่ม">
 <li class="pg"><img src="/vocab500/s/01-e4a6b5ca.webp" width="220" height="311" alt="หน้าเปิดบทที่ 1" loading="lazy"></li>
 <li class="pg"><img src="/vocab500/s/02-477f6935.webp" width="220" height="311" alt="โจทย์หน้าแรก บทที่ 1" loading="lazy"></li>
@@ -419,10 +409,10 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
 </main>
 
 <!-- แถบซื้อติดล่างจอ (เจ้าของขอคืน 4 ธ.ค. 69) · ซ่อนไว้ก่อน โผล่ตอนเลื่อนลงถึงท้ายรายละเอียด (เจ้าของขอ 5 ธ.ค. 69)
-     บรรทัดล่างบอกว่าเป็นไฟล์ PDF ส่งทาง LINE + ปุ่ม "ซื้อผ่าน LINE" (เจ้าของเลือก 5 ธ.ค. 69 หลังวิจัย: หน้าไม่เคยบอกว่าเป็นไฟล์ และปุ่มควรบอกว่ากดแล้วไปไหน) -->
+     บรรทัดล่าง "VOCAB 500 ข้อ (PDF)" + ปุ่ม "สั่งซื้อผ่าน LINE" (เจ้าของกำหนดจากรูป 5 ธ.ค. 69 ดึก) -->
 <div class="bar" id="bar">
-<div class="in"><p class="nm"><b><span data-c="price">99</span> บาท <span class="was" id="was">(จาก <span data-c="was">189</span>.-)</span></b><span data-c="barName">ไฟล์ PDF · ได้ลิงก์ทันทีทาง LINE</span></p>
-<a class="btn main" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener"><span>ซื้อผ่าน LINE</span></a></div>
+<div class="in"><p class="nm"><b><span data-c="price">99</span> บาท <span class="was" id="was">(จาก <span data-c="was">189</span>.-)</span></b><span data-c="barName">VOCAB 500 ข้อ (PDF)</span></p>
+<a class="btn main" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener"><span>สั่งซื้อผ่าน LINE</span></a></div>
 </div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ตัวอย่างหน้าในเล่ม">
@@ -467,7 +457,6 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   $$("[data-c]").forEach(function (e) { var v = CFG[e.getAttribute("data-c")]; if (v != null) e.textContent = v; });
   if (!(C.was > C.price)) $("#was").hidden = true; // ไม่มีราคาเต็ม (หรือไม่ได้ลด) = ไม่แสดง "(จาก ...)"
   $$("a[data-buy]").forEach(function (a) { a.href = C.buyUrl; });
-  if (C.points) $$("[data-pt]").forEach(function (e, i) { if (C.points[i]) e.textContent = C.points[i]; });
   if (C.chapters) $$("[data-ch]").forEach(function (e, i) { if (C.chapters[i]) e.textContent = C.chapters[i]; });
   // by: **คำ** = ตัวหนา
   if (C.by) { var by = $("#by"); by.textContent = ""; C.by.split("**").forEach(function (t, i) { by.appendChild(i % 2 ? el("b", "", t) : document.createTextNode(t)); }); }
