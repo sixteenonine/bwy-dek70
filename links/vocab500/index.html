@@ -4,6 +4,8 @@
        config  name = ชื่อสั้น (ตอนนี้ไม่ได้ขึ้นในหน้า เทสต์ยังเช็กว่ามี), title = ชื่อตัวใหญ่, kicker = บรรทัดเล็กเหนือชื่อ, points = จุดเด่น (มีเครื่องหมายถูก),
                by = ผู้ทำ (**คำ** = ตัวหนา, \n = ขึ้นบรรทัดใหม่), chapters = ชื่อบท, bonus = ของแถม (เว้นว่าง "" = ซ่อนกล่องของแถม), ราคา, ลิงก์ซื้อ
                was = ราคาเต็มก่อนลด แสดง "(จาก 189.-)" ในแถบซื้อ และ "(จากปกติ 189.-)" ในปุ่มหน้าคะแนน (ใส่ 0 = ไม่แสดง) · barName = บรรทัดล่างในแถบซื้อ
+               total = จำนวนข้อทั้งเล่ม (หน้าคะแนนบอก "ยังมีอีก ... ข้อ") · exams = นับถอยหลังวันสอบบนหน้าแรก (name ชื่อ, at วันเวลาสอบ +07:00
+               ต้องตรงกับ events.csv ของ widget: TGAT = แถว tgat, A-Level อังกฤษ อยู่ในช่วงแถว alevel เทสต์เช็กให้ · ผ่านวันสอบแล้วหายเอง)
                (ถ้าแก้ชื่อ/ราคา/จุดเด่น/ชื่อบท แก้ที่เขียนไว้ในหน้าให้ตรงด้วย เทสต์จะเช็กให้)
        quiz    q = โจทย์ (**คำ** = ตัวหนา), choices = ตัวเลือก 4 ข้อ ตามลำดับในเล่ม, answer = ข้อที่ถูก (0 = ข้อแรก),
                th = คำแปลโจทย์ตามเฉลยในเล่ม (**คำ (word)** = ตัวหนา), explain = คำแปลคำตัวหนาและตัวเลือกตามเฉลยในเล่ม,
@@ -46,7 +48,12 @@
     "price": 99,
     "was": 189,
     "barName": "ไฟล์ PDF · ได้ลิงก์ทันทีทาง LINE",
-    "buyUrl": "https://lin.ee/6InmLVq"
+    "buyUrl": "https://lin.ee/6InmLVq",
+    "total": 500,
+    "exams": [
+      { "name": "TGAT", "at": "2027-01-30T13:00:00+07:00" },
+      { "name": "A-Level อังกฤษ", "at": "2027-03-14T11:00:00+07:00" }
+    ]
   },
   "quiz": [
     {
@@ -169,6 +176,7 @@
 --glow-side:linear-gradient(180deg,#000 0%,#250800 16%,#7E2200 32%,var(--brand) 52%,#FF9A66 70%,#FFD3BA 86%,#FFEDE3 100%);
 --book-shadow:0 2px 4px rgba(60,14,0,.22),0 30px 50px -18px rgba(60,14,0,.55);
 --edge:#000;--edge-ink:#fff;
+--glow-home:linear-gradient(180deg,#000 0%,#250800 18%,#7E2200 40%,var(--brand) 58%,#FF8C52 72%,#FFC9AA 86%,rgba(255,236,226,0) 100%);
 --lite:linear-gradient(180deg,#FFFFFF 0%,#F3F3F5 55%,#DFDFE3 100%);--lite-line:#D6D6DB;--lite-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.08),0 8px 18px -10px rgba(0,0,0,.3);
 --dark:linear-gradient(180deg,#3B3B3D 0%,#1C1C1E 55%,#0B0B0C 100%);--dark-line:transparent;--dark-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 3px rgba(0,0,0,.18),0 10px 22px -8px rgba(0,0,0,.45);
 --ok:#15803D;--ok-bg:#EAF7EF;--ok-line:#9AD9B0;--no:#B42318;--no-bg:#FDEDEB;--no-line:#F2B1A9;
@@ -179,6 +187,7 @@
 --glow-side:linear-gradient(180deg,#FFF 0%,#FFE4D5 13%,#FFA373 30%,var(--brand) 50%,#A83700 68%,#4A1806 85%,#1D0D08 100%);
 --book-shadow:0 2px 4px rgba(60,14,0,.25),0 30px 50px -18px rgba(0,0,0,.7);
 --edge:#FFF;--edge-ink:#0B0B0C;
+--glow-home:linear-gradient(180deg,#FFF 0%,#FFE4D5 18%,#FFA373 40%,var(--brand) 58%,#A83700 72%,#481705 86%,rgba(15,15,17,0) 100%);
 --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 12px 28px -14px rgba(0,0,0,.7);--chip-shadow:0 1px 0 rgba(255,255,255,.04) inset;
 --btn:linear-gradient(180deg,#FFFFFF 0%,#E9E9EB 60%,#D2D2D6 100%);--btn-ink:#0B0B0C;--btn-sub:rgba(11,11,12,.6);
 --btn-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 3px rgba(0,0,0,.4),0 10px 22px -6px rgba(0,0,0,.6);
@@ -259,14 +268,63 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .btn.lite{background:var(--lite);color:#0B0B0C;border-color:var(--lite-line);box-shadow:var(--lite-shadow)}
 .btn.dark{background:var(--dark);color:#fff;border-color:var(--dark-line);box-shadow:var(--dark-shadow)}
 .btn svg{width:20px;height:20px}
-@media (prefers-reduced-motion:no-preference){.btn,.ch{transition:transform .18s cubic-bezier(.3,1.8,.5,1)}.btn:active,.ch:not([disabled]):active{transform:scale(.97)}}
-.btn:focus-visible,.ch:focus-visible,.book:focus-visible,.crumb:focus-visible,.back:focus-visible,.lb button:focus-visible{outline:3px solid #4C8DFF;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.btn,.ch,.tile,.thumb{transition:transform .18s cubic-bezier(.3,1.8,.5,1)}.btn:active,.ch:not([disabled]):active,.tile:active,.thumb:active{transform:scale(.97)}}
+.tile:focus-visible,.thumb:focus-visible,.sheet .x:focus-visible,.btn:focus-visible,.ch:focus-visible,.book:focus-visible,.crumb:focus-visible,.back:focus-visible,.lb button:focus-visible{outline:3px solid #4C8DFF;outline-offset:3px}
+
+/* ---------- หน้าแรก = ลองทำเลย (ไอเดียเจ้าของ 5 ธ.ค. 69) ----------
+   ชื่อ + นับถอยหลังวันสอบ + เลือกบท 8 บท (เปิดฟรีบทที่ 1 บทเดียว บทอื่นมีกุญแจ แตะแล้วขึ้นกล่องชวนซื้อ) + ปุ่มรายละเอียดท้ายสุด
+   body[data-v] = หน้าที่เปิดอยู่ (home / quiz / info) สคริปต์ตั้งให้ · มือถือ: หน้าแรกไม่มีปกใหญ่ (ปกเล็กข้างชื่อแทน) แถบสีสั้นลง (--glow-home)
+   หน้าลองทำไม่มีแถบสีและปก ข้อแรกอยู่บนสุด · หน้ารายละเอียดมีปกใหญ่เหมือนเดิม · จอคอม: ปกอยู่แผงซ้ายทุกหน้าเหมือนเดิม */
+.hero{display:flex;align-items:center;gap:14px;margin:0 4px}
+.hero .kick{margin:0;color:inherit}.hero h1{margin:0;font-size:clamp(1.7rem,7.4vw,2.2rem)}
+.hero .sub{margin:4px 0 0;font-size:.92rem;opacity:.85}
+.thumb{flex:none;width:78px;padding:0;border:0;background:#fff;border-radius:2px 6px 6px 2px;overflow:hidden;box-shadow:var(--book-shadow);cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.thumb img{display:block;width:100%;height:auto}
+/* นับถอยหลังวันสอบ (config.exams) วันเวลาจริงของ ทปอ. ไม่ใช่เวลาหลอก ผ่านวันสอบแล้วหายเอง */
+.cd{margin-top:18px;padding:13px 16px 12px}
+.cd>p{margin:0 0 6px;color:var(--sub);font-size:.84rem;font-weight:600}
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px}
+.ex small{display:block;font-size:.84rem;font-weight:600;line-height:1.35}.ex em{display:block;font-style:normal;color:var(--sub);font-size:.8rem;line-height:1.35}
+.ex b{display:block;font-size:2rem;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}.ex b span{margin-left:5px;font-size:1rem;font-weight:600}
+.ex i{display:block;font-style:normal;color:var(--sub);font-size:.88rem;font-variant-numeric:tabular-nums}
+/* เลือกบท: 2 คอลัมน์ บทที่เปิดฟรีเป็นสีส้มแดง บทอื่นสีเข้มมีกุญแจ (icon ผูกกับลำดับบท เหมือนการ์ดบทในหน้ารายละเอียด) */
+.pick{display:flex;align-items:baseline;gap:8px;margin:22px 4px 10px;font-size:1.06rem;font-weight:700}.pick span{font-size:.94rem;font-weight:400;color:var(--sub)}
+.grid8{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;height:100%;min-height:112px;padding:13px 14px;border-radius:20px;background:var(--dark);border:1px solid var(--dark-line);box-shadow:var(--dark-shadow);color:#fff;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tile>svg{width:24px;height:24px;flex:none}
+.tile small{margin-top:auto;padding-top:10px;color:rgba(255,255,255,.62);font-size:.78rem;font-weight:600}
+.tile>span{margin-top:2px;font-weight:600;font-size:.96rem;line-height:1.25}
+.tile .lk{position:absolute;top:13px;right:13px;width:18px;height:18px;opacity:.75}
+.tile.free{background:var(--brand);border-color:transparent;box-shadow:0 2px 3px rgba(0,0,0,.12),0 12px 24px -10px rgba(254,83,0,.7)}
+.tile.free small{color:rgba(255,255,255,.88)}
+.tile .tag{position:absolute;top:11px;right:11px;padding:3px 9px;border-radius:999px;background:#fff;color:#B33A00;font-size:.76rem;font-weight:700;font-style:normal;line-height:1.4}
+.more{margin-top:18px}
+/* กล่องชวนซื้อตอนแตะบทที่ล็อก: มือถือเลื่อนขึ้นจากล่าง จอกว้างอยู่กลางจอ · แตะพื้นหลัง / ปุ่มปิด / Esc = ปิด */
+.sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5)}
+.sheet[hidden]{display:none}
+.sheet .in{position:relative;width:100%;max-width:480px;padding:24px 18px calc(18px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 -10px 40px -10px rgba(0,0,0,.4)}
+@media (min-width:600px){.sheet{align-items:center;padding:16px}.sheet .in{border-radius:26px;padding-bottom:20px}}
+.sheet .sk{display:inline-flex;align-items:center;gap:6px;margin:0;padding:4px 12px;border-radius:999px;background:var(--chip);color:var(--sub);font-size:.86rem;font-weight:600}.sheet .sk svg{width:16px;height:16px}
+.sheet h2{margin:10px 0 0;font-size:1.4rem;line-height:1.25}
+.sheet .why{margin:6px auto 14px;max-width:22em;color:var(--sub);font-size:.96rem;text-wrap:balance}
+.sheet .btn{width:100%;margin-top:10px}.sheet .btn.main{flex-wrap:wrap;column-gap:6px;row-gap:0}.sheet .btn.main b{font-weight:700}
+.sheet .fmt,.res .fmt{margin:8px 0 0;color:var(--sub);font-size:.86rem}
+.sheet .x{position:absolute;top:10px;right:10px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:999px;background:var(--chip);color:var(--sub);cursor:pointer}.sheet .x svg{width:20px;height:20px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:879px){
+body[data-v="home"] .book{display:none}
+body[data-v="home"]::after{height:calc(60vh + 330px + env(safe-area-inset-top,0px));background:linear-gradient(var(--edge),var(--edge)) top/100% calc(60vh + 2px) no-repeat,var(--glow-home) bottom/100% calc(100% - 60vh) no-repeat}
+body[data-v="home"] main{padding-top:10px}
+body[data-v="home"] .hero{color:var(--edge-ink)}
+body[data-v="quiz"] .stage,body[data-v="quiz"]::after{display:none}
+body[data-v="quiz"] main{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+}
 
 /* ---------- แถบซื้อติดล่างจอ ---------- */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(0,0,0,.35)}
 .bar .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .bar .nm{flex:1;min-width:0;margin:0;line-height:1.3}.bar .nm b{display:block;font-size:1.02rem}.bar .nm>span{display:block;color:var(--sub);font-size:.88rem}
-.bar .was{font-weight:400;color:var(--sub);font-size:.9rem}.bar .was[hidden]{display:none}
+.bar .was{font-weight:400;color:var(--sub);font-size:.9rem}.was[hidden]{display:none}
 /* ปุ่มเว้นข้าง 16px (เดิม 20) ให้ "ไฟล์ PDF · ได้ลิงก์ทันทีทาง LINE" อยู่บรรทัดเดียวบนจอ 360px แถบไม่สูงขึ้น */
 .bar .btn{min-height:48px;padding:8px 16px;font-size:.98rem;border-radius:16px}
 /* ซ่อนใต้จอไว้ก่อน สคริปต์ใส่ .on ตอนเลื่อนลงจนเห็นท้ายรายละเอียด แล้วเลื่อนขึ้นมา */
@@ -297,13 +355,28 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .fb .tr + .ex{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .fb .pg{margin:8px 0 0;color:var(--sub);font-size:.84rem}
 .next{margin-top:14px;width:100%}
-.res{text-align:center;padding:6px 4px 2px}
-.res .sc{margin:4px 0 0;font-size:3.2rem;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}.res .sc small{font-size:1.3rem;color:var(--sub);font-weight:600}
-.res .msg{margin:8px auto 16px;max-width:22em;font-size:1.04rem}.res .msg span{display:block;text-wrap:balance}
+.qhead .qpts{flex:none;color:var(--ink);font-variant-numeric:tabular-nums}
+.qhead .qpts.up{animation:bump .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bump{40%{transform:scale(1.25);color:var(--ok)}}
+.res{text-align:center;padding:2px 0 2px}
+/* ใบแจ้งคะแนน (แนวประกาศผลสอบ: วิชา + คะแนนทศนิยม 2 ตำแหน่ง เลขวิ่งจาก 0.00 ขึ้นไป) ข้อละ 10 คะแนน · ไม่ใช้โลโก้/ชื่อของ ทปอ. หรือ myTCAS */
+.score{margin:0 0 14px;padding:16px 16px 14px;border-radius:18px;border:1px solid var(--line);background:var(--chip);text-align:left}
+.score .lbl{margin:0;color:var(--sub);font-size:.8rem;font-weight:600;letter-spacing:.03em}
+.score .subj{margin:2px 0 0;font-weight:600;font-size:.98rem;line-height:1.35}
+.score .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.score .row>span{color:var(--sub);font-size:.86rem;font-weight:600;white-space:nowrap}
+.score .num{margin:0;white-space:nowrap}.score .num b{font-size:clamp(2.4rem,11vw,3rem);line-height:1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}.score .num small{margin-left:6px;color:var(--sub);font-size:1rem;font-weight:600}
+.meter{height:10px;margin:12px 0 8px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:5px;background:var(--brand)}
+@media (prefers-reduced-motion:no-preference){.meter i{transition:width 1.4s cubic-bezier(.2,.8,.2,1)}}
+.score .tally{margin:0;color:var(--sub);font-size:.86rem}
+.res .msg{margin:4px auto 6px;max-width:22em;font-size:1.04rem}.res .msg span{display:block;text-wrap:balance}.res .msg span:first-child{font-weight:700}
+.res .ask{margin:0 auto 14px;max-width:22em;color:var(--sub);font-size:.96rem;text-wrap:balance}
 /* ปุ่มซื้อหน้าคะแนน: "รับข้อเสนอ 99 บาท" ตัวหนา + "(จากปกติ 189.-)" ตัวจาง · ปุ่มแคบจนไม่พอ ส่วนตัวจางขึ้นบรรทัดใหม่เอง */
 .res .btn.main{flex-wrap:wrap;column-gap:6px;row-gap:0}.res .btn.main b{font-weight:700}
 .res .duo{margin-top:10px}
 .res .duo .btn{font-size:.96rem}
+.res .lnk{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:10px;border:0;background:none;box-shadow:none;color:var(--sub);font-size:.94rem;text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- ดูตัวอย่างหน้าเต็มจอ: ปัดซ้ายขวา · แถบหน้าเล็กด้านล่างบอกว่าอยู่หน้าไหน แตะเพื่อข้ามไปหน้านั้น ---------- */
 /* ปัดหน้าเองด้วยสคริปต์ (ไม่ใช้ scroll-snap ของเบราว์เซอร์ ซึ่งบน iPad/iPhone ค้างครึ่งหน้าได้):
@@ -342,12 +415,13 @@ body::after{display:none}
 .book{margin:0;transform:translateX(calc(var(--over) * 100%))}
 main{max-width:none;margin:0 0 0 var(--side);padding:48px 48px 112px calc(var(--book) * var(--over) + var(--gap))}
 main>*{max-width:540px}
+.thumb{display:none}
 .bar{left:var(--side);padding-left:calc(var(--book) * var(--over) + var(--gap));padding-right:48px}
 .bar .in{max-width:540px;margin:0}
 }
 </style>
 </head>
-<body>
+<body data-v="home">
 <header class="stage">
 <div class="in">
 <a class="crumb" href="/" aria-label="ย้อนกลับไปหน้ารวมลิงก์ BearLink"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5"/></svg>ย้อนกลับ</a>
@@ -356,7 +430,26 @@ main>*{max-width:540px}
 </header>
 
 <main>
-<section class="view" id="info" tabindex="-1" aria-label="รายละเอียด">
+<!-- หน้าแรก = ลองทำเลย (ไอเดียเจ้าของ 5 ธ.ค. 69): ชื่อ → นับถอยหลังวันสอบ → เลือกบท (ฟรีบทที่ 1) → ปุ่มรายละเอียดท้ายสุด -->
+<section class="view" id="home" tabindex="-1" aria-label="ลองทำฟรี">
+<div class="hero"><button type="button" class="thumb" id="thumb" aria-label="ดูตัวอย่างหน้าในเล่มเต็มจอ"><img src="/vocab500/cover.webp" width="600" height="848" alt=""></button>
+<div><p class="kick" data-c="kicker">รวมโจทย์</p><h1 data-c="title">VOCAB 500 ข้อ</h1><p class="sub">ลองทำฟรีบทที่ 1 · <span data-c="count">10</span> ข้อ · เฉลยทันที</p></div></div>
+<div class="card cd" id="cd" hidden><p>นับถอยหลังวันสอบ</p><div class="exs" id="exs"></div></div>
+<h2 class="pick">เลือกบทที่จะลองทำ <span>ฟรี 1 บท</span></h2>
+<ol class="grid8">
+<li><button type="button" class="tile free" aria-label="บทที่ 1 ลองทำฟรี"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg><em class="tag">ฟรี · <span data-c="count">10</span> ข้อ</em><small>บทที่ 1</small><span data-ch>Personality &amp; Emotions</span></button></li>
+<li><button type="button" class="tile lock" aria-label="บทที่ 2 ล็อกอยู่ ปลดล็อคในเล่มเต็ม"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8M16 5a3.2 3.2 0 0 1 0 6.2M17.5 14.4c1.7.6 2.8 2.2 3.1 4.6"/></svg><svg class="ico lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8.5 11V8.2a3.5 3.5 0 0 1 7 0V11"/></svg><small>บทที่ 2</small><span data-ch>Society &amp; Culture</span></button></li>
+<li><button type="button" class="tile lock" aria-label="บทที่ 3 ล็อกอยู่ ปลดล็อคในเล่มเต็ม"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 17.5 6-6 4 4 7-7M15 8.5h5.5V14"/></svg><svg class="ico lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8.5 11V8.2a3.5 3.5 0 0 1 7 0V11"/></svg><small>บทที่ 3</small><span data-ch>Business &amp; Economy</span></button></li>
+<li><button type="button" class="tile lock" aria-label="บทที่ 4 ล็อกอยู่ ปลดล็อคในเล่มเต็ม"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><svg class="ico lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8.5 11V8.2a3.5 3.5 0 0 1 7 0V11"/></svg><small>บทที่ 4</small><span data-ch>Travel &amp; Hospitality</span></button></li>
+<li><button type="button" class="tile lock" aria-label="บทที่ 5 ล็อกอยู่ ปลดล็อคในเล่มเต็ม"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg><svg class="ico lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8.5 11V8.2a3.5 3.5 0 0 1 7 0V11"/></svg><small>บทที่ 5</small><span data-ch>Job &amp; Career</span></button></li>
+<li><button type="button" class="tile lock" aria-label="บทที่ 6 ล็อกอยู่ ปลดล็อคในเล่มเต็ม"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6Z"/></svg><svg class="ico lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8.5 11V8.2a3.5 3.5 0 0 1 7 0V11"/></svg><small>บทที่ 6</small><span data-ch>Health &amp; Medicine</span></button></li>
+<li><button type="button" class="tile lock" aria-label="บทที่ 7 ล็อกอยู่ ปลดล็อคในเล่มเต็ม"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.7c-3-2-6-2.2-9-1.2v13c3-1 6-.8 9 1.2 3-2 6-2.2 9-1.2v-13c-3-1-6-.8-9 1.2ZM12 6.7v13"/></svg><svg class="ico lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8.5 11V8.2a3.5 3.5 0 0 1 7 0V11"/></svg><small>บทที่ 7</small><span data-ch>Academic Vocab</span></button></li>
+<li><button type="button" class="tile lock" aria-label="บทที่ 8 ล็อกอยู่ ปลดล็อคในเล่มเต็ม"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10.5H10L5.5 19v-3.5H4Z"/></svg><svg class="ico lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8.5 11V8.2a3.5 3.5 0 0 1 7 0V11"/></svg><small>บทที่ 8</small><span data-ch>Idioms</span></button></li>
+</ol>
+<a class="btn more" href="#info" id="more">ดูรายละเอียดเล่ม</a>
+</section>
+
+<section class="view" id="info" tabindex="-1" aria-label="รายละเอียด" hidden>
 <p class="kick" data-c="kicker">รวมโจทย์</p>
 <h1 data-c="title">VOCAB 500 ข้อ</h1>
 <div class="duo">
@@ -399,21 +492,21 @@ main>*{max-width:540px}
 <li class="pg"><img src="/vocab500/s/24-f243a838.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 8" loading="lazy"></li>
 </ol></div>
 <div class="rail"><ol class="track">
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg><small>บทที่ 1</small><span data-ch>Personality &amp; Emotions</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8M16 5a3.2 3.2 0 0 1 0 6.2M17.5 14.4c1.7.6 2.8 2.2 3.1 4.6"/></svg><small>บทที่ 2</small><span data-ch>Society &amp; Culture</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 17.5 6-6 4 4 7-7M15 8.5h5.5V14"/></svg><small>บทที่ 3</small><span data-ch>Business &amp; Economy</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><small>บทที่ 4</small><span data-ch>Travel &amp; Hospitality</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg><small>บทที่ 5</small><span data-ch>Job &amp; Career</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6Z"/></svg><small>บทที่ 6</small><span data-ch>Health &amp; Medicine</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.7c-3-2-6-2.2-9-1.2v13c3-1 6-.8 9 1.2 3-2 6-2.2 9-1.2v-13c-3-1-6-.8-9 1.2ZM12 6.7v13"/></svg><small>บทที่ 7</small><span data-ch>Academic Vocab</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10.5H10L5.5 19v-3.5H4Z"/></svg><small>บทที่ 8</small><span data-ch>Idioms</span></li>
+<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg><small>บทที่ 1</small><span data-chr>Personality &amp; Emotions</span></li>
+<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8M16 5a3.2 3.2 0 0 1 0 6.2M17.5 14.4c1.7.6 2.8 2.2 3.1 4.6"/></svg><small>บทที่ 2</small><span data-chr>Society &amp; Culture</span></li>
+<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 17.5 6-6 4 4 7-7M15 8.5h5.5V14"/></svg><small>บทที่ 3</small><span data-chr>Business &amp; Economy</span></li>
+<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><small>บทที่ 4</small><span data-chr>Travel &amp; Hospitality</span></li>
+<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg><small>บทที่ 5</small><span data-chr>Job &amp; Career</span></li>
+<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6Z"/></svg><small>บทที่ 6</small><span data-chr>Health &amp; Medicine</span></li>
+<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.7c-3-2-6-2.2-9-1.2v13c3-1 6-.8 9 1.2 3-2 6-2.2 9-1.2v-13c-3-1-6-.8-9 1.2ZM12 6.7v13"/></svg><small>บทที่ 7</small><span data-chr>Academic Vocab</span></li>
+<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10.5H10L5.5 19v-3.5H4Z"/></svg><small>บทที่ 8</small><span data-chr>Idioms</span></li>
 </ol></div></section>
 <aside class="bonus" id="bonus"><p><b>*ซื้อวันนี้</b><span data-c="bonus">แถมฟรีชีท
 idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" alt="ตัวอย่างชีท idioms ที่แถม" loading="lazy" decoding="async"></aside>
 </section>
 
 <section class="view" id="quiz" tabindex="-1" aria-label="ลองทำ" hidden>
-<button type="button" class="back" id="back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5"/></svg>กลับไปรายละเอียด</button>
+<button type="button" class="back" id="back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5"/></svg>ย้อนกลับ</button>
 <div class="card quiz" id="qbox" aria-live="polite"><noscript><p>เปิด JavaScript เพื่อลองทำโจทย์</p></noscript></div>
 </section>
 </main>
@@ -423,6 +516,19 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
 <div class="bar" id="bar">
 <div class="in"><p class="nm"><b><span data-c="price">99</span> บาท <span class="was" id="was">(จาก <span data-c="was">189</span>.-)</span></b><span data-c="barName">ไฟล์ PDF · ได้ลิงก์ทันทีทาง LINE</span></p>
 <a class="btn main" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener"><span>ซื้อผ่าน LINE</span></a></div>
+</div>
+
+<!-- กล่องชวนซื้อตอนแตะบทที่ล็อก (บทที่ 2–8 มีอยู่ในเล่มจริง) -->
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-t">
+<div class="in">
+<button type="button" class="x" id="sh-x" aria-label="ปิด"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<p class="sk"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8.5 11V8.2a3.5 3.5 0 0 1 7 0V11"/></svg><span id="sh-n">บทที่ 2</span> อยู่ในเล่มเต็ม</p>
+<h2 id="sh-t">Society &amp; Culture</h2>
+<p class="why">ปลดล็อคครบ 8 บท <span data-c="total">500</span> ข้อ พร้อมเฉลยแปลไทยละเอียด</p>
+<a class="btn main" href="https://lin.ee/6InmLVq" data-buy="lock" target="_blank" rel="noopener"><b>รับข้อเสนอ <span data-c="price">99</span> บาท</b><small class="was">(จากปกติ <span data-c="was">189</span>.-)</small></a>
+<p class="fmt" data-c="barName">ไฟล์ PDF · ได้ลิงก์ทันทีทาง LINE</p>
+<button type="button" class="btn" id="sh-try">ลองบทที่ 1 ฟรีก่อน</button>
+</div>
 </div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ตัวอย่างหน้าในเล่ม">
@@ -463,12 +569,13 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-buy]"); if (a) track("buy:" + a.getAttribute("data-buy"), "buy"); });
 
   // ---------- ข้อความจาก config ----------
-  var CFG = { name: C.name, title: C.title, kicker: C.kicker, bonus: C.bonus, price: C.price, was: C.was, barName: C.barName };
+  var CFG = { name: C.name, title: C.title, kicker: C.kicker, bonus: C.bonus, price: C.price, was: C.was, barName: C.barName, count: Q.length, total: C.total };
   $$("[data-c]").forEach(function (e) { var v = CFG[e.getAttribute("data-c")]; if (v != null) e.textContent = v; });
-  if (!(C.was > C.price)) $("#was").hidden = true; // ไม่มีราคาเต็ม (หรือไม่ได้ลด) = ไม่แสดง "(จาก ...)"
+  if (!(C.was > C.price)) $$(".was").forEach(function (e) { e.hidden = true; }); // ไม่มีราคาเต็ม (หรือไม่ได้ลด) = ไม่แสดง "(จาก ...)"
   $$("a[data-buy]").forEach(function (a) { a.href = C.buyUrl; });
   if (C.points) $$("[data-pt]").forEach(function (e, i) { if (C.points[i]) e.textContent = C.points[i]; });
-  if (C.chapters) $$("[data-ch]").forEach(function (e, i) { if (C.chapters[i]) e.textContent = C.chapters[i]; });
+  // ชื่อบท: data-ch = ปุ่มเลือกบทหน้าแรก · data-chr = การ์ดบทในหน้ารายละเอียด (เรียงตามเล่มทั้งคู่)
+  if (C.chapters) ["data-ch", "data-chr"].forEach(function (a) { $$("[" + a + "]").forEach(function (e, i) { if (C.chapters[i]) e.textContent = C.chapters[i]; }); });
   // by: **คำ** = ตัวหนา
   if (C.by) { var by = $("#by"); by.textContent = ""; C.by.split("**").forEach(function (t, i) { by.appendChild(i % 2 ? el("b", "", t) : document.createTextNode(t)); }); }
   if (!C.bonus) $("#bonus").hidden = true;
@@ -484,7 +591,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     if (!items.length || !row.animate) return;
     items.forEach(function (li) {
       var c = li.cloneNode(true); c.setAttribute("aria-hidden", "true");
-      $$("[data-ch]", c).forEach(function (s) { s.removeAttribute("data-ch"); });
+      $$("[data-chr]", c).forEach(function (s) { s.removeAttribute("data-chr"); });
       row.appendChild(c);
     });
     // ตอนเลื่อนเอง = Web Animations (เครื่องขยับเองบนการ์ดจอ ลื่น) · ตอนหยุด/ลาก/ไหลต่อ = ไม่มี animation เลย ขยับด้วย style.transform ตรงๆ
@@ -589,27 +696,81 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     list.forEach(function (e) { if (e && e.animate) e.animate(k, { duration: 220, easing: "cubic-bezier(.2,.8,.2,1)" }); });
   }
 
-  // ---------- สลับหน้า รายละเอียด ↔ ลองทำ (ปุ่มย้อนกลับของมือถือพากลับมารายละเอียดได้) ----------
-  var views = { info: $("#info"), quiz: $("#quiz") }, now = "info";
+  // ---------- สลับหน้า: หน้าแรก (เลือกบท) · ลองทำ (#quiz) · รายละเอียด (#info) ปุ่มย้อนกลับของมือถือพากลับได้ ----------
+  // body[data-v] บอก CSS ว่าอยู่หน้าไหน (มือถือ: หน้าแรกปกเล็ก หน้าลองทำไม่มีแถบสี หน้ารายละเอียดปกใหญ่)
+  var views = { home: $("#home"), quiz: $("#quiz"), info: $("#info") }, now = "home", crumb = $(".crumb");
   function view(name) {
     Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
-    var v = views[name], r = v.getBoundingClientRect();
-    if (r.top < 0 || r.top > innerHeight * 0.5) v.scrollIntoView({ block: "start" });
-    if (name !== now) { now = name; fade([v], 8); }
+    document.body.setAttribute("data-v", name);
+    crumb.setAttribute("aria-label", name === "home" ? "ย้อนกลับไปหน้ารวมลิงก์ BearLink" : "ย้อนกลับไปหน้าเลือกบท");
+    if (name !== now) { now = name; scrollTo(0, 0); fade([views[name]], 8); }
     barCheck(false);
   }
-  function route() { view(location.hash === "#quiz" ? "quiz" : "info"); }
+  function route() { var h = location.hash; view(h === "#quiz" ? "quiz" : h === "#info" ? "info" : "home"); }
+  function go2(name) { // ไปหน้าอื่นแบบจำไว้ในประวัติ (กดย้อนกลับแล้วกลับมาหน้าเดิม)
+    if (location.hash !== "#" + name) history.pushState({ v: 1 }, "", "#" + name);
+    view(name);
+  }
+  function startQuiz() { go2("quiz"); var b = $(".ch:not([disabled])", box) || $(".next, .res .btn", box); if (b) b.focus({ preventScroll: true }); }
   addEventListener("popstate", route);
-  $("#try").addEventListener("click", function (e) {
-    e.preventDefault();
-    if (location.hash !== "#quiz") history.pushState({ v: 1 }, "", "#quiz");
-    view("quiz"); var b = $(".ch", box); if (b) b.focus({ preventScroll: true });
-  });
-  $("#back").addEventListener("click", function () {
+  $("#try").addEventListener("click", function (e) { e.preventDefault(); startQuiz(); });
+  $("#more").addEventListener("click", function (e) { e.preventDefault(); go2("info"); });
+  function backHome() {
     if (history.state && history.state.v) history.back();
-    else { history.replaceState(null, "", location.pathname + location.search); view("info"); }
-  });
+    else { history.replaceState(null, "", location.pathname + location.search); view("home"); }
+  }
+  $("#back").addEventListener("click", backHome);
+  // ปุ่มย้อนกลับมุมบน: อยู่หน้าแรก = กลับ BearLink · อยู่หน้าลองทำ/รายละเอียด = กลับหน้าเลือกบทก่อน (ไม่หลุดออกจากหน้านี้ทันที)
+  crumb.addEventListener("click", function (e) { if (now !== "home") { e.preventDefault(); backHome(); } });
   $("#peek").addEventListener("click", function (e) { e.preventDefault(); openLb(0); });
+
+  // ---------- นับถอยหลังวันสอบ (config.exams) วัน + ชม:นาที:วินาที เดินทุกวินาที · ผ่านวันสอบแล้วซ่อนตัวนั้น หมดทุกตัว = ซ่อนกล่อง ----------
+  var EX = [], exs = $("#exs");
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+  (C.exams || []).forEach(function (x) {
+    var t = Date.parse(x.at); if (!(t > 0)) return;
+    var d = el("div", "ex"), day = "";
+    try { day = new Date(t).toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "2-digit", timeZone: "Asia/Bangkok" }); } catch (e) {}
+    d.appendChild(el("small", "", "สอบ " + x.name)); d.appendChild(el("em", "", day)); // ชื่อ 1 บรรทัด วันที่ 1 บรรทัด ตัวเลขสองฝั่งจะได้อยู่ระดับเดียวกัน
+    var b = el("b"), i = el("i"); d.appendChild(b); d.appendChild(i); exs.appendChild(d);
+    EX.push({ t: t, d: d, b: b, i: i });
+  });
+  function tick() {
+    var nowMs = Date.now(), any = false;
+    EX.forEach(function (x) {
+      var s = Math.floor((x.t - nowMs) / 1000);
+      x.d.hidden = s <= 0; if (s <= 0) return;
+      any = true;
+      x.b.textContent = Math.floor(s / 86400); x.b.appendChild(el("span", "", "วัน")); s %= 86400;
+      x.i.textContent = two(Math.floor(s / 3600)) + ":" + two(Math.floor(s % 3600 / 60)) + ":" + two(s % 60);
+    });
+    $("#cd").hidden = !any; return any;
+  }
+  if (tick()) var cdTimer = setInterval(function () { if (!tick()) clearInterval(cdTimer); }, 1000);
+
+  // ---------- เลือกบท: บทที่ 1 เปิดฟรี (ลองทำ) · บทอื่นล็อก แตะแล้วขึ้นกล่องชวนซื้อ (สถิติ vocab500:lock) ----------
+  var sheet = $("#sheet"), shFrom = null;
+  $$(".tile").forEach(function (t, i) {
+    t.addEventListener("click", function () { if (t.classList.contains("free")) startQuiz(); else openSheet(i, t); });
+  });
+  function openSheet(i, from) {
+    shFrom = from;
+    $("#sh-n").textContent = "บทที่ " + (i + 1);
+    $("#sh-t").textContent = (C.chapters && C.chapters[i]) || "";
+    sheet.hidden = false; document.documentElement.style.overflow = "hidden";
+    fade([sheet]); fade([$(".in", sheet)], 40);
+    track("lock");
+    $("a[data-buy]", sheet).focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    if (sheet.hidden) return;
+    sheet.hidden = true; document.documentElement.style.overflow = "";
+    if (shFrom) shFrom.focus({ preventScroll: true });
+  }
+  sheet.addEventListener("click", function (e) { if (e.target === sheet) closeSheet(); });
+  $("#sh-x").addEventListener("click", closeSheet);
+  $("#sh-try").addEventListener("click", function () { closeSheet(); startQuiz(); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
 
   // ---------- แถบซื้อล่างจอ: ไม่โผล่ตอนเพิ่งเข้าหน้า โผล่เมื่อเลื่อนลงจนเห็นท้ายรายละเอียด แล้วอยู่ต่อ (เจ้าของขอ 5 ธ.ค. 69) ----------
   // ดูตอนเลื่อนจอเท่านั้น · หน้าที่สั้นจนเลื่อนไม่ได้เลย (จอคอมใหญ่) เห็นท้ายหน้าอยู่แล้ว โผล่เลย ไม่งั้นจะไม่มีปุ่มซื้อ
@@ -625,13 +786,14 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   barCheck(false);
 
   // ---------- แบบทดสอบ ----------
-  var box = $("#qbox"), qi = 0, score = 0, started = false;
+  var box = $("#qbox"), qi = 0, score = 0, started = false, PT = 10; // PT = คะแนนต่อข้อ
   function show() { var r = box.getBoundingClientRect(); if (r.top < 0) box.scrollIntoView({ behavior: "smooth", block: "start" }); }
   function question() {
     var q = Q[qi];
     box.innerHTML = "";
     var head = el("div", "qhead"); head.appendChild(el("span", "", "ข้อ " + (qi + 1) + "/" + Q.length));
     var prog = el("span", "prog"); prog.innerHTML = '<i style="width:' + (qi / Q.length * 100) + '%"></i>'; head.appendChild(prog);
+    head.appendChild(el("span", "qpts", score * PT + " คะแนน")); // ข้อละ 10 คะแนน (ไอเดียเจ้าของ 5 ธ.ค. 69)
     box.appendChild(head);
     box.appendChild(el("p", "qdir", "เลือกคำที่ความหมายใกล้เคียงที่สุดกับคำตัวหนา"));
     var qt = el("p", "qtext"); q.q.split("**").forEach(function (t, i) { qt.appendChild(i % 2 ? el("b", "", t) : document.createTextNode(t)); }); box.appendChild(qt);
@@ -649,7 +811,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   function pick(i, list) {
     var q = Q[qi], right = i === q.answer, bs = $$(".ch", list);
     if (!started) { started = true; track("start"); }
-    if (right) score++;
+    if (right) { score++; var pt = $(".qpts", box); if (pt) { pt.textContent = score * PT + " คะแนน"; if (!CALM.matches) { pt.classList.remove("up"); void pt.offsetWidth; pt.classList.add("up"); } } }
     list.classList.add("done");
     bs.forEach(function (b, j) { b.disabled = true; if (j === q.answer) b.classList.add("ok"); else if (j === i) b.classList.add("no"); });
     var fb = el("div", "fb");
@@ -664,27 +826,57 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     nx.focus({ preventScroll: true });
     var r = nx.getBoundingClientRect(); if (r.bottom > innerHeight - 80) nx.scrollIntoView({ behavior: "smooth", block: "center" });
   }
+  // หน้าคะแนน (ไอเดียเจ้าของ 5 ธ.ค. 69): ใบแจ้งคะแนนแนวประกาศผลสอบ เลขวิ่งจาก 0.00 ขึ้นไปถึงคะแนนจริง (ข้อละ 10 เต็ม 100)
+  // → ข้อความตามคะแนน → "อยากฝึกต่อ? ในเล่มยังมีอีก 7 บท 490 ข้อ" → ปุ่มซื้อ → ดูตัวอย่างไฟล์ / ทำใหม่ → ดูรายละเอียดเล่ม
+  // สถิติ done:<จำนวนข้อที่ถูก> เหมือนเดิม (เทียบกับตัวเลขเก่าได้)
   function result() {
     var pct = Math.round(score / Q.length * 100), msg = D.results.filter(function (r) { return pct >= r.min; })[0];
+    var got = score * PT, full = Q.length * PT;
     track("done:" + score, "done");
     box.innerHTML = "";
-    var r = el("div", "res");
-    r.appendChild(el("p", "", "คุณได้"));
-    var sc = el("p", "sc", String(score)); sc.appendChild(el("small", "", " / " + Q.length)); r.appendChild(sc);
+    var r = el("div", "res"), card = el("div", "score");
+    card.appendChild(el("p", "lbl", "ผลคะแนน"));
+    card.appendChild(el("p", "subj", "บทที่ 1 · " + ((C.chapters && C.chapters[0]) || "")));
+    var row = el("div", "row"); row.appendChild(el("span", "", "คะแนนที่ได้"));
+    var num = el("p", "num"), nb = el("b", "", "0.00"); nb.setAttribute("aria-hidden", "true");
+    num.appendChild(nb); num.appendChild(el("small", "", "/ " + full)); num.appendChild(el("span", "sr", got + " คะแนน จาก " + full));
+    row.appendChild(num); card.appendChild(row);
+    var meter = el("div", "meter"), mi = el("i"); meter.appendChild(mi); card.appendChild(meter);
+    card.appendChild(el("p", "tally", "ถูก " + score + " ข้อ · ผิด " + (Q.length - score) + " ข้อ · ข้อละ " + PT + " คะแนน"));
+    r.appendChild(card);
     // แต่ละบรรทัด (\n) เป็นก้อนของตัวเอง ให้จอแคบตัดบรรทัดแบบสมดุลได้ทีละบรรทัด
     var mp = el("p", "msg"); (msg ? msg.text : "").split("\n").forEach(function (t) { mp.appendChild(el("span", "", t)); }); r.appendChild(mp);
+    var leftQ = (C.total || 0) - Q.length, leftC = (C.chapters || []).length - 1;
+    if (leftQ > 0 && leftC > 0) r.appendChild(el("p", "ask", "อยากฝึกต่อ? ในเล่มยังมีอีก " + leftC + " บท " + leftQ + " ข้อ พร้อมเฉลยแปลไทย"));
     var buy = el("a", "btn main"); buy.href = C.buyUrl; buy.target = "_blank"; buy.rel = "noopener"; buy.setAttribute("data-buy", "quiz");
     // "รับข้อเสนอ 99 บาท" ตัวหนา + "(จากปกติ 189.-)" ตัวจาง (เจ้าของกำหนด 5 ธ.ค. 69) · ไม่มีราคาเต็ม (was) = ไม่แสดง "(จากปกติ ...)"
     buy.appendChild(el("b", "", "รับข้อเสนอ " + C.price + " บาท"));
     if (C.was > C.price) buy.appendChild(el("small", "", "(จากปกติ " + C.was + ".-)"));
     r.appendChild(buy);
+    if (C.barName) r.appendChild(el("p", "fmt", C.barName));
     var duo = el("div", "duo");
     var peek = el("button", "btn", "ดูตัวอย่างไฟล์"); peek.type = "button";
     peek.addEventListener("click", function () { openLb(0); });
     var again = el("button", "btn", "ทำใหม่"); again.type = "button";
     again.addEventListener("click", function () { qi = 0; score = 0; question(); fade([].slice.call(box.children), 8); show(); });
     duo.appendChild(peek); duo.appendChild(again); r.appendChild(duo);
+    var info = el("button", "btn lnk", "ดูรายละเอียดเล่ม"); info.type = "button";
+    info.addEventListener("click", function () { go2("info"); });
+    r.appendChild(info);
     box.appendChild(r);
+    countUp(nb, got, mi, full ? got / full : 0);
+  }
+  // เลขวิ่ง: 0.00 → คะแนนจริง ในราว 1.4 วินาที ช้าลงตอนใกล้ถึง (ทศนิยมวิ่งไปด้วย) แถบสีเติมไปพร้อมกัน · เครื่องที่ตั้งลดการเคลื่อนไหว = ขึ้นเลขจริงเลย
+  function countUp(node, to, bar, frac) {
+    if (CALM.matches || !to) { node.textContent = to.toFixed(2); bar.style.width = frac * 100 + "%"; return; }
+    var t0 = 0, DUR = 1400;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.width = frac * 100 + "%"; }); });
+    requestAnimationFrame(function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / DUR), e = 1 - Math.pow(1 - p, 3);
+      node.textContent = (to * e).toFixed(2);
+      if (p < 1) requestAnimationFrame(step);
+    });
   }
   question();
 
@@ -827,9 +1019,10 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   lb.addEventListener("click", function (e) { if (Date.now() - dragged < 350) return; if (e.target.tagName === "FIGURE") closeLb(); });
   addEventListener("keydown", function (e) { if (lb.hidden || closing) return; if (e.key === "Escape") closeLb(); else if (e.key === "ArrowRight") go(cur + 1); else if (e.key === "ArrowLeft") go(cur - 1); });
   $("#book").addEventListener("click", function () { openLb(0); });
+  $("#thumb").addEventListener("click", function () { openLb(0); });
 
-  // เปิดมาพร้อม #quiz (หน้าลองทำ) หรือ #pages (ดูตัวอย่างหน้าเต็มจอ) เช่นลิงก์ที่แชร์ต่อ ให้เปิดเลย
-  if (location.hash === "#quiz") view("quiz");
+  // เปิดมาพร้อม #quiz (หน้าลองทำ) #info (รายละเอียด) หรือ #pages (ดูตัวอย่างหน้าเต็มจอ) เช่นลิงก์ที่แชร์ต่อ ให้เปิดเลย
+  if (location.hash === "#quiz" || location.hash === "#info") route();
   else if (location.hash === "#pages") openLb(0);
 })();
 </script>
