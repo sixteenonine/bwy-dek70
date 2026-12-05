@@ -47,6 +47,7 @@
     },
     {
       "badge": "BearWithYou_˚✮",
+      "hidden": true,
       "icon": "chat",
       "id": "openchat",
       "image": "img/openchat-212e9835.webp",
