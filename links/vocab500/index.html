@@ -238,11 +238,9 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .sq:active{background:var(--brand);border-color:transparent}.sq:active small{color:rgba(255,255,255,.85)}
 @media (hover:hover){.sq:hover{background:var(--brand);border-color:transparent;transform:translateY(-4px)}.sq:hover small{color:rgba(255,255,255,.85)}}
 @media (prefers-reduced-motion:no-preference){.sq{transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}}
-/* แถบหน้าในเล่มใต้การ์ดบท (เจ้าของขอ 5 ธ.ค. 69): หน้าเปิดบท 1–8 → ตารางเฉลย → เฉลยแปลไทยบท 7, 8 เลื่อนสวนทางกับการ์ดบท (data-dir="right")
+/* แถบหน้าในเล่มเหนือการ์ดบท (เจ้าของขอ 5 ธ.ค. 69 ตอนแรกอยู่ใต้การ์ด แล้วขอสลับขึ้นบน): หน้าเปิดบท 1–8 → ตารางเฉลย → เฉลยแปลไทยบท 7, 8 เลื่อนสวนทางกับการ์ดบท (data-dir="right")
    แสดงกว้าง 146px เท่าการ์ดบท (เจ้าของขอให้ใหญ่ขึ้น 5 ธ.ค. 69) แต่ไฟล์กว้างแค่ 220px ตั้งใจให้หน้าเฉลยอ่านไม่ออก ห้ามใช้ไฟล์ใหญ่กว่านี้ · แตะแล้วไม่เปิดอะไร */
-/* ห่างจากการ์ดบท 10px (ที่ว่างใต้การ์ด 30px − 20px · ขอบลบรวมกับ -16px ของแถวบน ได้ค่าที่ลบมากกว่า) */
-.rail.pgs{margin-top:-20px}
-.pgs .track{padding-top:0}
+/* ห่างจากการ์ดบท 20px (เจ้าของบอกว่า 10px ชิดเกิน): ที่ว่างใต้รูป 30px − ขอบ -16px ของ .rail + ที่ว่างเหนือการ์ด 6px · ไม่ต้องตั้งเพิ่ม */
 .pg{flex:0 0 146px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pg img{display:block;width:100%;height:auto;aspect-ratio:220/311;border-radius:4px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--chip-shadow);-webkit-user-drag:none;pointer-events:none}
 /* ของแถม: ข้อความซ้าย รูปชีทขวา */
@@ -373,16 +371,6 @@ main>*{max-width:540px}
 <div class="author"><img src="/vocab500/author.webp" width="165" height="180" alt=""><p class="by" id="by">ออกแบบโดย พี่เจได <b>A-level ENG 86.25</b>
 คณะศึกษาศาสตร์ (TESOL) KKU</p></div>
 <section class="toc" aria-labelledby="toc-h"><h2 id="toc-h">เนื้อหาในเล่ม <span>8 บท</span></h2>
-<div class="rail"><ol class="track">
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg><small>บทที่ 1</small><span data-ch>Personality &amp; Emotions</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8M16 5a3.2 3.2 0 0 1 0 6.2M17.5 14.4c1.7.6 2.8 2.2 3.1 4.6"/></svg><small>บทที่ 2</small><span data-ch>Society &amp; Culture</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 17.5 6-6 4 4 7-7M15 8.5h5.5V14"/></svg><small>บทที่ 3</small><span data-ch>Business &amp; Economy</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><small>บทที่ 4</small><span data-ch>Travel &amp; Hospitality</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg><small>บทที่ 5</small><span data-ch>Job &amp; Career</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6Z"/></svg><small>บทที่ 6</small><span data-ch>Health &amp; Medicine</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.7c-3-2-6-2.2-9-1.2v13c3-1 6-.8 9 1.2 3-2 6-2.2 9-1.2v-13c-3-1-6-.8-9 1.2ZM12 6.7v13"/></svg><small>บทที่ 7</small><span data-ch>Academic Vocab</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10.5H10L5.5 19v-3.5H4Z"/></svg><small>บทที่ 8</small><span data-ch>Idioms</span></li>
-</ol></div>
 <div class="rail pgs" data-dir="right"><ol class="track" aria-label="ตัวอย่างหน้าในเล่ม">
 <li class="pg"><img src="/vocab500/s/01-e4a6b5ca.webp" width="220" height="311" alt="หน้าเปิดบทที่ 1" loading="lazy" decoding="async"></li>
 <li class="pg"><img src="/vocab500/s/02-8680498e.webp" width="220" height="311" alt="หน้าเปิดบทที่ 2" loading="lazy" decoding="async"></li>
@@ -400,6 +388,16 @@ main>*{max-width:540px}
 <li class="pg"><img src="/vocab500/s/14-f2e065d1.webp" width="220" height="311" alt="หน้าเปิดเฉลย บทที่ 8" loading="lazy" decoding="async"></li>
 <li class="pg"><img src="/vocab500/s/15-c2ff4b78.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 8" loading="lazy" decoding="async"></li>
 <li class="pg"><img src="/vocab500/s/16-f243a838.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 8" loading="lazy" decoding="async"></li>
+</ol></div>
+<div class="rail"><ol class="track">
+<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg><small>บทที่ 1</small><span data-ch>Personality &amp; Emotions</span></li>
+<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8M16 5a3.2 3.2 0 0 1 0 6.2M17.5 14.4c1.7.6 2.8 2.2 3.1 4.6"/></svg><small>บทที่ 2</small><span data-ch>Society &amp; Culture</span></li>
+<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 17.5 6-6 4 4 7-7M15 8.5h5.5V14"/></svg><small>บทที่ 3</small><span data-ch>Business &amp; Economy</span></li>
+<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><small>บทที่ 4</small><span data-ch>Travel &amp; Hospitality</span></li>
+<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg><small>บทที่ 5</small><span data-ch>Job &amp; Career</span></li>
+<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6Z"/></svg><small>บทที่ 6</small><span data-ch>Health &amp; Medicine</span></li>
+<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.7c-3-2-6-2.2-9-1.2v13c3-1 6-.8 9 1.2 3-2 6-2.2 9-1.2v-13c-3-1-6-.8-9 1.2ZM12 6.7v13"/></svg><small>บทที่ 7</small><span data-ch>Academic Vocab</span></li>
+<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10.5H10L5.5 19v-3.5H4Z"/></svg><small>บทที่ 8</small><span data-ch>Idioms</span></li>
 </ol></div></section>
 <aside class="bonus" id="bonus"><p><b>*ซื้อวันนี้</b><span data-c="bonus">แถมฟรีชีท
 idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" alt="ตัวอย่างชีท idioms ที่แถม" loading="lazy" decoding="async"></aside>
@@ -465,7 +463,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   if (C.by) { var by = $("#by"); by.textContent = ""; C.by.split("**").forEach(function (t, i) { by.appendChild(i % 2 ? el("b", "", t) : document.createTextNode(t)); }); }
   if (!C.bonus) $("#bonus").hidden = true;
 
-  // ---------- รายชื่อบท และแถบหน้าในเล่มใต้รายชื่อบท เลื่อนเอง: ช้าๆ วนไม่จบ ----------
+  // ---------- แถบหน้าในเล่ม และรายชื่อบทใต้แถบนั้น เลื่อนเอง: ช้าๆ วนไม่จบ ----------
   // ใช้กับทุก .rail: รายชื่อบทเลื่อนไปทางซ้าย แถบหน้าในเล่ม (data-dir="right") เลื่อนสวนไปทางขวา
   // ต่อท้ายด้วยชุดเดิมอีกชุด แล้วขยับทั้งแถวด้วย transform ผ่าน Web Animations
   // (ขยับทีละเศษพิกเซลได้ และเครื่องวาดเองบนการ์ดจอ เลยลื่น ไม่สั่น ไม่กระตุก แบบเลื่อนด้วย scrollLeft ที่ขยับได้ทีละ 1 พิกเซล)

@@ -232,7 +232,7 @@ function examSide() {
   // ไฟล์ที่ใช้ = index.html, og.jpg, รูปตัวอย่างหน้า และรูปที่หน้าเรียกด้วย "/vocab500/..." (ปก รูปของแถม) ซึ่งต้องมีไฟล์จริง
   const used = [...noScript.matchAll(/"\/vocab500\/((?:s\/)?[a-z0-9-]+\.(?:webp|jpg|png))"/g)].map(m => m[1]);
   ok(used.length >= 1 && used.every(f => fs.existsSync(path.join(dir, f))), "vocab500: รูปที่หน้าเรียกใช้ (ปก รูปของแถม แถบหน้าในเล่ม) มีไฟล์จริง");
-  // แถบหน้าในเล่มใต้การ์ดบท (s/): มีหน้าเฉลยด้วย จึงต้องเป็นรูปเล็ก (กว้างไม่เกิน 220px) ให้อ่านเฉลยไม่ออก · ชื่อ <ลำดับ>-<hash>.webp เรียง 01, 02, ...
+  // แถบหน้าในเล่มเหนือการ์ดบท (s/): มีหน้าเฉลยด้วย จึงต้องเป็นรูปเล็ก (กว้างไม่เกิน 220px) ให้อ่านเฉลยไม่ออก · ชื่อ <ลำดับ>-<hash>.webp เรียง 01, 02, ...
   const webpSize = b => { const t = b.toString("ascii", 12, 16); return t === "VP8 " ? [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff] : t === "VP8L" ? [(b.readUInt32LE(21) & 0x3fff) + 1, ((b.readUInt32LE(21) >>> 14) & 0x3fff) + 1] : t === "VP8X" ? [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1] : [0, 0]; };
   const strip = [...noScript.matchAll(/<img src="\/vocab500\/(s\/[^"]+)" width="(\d+)" height="(\d+)"/g)];
   ok(strip.length >= 1 && strip.length === used.filter(f => f.startsWith("s/")).length && strip.every((m, i) => {
