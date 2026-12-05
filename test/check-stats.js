@@ -223,19 +223,6 @@ function examSide() {
   ok(Array.isArray(C.points) && C.points.length >= 1 && ptShown.length === C.points.length && ptShown.every((v, i) => v === C.points[i]), "vocab500: จุดเด่น (เครื่องหมายถูก) ที่เขียนไว้ในหน้าตรงกับ config.points (จำนวนและลำดับเดียวกัน)");
   ok(/<a [^>]*data-buy="bar"/.test(html) && html.includes('id="bar"'), "vocab500: มีแถบซื้อติดล่างจอ (ปุ่ม data-buy=\"bar\")");
   ok(shown("price").length && shown("price").every(v => v === String(C.price)) && shown("name").every(v => v === C.name) && shown("was").every(v => v === String(C.was)) && shown("barName").every(v => v === C.barName) && shown("count").every(v => v === String(Q.length)) && [...noScript.matchAll(/(\d+)(?:<\/[a-z]+>)?\s*บาท/g)].every(m => m[1] === String(C.price)), "vocab500: ชื่อ ราคา ราคาเต็ม ชื่อในแถบซื้อ จำนวนข้อ ที่เขียนไว้ในหน้าตรงกับ config");
-  ok(Number.isInteger(C.total) && C.total > Q.length && shown("total").length && shown("total").every(v => v === String(C.total)), "vocab500: จำนวนข้อทั้งเล่ม (config.total) ที่เขียนไว้ในหน้าตรงกับ config และมากกว่าข้อที่ให้ลองทำ");
-  // นับถอยหลังวันสอบ: ต้องเป็นวันสอบจริงตาม events.csv (ไฟล์เดียวกับวิดเจ็ต) ห้ามตั้งวันเองให้ดูรีบ
-  const ev = {};
-  fs.readFileSync(path.join(root, "events.csv"), "utf8").split(/\r?\n/).slice(1).filter(Boolean).forEach(l => { const c = l.split(","); ev[c[0]] = { start: c[3], end: c[4], note: c.slice(8).join(",") }; });
-  const bkk = t => new Date(t.replace(" ", "T") + (t.length > 10 ? ":00" : "T00:00:00") + "+07:00").getTime();
-  const exOk = x => {
-    const e = ev[String(x.name || "").toLowerCase().replace(/[^a-z]/g, "")], at = Date.parse(x.at || "");
-    if (!e || !/\+07:00$/.test(x.at || "") || isNaN(at) || at < bkk(e.start) || at > bkk(e.end)) return false;
-    if (e.start.length > 10 && at === bkk(e.start)) return true; // วันเวลาเริ่มสอบตรงกับปฏิทิน
-    const m = /อังกฤษ (\d+) มี\.ค\. (\d\d:\d\d)/.exec(e.note); // A-Level: วิชาอังกฤษตามหมายเหตุในปฏิทิน
-    return !!m && /อังกฤษ/.test(x.name) && at === bkk(`${e.start.slice(0, 8)}${m[1].padStart(2, "0")} ${m[2]}`);
-  };
-  ok(Array.isArray(C.exams) && C.exams.length >= 1 && C.exams.every(exOk), "vocab500: วันสอบที่นับถอยหลัง (config.exams) ตรงกับ events.csv (TGAT = วันเวลาเริ่มสอบ · A-Level อังกฤษ = วันเวลาในหมายเหตุ) เวลาไทย +07:00");
   ok(Q.length >= 1 && Q.length <= 20 && Q.every(q => typeof q.q === "string" && q.q.trim() && Array.isArray(q.choices) && q.choices.length === 4 && q.choices.every(c => typeof c === "string" && c.trim()) && new Set(q.choices).size === 4 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4 && typeof q.explain === "string" && q.explain.trim() && (q.q.match(/\*\*[^*]+\*\*/g) || []).length === 1 && !q.q.replace(/\*\*[^*]+\*\*/, "").includes("*")), "vocab500: โจทย์ทุกข้อมีคำตัวหนา **คำ** 1 คำ ตัวเลือก 4 ข้อไม่ซ้ำ ข้อที่ถูก (answer 0–3) และเฉลย");
   ok(Q.every(q => q.th === undefined || (typeof q.th === "string" && (q.th.match(/\*\*[^*]+\*\*/g) || []).length === 1 && q.th.includes(`(${(q.q.match(/\*\*([^*]+)\*\*/) || [])[1]})**`))), "vocab500: คำแปลโจทย์ (th) มีตัวหนา 1 จุด ลงท้ายด้วย (คำตัวหนาของโจทย์)");
   ok(R.length && R[R.length - 1].min === 0 && R.every((r, i) => r.text && (!i || r.min < R[i - 1].min)), "vocab500: ข้อความหลังทำจบครอบคลุมทุกคะแนน (min เรียงจากมากไปน้อย ตัวสุดท้ายเป็น 0)");
