@@ -230,8 +230,17 @@ function examSide() {
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
   const files = walk(dir).map(f => path.relative(dir, f).split(path.sep).join("/"));
   // ไฟล์ที่ใช้ = index.html, og.jpg, รูปตัวอย่างหน้า และรูปที่หน้าเรียกด้วย "/vocab500/..." (ปก รูปของแถม) ซึ่งต้องมีไฟล์จริง
-  const used = [...noScript.matchAll(/"\/vocab500\/([a-z0-9-]+\.(?:webp|jpg|png))"/g)].map(m => m[1]);
-  ok(used.length >= 1 && used.every(f => fs.existsSync(path.join(dir, f))), "vocab500: รูปที่หน้าเรียกใช้ (ปก รูปของแถม) มีไฟล์จริง");
+  const used = [...noScript.matchAll(/"\/vocab500\/((?:s\/)?[a-z0-9-]+\.(?:webp|jpg|png))"/g)].map(m => m[1]);
+  ok(used.length >= 1 && used.every(f => fs.existsSync(path.join(dir, f))), "vocab500: รูปที่หน้าเรียกใช้ (ปก รูปของแถม แถบหน้าในเล่ม) มีไฟล์จริง");
+  // แถบหน้าในเล่มเหนือการ์ดบท (s/): มีหน้าเฉลยด้วย จึงต้องเป็นรูปเล็ก (กว้างไม่เกิน 220px) ให้อ่านเฉลยไม่ออก · ชื่อ <ลำดับ>-<hash>.webp เรียง 01, 02, ...
+  const webpSize = b => { const t = b.toString("ascii", 12, 16); return t === "VP8 " ? [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff] : t === "VP8L" ? [(b.readUInt32LE(21) & 0x3fff) + 1, ((b.readUInt32LE(21) >>> 14) & 0x3fff) + 1] : t === "VP8X" ? [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1] : [0, 0]; };
+  const strip = [...noScript.matchAll(/<img src="\/vocab500\/(s\/[^"]+)" width="(\d+)" height="(\d+)"/g)];
+  ok(strip.length >= 1 && strip.length === used.filter(f => f.startsWith("s/")).length && strip.every((m, i) => {
+    const f = path.join(dir, m[1]), n = m[1].match(/^s\/(\d\d)-[0-9a-f]{8}\.webp$/);
+    if (!n || +n[1] !== i + 1 || !fs.existsSync(f)) return false;
+    const [w, h] = webpSize(fs.readFileSync(f));
+    return w > 0 && w <= 220 && w === +m[2] && h === +m[3];
+  }), "vocab500: แถบหน้าในเล่ม (s/) ชื่อไฟล์เรียงลำดับ รูปกว้างไม่เกิน 220px (หน้าเฉลยอ่านไม่ออก) และขนาดตรงกับที่เขียนในหน้า");
   const keep = new Set(["index.html", "og.jpg", ...used, ...P.map(p => p.src)]);
   ok(files.every(f => keep.has(f)), `vocab500: ไม่มีไฟล์ค้างที่ไม่ได้ใช้${files.some(f => !keep.has(f)) ? " (" + files.filter(f => !keep.has(f)).join(", ") + ")" : ""}`);
   const bytes = files.reduce((a, f) => a + fs.statSync(path.join(dir, f)).size, 0);

@@ -159,7 +159,7 @@
    สี ฟอนต์ พื้นจุด ปุ่มดำ การ์ดขอบมน ชุดเดียวกับหน้ารวมลิงก์ (links/index.html)
    สว่าง/มืดตามที่ตั้งในเครื่อง · พื้นไล่สี (เจ้าของกำหนด 4 ธ.ค. 69):
      โหมดสว่าง = ขอบดำ → ส้มแดง → หน้าเว็บสว่าง · โหมดมืด = ขอบขาว → ส้มแดง → หน้าเว็บมืด (กลับด้านกัน)
-   --edge = สีขอบบนสุด (ดำ/ขาว) ใช้กับส่วนที่โผล่ตอนดึงหน้าเกินด้วย · --edge-ink = สีตัวหนังสือบนขอบ (ลิงก์ BearLink) */
+   --edge = สีขอบบนสุด (ดำ/ขาว) ใช้กับส่วนที่โผล่ตอนดึงหน้าเกินด้วย · --edge-ink = สีตัวหนังสือบนขอบ (ลิงก์ "ย้อนกลับ" ไปหน้ารวมลิงก์ BearLink) */
 :root{color-scheme:light;--paper:#FEFEFE;--dot:#E4E4E6;--card:#FFFFFF;--ink:#0B0B0C;--sub:#6B6B70;--mute:#A3A3A8;--line:#ECECEC;--chip:#F2F2F2;
 --shadow:0 1px 2px rgba(0,0,0,.04),0 12px 28px -14px rgba(0,0,0,.18);--chip-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 14px -8px rgba(0,0,0,.18);
 --btn:linear-gradient(180deg,#3B3B3D 0%,#161617 55%,#050505 100%);--btn-ink:#FFFFFF;--btn-sub:rgba(255,255,255,.66);
@@ -238,6 +238,11 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .sq:active{background:var(--brand);border-color:transparent}.sq:active small{color:rgba(255,255,255,.85)}
 @media (hover:hover){.sq:hover{background:var(--brand);border-color:transparent;transform:translateY(-4px)}.sq:hover small{color:rgba(255,255,255,.85)}}
 @media (prefers-reduced-motion:no-preference){.sq{transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}}
+/* แถบหน้าในเล่มเหนือการ์ดบท (เจ้าของขอ 5 ธ.ค. 69 ตอนแรกอยู่ใต้การ์ด แล้วขอสลับขึ้นบน): หน้าเปิดบท + โจทย์หน้าแรกของบทนั้น ทีละบท 1–8 → ตารางเฉลย → เฉลยแปลไทยบท 7, 8 เลื่อนสวนทางกับการ์ดบท (data-dir="right")
+   แสดงกว้าง 146px เท่าการ์ดบท (เจ้าของขอให้ใหญ่ขึ้น 5 ธ.ค. 69) แต่ไฟล์กว้างแค่ 220px ตั้งใจให้หน้าเฉลยอ่านไม่ออก ห้ามใช้ไฟล์ใหญ่กว่านี้ · แตะแล้วไม่เปิดอะไร */
+/* ห่างจากการ์ดบท 20px (เจ้าของบอกว่า 10px ชิดเกิน): ที่ว่างใต้รูป 30px − ขอบ -16px ของ .rail + ที่ว่างเหนือการ์ด 6px · ไม่ต้องตั้งเพิ่ม */
+.pg{flex:0 0 146px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pg img{display:block;width:100%;height:auto;aspect-ratio:220/311;border-radius:4px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--chip-shadow);-webkit-user-drag:none;pointer-events:none}
 /* ของแถม: ข้อความซ้าย รูปชีทขวา */
 .bonus{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px 4px 0}
 .bonus[hidden]{display:none}
@@ -344,7 +349,7 @@ main>*{max-width:540px}
 <body>
 <header class="stage">
 <div class="in">
-<a class="crumb" href="/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5"/></svg>BearLink</a>
+<a class="crumb" href="/" aria-label="ย้อนกลับไปหน้ารวมลิงก์ BearLink"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5"/></svg>ย้อนกลับ</a>
 <button type="button" class="book" id="book" aria-label="ดูตัวอย่างหน้าในเล่มเต็มจอ"><img src="/vocab500/cover.webp" width="600" height="848" alt="ปก โจทย์ Vocab 500 เสริมก่อนสอบ A-Level"></button>
 </div>
 </header>
@@ -365,7 +370,33 @@ main>*{max-width:540px}
 </ul>
 <div class="author"><img src="/vocab500/author.webp" width="165" height="180" alt=""><p class="by" id="by">ออกแบบโดย พี่เจได <b>A-level ENG 86.25</b>
 คณะศึกษาศาสตร์ (TESOL) KKU</p></div>
-<section class="toc" aria-labelledby="toc-h"><h2 id="toc-h">เนื้อหาในเล่ม <span>8 บท</span></h2>
+<section class="toc" aria-labelledby="toc-h"><h2 id="toc-h">ตัวอย่างเนื้อหา <span>8 บท</span></h2>
+<div class="rail pgs" data-dir="right"><ol class="track" aria-label="ตัวอย่างหน้าในเล่ม">
+<li class="pg"><img src="/vocab500/s/01-e4a6b5ca.webp" width="220" height="311" alt="หน้าเปิดบทที่ 1" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/02-477f6935.webp" width="220" height="311" alt="โจทย์หน้าแรก บทที่ 1" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/03-8680498e.webp" width="220" height="311" alt="หน้าเปิดบทที่ 2" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/04-166041c6.webp" width="220" height="311" alt="โจทย์หน้าแรก บทที่ 2" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/05-c5622a4d.webp" width="220" height="311" alt="หน้าเปิดบทที่ 3" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/06-641032df.webp" width="220" height="311" alt="โจทย์หน้าแรก บทที่ 3" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/07-2ac98d1e.webp" width="220" height="311" alt="หน้าเปิดบทที่ 4" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/08-d31b6faa.webp" width="220" height="311" alt="โจทย์หน้าแรก บทที่ 4" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/09-cc25b3f6.webp" width="220" height="311" alt="หน้าเปิดบทที่ 5" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/10-cfb9fb05.webp" width="220" height="311" alt="โจทย์หน้าแรก บทที่ 5" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/11-8aeb24fa.webp" width="220" height="311" alt="หน้าเปิดบทที่ 6" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/12-63d62143.webp" width="220" height="311" alt="โจทย์หน้าแรก บทที่ 6" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/13-7d170a0b.webp" width="220" height="311" alt="หน้าเปิดบทที่ 7" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/14-6685b869.webp" width="220" height="311" alt="โจทย์หน้าแรก บทที่ 7" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/15-f6106012.webp" width="220" height="311" alt="หน้าเปิดบทที่ 8" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/16-c38b84c3.webp" width="220" height="311" alt="โจทย์หน้าแรก บทที่ 8" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/17-f10684bd.webp" width="220" height="311" alt="ตารางเฉลย บทที่ 1" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/18-b87303d1.webp" width="220" height="311" alt="ตารางเฉลย บทที่ 8" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/19-b5b6878e.webp" width="220" height="311" alt="หน้าเปิดเฉลย บทที่ 7" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/20-8eeaa9e2.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 7" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/21-8746684c.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 7" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/22-f2e065d1.webp" width="220" height="311" alt="หน้าเปิดเฉลย บทที่ 8" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/23-c2ff4b78.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 8" loading="lazy" decoding="async"></li>
+<li class="pg"><img src="/vocab500/s/24-f243a838.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 8" loading="lazy" decoding="async"></li>
+</ol></div>
 <div class="rail"><ol class="track">
 <li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg><small>บทที่ 1</small><span data-ch>Personality &amp; Emotions</span></li>
 <li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8M16 5a3.2 3.2 0 0 1 0 6.2M17.5 14.4c1.7.6 2.8 2.2 3.1 4.6"/></svg><small>บทที่ 2</small><span data-ch>Society &amp; Culture</span></li>
@@ -440,32 +471,37 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   if (C.by) { var by = $("#by"); by.textContent = ""; C.by.split("**").forEach(function (t, i) { by.appendChild(i % 2 ? el("b", "", t) : document.createTextNode(t)); }); }
   if (!C.bonus) $("#bonus").hidden = true;
 
-  // ---------- รายชื่อบทเลื่อนเอง: ช้าๆ วนไม่จบ ----------
-  // ต่อท้ายด้วยการ์ดชุดเดิมอีกชุด แล้วขยับทั้งแถวด้วย transform ผ่าน Web Animations
+  // ---------- แถบหน้าในเล่ม และรายชื่อบทใต้แถบนั้น เลื่อนเอง: ช้าๆ วนไม่จบ ----------
+  // ใช้กับทุก .rail: รายชื่อบทเลื่อนไปทางซ้าย แถบหน้าในเล่ม (data-dir="right") เลื่อนสวนไปทางขวา
+  // ต่อท้ายด้วยชุดเดิมอีกชุด แล้วขยับทั้งแถวด้วย transform ผ่าน Web Animations
   // (ขยับทีละเศษพิกเซลได้ และเครื่องวาดเองบนการ์ดจอ เลยลื่น ไม่สั่น ไม่กระตุก แบบเลื่อนด้วย scrollLeft ที่ขยับได้ทีละ 1 พิกเซล)
-  // หยุดตอน: กดค้าง (นิ้ว/เมาส์) · ชี้เมาส์ค้างไว้ · ลากเอง (ปล่อยแล้วไหลต่อนิดหน่อย แล้วค่อยเลื่อนเองต่อ) · เลื่อนจอจนไม่เห็นรายชื่อบท
+  // หยุดตอน: กดค้าง (นิ้ว/เมาส์) · ชี้เมาส์ค้างไว้ · ลากเอง (ปล่อยแล้วไหลต่อนิดหน่อย แล้วค่อยเลื่อนเองต่อ) · เลื่อนจอจนไม่เห็นแถวนั้น · แต่ละแถวหยุดแยกกัน
   // เครื่องที่ตั้งลดการเคลื่อนไหว (prefers-reduced-motion) ไม่เลื่อนเอง ปัดเองได้แบบปกติ
-  (function () {
-    var rail = $(".rail"), row = rail && $(".track", rail), items = row ? $$(".sq", row) : [];
-    if (!items.length || !row.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) $$(".rail").forEach(function (rail) {
+    var row = $(".track", rail), items = row ? [].slice.call(row.children) : [];
+    if (!items.length || !row.animate) return;
     items.forEach(function (li) {
       var c = li.cloneNode(true); c.setAttribute("aria-hidden", "true");
       $$("[data-ch]", c).forEach(function (s) { s.removeAttribute("data-ch"); });
       row.appendChild(c);
     });
     var SPEED = 24; // px ต่อวินาที
+    var DIR = rail.getAttribute("data-dir") === "right" ? -1 : 1; // 1 = ไหลไปทางซ้าย, -1 = ไหลไปทางขวา
     var anim = null, D = 0, seen = false, hold = false, touching = false, hover = false, until = 0, timer = 0, fling = 0, drag = null;
     function setup() { // วัดตอนเห็นครั้งแรก (ถ้าเปิดมาที่หน้าลองทำ ตอนนั้นยังวัดไม่ได้)
       var W = row.children[items.length].offsetLeft - items[0].offsetLeft;
       if (W <= 0) return false;
       D = W / SPEED * 1000;
       rail.classList.add("auto"); rail.scrollLeft = 0;
-      anim = row.animate([{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(" + (-W) + "px,0,0)" }], { duration: D, iterations: Infinity });
+      var a = "translate3d(0,0,0)", b = "translate3d(" + (-W) + "px,0,0)";
+      anim = row.animate(DIR > 0 ? [{ transform: a }, { transform: b }] : [{ transform: b }, { transform: a }], { duration: D, iterations: Infinity });
       anim.pause(); until = performance.now() + 1000;
+      // รูปที่ยังไม่โผล่ (เลื่อนเข้ามาทีหลัง) โหลดรอไว้เลย จะได้ไม่เห็นช่องว่างตอนเลื่อนเข้ามา
+      $$("img[loading=lazy]", row).forEach(function (i) { i.loading = "eager"; });
       return true;
     }
     function wrap(t) { return ((t % D) + D) % D; }
-    function shift(px) { anim.currentTime = wrap((anim.currentTime || 0) + px / SPEED * 1000); }
+    function shift(px) { anim.currentTime = wrap((anim.currentTime || 0) + DIR * px / SPEED * 1000); } // px > 0 = แถวขยับไปทางซ้าย px
     function sync() {
       clearTimeout(timer);
       if (!anim) return;
@@ -495,7 +531,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
       var dx = e.clientX - drag.x;
       if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; rail.classList.add("drag"); try { rail.setPointerCapture(e.pointerId); } catch (er) {} }
       if (!drag.moved) return;
-      anim.currentTime = wrap(drag.t0 - dx / SPEED * 1000);
+      anim.currentTime = wrap(drag.t0 - DIR * dx / SPEED * 1000);
       var dt = e.timeStamp - drag.lt;
       if (dt > 0) { drag.v = 0.7 * ((e.clientX - drag.lx) / dt) + 0.3 * drag.v; drag.lx = e.clientX; drag.lt = e.timeStamp; }
     });
@@ -522,14 +558,26 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     function seenNow(v) { seen = v; if (seen && !anim && !setup()) seen = false; sync(); }
     if (window.IntersectionObserver) new IntersectionObserver(function (es) { seenNow(es[es.length - 1].isIntersecting); }).observe(rail);
     else seenNow(true);
-  })();
+  });
+
+  // ---------- หน้าใหม่ค่อยๆ ปรากฏ (fade) เจ้าของขอ 5 ธ.ค. 69 ----------
+  // ใช้ 3 จุด: สลับรายละเอียด ↔ ลองทำ · ข้อต่อไป / ดูคะแนน / ทำใหม่ · เปิดและปิดดูตัวอย่างเต็มจอ
+  // จางเข้าอย่างเดียว 0.22 วินาที (หน้าในเว็บเลื่อนขึ้นมานิดเดียวด้วย) ไม่จางของเดิมออกก่อน ปุ่มจะได้ไม่ช้า
+  // ไม่ใช้ตอนปัดหน้าในดูตัวอย่าง (มีสปริงอยู่แล้ว) · เครื่องที่ตั้งลดการเคลื่อนไหวไม่มี fade
+  var CALM = matchMedia("(prefers-reduced-motion: reduce)");
+  function fade(list, rise) {
+    if (CALM.matches) return;
+    var k = rise ? [{ opacity: 0, transform: "translate3d(0," + rise + "px,0)" }, { opacity: 1, transform: "none" }] : [{ opacity: 0 }, { opacity: 1 }];
+    list.forEach(function (e) { if (e && e.animate) e.animate(k, { duration: 220, easing: "cubic-bezier(.2,.8,.2,1)" }); });
+  }
 
   // ---------- สลับหน้า รายละเอียด ↔ ลองทำ (ปุ่มย้อนกลับของมือถือพากลับมารายละเอียดได้) ----------
-  var views = { info: $("#info"), quiz: $("#quiz") };
+  var views = { info: $("#info"), quiz: $("#quiz") }, now = "info";
   function view(name) {
     Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
     var v = views[name], r = v.getBoundingClientRect();
     if (r.top < 0 || r.top > innerHeight * 0.5) v.scrollIntoView({ block: "start" });
+    if (name !== now) { now = name; fade([v], 8); }
     barCheck(false);
   }
   function route() { view(location.hash === "#quiz" ? "quiz" : "info"); }
@@ -593,7 +641,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     if (q.from) fb.appendChild(el("p", "pg", "ข้อนี้อยู่ในเล่ม " + q.from));
     box.appendChild(fb);
     var last = qi === Q.length - 1, nx = el("button", "btn main next", last ? "ดูคะแนน" : "ข้อต่อไป"); nx.type = "button";
-    nx.addEventListener("click", function () { if (last) result(); else { qi++; question(); } show(); });
+    nx.addEventListener("click", function () { if (last) result(); else { qi++; question(); } fade([].slice.call(box.children), 8); show(); });
     box.appendChild(nx);
     nx.focus({ preventScroll: true });
     var r = nx.getBoundingClientRect(); if (r.bottom > innerHeight - 80) nx.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -616,7 +664,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     var peek = el("button", "btn", "ดูตัวอย่างไฟล์"); peek.type = "button";
     peek.addEventListener("click", function () { openLb(0); });
     var again = el("button", "btn", "ทำใหม่"); again.type = "button";
-    again.addEventListener("click", function () { qi = 0; score = 0; question(); show(); });
+    again.addEventListener("click", function () { qi = 0; score = 0; question(); fade([].slice.call(box.children), 8); show(); });
     duo.appendChild(peek); duo.appendChild(again); r.appendChild(duo);
     box.appendChild(r);
   }
@@ -681,12 +729,24 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     if (Math.abs(i - at) > 1.5) setX(-(i > at ? i - 1 : i + 1) * w); // ข้ามหลายหน้า: วางไว้หน้าข้างๆ ก่อน
     cur = i; settle(v); mark(true);
   }
+  // เปิด = จอดำค่อยๆ ปรากฏ · ปิด = จอดำค่อยๆ จางออก เห็นหน้าเดิมด้านหลังเลย (ระหว่างจางออกแตะ/กดอะไรในจอดำไม่ได้แล้ว)
+  var closing = null;
   function openLb(i) {
-    lastFocus = document.activeElement; lb.hidden = false; document.documentElement.style.overflow = "hidden";
+    if (closing) { closing.cancel(); closing = null; lb.style.pointerEvents = ""; }
+    else lastFocus = document.activeElement;
+    lb.hidden = false; document.documentElement.style.overflow = "hidden";
     halt(); cur = Math.max(0, Math.min(P.length - 1, i)); shown = -1; setX(-cur * wid()); mark(false); $(".x", lb).focus();
+    fade([lb]);
     setTimeout(function () { bigs.forEach(function (b) { b.loading = "eager"; }); }, 700); // แล้วค่อยโหลดหน้าที่เหลือ ปัด/ข้ามไปจะไม่เจอหน้าขาว
   }
-  function closeLb() { halt(); lb.hidden = true; document.documentElement.style.overflow = ""; if (lastFocus) lastFocus.focus({ preventScroll: true }); }
+  function closeLb() {
+    if (lb.hidden || closing) return;
+    halt(); document.documentElement.style.overflow = ""; if (lastFocus) lastFocus.focus({ preventScroll: true });
+    if (CALM.matches || !lb.animate) { lb.hidden = true; return; }
+    lb.style.pointerEvents = "none";
+    closing = lb.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-out", fill: "forwards" });
+    closing.onfinish = function () { lb.hidden = true; lb.style.pointerEvents = ""; closing.cancel(); closing = null; };
+  }
   addEventListener("resize", function () { if (!lb.hidden) { halt(); setX(-cur * wid()); } });
 
   var pid = null, x0 = 0, y0 = 0, sx = 0, base = 0, from = 0, axis = "", hist = [], dragged = 0;
@@ -747,7 +807,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   $(".nx", lb).addEventListener("click", function () { go(cur + 1); });
   // แตะพื้นที่ว่างรอบรูป = ปิด (ไม่นับตอนเพิ่งปัดหน้าเสร็จ)
   lb.addEventListener("click", function (e) { if (Date.now() - dragged < 350) return; if (e.target.tagName === "FIGURE") closeLb(); });
-  addEventListener("keydown", function (e) { if (lb.hidden) return; if (e.key === "Escape") closeLb(); else if (e.key === "ArrowRight") go(cur + 1); else if (e.key === "ArrowLeft") go(cur - 1); });
+  addEventListener("keydown", function (e) { if (lb.hidden || closing) return; if (e.key === "Escape") closeLb(); else if (e.key === "ArrowRight") go(cur + 1); else if (e.key === "ArrowLeft") go(cur - 1); });
   $("#book").addEventListener("click", function () { openLb(0); });
 
   // เปิดมาพร้อม #quiz (หน้าลองทำ) หรือ #pages (ดูตัวอย่างหน้าเต็มจอ) เช่นลิงก์ที่แชร์ต่อ ให้เปิดเลย
