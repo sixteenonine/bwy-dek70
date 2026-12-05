@@ -263,7 +263,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .bar .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .bar .nm{flex:1;min-width:0;margin:0;line-height:1.3}.bar .nm b{display:block;font-size:1.02rem}.bar .nm>span{display:block;color:var(--sub);font-size:.88rem}
 .bar .was{font-weight:400;color:var(--sub);font-size:.9rem}.bar .was[hidden]{display:none}
-/* ปุ่มเว้นข้าง 16px (เดิม 20) ให้ "ไฟล์ PDF · ได้ลิงก์ทันทีทาง LINE" อยู่บรรทัดเดียวบนจอ 360px แถบไม่สูงขึ้น */
+/* ปุ่มเว้นข้าง 16px (เดิม 20) ให้บรรทัดล่างของแถบซื้ออยู่บรรทัดเดียวบนจอ 360px แถบไม่สูงขึ้น */
 .bar .btn{min-height:48px;padding:8px 16px;font-size:.98rem;border-radius:16px}
 /* ซ่อนใต้จอไว้ก่อน สคริปต์ใส่ .on ตอนเลื่อนลงจนเห็นท้ายรายละเอียด แล้วเลื่อนขึ้นมา */
 .bar{transform:translateY(calc(100% + 28px));visibility:hidden}.bar.on{transform:none;visibility:visible}
@@ -296,7 +296,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .res{text-align:center;padding:6px 4px 2px}
 .res .sc{margin:4px 0 0;font-size:3.2rem;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}.res .sc small{font-size:1.3rem;color:var(--sub);font-weight:600}
 .res .msg{margin:8px auto 16px;max-width:22em;font-size:1.04rem}.res .msg span{display:block;text-wrap:balance}
-/* ปุ่มซื้อหน้าคะแนน: "รับข้อเสนอ 99 บาท" ตัวหนา + "(จากปกติ 189.-)" ตัวจาง · ปุ่มแคบจนไม่พอ ส่วนตัวจางขึ้นบรรทัดใหม่เอง */
+/* ปุ่มซื้อหน้าคะแนน: "VOCAB 500 ข้อ ราคา 99 บาท" ตัวหนา + "(จากปกติ 189.-)" ตัวจาง · ปุ่มแคบจนไม่พอ ส่วนตัวจางขึ้นบรรทัดใหม่เอง */
 .res .btn.main{flex-wrap:wrap;column-gap:6px;row-gap:0}.res .btn.main b{font-weight:700}
 .res .duo{margin-top:10px}
 .res .duo .btn{font-size:.96rem}
@@ -663,8 +663,8 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     // แต่ละบรรทัด (\n) เป็นก้อนของตัวเอง ให้จอแคบตัดบรรทัดแบบสมดุลได้ทีละบรรทัด
     var mp = el("p", "msg"); (msg ? msg.text : "").split("\n").forEach(function (t) { mp.appendChild(el("span", "", t)); }); r.appendChild(mp);
     var buy = el("a", "btn main"); buy.href = C.buyUrl; buy.target = "_blank"; buy.rel = "noopener"; buy.setAttribute("data-buy", "quiz");
-    // "รับข้อเสนอ 99 บาท" ตัวหนา + "(จากปกติ 189.-)" ตัวจาง (เจ้าของกำหนด 5 ธ.ค. 69) · ไม่มีราคาเต็ม (was) = ไม่แสดง "(จากปกติ ...)"
-    buy.appendChild(el("b", "", "รับข้อเสนอ " + C.price + " บาท"));
+    // "VOCAB 500 ข้อ ราคา 99 บาท" (ชื่อตัวใหญ่ title + ราคา) ตัวหนา + "(จากปกติ 189.-)" ตัวจาง (เจ้าของกำหนดจากรูป 5 ธ.ค. 69 ดึก เดิม "รับข้อเสนอ 99 บาท") · ไม่มีราคาเต็ม (was) = ไม่แสดง "(จากปกติ ...)"
+    buy.appendChild(el("b", "", C.title + " ราคา " + C.price + " บาท"));
     if (C.was > C.price) buy.appendChild(el("small", "", "(จากปกติ " + C.was + ".-)"));
     r.appendChild(buy);
     var duo = el("div", "duo");
