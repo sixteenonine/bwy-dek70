@@ -45,7 +45,7 @@
     "bonus": "แถมฟรีชีท\nidioms 100",
     "price": 99,
     "was": 189,
-    "barName": "โจทย์ VOCAB 500 ข้อ",
+    "barName": "ไฟล์ PDF · ได้ลิงก์ทันทีทาง LINE",
     "buyUrl": "https://lin.ee/6InmLVq"
   },
   "quiz": [
@@ -267,7 +267,8 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .bar .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .bar .nm{flex:1;min-width:0;margin:0;line-height:1.3}.bar .nm b{display:block;font-size:1.02rem}.bar .nm>span{display:block;color:var(--sub);font-size:.88rem}
 .bar .was{font-weight:400;color:var(--sub);font-size:.9rem}.bar .was[hidden]{display:none}
-.bar .btn{min-height:48px;padding:8px 20px;font-size:.98rem;border-radius:16px}
+/* ปุ่มเว้นข้าง 16px (เดิม 20) ให้ "ไฟล์ PDF · ได้ลิงก์ทันทีทาง LINE" อยู่บรรทัดเดียวบนจอ 360px แถบไม่สูงขึ้น */
+.bar .btn{min-height:48px;padding:8px 16px;font-size:.98rem;border-radius:16px}
 /* ซ่อนใต้จอไว้ก่อน สคริปต์ใส่ .on ตอนเลื่อนลงจนเห็นท้ายรายละเอียด แล้วเลื่อนขึ้นมา */
 .bar{transform:translateY(calc(100% + 28px));visibility:hidden}.bar.on{transform:none;visibility:visible}
 @media (prefers-reduced-motion:no-preference){.bar{transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}.bar.on{transition:transform .45s cubic-bezier(.2,.8,.2,1)}}
@@ -417,10 +418,11 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
 </section>
 </main>
 
-<!-- แถบซื้อติดล่างจอ (เจ้าของขอคืน 4 ธ.ค. 69) · ซ่อนไว้ก่อน โผล่ตอนเลื่อนลงถึงท้ายรายละเอียด (เจ้าของขอ 5 ธ.ค. 69) -->
+<!-- แถบซื้อติดล่างจอ (เจ้าของขอคืน 4 ธ.ค. 69) · ซ่อนไว้ก่อน โผล่ตอนเลื่อนลงถึงท้ายรายละเอียด (เจ้าของขอ 5 ธ.ค. 69)
+     บรรทัดล่างบอกว่าเป็นไฟล์ PDF ส่งทาง LINE + ปุ่ม "ซื้อผ่าน LINE" (เจ้าของเลือก 5 ธ.ค. 69 หลังวิจัย: หน้าไม่เคยบอกว่าเป็นไฟล์ และปุ่มควรบอกว่ากดแล้วไปไหน) -->
 <div class="bar" id="bar">
-<div class="in"><p class="nm"><b><span data-c="price">99</span> บาท <span class="was" id="was">(จาก <span data-c="was">189</span>.-)</span></b><span data-c="barName">โจทย์ VOCAB 500 ข้อ</span></p>
-<a class="btn main" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener"><span>รับข้อเสนอ <span data-c="price">99</span>.-</span></a></div>
+<div class="in"><p class="nm"><b><span data-c="price">99</span> บาท <span class="was" id="was">(จาก <span data-c="was">189</span>.-)</span></b><span data-c="barName">ไฟล์ PDF · ได้ลิงก์ทันทีทาง LINE</span></p>
+<a class="btn main" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener"><span>ซื้อผ่าน LINE</span></a></div>
 </div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ตัวอย่างหน้าในเล่ม">
