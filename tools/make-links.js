@@ -12,6 +12,7 @@
 "use strict";
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const linksRender = require("./links-render.js");
+const linksFx = require("./links-fx.js"); // แถบสี ไฟ LED แสงรอบรูป (เฉพาะเว็บจริง Links Studio ไม่ใช้)
 const R = linksRender();
 const ROOT = path.join(__dirname, "..");
 const DIR = path.join(ROOT, "links");
@@ -48,21 +49,48 @@ html,body,a{touch-action:manipulation}
 body{min-height:100vh;min-height:100dvh;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;font-family:"Prompt",-apple-system,BlinkMacSystemFont,"Sukhumvit Set","Thonburi","Leelawadee UI","Segoe UI",sans-serif}
 body::before{content:"";position:fixed;inset:-20vh 0;z-index:-1;pointer-events:none;background:radial-gradient(circle,var(--dot) 1.1px,transparent 1.6px) 0 0/13px 13px,var(--paper)}
 main{max-width:480px;margin:0 auto;padding:calc(36px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-${R.PARTS}`;
+${R.PARTS}
+${FX_CSS()}`;
+
+// หน้าตาแบบหน้า /vocab500 (เจ้าของขอ 6 ธ.ค. 69) สคริปต์อยู่ใน tools/links-fx.js · Links Studio ไม่มีส่วนนี้ (ดูตัวอย่างได้แค่ปุ่มกับข้อความ)
+//   จุดพื้นสีส้มจาง (--dot) · แถบสีด้านบน ดำ → ส้มแดง → จาง อยู่หลังรูปโปรไฟล์ (โหมดมืดกลับด้าน ขาว → ส้มแดง → มืด)
+//     ต่อขึ้นไปเหนือขอบบนอีก 60vh เป็นสีขอบ ตอนดึงหน้าลงจนยืดจะได้ไม่เห็นช่องว่าง · สูงถึงใต้รูปราว 60px แล้วจางให้เห็นพื้นจุด
+//   ไฟ LED (canvas #leds) อยู่ใต้แถบสี · แสงรอบรูป (.sparks) อยู่หลังรูป (.me เป็นชั้นของตัวเอง z-index 0)
+//   เปิดหน้า: รูป ชื่อ ปุ่ม จางขึ้นจากข้างล่างทีละก้อน (html.intro) · กดปุ่มแล้วยุบนิดๆ · html.calm = ปิดการเคลื่อนไหว (ใช้เมื่อ FORCE_MOTION = false)
+function FX_CSS() {
+  const me = [0, .06, .12, .18, .24].map((d, i) => `.intro .me>:nth-child(${i + 1}){animation-delay:${d}s}`).join("");
+  const bl = Array.from({ length: 10 }, (_, i) => `.intro .blocks>:nth-child(${i + 1}){animation-delay:${(.3 + i * .05).toFixed(2)}s}`).join("");
+  return `:root{--dot:#F6D8C6;--brand:#FE5300;--edge:#000;--glow:linear-gradient(180deg,#000 0%,#250800 13%,#7E2200 28%,var(--brand) 46%,#FF8C52 61%,#FFC9AA 76%,rgba(255,236,226,0) 100%)}
+@media (prefers-color-scheme:dark){:root{--dot:#361A0D;--edge:#FFF;--glow:linear-gradient(180deg,#FFF 0%,#FFE4D5 10%,#FFA373 25%,var(--brand) 42%,#A83700 60%,#481705 78%,rgba(15,15,17,0) 100%)}}
+html,body{overscroll-behavior-y:none}
+body::after{content:"";position:absolute;z-index:-1;top:-60vh;left:0;right:0;height:calc(60vh + 210px + env(safe-area-inset-top,0px));background:linear-gradient(var(--edge),var(--edge)) top/100% calc(60vh + 2px) no-repeat,var(--glow) bottom/100% calc(100% - 60vh) no-repeat;pointer-events:none}
+.leds{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;animation:fxin 1.8s ease-out .3s both}
+.me{position:relative;z-index:0}
+.sparks{position:absolute;z-index:-1;left:0;top:0;width:0;height:0;pointer-events:none;animation:fxin 1.8s ease-out .5s both}
+@keyframes fxin{from{opacity:0}}
+@keyframes rise{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+.intro .me>:not(.sparks),.intro .blocks>*{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+${me}
+${bl}.intro .blocks>:nth-child(n+11){animation-delay:.8s}
+.b,.chips a{transition:transform .18s cubic-bezier(.3,1.8,.5,1),box-shadow .2s}.b:active,.chips a:active{transform:scale(.97)}
+.calm .leds,.calm .sparks,.calm.intro .me>*,.calm.intro .blocks>*{animation:none}
+.calm .b,.calm .chips a{transition:none}.calm .b:active,.calm .chips a:active{transform:none}
+@media print{.leds,.sparks{display:none}body::after{display:none}}`;
+}
 
 function hub(cfg, src) {
   const p = cfg.profile, site = cfg.site;
   const desc = [p.bio, p.by].filter(Boolean).join(" · ").replace(/\s+/g, " ");
   return `<!DOCTYPE html>
 <!-- ${src ? `${site.replace("https://", "")}/${src} = หน้ารวมลิงก์ที่ติดป้ายที่มา "${src}" ` : ""}สร้างจาก links/links.json ด้วย node tools/make-links.js (ห้ามแก้ไฟล์นี้เอง) -->
-<html lang="th">
+<html lang="th" class="intro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(p.name)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#FEFEFE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F0F11" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="${site}/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${site}/">
@@ -79,6 +107,7 @@ function hub(cfg, src) {
 <style>${CSS}</style>
 </head>
 <body>
+<canvas class="leds" id="leds" aria-hidden="true"></canvas>
 <main>
 ${R.renderMain(cfg, p.photo === false ? "" : "/jedi.webp")}
 </main>
@@ -96,6 +125,10 @@ arm();document.addEventListener("visibilitychange",function(){if(document.visibi
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-id]");if(!a||BOT)return;var id=a.getAttribute("data-id"),ev=opened();if(once("b:"+id))ev.push(["hub",id]);if(ev.length)send(ev,SRC)});
 // ลิงก์ไปหน้า Widget: บอกต่อว่ามาจาก bio ของแอปไหน (?src=bio → bio-tt) จะขึ้นในการ์ด "ป้ายลิงก์" ของสถิติ Widget
 if(SRC)[].forEach.call(document.querySelectorAll('a[href^="https://bwy-widget.pages.dev/"]'),function(a){try{var u=new URL(a.href);u.searchParams.set("src",((u.searchParams.get("src")||"bio")+"-"+SRC).slice(0,24));a.href=u.href}catch(e){}});
+</script>
+<script>
+// แถบสี ไฟ LED แสงรอบรูป (แก้ที่ tools/links-fx.js)
+(${linksFx.toString()})();
 </script>
 </body>
 </html>
