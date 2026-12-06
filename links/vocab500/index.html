@@ -288,6 +288,14 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .intro .view>:nth-child(4){animation-delay:.33s}.intro .view>:nth-child(5){animation-delay:.4s}.intro .view>:nth-child(n+6){animation-delay:.47s}
 .intro .bar{animation:barup .8s cubic-bezier(.16,1,.3,1) .35s both}}
 
+/* ---------- แสงระยิบรอบเล่ม (เจ้าของส่งคลิปมาเป็นแบบ 6 ธ.ค. 69: เม็ดแสงเรืองๆ หลายระยะ ลอยช้าๆ กะพริบ · ขอโทนส้มผสมขาว ไม่เยอะ ล้อมรอบเล่ม)
+   canvas #sparks อยู่หลังปก สคริปต์ sparks วาด (จำนวน/ความเร็วตั้งในสคริปต์) · ค่อยๆ จางเข้ามาตอนเปิดหน้า · ไม่โดนกด
+   ไม่ใช้ mix-blend-mode: screen เพราะบนพื้นสว่าง (ส้มอ่อน/ขาว) แสงจะกลืนหายหมด แบบปกติยังเห็นรัศมีส้มเรืองๆ · ลดการเคลื่อนไหว = ภาพนิ่ง ---------- */
+.sparks{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;animation:sparkin 1.8s ease-out .5s both}
+@keyframes sparkin{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sparks{animation:none}}
+@media print{.sparks{display:none}}
+
 /* ---------- ลองทำ ---------- */
 .quiz{padding:16px}
 .qhead{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--sub);font-weight:600}
@@ -411,6 +419,7 @@ main>*{max-width:540px}
 </head>
 <body>
 <header class="stage">
+<canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
 <div class="in">
 <a class="crumb" href="/" aria-label="ย้อนกลับไปหน้ารวมลิงก์ BearLink"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5"/></svg>ย้อนกลับ</a>
 <button type="button" class="book" id="book" aria-label="ดูตัวอย่างหน้าในเล่มเต็มจอ"><img src="/vocab500/cover.webp" width="600" height="848" alt="ปก โจทย์ Vocab 500 เสริมก่อนสอบ A-Level"></button>
@@ -527,6 +536,91 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   })();
   // แอนิเมชันเปิดหน้า เล่นครั้งเดียว: เอาคลาส intro ออกเมื่อจบ (กันเล่นซ้ำตอนสลับหน้า)
   setTimeout(function () { document.documentElement.classList.remove("intro"); }, 1600);
+
+  // ---------- แสงระยิบรอบเล่ม (หน้าตาดู CSS .sparks) ----------
+  // เม็ดแสง 3 แบบเหมือนในคลิปที่เจ้าของส่งมา: far = จุดเล็กคม อยู่ไกล กะพริบถี่ · mid = ดาวแกนขาวรัศมีส้ม · near = วงกลมเบลอสีส้ม (ใกล้ หลุดโฟกัส ลอยเร็วกว่า)
+  // เกิดรอบๆ ปก (ยิ่งใกล้ขอบปกยิ่งเยอะ ตั้งที่ FALL) ลอยขึ้นช้าๆ เฉียงซ้ายนิดๆ ส่ายไปมา จางเข้า → กะพริบ → จางออก แล้วไปเกิดที่ใหม่
+  // ใกล้ขอบ canvas ค่อยๆ จาง (ไม่โดนตัดเป็นเส้น) · มือถือ: กว้างเต็มจอ ลงมาเลยก้นปกนิดเดียว ไม่ทับข้อความ · จอคอม: ทั้งแผง + เลยขวาปก 40px (ไม่ถึงข้อความ)
+  // วาดเฉพาะตอนปกอยู่บนจอ · สลับแท็บแล้วหยุดเอง · ลดการเคลื่อนไหว = วาดครั้งเดียวเป็นภาพนิ่ง
+  (function () {
+    var cv = $("#sparks"), book = $("#book"), stage = $(".stage");
+    if (!cv || !book || !stage || !cv.getContext) return;
+    var ctx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var COUNT = { far: 18, mid: 9, near: 6 }, FALL = 55, EDGE = 24;
+    function sprite(stops) {
+      var c = document.createElement("canvas"), x, g; c.width = c.height = 64; x = c.getContext("2d");
+      g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+      stops.forEach(function (st) { g.addColorStop(st[0], st[1]); });
+      x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c;
+    }
+    var SPR = {
+      far: sprite([[0, "rgba(255,255,255,1)"], [.3, "rgba(255,244,234,.95)"], [.55, "rgba(255,186,130,.38)"], [1, "rgba(255,120,40,0)"]]),
+      mid: sprite([[0, "rgba(255,255,255,1)"], [.08, "rgba(255,255,255,1)"], [.16, "rgba(255,232,210,.9)"], [.3, "rgba(255,160,90,.46)"], [.6, "rgba(254,104,24,.14)"], [1, "rgba(254,83,0,0)"]]),
+      near: sprite([[0, "rgba(255,140,70,.55)"], [.7, "rgba(255,128,58,.48)"], [.86, "rgba(255,175,120,.6)"], [1, "rgba(254,90,10,0)"]])
+    };
+    var W = 0, H = 0, B = { l: 0, t: 0, r: 0, b: 0 }, dpr = 1, P = [], raf = 0, last = 0, seen = true;
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    function place(p) {
+      var x = 0, y = 0;
+      for (var n = 0; n < 30; n++) {
+        x = Math.random() * W; y = Math.random() * H;
+        var dx = Math.max(B.l - x, 0, x - B.r), dy = Math.max(B.t - y, 0, y - B.b), d = Math.sqrt(dx * dx + dy * dy);
+        if (d > 3 && Math.random() < Math.exp(-d / FALL)) break;
+      }
+      p.x0 = x; p.y0 = y;
+    }
+    function spawn(p, k) {
+      p.k = k;
+      p.d = k === "far" ? rnd(6, 10) : k === "mid" ? rnd(30, 52) : rnd(16, 34);           // ขนาดที่วาด (px)
+      p.a = k === "far" ? rnd(.6, 1) : k === "mid" ? rnd(.8, 1) : rnd(.25, .5);        // ความสว่าง
+      p.vy = -(k === "far" ? rnd(4, 9) : k === "mid" ? rnd(6, 13) : rnd(10, 20));        // ลอยขึ้นกี่ px/วินาที
+      p.vx = rnd(-4, 1.5);                                                               // เฉียงซ้ายนิดๆ แบบในคลิป
+      p.wa = rnd(3, 10); p.wf = 6.283 / rnd(4, 9); p.wp = rnd(0, 6.283);                 // ส่ายไปมา
+      p.tf = k === "far" ? rnd(2.2, 5) : rnd(.7, 1.8); p.tp = rnd(0, 6.283);             // กะพริบ
+      p.life = rnd(5, 11); p.age = 0;
+      place(p); return p;
+    }
+    function measure() {
+      var s = stage.getBoundingClientRect(), b = book.getBoundingClientRect();
+      if (!b.width) return;
+      W = Math.max(s.width, b.right + 40 - s.left); H = Math.max(s.height, b.bottom + 16 - s.top);
+      B = { l: b.left - s.left, t: b.top - s.top, r: b.right - s.left, b: b.bottom - s.top };
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.style.width = W + "px"; cv.style.height = H + "px";
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      // วัดใหม่ (หมุนจอ/ปกขยับ) ไม่ย้ายเม็ดที่ลอยอยู่ เม็ดที่หลุดขอบจะจางหายแล้วไปเกิดในกรอบใหม่เอง
+      if (!P.length) Object.keys(COUNT).forEach(function (k) { for (var i = 0; i < COUNT[k]; i++) { var p = spawn({}, k); p.age = still ? p.life / 2 : rnd(0, p.life); P.push(p); } });
+      draw(0);
+    }
+    function draw(dt) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalCompositeOperation = "lighter";
+      P.forEach(function (p) {
+        p.age += dt; if (p.age > p.life) spawn(p, p.k);
+        var t = p.age, x = p.x0 + p.vx * t + p.wa * Math.sin(t * p.wf + p.wp), y = p.y0 + p.vy * t;
+        var env = Math.min(1, t / 1.4, (p.life - t) / 1.8), tw = .5 + .5 * Math.sin(t * p.tf * 6.283 / 3 + p.tp);
+        tw = p.k === "far" ? .3 + .7 * tw * tw : p.k === "mid" ? .68 + .32 * tw : .85 + .15 * tw;
+        var edge = Math.max(0, Math.min(1, x / EDGE, (W - x) / EDGE, y / EDGE, (H - y) / EDGE));
+        var al = p.a * env * env * (3 - 2 * env) * tw * edge;
+        if (al <= .01) return;
+        ctx.globalAlpha = al; ctx.drawImage(SPR[p.k], x - p.d / 2, y - p.d / 2, p.d, p.d);
+      });
+    }
+    function loop(now) {
+      raf = 0; if (!seen || document.hidden) return;
+      draw(last ? Math.min(.05, (now - last) / 1000) : 0); last = now;
+      raf = requestAnimationFrame(loop);
+    }
+    function go() { if (!still && !raf && seen && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } }
+    measure();
+    addEventListener("resize", measure);
+    if ("ResizeObserver" in window) new ResizeObserver(function () { measure(); }).observe(stage);
+    setTimeout(measure, 1700); // ปกเลื่อนขึ้นตอนเปิดหน้า (intro) จบแล้ว วัดตำแหน่งใหม่
+    if (still) return;
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; go(); }).observe(cv);
+    document.addEventListener("visibilitychange", go);
+    go();
+  })();
   $$("[data-c]").forEach(function (e) { var v = CFG[e.getAttribute("data-c")]; if (v != null) e.textContent = v; });
   if (!(C.was > C.price)) $("#was").hidden = true; // ไม่มีราคาเต็ม (หรือไม่ได้ลด) = ไม่แสดง "(จาก ...)"
   $$("a[data-buy]").forEach(function (a) { a.href = C.buyUrl; });
