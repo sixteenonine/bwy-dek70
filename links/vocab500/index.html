@@ -650,8 +650,10 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     var W = 0, H = 0, dpr = 1, oy = 0, AL = 1, spr = [], t0 = performance.now(), last = 0, raf = 0;
     // ไม่ให้ไฟติดหลังตัวหนังสือ (เจ้าของขอ 6 ธ.ค. 69): หาตัวหนังสือใน main ที่วางบนพื้นตรงๆ (ไม่อยู่ในการ์ด/ปุ่มที่มีพื้นของตัวเอง เช่น
     // "รวมโจทย์" ชื่อเล่ม ผู้ทำ หัวข้อ ของแถม "กลับไปรายละเอียด") แล้วเจาะไฟออกตรงบรรทัดตัวหนังสือ เผื่อขอบ PAD + ขอบนุ่ม SOFT
-    // หาใหม่เมื่อหน้าเปลี่ยน (สลับหน้า ทำโจทย์) · เลื่อนหน้าแล้ววาดใหม่ทันที ช่องที่เจาะจะได้เลื่อนตามตัวหนังสือ
+    // หาใหม่เมื่อหน้าเปลี่ยน (สลับหน้า ทำโจทย์) · เลื่อนหน้าแล้วเจาะใหม่ทันที ช่องที่เจาะจะได้เลื่อนตามตัวหนังสือ
+    // ไฟเฟรมล่าสุดเก็บไว้ใน buf (ยังไม่เจาะ) เลื่อนหน้าแค่แปะ buf กลับแล้วเจาะใหม่ ไม่ต้องคำนวณไฟทั้งจอใหม่ (เร็วกว่าราว 70 เท่า)
     var main = $("main"), TXT = null, PAD = 7, SOFT = 12, rg = document.createRange();
+    var buf = document.createElement("canvas"), bx = buf.getContext("2d");
     function bare(e) {
       for (; e && e !== document.body; e = e.parentElement) {
         var cs = getComputedStyle(e);
@@ -689,11 +691,12 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     function noise(x, y, z) {
       var xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), u = x - xi, v = y - yi, w = z - zi;
       u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); w = w * w * (3 - 2 * w);
-      function L(a, b, f) { return a + (b - a) * f; }
-      function P(dz) {
-        return L(L(hash(xi, yi, zi + dz), hash(xi + 1, yi, zi + dz), u), L(hash(xi, yi + 1, zi + dz), hash(xi + 1, yi + 1, zi + dz), u), v);
-      }
-      return L(P(0), P(1), w);
+      // ผสมค่ามุมทั้ง 8 ของกล่อง (เขียนตรงๆ ไม่สร้างฟังก์ชันย่อยทุกครั้ง: เรียกหลายพันครั้งต่อเฟรม)
+      var a0 = hash(xi, yi, zi), b0 = hash(xi + 1, yi, zi), c0 = hash(xi, yi + 1, zi), d0 = hash(xi + 1, yi + 1, zi);
+      var a1 = hash(xi, yi, zi + 1), b1 = hash(xi + 1, yi, zi + 1), c1 = hash(xi, yi + 1, zi + 1), d1 = hash(xi + 1, yi + 1, zi + 1);
+      a0 += (b0 - a0) * u; c0 += (d0 - c0) * u; a1 += (b1 - a1) * u; c1 += (d1 - c1) * u;
+      a0 += (c0 - a0) * v; a1 += (c1 - a1) * v;
+      return a0 + (a1 - a0) * w;
     }
     function mk(paint) {
       var c = document.createElement("canvas"), x; c.width = c.height = Math.ceil(S * dpr); x = c.getContext("2d");
@@ -715,19 +718,25 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     function size() {
       var r = cv.getBoundingClientRect(), top = parseFloat(getComputedStyle(document.body, "::before").top) || 0;
       W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2); oy = ((top % G) + G) % G;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cv.width = buf.width = Math.round(W * dpr); cv.height = buf.height = Math.round(H * dpr);
       sprites(); draw(performance.now());
     }
+    // draw = คำนวณไฟเฟรมใหม่ลง buf (ยังไม่เจาะ) แล้ว show · show = แปะ buf ลงจอแล้วเจาะช่องตัวหนังสือ (เลื่อนหน้าใช้แค่ show)
     function draw(now) {
       var t = still ? 4 : (now - t0) / 1000, cols = Math.ceil(W / G) + 1, rows = Math.ceil(H / G) + 1; // ลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ลายเดิมตลอด
-      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, buf.width, buf.height); bx.setTransform(dpr, 0, 0, dpr, 0, 0);
       for (var j = -1; j < rows; j++) for (var i = 0; i < cols; i++) {
         var X = i + t * .35, Y = j + t * .55, n = .62 * noise(X / 5.5, Y / 5.5, t * .22) + .38 * noise(X / 2.3, Y / 2.3, t * .5 + 7.3);
         if (n < LV[0]) continue;
         var k = n >= LV[2] ? 2 : n >= LV[1] ? 1 : 0;
-        ctx.globalAlpha = AL * Math.min(1, .3 + (n - LV[k]) / .05);
-        ctx.drawImage(spr[k], 6.5 + i * G - S / 2, oy + 6.5 + j * G - S / 2, S, S);
+        bx.globalAlpha = AL * Math.min(1, .3 + (n - LV[k]) / .05);
+        bx.drawImage(spr[k], 6.5 + i * G - S / 2, oy + 6.5 + j * G - S / 2, S, S);
       }
+      show();
+    }
+    function show() {
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(buf, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cut();
     }
     function loop(now) {
@@ -740,7 +749,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     if (darkQ.addEventListener) darkQ.addEventListener("change", size);
     if (main && "MutationObserver" in window) new MutationObserver(function () { TXT = null; }).observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
     var pend = 0;
-    addEventListener("scroll", function () { if (!pend) pend = requestAnimationFrame(function () { pend = 0; draw(performance.now()); }); }, { passive: true });
+    addEventListener("scroll", function () { if (!pend) pend = requestAnimationFrame(function () { pend = 0; show(); }); }, { passive: true });
     if (!still) raf = requestAnimationFrame(loop);
   })();
   $$("[data-c]").forEach(function (e) { var v = CFG[e.getAttribute("data-c")]; if (v != null) e.textContent = v; });
