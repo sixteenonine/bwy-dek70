@@ -299,41 +299,42 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .fb .pg{margin:8px 0 0;color:var(--sub);font-size:.84rem}
 .next{margin-top:14px;width:100%}
 /* ---------- หน้าสรุปคะแนน แนวหน้าประกาศผลสอบ (เจ้าของส่งรูปหน้าผลสอบมาเป็นแบบ 6 ธ.ค. 69) ----------
-   แถบหัวสีเขียวน้ำทะเล (ช่องซ้าย "บทที่ 1") → "ผลการทำข้อสอบ" + คำตัดสินตัวใหญ่ + วันเวลาที่ทำเสร็จจริง
+   สีใช้แค่ ดำ ขาว ส้ม ไม่เอาน้ำเงิน/ฟ้า (เจ้าของกำหนด 6 ธ.ค. 69) · ส้มเป็นพื้น/ขอบใช้ --brand ส้มที่เป็นตัวหนังสือใช้ --rs-acc (เข้มกว่า อ่านง่ายบนพื้นขาว)
+   แถบหัวสีดำแบบปุ่มดำ (โหมดมืดเป็นขาว) ช่องซ้าย "บทที่ 1" สีส้ม → "ผลการทำข้อสอบ" + คำตัดสินตัวใหญ่ + วันเวลาที่ทำเสร็จจริง
    → การ์ดคะแนน (มุมสามเหลี่ยม · ชื่อวิชา · คะแนนที่ได้ / คะแนนเต็ม ทศนิยม 3 ตำแหน่ง เลขวิ่งจาก 0.000) → นับถอยหลังวันสอบจริง → ปุ่มซื้อแบบปุ่ม PDF
    ไม่ใช้โลโก้/ชื่อของ ทปอ. หรือ myTCAS · ไม่มีเวลาหลอก ไม่มีหัวใจ "ตัดสินใจได้ 3 ครั้ง" (ไม่มีความหมายกับหน้านี้) */
-.res{--rs-bg:#EAFAFB;--rs-band:#0A7F8A;--rs-cell:#D3F4F6;--rs-cell-ink:#0A7F8A;--rs-head:#24466E;--rs-line:#6A7BDA;--rs-num-bg:#E9EEFC;--rs-num:#24508A;--rs-warn:#D9480F;--rs-cd:#D81B55;
-  --rs-pdf:linear-gradient(180deg,#1E8FDF 0%,#0B6BB7 100%);margin:-16px;border-radius:21px;overflow:hidden;background:var(--rs-bg);text-align:center}
-@media (prefers-color-scheme:dark){.res{--rs-bg:#0F2629;--rs-band:#0B6C76;--rs-cell:#16434A;--rs-cell-ink:#8BE6EE;--rs-head:#B7CDEB;--rs-line:#7F8EF0;--rs-num-bg:rgba(127,142,240,.16);--rs-num:#CBD6FF;--rs-warn:#FF9F66;--rs-cd:#FF6F96}}
-.rs-band{display:flex;align-items:stretch;margin:0;background:var(--rs-band);color:#fff;text-align:left}
-.rs-band .no{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:10px 4px;background:var(--rs-cell);color:var(--rs-cell-ink);font-weight:700;line-height:1.15}
+.res{--rs-acc:#C24100;--rs-num-bg:#FFF1E9;--rs-pdf:linear-gradient(180deg,#F05A10 0%,#D24700 55%,#B83D00 100%);
+  margin:-16px;border-radius:21px;overflow:hidden;background:var(--card);text-align:center}
+@media (prefers-color-scheme:dark){.res{--rs-acc:#FF8A4C;--rs-num-bg:rgba(254,83,0,.14)}}
+.rs-band{display:flex;align-items:stretch;margin:0;background:var(--btn);color:var(--btn-ink);text-align:left}
+.rs-band .no{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:10px 4px;background:var(--brand);color:#0B0B0C;font-weight:700;line-height:1.15}
 .rs-band .no small{font-size:.84rem;font-weight:700}.rs-band .no b{font-size:1.9rem;font-weight:700}
 .rs-band .tt{flex:1;min-width:0;margin:0;padding:13px 16px}
 .rs-band .tt b{display:block;font-size:1.28rem;font-weight:600;line-height:1.25;letter-spacing:.01em;overflow-wrap:anywhere}
 .rs-band .tt span{display:block;margin-top:3px;font-size:.92rem;opacity:.92}
 .rs-body{padding:20px 16px 16px}
-.rs-k{margin:0;color:var(--rs-head);font-size:1.04rem;font-weight:600}
-.rs-v{margin:4px 0 0;color:var(--rs-head);font-size:1.75rem;line-height:1.25;font-weight:700;text-wrap:balance}.rs-v.ok{color:var(--ok)}
+.rs-k{margin:0;font-size:1.04rem;font-weight:600}
+.rs-v{margin:4px 0 0;font-size:1.75rem;line-height:1.25;font-weight:700;text-wrap:balance}.rs-v.ok{color:var(--rs-acc)}
 .rs-t{margin:6px 0 0;font-size:.92rem;font-variant-numeric:tabular-nums}
-/* การ์ดคะแนน: ขอบม่วงฟ้า มุมซ้ายบนสามเหลี่ยมมีเครื่องหมายถูก · แถวล่าง "คะแนนที่ได้ / คะแนนเต็ม" ซ้าย ตัวเลขในช่องสีอ่อนขวา (จอแคบ คำซ้ายขึ้น 2 บรรทัดได้) */
-.rs-card{position:relative;margin:20px 0 0;border:1.5px solid var(--rs-line);border-radius:12px;background:var(--card);text-align:left;overflow:hidden}
-.rs-card::before{content:"";position:absolute;left:0;top:0;width:46px;height:46px;background:var(--rs-line);clip-path:polygon(0 0,100% 0,0 100%)}
+/* การ์ดคะแนน: ขอบส้ม มุมซ้ายบนสามเหลี่ยมส้มมีเครื่องหมายถูกสีขาว · แถวล่าง "คะแนนที่ได้ / คะแนนเต็ม" ซ้าย ตัวเลขในช่องสีอ่อนขวา (จอแคบ คำซ้ายขึ้น 2 บรรทัดได้) */
+.rs-card{position:relative;margin:20px 0 0;border:1.5px solid var(--brand);border-radius:12px;background:var(--card);text-align:left;overflow:hidden}
+.rs-card::before{content:"";position:absolute;left:0;top:0;width:46px;height:46px;background:var(--brand);clip-path:polygon(0 0,100% 0,0 100%)}
 .rs-card .cn{position:absolute;left:5px;top:5px;width:17px;height:17px;color:#fff;stroke-width:3}
 .rs-card .sj{margin:0;padding:16px 16px 14px 48px;line-height:1.5}
 .rs-card .sj b{display:block;font-weight:600;font-size:1.04rem}.rs-card .sj span{display:block;font-size:.94rem}.rs-card .sj small{display:block;color:var(--sub);font-size:.84rem}
-.rs-card .row{display:flex;align-items:stretch;border-top:1.5px solid var(--rs-line)}
+.rs-card .row{display:flex;align-items:stretch;border-top:1.5px solid var(--brand)}
 .rs-card .row>span{flex:1;min-width:0;display:flex;align-items:center;padding:12px 8px 12px 16px;font-size:.94rem;line-height:1.4}
-.rs-card .num{flex:none;display:flex;align-items:baseline;justify-content:center;gap:5px;min-width:47%;margin:0;padding:13px 12px;background:var(--rs-num-bg);color:var(--rs-num);white-space:nowrap}
+.rs-card .num{flex:none;display:flex;align-items:baseline;justify-content:center;gap:5px;min-width:47%;margin:0;padding:13px 12px;background:var(--rs-num-bg);color:var(--rs-acc);white-space:nowrap}
 .rs-card .num b{font-size:clamp(1.55rem,7.2vw,1.9rem);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}.rs-card .num small{font-size:.96rem;font-weight:600;opacity:.8}
-/* นับถอยหลังวันสอบจริง: หัวข้อส้ม ตัวเลขแดงอมชมพู คำหน่วยใต้ตัวเลข (วัน ชั่วโมง นาที วินาที) */
+/* นับถอยหลังวันสอบจริง: หัวข้อส้ม ตัวเลขดำ (โหมดมืดขาว) คำหน่วยใต้ตัวเลข (วัน ชั่วโมง นาที วินาที) */
 .rs-cd{margin:20px 0 0}
-.rs-cd>p{margin:0;color:var(--rs-warn);font-weight:600;font-size:1.04rem}.rs-cd>p small{display:block;color:var(--sub);font-weight:400;font-size:.84rem}
-.rs-cd ol{display:flex;justify-content:center;gap:clamp(12px,4.5vw,24px);margin:6px 0 0;padding:0;list-style:none;color:var(--rs-cd)}
+.rs-cd>p{margin:0;color:var(--rs-acc);font-weight:600;font-size:1.04rem}.rs-cd>p small{display:block;color:var(--sub);font-weight:400;font-size:.84rem}
+.rs-cd ol{display:flex;justify-content:center;gap:clamp(12px,4.5vw,24px);margin:6px 0 0;padding:0;list-style:none;color:var(--ink)}
 .rs-cd li{display:flex;flex-direction:column;align-items:center;min-width:2.6em}
 .rs-cd li b{font-size:2.1rem;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}.rs-cd li span{font-size:.86rem;font-weight:600}
 .rs-msg{margin:20px auto 0;max-width:22em;font-size:1rem}.rs-msg span{display:block;text-wrap:balance}
-/* ปุ่มซื้อหน้าคะแนน แบบปุ่ม PDF สีฟ้า: ไอคอนไฟล์ PDF + "VOCAB 500 ข้อ ราคา 99 บาท" ตัวหนา + "(จากปกติ 189.-)" ตัวจาง · ปุ่มแคบจนไม่พอ ส่วนตัวจางขึ้นบรรทัดใหม่เอง */
-.res .btn.pdf{flex-wrap:wrap;column-gap:6px;row-gap:0;margin-top:12px;border-radius:12px;background:var(--rs-pdf);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 3px rgba(0,0,0,.12),0 10px 20px -10px rgba(11,107,183,.75)}
+/* ปุ่มซื้อหน้าคะแนน แบบปุ่ม PDF สีส้ม (ตัวหนังสือขาว ส้มเข้มพอให้อ่านง่าย): ไอคอนไฟล์ PDF + "VOCAB 500 ข้อ ราคา 99 บาท" ตัวหนา + "(จากปกติ 189.-)" ตัวจาง · ปุ่มแคบจนไม่พอ ส่วนตัวจางขึ้นบรรทัดใหม่เอง */
+.res .btn.pdf{flex-wrap:wrap;column-gap:6px;row-gap:0;margin-top:12px;border-radius:12px;background:var(--rs-pdf);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 3px rgba(0,0,0,.12),0 10px 20px -10px rgba(184,61,0,.7)}
 .res .btn.pdf b{font-weight:700}.res .btn.pdf small{color:rgba(255,255,255,.82)}.res .btn.pdf svg{width:22px;height:22px;flex:none}
 .res .duo{margin-top:10px}
 .res .duo .btn{font-size:.96rem}
@@ -693,11 +694,11 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   }
   // ---------- หน้าสรุปคะแนน แนวหน้าประกาศผลสอบ (เจ้าของส่งรูปมาเป็นแบบ 6 ธ.ค. 69 · หน้าตาดู CSS ".res") ----------
   // คะแนนเต็ม 100 ข้อละ 100/จำนวนข้อ (10 ข้อ = ข้อละ 10) ทศนิยม 3 ตำแหน่ง · วันเวลา = ตอนทำเสร็จจริง เวลาไทย
-  // คำตัดสินตัวใหญ่ = บรรทัดแรกของข้อความใน results บรรทัดที่เหลืออยู่เหนือปุ่มซื้อ · 80% ขึ้นไปสีเขียว
+  // คำตัดสินตัวใหญ่ = บรรทัดแรกของข้อความใน results บรรทัดที่เหลืออยู่เหนือปุ่มซื้อ · 80% ขึ้นไปสีส้ม
   // นับถอยหลัง = วันสอบจริงตัวที่ใกล้ที่สุดใน config.exams (เทสต์เทียบกับ events.csv) เดินทุกวินาที ผ่านวันสอบทุกตัวแล้ว = ไม่โชว์
   // ตัวเลขที่วิ่งและนับถอยหลังไม่ให้โปรแกรมอ่านหน้าจออ่านซ้ำทุกครั้งที่เปลี่ยน (กล่องนี้เป็น aria-live)
   var CH = (function () { var n = 0; Q.forEach(function (q) { var m = /บทที่ (\d+)/.exec(q.from || ""), k = m ? +m[1] : -1; n = !n || n === k ? k : -1; }); return n > 0 ? n : 0; })();
-  var PDF = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h7l5 5v12.5a.5.5 0 0 1-.5.5H8.5a.5.5 0 0 1-.5-.5Z"/><path d="M15 3v5h5"/><rect x="3" y="11" width="13" height="7" rx="1.5" fill="currentColor" stroke="none"/><text x="9.5" y="16.6" text-anchor="middle" font-size="5.6" font-weight="700" fill="#0B6BB7" stroke="none" font-family="Arial,sans-serif">PDF</text></svg>';
+  var PDF = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h7l5 5v12.5a.5.5 0 0 1-.5.5H8.5a.5.5 0 0 1-.5-.5Z"/><path d="M15 3v5h5"/><rect x="3" y="11" width="13" height="7" rx="1.5" fill="currentColor" stroke="none"/><text x="9.5" y="16.6" text-anchor="middle" font-size="5.6" font-weight="700" fill="#B83D00" stroke="none" font-family="Arial,sans-serif">PDF</text></svg>';
   var cdTimer = 0;
   function thDate(t) {
     try {
