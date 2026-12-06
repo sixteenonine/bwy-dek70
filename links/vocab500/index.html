@@ -326,12 +326,20 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .rs-card .row>span{flex:1;min-width:0;display:flex;align-items:center;padding:12px 8px 12px 16px;font-size:.94rem;line-height:1.4}
 .rs-card .num{flex:none;display:flex;align-items:baseline;justify-content:center;gap:5px;min-width:47%;margin:0;padding:13px 12px;background:var(--rs-num-bg);color:var(--rs-acc);white-space:nowrap}
 .rs-card .num b{font-size:clamp(1.55rem,7.2vw,1.9rem);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}.rs-card .num small{font-size:.96rem;font-weight:600;opacity:.8}
-/* นับถอยหลังวันสอบจริง: หัวข้อส้ม ตัวเลขดำ (โหมดมืดขาว) คำหน่วยใต้ตัวเลข (วัน ชั่วโมง นาที วินาที) */
+/* นับถอยหลังวันสอบจริง: หัวข้อส้ม + วันสอบ แล้วนาฬิกาพื้นดำ (เจ้าของส่งรูปนาฬิกา 3D มาเป็นแบบ 6 ธ.ค. 69)
+   เลขขาว 2 หลักขึ้นไป คั่นด้วยโคลอนสี่เหลี่ยม คำหน่วยใต้เลข · หลักที่เปลี่ยน เลขเก่าพลิกลงจางหาย เลขใหม่พลิกลงมาจากบน (ดู roll())
+   มุมขวาบนมีแสงขาวจางๆ · โหมดมืดก็พื้นดำเหมือนกัน มีขอบบางๆ ให้แยกจากการ์ด · --g = ช่องระหว่างหน่วย (โคลอนอยู่กลางช่อง) */
 .rs-cd{margin:20px 0 0}
 .rs-cd>p{margin:0;color:var(--rs-acc);font-weight:600;font-size:1.04rem}.rs-cd>p small{display:block;color:var(--sub);font-weight:400;font-size:.84rem}
-.rs-cd ol{display:flex;justify-content:center;gap:clamp(12px,4.5vw,24px);margin:6px 0 0;padding:0;list-style:none;color:var(--ink)}
-.rs-cd li{display:flex;flex-direction:column;align-items:center;min-width:2.6em}
-.rs-cd li b{font-size:2.1rem;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}.rs-cd li span{font-size:.86rem;font-weight:600}
+.rs-cd .clk{--g:.5em;display:flex;justify-content:center;gap:var(--g);margin:10px 0 0;padding:20px 8px 14px;border-radius:14px;overflow:hidden;color:#fff;font-size:clamp(2rem,10.6vw,2.9rem);
+  background:radial-gradient(9em 6em at 100% 0,rgba(255,255,255,.3),rgba(255,255,255,.06) 45%,rgba(255,255,255,0) 70%),#050505}
+@media (prefers-color-scheme:dark){.rs-cd .clk{box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}}
+.rs-cd .u{position:relative;display:flex;flex-direction:column;align-items:center}
+.rs-cd .u+.u::before{content:"";position:absolute;left:calc(var(--g) / -2 - .045em);top:.42em;width:.09em;height:.09em;background:#fff;box-shadow:0 .3em 0 #fff}
+.rs-cd .u b{display:flex;font-weight:400;line-height:1.12;letter-spacing:0}
+.rs-cd .u>span{margin-top:2px;font-size:.78rem;color:rgba(255,255,255,.72)}
+.rs-cd .dg{position:relative;display:block;width:.6em;font-style:normal;text-align:center;perspective:2.2em}
+.rs-cd .dg span{display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}.rs-cd .dg .go{position:absolute;left:0;right:0;top:0}
 .rs-msg{margin:20px auto 0;max-width:22em;font-size:1rem}.rs-msg span{display:block;text-wrap:balance}
 /* ปุ่มซื้อหน้าคะแนน แบบปุ่ม PDF สีส้ม (ตัวหนังสือขาว ส้มเข้มพอให้อ่านง่าย): ไอคอนไฟล์ PDF + "VOCAB 500 ข้อ ราคา 99 บาท" ตัวหนา + "(จากปกติ 189.-)" ตัวจาง · ปุ่มแคบจนไม่พอ ส่วนตัวจางขึ้นบรรทัดใหม่เอง */
 .res .btn.pdf{flex-wrap:wrap;column-gap:6px;row-gap:0;margin-top:12px;border-radius:12px;background:var(--rs-pdf);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 3px rgba(0,0,0,.12),0 10px 20px -10px rgba(184,61,0,.7)}
@@ -737,9 +745,9 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     if (up) {
       cd = el("div", "rs-cd");
       var cp = el("p", "", "เหลือเวลาเตรียมสอบ " + up.n), on = thDate(up.t); if (on) cp.appendChild(el("small", "", "สอบ " + on));
-      var ol = el("ol"); ol.setAttribute("aria-hidden", "true");
-      ["วัน", "ชั่วโมง", "นาที", "วินาที"].forEach(function (u) { var li = el("li"), b = el("b"); li.appendChild(b); li.appendChild(el("span", "", u)); ol.appendChild(li); cb.push(b); });
-      cd.appendChild(cp); cd.appendChild(ol); body.appendChild(cd);
+      var clk = el("div", "clk"); clk.setAttribute("aria-hidden", "true");
+      ["วัน", "ชั่วโมง", "นาที", "วินาที"].forEach(function (u) { var g = el("div", "u"), b = el("b"); g.appendChild(b); g.appendChild(el("span", "", u)); clk.appendChild(g); cb.push(b); });
+      cd.appendChild(cp); cd.appendChild(clk); body.appendChild(cd);
     }
     // บรรทัดที่เหลือของข้อความ แต่ละบรรทัด (\n) เป็นก้อนของตัวเอง ให้จอแคบตัดบรรทัดแบบสมดุลได้ทีละบรรทัด
     if (lines.length > 1) { var mp = el("p", "rs-msg"); lines.slice(1).forEach(function (t) { mp.appendChild(el("span", "", t)); }); body.appendChild(mp); }
@@ -762,10 +770,30 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
       var tick = function () {
         var s = Math.floor((up.t - Date.now()) / 1000);
         if (!cd.isConnected || s <= 0) { clearInterval(cdTimer); if (s <= 0) cd.hidden = true; return; }
-        cb[0].textContent = Math.floor(s / 86400); cb[1].textContent = Math.floor(s % 86400 / 3600); cb[2].textContent = Math.floor(s % 3600 / 60); cb[3].textContent = s % 60;
+        put(cb[0], Math.floor(s / 86400)); put(cb[1], Math.floor(s % 86400 / 3600)); put(cb[2], Math.floor(s % 3600 / 60)); put(cb[3], s % 60);
       };
       tick(); cdTimer = setInterval(tick, 1000);
     }
+  }
+  // นาฬิกานับถอยหลัง: เลขอย่างน้อย 2 หลัก (07) แต่ละหลักอยู่ช่องของตัวเอง หลักไหนเปลี่ยนค่อยพลิก หลักที่ไม่เปลี่ยนอยู่นิ่ง
+  // พลิกแบบ 3D เหมือนกลองหมุนลง (นับถอยหลัง ตามรูปที่เจ้าของส่งมา): เลขเก่าเลื่อนลง เอียงหนีไปข้างหลัง จางหาย · เลขใหม่ลงมาจากข้างบน (0.6 วินาที)
+  // ครั้งแรกที่ขึ้นเลข และเครื่องที่ตั้งลดการเคลื่อนไหว = เปลี่ยนเลขเฉยๆ ไม่พลิก
+  function put(b, n) {
+    var t = String(n); if (t.length < 2) t = "0" + t;
+    while (b.children.length < t.length) b.insertBefore(el("i", "dg"), b.firstChild);
+    while (b.children.length > t.length) b.removeChild(b.firstChild);
+    for (var i = 0; i < t.length; i++) roll(b.children[i], t.charAt(i));
+  }
+  function roll(slot, ch) {
+    var was = slot.getAttribute("data-v"); if (was === ch) return;
+    slot.setAttribute("data-v", ch);
+    var old = slot.lastElementChild, nu = el("span", "", ch);
+    if (was == null || !old || CALM.matches || !nu.animate) { slot.textContent = ""; slot.appendChild(nu); return; }
+    while (slot.firstElementChild !== old) slot.removeChild(slot.firstElementChild);
+    old.className = "go"; old.style.opacity = "0"; slot.appendChild(nu);
+    var o = { duration: 600, easing: "cubic-bezier(.45,0,.2,1)" };
+    old.animate([{ transform: "none", opacity: 1 }, { transform: "translate3d(0,60%,0) rotateX(-70deg)", opacity: 0 }], o).onfinish = function () { if (old.parentNode) old.parentNode.removeChild(old); };
+    nu.animate([{ transform: "translate3d(0,-60%,0) rotateX(70deg)", opacity: 0 }, { transform: "none", opacity: 1 }], o);
   }
   // เลขวิ่ง 0.000 → คะแนนจริง ราว 1.4 วินาที ช้าลงตอนใกล้ถึง · เครื่องที่ตั้งลดการเคลื่อนไหว = ขึ้นเลขจริงเลย
   function countUp(node, to) {
