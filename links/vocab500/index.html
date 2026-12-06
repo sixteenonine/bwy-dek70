@@ -3,7 +3,8 @@
      แก้เนื้อหาที่ก้อนข้อมูล JSON (id="data") ด้านล่างเท่านั้น (ดู RUNBOOK.md หัวข้อ "หน้าลองทำก่อนซื้อ VOCAB 500")
        config  name = ชื่อสั้น (ตอนนี้ไม่ได้ขึ้นในหน้า เทสต์ยังเช็กว่ามี), title = ชื่อตัวใหญ่, kicker = บรรทัดเล็กเหนือชื่อ,
                by = ผู้ทำ (**คำ** = ตัวหนา, \n = ขึ้นบรรทัดใหม่), chapters = ชื่อบท, bonus = ของแถม (เว้นว่าง "" = ซ่อนกล่องของแถม), ราคา, ลิงก์ซื้อ
-               was = ราคาเต็มก่อนลด แสดง "(ปกติ 189.-)" ในแถบซื้อ (ใส่ 0 = ไม่แสดง) · barName = บรรทัดบนสุดในแถบซื้อ
+               was = ราคาเต็มก่อนลด แสดง "(จาก 189.-)" ในแถบซื้อ และ "(ปกติ 189.-)" ในกล่องซื้อหน้าคะแนน (ใส่ 0 = ไม่แสดง) · barName = บรรทัดล่างในแถบซื้อ
+               offerName = บรรทัดเหนือราคาในกล่องซื้อหน้าคะแนน
                total = จำนวนข้อทั้งเล่ม (หน้าคะแนนเขียน "เหลือ <total − ข้อที่ลองทำ> ข้อให้ฝึกก่อนสอบจริง") · more = หัวข้อเหนือแถวหน้าตัวอย่างในหน้าคะแนน
                (ถ้าแก้ชื่อ/ราคา/ชื่อบท แก้ที่เขียนไว้ในหน้าให้ตรงด้วย เทสต์จะเช็กให้)
        quiz    q = โจทย์ (**คำ** = ตัวหนา), choices = ตัวเลือก 4 ข้อ ตามลำดับในเล่ม, answer = ข้อที่ถูก (0 = ข้อแรก),
@@ -45,7 +46,8 @@
     "bonus": "แถมฟรีชีท\nidioms 100",
     "price": 99,
     "was": 189,
-    "barName": "รับเล่มเต็ม 500 ข้อ + ชีท idioms 100",
+    "barName": "VOCAB 500 ข้อ (PDF)",
+    "offerName": "รับเล่มเต็ม 500 ข้อ + ชีท idioms 100",
     "buyUrl": "https://lin.ee/6InmLVq",
     "total": 500,
     "more": "ศัพท์และสำนวนมากกว่า 2,000 คำ"
@@ -257,22 +259,23 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .btn small{font-weight:400;color:var(--btn-sub);font-size:.86rem}
 .btn.lite{background:var(--lite);color:#0B0B0C;border-color:var(--lite-line);box-shadow:var(--lite-shadow)}
 .btn.dark{background:var(--dark);color:#fff;border-color:var(--dark-line);box-shadow:var(--dark-shadow)}
+/* ปุ่มเขียว "สั่งซื้อผ่าน LINE" + โลโก้ LINE (เจ้าของกำหนดสี #3ACC04 จากรูป 6 ธ.ค. 69) ใช้ทั้งแถบซื้อล่างจอและกล่องซื้อหน้าคะแนน */
+.btn.line{gap:10px;border:0;background:linear-gradient(180deg,#52DA1E 0%,#3ACC04 55%,#32B504 100%);color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(20,90,0,.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 3px rgba(0,0,0,.12),0 10px 20px -10px rgba(50,160,0,.85)}
+.btn.line svg{width:26px;height:26px;flex:none}
 .btn svg{width:20px;height:20px}
 @media (prefers-reduced-motion:no-preference){.btn,.ch{transition:transform .18s cubic-bezier(.3,1.8,.5,1)}.btn:active,.ch:not([disabled]):active{transform:scale(.97)}}
 .btn:focus-visible,.ch:focus-visible,.book:focus-visible,.crumb:focus-visible,.back:focus-visible,.lb button:focus-visible{outline:3px solid #4C8DFF;outline-offset:3px}
 
-/* ---------- แถบซื้อติดล่างจอ (เจ้าของส่งรูปมาเป็นแบบ 6 ธ.ค. 69): โชว์ตลอดทุกหน้า ไม่หุบ
-   บรรทัดเล็ก barName ("รับเล่มเต็ม 500 ข้อ + ชีท idioms 100") → "99 บาท" ตัวใหญ่ + "(ปกติ 189.-)" จาง → ปุ่มเขียว "สั่งซื้อผ่าน LINE" + โลโก้ LINE
-   เนื้อหาเว้นที่ด้านล่างเท่าความสูงแถบ (--barh สคริปต์วัดให้) จะได้ไม่โดนแถบบัง
-   ปุ่มเขียวเข้มพอให้ตัวหนังสือขาวตัวใหญ่อ่านง่าย (ไม่ใช้เขียว LINE สว่างเป๊ะ) ---------- */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(0,0,0,.35)}
-.bar .in{max-width:448px;margin:0 auto;text-align:center}
-.bar .nm{margin:0;font-size:.92rem;line-height:1.35}
-.bar .pr{margin:0;line-height:1.15;white-space:nowrap}.bar .pr b{font-size:2rem;font-weight:700;letter-spacing:-.01em}
-.bar .was{margin-left:6px;color:var(--sub);font-size:1.02rem}.bar .was[hidden]{display:none}
-.bar .btn.line{margin-top:8px;min-height:52px;gap:12px;border:0;border-radius:16px;background:linear-gradient(180deg,#1FBF4C 0%,#06A93F 55%,#00933A 100%);color:#fff;font-size:1.18rem;font-weight:700;text-shadow:0 1px 1px rgba(0,60,20,.3);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 3px rgba(0,0,0,.14),0 10px 20px -10px rgba(0,140,50,.85)}
-.bar .btn.line svg{width:30px;height:30px;flex:none}
+/* ---------- แถบซื้อติดล่างจอ: "99 บาท (จาก 189.-)" / barName ซ้าย + ปุ่มเขียว "สั่งซื้อผ่าน LINE" ขวา
+   โชว์ตลอดทุกหน้า ไม่หุบ (เจ้าของขอ 6 ธ.ค. 69 · เดิมซ่อนไว้จนเลื่อนถึงท้ายรายละเอียด) · ปุ่มเปลี่ยนจากดำเป็นเขียว (6 ธ.ค. 69)
+   เนื้อหาเว้นที่ด้านล่างเท่าความสูงแถบ (--barh สคริปต์วัดให้) จะได้ไม่โดนแถบบัง ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(0,0,0,.35)}
+.bar .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .nm{flex:1;min-width:0;margin:0;line-height:1.3}.bar .nm b{display:block;font-size:1.02rem}.bar .nm>span{display:block;color:var(--sub);font-size:.88rem}
+.bar .was{font-weight:400;color:var(--sub);font-size:.9rem}.bar .was[hidden]{display:none}
+/* ปุ่มเว้นข้างแคบ + โลโก้เล็กลง ให้บรรทัดล่างของแถบอยู่บรรทัดเดียวบนจอ 360px แถบไม่สูงขึ้น */
+.bar .btn{min-height:48px;padding:8px 12px;font-size:.98rem;border-radius:16px;gap:8px}.bar .btn.line svg{width:24px;height:24px}
 
 /* ---------- เปิดหน้าครั้งแรก (เช่นกดมาจาก BearLink): ค่อยๆ จางขึ้นมาจากข้างล่างทีละก้อน เรียบๆ (เจ้าของขอ 6 ธ.ค. 69) ----------
    <html class="intro"> สคริปต์เอาคลาสออกเมื่อเล่นจบ (ไม่งั้นสลับหน้าแล้วจะเล่นซ้ำ) · ใช้ translate ไม่ใช้ transform (ปกจอคอมใช้ transform อยู่แล้ว)
@@ -312,7 +315,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 /* ---------- หน้าสรุปคะแนน แนวหน้าประกาศผลสอบ (เจ้าของส่งรูปหน้าผลสอบมาเป็นแบบ 6 ธ.ค. 69) ----------
    สีใช้แค่ ดำ ขาว ส้ม ไม่เอาน้ำเงิน/ฟ้า (เจ้าของกำหนด 6 ธ.ค. 69) · ส้มเป็นพื้น/ขอบใช้ --brand ส้มที่เป็นตัวหนังสือใช้ --rs-acc (เข้มกว่า อ่านง่ายบนพื้นขาว)
    แถบหัวสีดำแบบปุ่มดำ (โหมดมืดเป็นขาว) ช่องซ้าย "บทที่ 1" สีส้ม ขวาชื่อบท + "เหลือ 490 ข้อให้ฝึกก่อนสอบจริง" → "ผลการทำข้อสอบ" + คำตัดสินตัวใหญ่ + ข้อความใต้คำตัดสิน
-   → การ์ดคะแนน (มุมสามเหลี่ยม · ชื่อวิชา · คะแนนที่ได้ / คะแนนเต็ม ทศนิยม 3 ตำแหน่ง เลขวิ่งจาก 0.000) → ส่วนขาย (ดู .rs-offer) · ปุ่มซื้อ = แถบซื้อติดล่างจอ
+   → การ์ดคะแนน (มุมสามเหลี่ยม · ชื่อวิชา · คะแนนที่ได้ / คะแนนเต็ม ทศนิยม 3 ตำแหน่ง เลขวิ่งจาก 0.000) → ส่วนขาย (ดู .rs-offer)
    ไม่ใช้โลโก้/ชื่อของ ทปอ. หรือ myTCAS · ไม่มีเวลาหลอก ไม่มีหัวใจ "ตัดสินใจได้ 3 ครั้ง" (ไม่มีความหมายกับหน้านี้) */
 .res{--rs-acc:#C24100;--rs-num-bg:#FFF1E9;
   margin:-16px;border-radius:21px;overflow:hidden;background:var(--card);text-align:center}
@@ -339,9 +342,13 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .rs-card .num b{font-size:clamp(1.55rem,7.2vw,1.9rem);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}.rs-card .num small{font-size:.96rem;font-weight:600;opacity:.8}
 /* ส่วนขาย (เจ้าของขอ 6 ธ.ค. 69 ให้มีแถวหน้าตัวอย่างแบบหน้าแรก + รูปของแถม และให้หน้าคะแนนดูสะอาดตาขึ้น)
    เส้นบางคั่นจากผลสอบ → หัวข้อ config.more ("ศัพท์และสำนวนมากกว่า 2,000 คำ") → แถวหน้าในเล่มเลื่อนเอง (โคลนจากหน้าแรก ใช้ autoRail ตัวเดียวกัน)
-   → ของแถม (โคลน #bonus ย่อลง) → "ดูตัวอย่างไฟล์" กับ "ทำใหม่" เป็นปุ่มเรียบไม่มีกรอบ · ปุ่มซื้อคือแถบซื้อติดล่างจอ (โชว์ตลอด) ไม่มีปุ่มซื้อซ้ำในการ์ด */
+   → ของแถม (โคลน #bonus ย่อลง) → กล่องซื้อตามรูปเจ้าของ (6 ธ.ค. 69): offerName → "99 บาท" ตัวใหญ่ + "(ปกติ 189.-)" จาง → ปุ่มเขียว "สั่งซื้อผ่าน LINE"
+   → "ดูตัวอย่างไฟล์" กับ "ทำใหม่" เป็นปุ่มเรียบไม่มีกรอบ */
 .rs-offer{margin:22px -16px 0;padding:20px 16px 0;border-top:1px solid var(--line)}
 .rs-more{margin:0 0 10px;font-size:1.02rem;font-weight:600}
+.rs-buy{margin:16px 0 0}.rs-buy .nm{margin:0;font-size:1rem}
+.rs-buy .pr{margin:0;line-height:1.2}.rs-buy .pr b{font-size:2.4rem;font-weight:700;letter-spacing:-.01em}.rs-buy .was{margin-left:8px;color:var(--sub);font-size:1.12rem}
+.rs-buy .btn.line{margin-top:8px;min-height:56px;font-size:1.2rem;border-radius:14px}
 .res .bonus{gap:12px;margin:4px 0 0}.res .bonus b{font-size:1.6rem}.res .bonus span{font-size:1.06rem}.res .bonus img{width:92px}
 .res .duo{margin-top:12px;gap:6px}
 .res .duo .btn{min-height:46px;font-size:.94rem;background:none;border-color:transparent;box-shadow:none;color:var(--sub)}
@@ -456,11 +463,10 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
 </main>
 
 <!-- แถบซื้อติดล่างจอ (เจ้าของขอคืน 4 ธ.ค. 69) · โชว์ตลอดทุกหน้า ไม่หุบ (เจ้าของขอ 6 ธ.ค. 69 · เดิมซ่อนไว้จนเลื่อนถึงท้ายรายละเอียด)
-     หน้าตาตามรูปที่เจ้าของส่งมา 6 ธ.ค. 69: barName → "99 บาท (ปกติ 189.-)" → ปุ่มเขียว "สั่งซื้อผ่าน LINE" + โลโก้ LINE -->
+     บรรทัดล่าง "VOCAB 500 ข้อ (PDF)" + ปุ่ม "สั่งซื้อผ่าน LINE" (เจ้าของกำหนดจากรูป 5 ธ.ค. 69 ดึก) · ปุ่มเปลี่ยนเป็นเขียวมีโลโก้ LINE 6 ธ.ค. 69 -->
 <div class="bar" id="bar">
-<div class="in"><p class="nm" data-c="barName">รับเล่มเต็ม 500 ข้อ + ชีท idioms 100</p>
-<p class="pr"><b><span data-c="price">99</span> บาท</b><span class="was" id="was">(ปกติ <span data-c="was">189</span>.-)</span></p>
-<a class="btn line" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener"><span>สั่งซื้อผ่าน LINE</span><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#048A33"/><path d="M16 6.5c-6 0-10.8 3.9-10.8 8.8 0 4.4 3.9 8 9.1 8.7.4.1.9.3 1 .6.1.3.1.7 0 1l-.2 1c0 .3-.2 1.1 1 .6s6.4-3.8 8.7-6.5c1.6-1.8 2.4-3.6 2.4-5.4 0-4.9-4.8-8.8-10.8-8.8Z" fill="#fff"/><text x="16" y="17.6" text-anchor="middle" font-size="6.2" font-weight="700" fill="#06A93F" font-family="Arial,sans-serif">LINE</text></svg></a></div>
+<div class="in"><p class="nm"><b><span data-c="price">99</span> บาท <span class="was" id="was">(จาก <span data-c="was">189</span>.-)</span></b><span data-c="barName">VOCAB 500 ข้อ (PDF)</span></p>
+<a class="btn line" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener"><span>สั่งซื้อผ่าน LINE</span><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2BA503"/><path d="M16 6.5c-6 0-10.8 3.9-10.8 8.8 0 4.4 3.9 8 9.1 8.7.4.1.9.3 1 .6.1.3.1.7 0 1l-.2 1c0 .3-.2 1.1 1 .6s6.4-3.8 8.7-6.5c1.6-1.8 2.4-3.6 2.4-5.4 0-4.9-4.8-8.8-10.8-8.8Z" fill="#fff"/><text x="16" y="17.6" text-anchor="middle" font-size="6.2" font-weight="700" fill="#34B804" font-family="Arial,sans-serif">LINE</text></svg></a></div>
 </div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ตัวอย่างหน้าในเล่ม">
@@ -498,12 +504,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   arm();
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") arm(); else { clearTimeout(T); T = null; } });
   ["pointerdown", "touchstart", "scroll", "keydown"].forEach(function (n) { addEventListener(n, function () { track(); }, { once: true, passive: true }); });
-  // กดซื้อที่แถบซื้อตอนอยู่หน้าคะแนน นับเป็น buy:quiz (เดิมมีปุ่มซื้อในการ์ดคะแนน เอาออก 6 ธ.ค. 69 แถบซื้อโชว์ตลอดแทน)
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("a[data-buy]"); if (!a) return;
-    var k = a.getAttribute("data-buy"); if (k === "bar" && document.querySelector("#quiz:not([hidden]) .res")) k = "quiz";
-    track("buy:" + k, "buy");
-  });
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-buy]"); if (a) track("buy:" + a.getAttribute("data-buy"), "buy"); });
 
   // ---------- ข้อความจาก config ----------
   var CFG = { name: C.name, title: C.title, kicker: C.kicker, bonus: C.bonus, price: C.price, was: C.was, barName: C.barName };
@@ -735,7 +736,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     row.appendChild(el("span", "", "คะแนนที่ได้ / คะแนนเต็ม"));
     nb.setAttribute("aria-hidden", "true"); num.appendChild(nb); num.appendChild(el("span", "vh", got.toFixed(3))); num.appendChild(el("small", "", "/ 100"));
     row.appendChild(num); card.appendChild(row); body.appendChild(card);
-    // ส่วนขาย: หัวข้อ config.more → แถวหน้าในเล่ม → ของแถม → ปุ่มเรียบ (ปุ่มซื้อ = แถบซื้อติดล่างจอ)
+    // ส่วนขาย: หัวข้อ config.more → แถวหน้าในเล่ม → ของแถม → กล่องซื้อ (offerName / ราคา / ปุ่มเขียว LINE) → ปุ่มเรียบ
     var offer = el("div", "rs-offer"), rail = null;
     if (C.more) offer.appendChild(el("p", "rs-more", C.more));
     // แถวหน้าในเล่ม: โคลนเฉพาะชุดจริงจากหน้าแรก (ไม่เอาชุดซ้ำที่สคริปต์เลื่อนเองต่อท้ายไว้ ซึ่งมี aria-hidden)
@@ -747,6 +748,14 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
       rail.appendChild(tr); offer.appendChild(rail);
     }
     var bo = $("#bonus"); if (bo && !bo.hidden) { var bc = bo.cloneNode(true); bc.removeAttribute("id"); offer.appendChild(bc); }
+    // กล่องซื้อ (เจ้าของส่งรูปมา 6 ธ.ค. 69): ไม่มีราคาเต็ม (was) = ไม่แสดง "(ปกติ ...)" · โลโก้ LINE โคลนจากปุ่มในแถบซื้อ
+    var bz = el("div", "rs-buy"), pr = el("p", "pr"), buy = el("a", "btn line");
+    if (C.offerName) bz.appendChild(el("p", "nm", C.offerName));
+    pr.appendChild(el("b", "", C.price + " บาท")); if (C.was > C.price) pr.appendChild(el("span", "was", "(ปกติ " + C.was + ".-)")); bz.appendChild(pr);
+    buy.href = C.buyUrl; buy.target = "_blank"; buy.rel = "noopener"; buy.setAttribute("data-buy", "quiz");
+    buy.appendChild(el("span", "", "สั่งซื้อผ่าน LINE"));
+    var lg = $("#bar .btn.line svg"); if (lg) buy.appendChild(lg.cloneNode(true));
+    bz.appendChild(buy); offer.appendChild(bz);
     var duo = el("div", "duo");
     var peek = el("button", "btn", "ดูตัวอย่างไฟล์"); peek.type = "button";
     peek.addEventListener("click", function () { openLb(0); });
