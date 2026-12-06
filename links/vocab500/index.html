@@ -3,8 +3,8 @@
      แก้เนื้อหาที่ก้อนข้อมูล JSON (id="data") ด้านล่างเท่านั้น (ดู RUNBOOK.md หัวข้อ "หน้าลองทำก่อนซื้อ VOCAB 500")
        config  name = ชื่อสั้น (ตอนนี้ไม่ได้ขึ้นในหน้า เทสต์ยังเช็กว่ามี), title = ชื่อตัวใหญ่, kicker = บรรทัดเล็กเหนือชื่อ,
                by = ผู้ทำ (**คำ** = ตัวหนา, \n = ขึ้นบรรทัดใหม่), chapters = ชื่อบท, bonus = ของแถม (เว้นว่าง "" = ซ่อนกล่องของแถม), ราคา, ลิงก์ซื้อ
-               was = ราคาเต็มก่อนลด แสดง "(จาก 189.-)" ในแถบซื้อ และ "(จากปกติ 189.-)" ในปุ่มหน้าคะแนน (ใส่ 0 = ไม่แสดง) · barName = บรรทัดล่างในแถบซื้อ
-               countdown = วันจริงที่หน้าคะแนนนับถอยหลัง (key = แถวใน events.csv · title หัวข้อ · label คำหน้าวันที่ · at วันเวลา +07:00 ต้องเป็นวันเริ่ม/วันจบของแถวนั้นใน events.csv เทสต์เช็กให้ · dateOnly = ปฏิทินมีแต่วัน ไม่มีเวลา โชว์แค่วันที่) โชว์ตัวที่ใกล้ที่สุด ผ่านไปหมดแล้ว = ไม่โชว์
+               was = ราคาเต็มก่อนลด แสดง "(ปกติ 189.-)" ในแถบซื้อ (ใส่ 0 = ไม่แสดง) · barName = บรรทัดบนสุดในแถบซื้อ
+               total = จำนวนข้อทั้งเล่ม (หน้าคะแนนเขียน "เหลือ <total − ข้อที่ลองทำ> ข้อให้ฝึกก่อนสอบจริง") · more = หัวข้อเหนือแถวหน้าตัวอย่างในหน้าคะแนน
                (ถ้าแก้ชื่อ/ราคา/ชื่อบท แก้ที่เขียนไว้ในหน้าให้ตรงด้วย เทสต์จะเช็กให้)
        quiz    q = โจทย์ (**คำ** = ตัวหนา), choices = ตัวเลือก 4 ข้อ ตามลำดับในเล่ม, answer = ข้อที่ถูก (0 = ข้อแรก),
                th = คำแปลโจทย์ตามเฉลยในเล่ม (**คำ (word)** = ตัวหนา), explain = คำแปลคำตัวหนาและตัวเลือกตามเฉลยในเล่ม,
@@ -12,7 +12,7 @@
        results ข้อความหลังทำจบ ตามคะแนนเป็น % (min) · \n = ขึ้นบรรทัดใหม่
        pages   รูปตัวอย่างหน้า เรียงตามลำดับที่โชว์ (ไฟล์ใน p/) w h = ขนาดรูปจริง, caption = ชื่อหน้า (อ่านออกเสียง/ชื่อรูป)
                ปกเล่มด้านบน = cover.webp (600x848) · รูปชีทของแถม = bonus.webp (300x387 พื้นใส) -->
-<html lang="th">
+<html lang="th" class="intro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -45,13 +45,10 @@
     "bonus": "แถมฟรีชีท\nidioms 100",
     "price": 99,
     "was": 189,
-    "barName": "VOCAB 500 ข้อ (PDF)",
+    "barName": "รับเล่มเต็ม 500 ข้อ + ชีท idioms 100",
     "buyUrl": "https://lin.ee/6InmLVq",
-    "countdown": [
-      { "key": "reg-alevel", "title": "เหลือเวลาก่อนเปิดสมัคร A-Level", "label": "เปิดสมัคร", "at": "2027-01-14T00:00:00+07:00", "dateOnly": true },
-      { "key": "reg-alevel", "title": "เหลือเวลาสมัคร A-Level", "label": "ปิดรับสมัคร", "at": "2027-01-20T23:59:00+07:00" },
-      { "key": "alevel", "title": "เหลือเวลาเตรียมสอบ A-Level อังกฤษ", "label": "สอบ", "at": "2027-03-14T11:00:00+07:00" }
-    ]
+    "total": 500,
+    "more": "ศัพท์และสำนวนมากกว่า 2,000 คำ"
   },
   "quiz": [
     {
@@ -211,7 +208,7 @@ body::after{content:"";position:absolute;z-index:-1;top:-60vh;left:0;right:0;hei
 .book{display:block;width:var(--book);margin:18px auto calc(var(--hang) * -1);padding:0;border:0;background:#fff;cursor:zoom-in;position:relative;border-radius:3px 9px 9px 3px;overflow:hidden;box-shadow:var(--book-shadow);-webkit-tap-highlight-color:transparent}
 .book img{display:block;width:100%;height:auto}
 .book::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,0) 5%,rgba(255,255,255,.35) 6.5%,rgba(255,255,255,0) 9%,rgba(0,0,0,0) 94%,rgba(0,0,0,.06))}
-main{max-width:480px;margin:0 auto;padding:calc(var(--hang) + 24px) max(16px,env(safe-area-inset-right,0px)) calc(104px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+main{max-width:480px;margin:0 auto;padding:calc(var(--hang) + 24px) max(16px,env(safe-area-inset-right,0px)) calc(var(--barh,150px) + 20px) max(16px,env(safe-area-inset-left,0px))}
 .view:focus{outline:0}
 
 /* ---------- รายละเอียด (เรียงตามแบบที่เจ้าของวาด 4 ธ.ค. 69: ชื่อ → ปุ่ม 2 ปุ่ม → จุดเด่น → ผู้ทำ → บท → ของแถม) ---------- */
@@ -264,16 +261,29 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 @media (prefers-reduced-motion:no-preference){.btn,.ch{transition:transform .18s cubic-bezier(.3,1.8,.5,1)}.btn:active,.ch:not([disabled]):active{transform:scale(.97)}}
 .btn:focus-visible,.ch:focus-visible,.book:focus-visible,.crumb:focus-visible,.back:focus-visible,.lb button:focus-visible{outline:3px solid #4C8DFF;outline-offset:3px}
 
-/* ---------- แถบซื้อติดล่างจอ ---------- */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(0,0,0,.35)}
-.bar .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.bar .nm{flex:1;min-width:0;margin:0;line-height:1.3}.bar .nm b{display:block;font-size:1.02rem}.bar .nm>span{display:block;color:var(--sub);font-size:.88rem}
-.bar .was{font-weight:400;color:var(--sub);font-size:.9rem}.bar .was[hidden]{display:none}
-/* ปุ่มเว้นข้าง 16px (เดิม 20) ให้บรรทัดล่างของแถบซื้ออยู่บรรทัดเดียวบนจอ 360px แถบไม่สูงขึ้น */
-.bar .btn{min-height:48px;padding:8px 16px;font-size:.98rem;border-radius:16px}
-/* ซ่อนใต้จอไว้ก่อน สคริปต์ใส่ .on ตอนเลื่อนลงจนเห็นท้ายรายละเอียด แล้วเลื่อนขึ้นมา */
-.bar{transform:translateY(calc(100% + 28px));visibility:hidden}.bar.on{transform:none;visibility:visible}
-@media (prefers-reduced-motion:no-preference){.bar{transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}.bar.on{transition:transform .45s cubic-bezier(.2,.8,.2,1)}}
+/* ---------- แถบซื้อติดล่างจอ (เจ้าของส่งรูปมาเป็นแบบ 6 ธ.ค. 69): โชว์ตลอดทุกหน้า ไม่หุบ
+   บรรทัดเล็ก barName ("รับเล่มเต็ม 500 ข้อ + ชีท idioms 100") → "99 บาท" ตัวใหญ่ + "(ปกติ 189.-)" จาง → ปุ่มเขียว "สั่งซื้อผ่าน LINE" + โลโก้ LINE
+   เนื้อหาเว้นที่ด้านล่างเท่าความสูงแถบ (--barh สคริปต์วัดให้) จะได้ไม่โดนแถบบัง
+   ปุ่มเขียวเข้มพอให้ตัวหนังสือขาวตัวใหญ่อ่านง่าย (ไม่ใช้เขียว LINE สว่างเป๊ะ) ---------- */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(0,0,0,.35)}
+.bar .in{max-width:448px;margin:0 auto;text-align:center}
+.bar .nm{margin:0;font-size:.92rem;line-height:1.35}
+.bar .pr{margin:0;line-height:1.15;white-space:nowrap}.bar .pr b{font-size:2rem;font-weight:700;letter-spacing:-.01em}
+.bar .was{margin-left:6px;color:var(--sub);font-size:1.02rem}.bar .was[hidden]{display:none}
+.bar .btn.line{margin-top:8px;min-height:52px;gap:12px;border:0;border-radius:16px;background:linear-gradient(180deg,#1FBF4C 0%,#06A93F 55%,#00933A 100%);color:#fff;font-size:1.18rem;font-weight:700;text-shadow:0 1px 1px rgba(0,60,20,.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 3px rgba(0,0,0,.14),0 10px 20px -10px rgba(0,140,50,.85)}
+.bar .btn.line svg{width:30px;height:30px;flex:none}
+
+/* ---------- เปิดหน้าครั้งแรก (เช่นกดมาจาก BearLink): ค่อยๆ จางขึ้นมาจากข้างล่างทีละก้อน เรียบๆ (เจ้าของขอ 6 ธ.ค. 69) ----------
+   <html class="intro"> สคริปต์เอาคลาสออกเมื่อเล่นจบ (ไม่งั้นสลับหน้าแล้วจะเล่นซ้ำ) · ใช้ translate ไม่ใช้ transform (ปกจอคอมใช้ transform อยู่แล้ว)
+   ปก → หัวข้อ/ปุ่ม/ผู้ทำ/แถวตัวอย่าง/ของแถม ห่างกันทีละ 0.07 วินาที → แถบซื้อเลื่อนขึ้นจากใต้จอ · เครื่องที่ตั้งลดการเคลื่อนไหว = ไม่เล่น */
+@keyframes rise{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+@keyframes barup{from{translate:0 100%}to{translate:0 0}}
+@media (prefers-reduced-motion:no-preference){
+.intro .book,.intro .view>*{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+.intro .view>:nth-child(1){animation-delay:.12s}.intro .view>:nth-child(2){animation-delay:.19s}.intro .view>:nth-child(3){animation-delay:.26s}
+.intro .view>:nth-child(4){animation-delay:.33s}.intro .view>:nth-child(5){animation-delay:.4s}.intro .view>:nth-child(n+6){animation-delay:.47s}
+.intro .bar{animation:barup .8s cubic-bezier(.16,1,.3,1) .35s both}}
 
 /* ---------- ลองทำ ---------- */
 .quiz{padding:16px}
@@ -301,10 +311,10 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .next{margin-top:14px;width:100%}
 /* ---------- หน้าสรุปคะแนน แนวหน้าประกาศผลสอบ (เจ้าของส่งรูปหน้าผลสอบมาเป็นแบบ 6 ธ.ค. 69) ----------
    สีใช้แค่ ดำ ขาว ส้ม ไม่เอาน้ำเงิน/ฟ้า (เจ้าของกำหนด 6 ธ.ค. 69) · ส้มเป็นพื้น/ขอบใช้ --brand ส้มที่เป็นตัวหนังสือใช้ --rs-acc (เข้มกว่า อ่านง่ายบนพื้นขาว)
-   แถบหัวสีดำแบบปุ่มดำ (โหมดมืดเป็นขาว) ช่องซ้าย "บทที่ 1" สีส้ม → "ผลการทำข้อสอบ" + คำตัดสินตัวใหญ่ + วันเวลาที่ทำเสร็จจริง
-   → การ์ดคะแนน (มุมสามเหลี่ยม · ชื่อวิชา · คะแนนที่ได้ / คะแนนเต็ม ทศนิยม 3 ตำแหน่ง เลขวิ่งจาก 0.000) → นับถอยหลังวันสอบจริง → ปุ่มซื้อแบบปุ่ม PDF
+   แถบหัวสีดำแบบปุ่มดำ (โหมดมืดเป็นขาว) ช่องซ้าย "บทที่ 1" สีส้ม ขวาชื่อบท + "เหลือ 490 ข้อให้ฝึกก่อนสอบจริง" → "ผลการทำข้อสอบ" + คำตัดสินตัวใหญ่ + ข้อความใต้คำตัดสิน
+   → การ์ดคะแนน (มุมสามเหลี่ยม · ชื่อวิชา · คะแนนที่ได้ / คะแนนเต็ม ทศนิยม 3 ตำแหน่ง เลขวิ่งจาก 0.000) → ส่วนขาย (ดู .rs-offer) · ปุ่มซื้อ = แถบซื้อติดล่างจอ
    ไม่ใช้โลโก้/ชื่อของ ทปอ. หรือ myTCAS · ไม่มีเวลาหลอก ไม่มีหัวใจ "ตัดสินใจได้ 3 ครั้ง" (ไม่มีความหมายกับหน้านี้) */
-.res{--rs-acc:#C24100;--rs-num-bg:#FFF1E9;--rs-pdf:linear-gradient(180deg,#F05A10 0%,#D24700 55%,#B83D00 100%);
+.res{--rs-acc:#C24100;--rs-num-bg:#FFF1E9;
   margin:-16px;border-radius:21px;overflow:hidden;background:var(--card);text-align:center}
 @media (prefers-color-scheme:dark){.res{--rs-acc:#FF8A4C;--rs-num-bg:rgba(254,83,0,.14)}}
 .rs-band{display:flex;align-items:stretch;margin:0;background:var(--btn);color:var(--btn-ink);text-align:left}
@@ -316,7 +326,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .rs-body{padding:20px 16px 16px}
 .rs-k{margin:0;font-size:1.04rem;font-weight:600}
 .rs-v{margin:4px 0 0;font-size:1.75rem;line-height:1.25;font-weight:700;text-wrap:balance}.rs-v.ok{color:var(--rs-acc)}
-.rs-t{margin:6px 0 0;font-size:.92rem;font-variant-numeric:tabular-nums}
+.rs-msg{margin:8px auto 0;max-width:22em;font-size:1rem;color:var(--sub)}.rs-msg span{display:block;text-wrap:balance}
 /* การ์ดคะแนน: ขอบส้ม มุมซ้ายบนสามเหลี่ยมส้มมีเครื่องหมายถูกสีขาว · แถวล่าง "คะแนนที่ได้ / คะแนนเต็ม" ซ้าย ตัวเลขในช่องสีอ่อนขวา (จอแคบ คำซ้ายขึ้น 2 บรรทัดได้) */
 .rs-card{position:relative;margin:20px 0 0;border:1.5px solid var(--brand);border-radius:12px;background:var(--card);text-align:left;overflow:hidden}
 .rs-card::before{content:"";position:absolute;left:0;top:0;width:46px;height:46px;background:var(--brand);clip-path:polygon(0 0,100% 0,0 100%)}
@@ -327,30 +337,13 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .rs-card .row>span{flex:1;min-width:0;display:flex;align-items:center;padding:12px 8px 12px 16px;font-size:.94rem;line-height:1.4}
 .rs-card .num{flex:none;display:flex;align-items:baseline;justify-content:center;gap:5px;min-width:47%;margin:0;padding:13px 12px;background:var(--rs-num-bg);color:var(--rs-acc);white-space:nowrap}
 .rs-card .num b{font-size:clamp(1.55rem,7.2vw,1.9rem);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}.rs-card .num small{font-size:.96rem;font-weight:600;opacity:.8}
-/* นับถอยหลัง (ตอนนี้ = สมัคร A-Level เจ้าของเปลี่ยนจาก TGAT 6 ธ.ค. 69): กล่องนาฬิกาพื้นดำกล่องเดียว หัวข้อส้ม + วันที่จางอยู่บนสุด แล้วนาฬิกา
-   (เจ้าของส่งรูปนาฬิกา 3D มาเป็นแบบ 6 ธ.ค. 69) เลขขาว 2 หลักขึ้นไป คั่นด้วยโคลอนสี่เหลี่ยม คำหน่วยใต้เลข · หลักที่เปลี่ยน เลขเก่าพลิกลงจางหาย เลขใหม่พลิกลงมาจากบน (ดู roll())
-   มุมขวาบนมีแสงขาวจางๆ · โหมดมืดก็พื้นดำเหมือนกัน มีขอบบางๆ ให้แยกจากการ์ด · --g = ช่องระหว่างหน่วย (โคลอนอยู่กลางช่อง) */
-.rs-cd{margin:16px 0 0;padding:14px 8px 14px;border-radius:14px;overflow:hidden;color:#fff;
-  background:radial-gradient(18rem 11rem at 100% 0,rgba(255,255,255,.3),rgba(255,255,255,.06) 45%,rgba(255,255,255,0) 70%),#050505}
-@media (prefers-color-scheme:dark){.rs-cd{box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}}
-.rs-cd>p{margin:0;color:var(--brand);font-weight:600;font-size:1rem;line-height:1.35}.rs-cd>p small{display:block;color:rgba(255,255,255,.62);font-weight:400;font-size:.82rem}
-.rs-cd .clk{--g:.5em;display:flex;justify-content:center;gap:var(--g);margin:12px 0 0;font-size:clamp(2rem,10.6vw,2.9rem)}
-.rs-cd .u{position:relative;display:flex;flex-direction:column;align-items:center}
-.rs-cd .u+.u::before{content:"";position:absolute;left:calc(var(--g) / -2 - .045em);top:.42em;width:.09em;height:.09em;background:#fff;box-shadow:0 .3em 0 #fff}
-.rs-cd .u b{display:flex;font-weight:400;line-height:1.12;letter-spacing:0}
-.rs-cd .u>span{margin-top:2px;font-size:.78rem;color:rgba(255,255,255,.72)}
-.rs-cd .dg{position:relative;display:block;width:.6em;font-style:normal;text-align:center;perspective:2.2em}
-.rs-cd .dg span{display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}.rs-cd .dg .go{position:absolute;left:0;right:0;top:0}
 /* ส่วนขาย (เจ้าของขอ 6 ธ.ค. 69 ให้มีแถวหน้าตัวอย่างแบบหน้าแรก + รูปของแถม และให้หน้าคะแนนดูสะอาดตาขึ้น)
-   เส้นบางคั่นจากผลสอบ → ข้อความท้าย (บรรทัดที่เหลือของ results) เป็นหัวข้อ → แถวหน้าในเล่มเลื่อนเอง (โคลนจากหน้าแรก ใช้ autoRail ตัวเดียวกัน)
-   → ของแถม (โคลน #bonus ย่อลง) → ปุ่มซื้อ → "ดูตัวอย่างไฟล์" กับ "ทำใหม่" เป็นปุ่มเรียบไม่มีกรอบ ไม่แย่งปุ่มซื้อ */
+   เส้นบางคั่นจากผลสอบ → หัวข้อ config.more ("ศัพท์และสำนวนมากกว่า 2,000 คำ") → แถวหน้าในเล่มเลื่อนเอง (โคลนจากหน้าแรก ใช้ autoRail ตัวเดียวกัน)
+   → ของแถม (โคลน #bonus ย่อลง) → "ดูตัวอย่างไฟล์" กับ "ทำใหม่" เป็นปุ่มเรียบไม่มีกรอบ · ปุ่มซื้อคือแถบซื้อติดล่างจอ (โชว์ตลอด) ไม่มีปุ่มซื้อซ้ำในการ์ด */
 .rs-offer{margin:22px -16px 0;padding:20px 16px 0;border-top:1px solid var(--line)}
-.rs-msg{margin:0 auto 10px;max-width:22em;font-size:1.02rem;font-weight:600}.rs-msg span{display:block;text-wrap:balance}
+.rs-more{margin:0 0 10px;font-size:1.02rem;font-weight:600}
 .res .bonus{gap:12px;margin:4px 0 0}.res .bonus b{font-size:1.6rem}.res .bonus span{font-size:1.06rem}.res .bonus img{width:92px}
-/* ปุ่มซื้อหน้าคะแนน แบบปุ่ม PDF สีส้ม (ตัวหนังสือขาว ส้มเข้มพอให้อ่านง่าย): ไอคอนไฟล์ PDF + "VOCAB 500 ข้อ ราคา 99 บาท" ตัวหนา + "(จากปกติ 189.-)" ตัวจาง · ปุ่มแคบจนไม่พอ ส่วนตัวจางขึ้นบรรทัดใหม่เอง */
-.res .btn.pdf{flex-wrap:wrap;column-gap:6px;row-gap:0;margin-top:12px;border-radius:12px;background:var(--rs-pdf);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 3px rgba(0,0,0,.12),0 10px 20px -10px rgba(184,61,0,.7)}
-.res .btn.pdf b{font-weight:700}.res .btn.pdf small{color:rgba(255,255,255,.82)}.res .btn.pdf svg{width:22px;height:22px;flex:none}
-.res .duo{margin-top:6px;gap:6px}
+.res .duo{margin-top:12px;gap:6px}
 .res .duo .btn{min-height:46px;font-size:.94rem;background:none;border-color:transparent;box-shadow:none;color:var(--sub)}
 @media (hover:hover){.res .duo .btn:hover{color:var(--ink);background:var(--chip)}}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -390,7 +383,7 @@ body::after{display:none}
 .stage .in{max-width:none;margin:0}
 .crumb{position:absolute;top:24px;left:24px}
 .book{margin:0;transform:translateX(calc(var(--over) * 100%))}
-main{max-width:none;margin:0 0 0 var(--side);padding:48px 48px 112px calc(var(--book) * var(--over) + var(--gap))}
+main{max-width:none;margin:0 0 0 var(--side);padding:48px 48px calc(var(--barh,150px) + 28px) calc(var(--book) * var(--over) + var(--gap))}
 main>*{max-width:540px}
 .bar{left:var(--side);padding-left:calc(var(--book) * var(--over) + var(--gap));padding-right:48px}
 .bar .in{max-width:540px;margin:0}
@@ -462,11 +455,12 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
 </section>
 </main>
 
-<!-- แถบซื้อติดล่างจอ (เจ้าของขอคืน 4 ธ.ค. 69) · ซ่อนไว้ก่อน โผล่ตอนเลื่อนลงถึงท้ายรายละเอียด (เจ้าของขอ 5 ธ.ค. 69)
-     บรรทัดล่าง "VOCAB 500 ข้อ (PDF)" + ปุ่ม "สั่งซื้อผ่าน LINE" (เจ้าของกำหนดจากรูป 5 ธ.ค. 69 ดึก) -->
+<!-- แถบซื้อติดล่างจอ (เจ้าของขอคืน 4 ธ.ค. 69) · โชว์ตลอดทุกหน้า ไม่หุบ (เจ้าของขอ 6 ธ.ค. 69 · เดิมซ่อนไว้จนเลื่อนถึงท้ายรายละเอียด)
+     หน้าตาตามรูปที่เจ้าของส่งมา 6 ธ.ค. 69: barName → "99 บาท (ปกติ 189.-)" → ปุ่มเขียว "สั่งซื้อผ่าน LINE" + โลโก้ LINE -->
 <div class="bar" id="bar">
-<div class="in"><p class="nm"><b><span data-c="price">99</span> บาท <span class="was" id="was">(จาก <span data-c="was">189</span>.-)</span></b><span data-c="barName">VOCAB 500 ข้อ (PDF)</span></p>
-<a class="btn main" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener"><span>สั่งซื้อผ่าน LINE</span></a></div>
+<div class="in"><p class="nm" data-c="barName">รับเล่มเต็ม 500 ข้อ + ชีท idioms 100</p>
+<p class="pr"><b><span data-c="price">99</span> บาท</b><span class="was" id="was">(ปกติ <span data-c="was">189</span>.-)</span></p>
+<a class="btn line" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener"><span>สั่งซื้อผ่าน LINE</span><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#048A33"/><path d="M16 6.5c-6 0-10.8 3.9-10.8 8.8 0 4.4 3.9 8 9.1 8.7.4.1.9.3 1 .6.1.3.1.7 0 1l-.2 1c0 .3-.2 1.1 1 .6s6.4-3.8 8.7-6.5c1.6-1.8 2.4-3.6 2.4-5.4 0-4.9-4.8-8.8-10.8-8.8Z" fill="#fff"/><text x="16" y="17.6" text-anchor="middle" font-size="6.2" font-weight="700" fill="#06A93F" font-family="Arial,sans-serif">LINE</text></svg></a></div>
 </div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ตัวอย่างหน้าในเล่ม">
@@ -504,10 +498,22 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   arm();
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") arm(); else { clearTimeout(T); T = null; } });
   ["pointerdown", "touchstart", "scroll", "keydown"].forEach(function (n) { addEventListener(n, function () { track(); }, { once: true, passive: true }); });
-  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-buy]"); if (a) track("buy:" + a.getAttribute("data-buy"), "buy"); });
+  // กดซื้อที่แถบซื้อตอนอยู่หน้าคะแนน นับเป็น buy:quiz (เดิมมีปุ่มซื้อในการ์ดคะแนน เอาออก 6 ธ.ค. 69 แถบซื้อโชว์ตลอดแทน)
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-buy]"); if (!a) return;
+    var k = a.getAttribute("data-buy"); if (k === "bar" && document.querySelector("#quiz:not([hidden]) .res")) k = "quiz";
+    track("buy:" + k, "buy");
+  });
 
   // ---------- ข้อความจาก config ----------
   var CFG = { name: C.name, title: C.title, kicker: C.kicker, bonus: C.bonus, price: C.price, was: C.was, barName: C.barName };
+  // แถบซื้อโชว์ตลอด: เนื้อหาเว้นที่ด้านล่างเท่าความสูงแถบ (แถบสูงขึ้นได้ตอนจอแคบ/ตัวหนังสือใหญ่)
+  (function () {
+    var b = document.getElementById("bar"), set = function () { document.documentElement.style.setProperty("--barh", b.offsetHeight + "px"); };
+    set(); if (window.ResizeObserver) new ResizeObserver(set).observe(b); else addEventListener("resize", set);
+  })();
+  // แอนิเมชันเปิดหน้า เล่นครั้งเดียว: เอาคลาส intro ออกเมื่อจบ (กันเล่นซ้ำตอนสลับหน้า)
+  setTimeout(function () { document.documentElement.classList.remove("intro"); }, 1600);
   $$("[data-c]").forEach(function (e) { var v = CFG[e.getAttribute("data-c")]; if (v != null) e.textContent = v; });
   if (!(C.was > C.price)) $("#was").hidden = true; // ไม่มีราคาเต็ม (หรือไม่ได้ลด) = ไม่แสดง "(จาก ...)"
   $$("a[data-buy]").forEach(function (a) { a.href = C.buyUrl; });
@@ -643,7 +649,6 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     var v = views[name], r = v.getBoundingClientRect();
     if (r.top < 0 || r.top > innerHeight * 0.5) v.scrollIntoView({ block: "start" });
     if (name !== now) { now = name; fade([v], 8); }
-    barCheck(false);
   }
   function route() { view(location.hash === "#quiz" ? "quiz" : "info"); }
   addEventListener("popstate", route);
@@ -658,18 +663,6 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   });
   $("#peek").addEventListener("click", function (e) { e.preventDefault(); openLb(0); });
 
-  // ---------- แถบซื้อล่างจอ: ไม่โผล่ตอนเพิ่งเข้าหน้า โผล่เมื่อเลื่อนลงจนเห็นท้ายรายละเอียด แล้วอยู่ต่อ (เจ้าของขอ 5 ธ.ค. 69) ----------
-  // ดูตอนเลื่อนจอเท่านั้น · หน้าที่สั้นจนเลื่อนไม่ได้เลย (จอคอมใหญ่) เห็นท้ายหน้าอยู่แล้ว โผล่เลย ไม่งั้นจะไม่มีปุ่มซื้อ
-  var bar = $("#bar");
-  function barCheck(scrolled) {
-    if (bar.classList.contains("on") || views.info.hidden) return;
-    var flat = document.documentElement.scrollHeight <= innerHeight + 1;
-    if ((scrolled || flat) && views.info.getBoundingClientRect().bottom <= innerHeight + 8) bar.classList.add("on");
-  }
-  addEventListener("scroll", function () { barCheck(true); }, { passive: true });
-  addEventListener("resize", function () { barCheck(false); });
-  addEventListener("load", function () { barCheck(false); });
-  barCheck(false);
 
   // ---------- แบบทดสอบ ----------
   var box = $("#qbox"), qi = 0, score = 0, started = false;
@@ -712,37 +705,27 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     var r = nx.getBoundingClientRect(); if (r.bottom > innerHeight - 80) nx.scrollIntoView({ behavior: "smooth", block: "center" });
   }
   // ---------- หน้าสรุปคะแนน แนวหน้าประกาศผลสอบ (เจ้าของส่งรูปมาเป็นแบบ 6 ธ.ค. 69 · หน้าตาดู CSS ".res") ----------
-  // คะแนนเต็ม 100 ข้อละ 100/จำนวนข้อ (10 ข้อ = ข้อละ 10) ทศนิยม 3 ตำแหน่ง · วันเวลา = ตอนทำเสร็จจริง เวลาไทย
-  // คำตัดสินตัวใหญ่ = บรรทัดแรกของข้อความใน results บรรทัดที่เหลือเป็นหัวข้อส่วนขาย · 80% ขึ้นไปสีส้ม
-  // นับถอยหลัง = วันจริงตัวที่ใกล้ที่สุดใน config.countdown (เทสต์เทียบกับ events.csv) เดินทุกวินาที ผ่านทุกตัวแล้ว = ไม่โชว์
-  //   ตอนนี้: ก่อน 14 ม.ค. 70 นับถึงวันเปิดสมัคร A-Level → ระหว่างสมัคร นับถึงปิดรับสมัคร 20 ม.ค. 23:59 → แล้วนับถึงสอบอังกฤษ 14 มี.ค. 11:00
-  // ตัวเลขที่วิ่งและนับถอยหลังไม่ให้โปรแกรมอ่านหน้าจออ่านซ้ำทุกครั้งที่เปลี่ยน (กล่องนี้เป็น aria-live)
+  // คะแนนเต็ม 100 ข้อละ 100/จำนวนข้อ (10 ข้อ = ข้อละ 10) ทศนิยม 3 ตำแหน่ง
+  // คำตัดสินตัวใหญ่ = บรรทัดแรกของข้อความใน results บรรทัดที่เหลืออยู่ใต้คำตัดสิน · 80% ขึ้นไปสีส้ม
+  // (นับถอยหลังวันสมัคร/สอบ กับ "ทำเสร็จ <วันเวลา>" เจ้าของให้เอาออก 6 ธ.ค. 69 · ดูใน git ก่อน commit นี้ถ้าจะเอากลับ)
+  // ตัวเลขที่วิ่งไม่ให้โปรแกรมอ่านหน้าจออ่านซ้ำทุกครั้งที่เปลี่ยน (กล่องนี้เป็น aria-live)
   var CH = (function () { var n = 0; Q.forEach(function (q) { var m = /บทที่ (\d+)/.exec(q.from || ""), k = m ? +m[1] : -1; n = !n || n === k ? k : -1; }); return n > 0 ? n : 0; })();
-  var PDF = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h7l5 5v12.5a.5.5 0 0 1-.5.5H8.5a.5.5 0 0 1-.5-.5Z"/><path d="M15 3v5h5"/><rect x="3" y="11" width="13" height="7" rx="1.5" fill="currentColor" stroke="none"/><text x="9.5" y="16.6" text-anchor="middle" font-size="5.6" font-weight="700" fill="#B83D00" stroke="none" font-family="Arial,sans-serif">PDF</text></svg>';
-  var cdTimer = 0;
-  function thDate(t, dateOnly) {
-    try {
-      var d = new Date(t), z = "Asia/Bangkok", day = d.toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "2-digit", timeZone: z });
-      if (dateOnly) return day;
-      return day + " เวลา " +
-        d.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: z }).replace(":", ".") + " น.";
-    } catch (e) { return ""; }
-  }
   function result() {
     var pct = Math.round(score / Q.length * 100), msg = D.results.filter(function (r) { return pct >= r.min; })[0];
     var lines = (msg ? msg.text : "").split("\n"), per = 100 / Q.length, got = score * per;
     track("done:" + score, "done");
     box.innerHTML = "";
     var r = el("div", "res");
-    // แถบหัว: ช่องซ้าย "บทที่ 1" (โจทย์มาจากหลายบท = "ข้อ 10") · ขวา ชื่อบท + ทำครบกี่ข้อ
+    // แถบหัว: ช่องซ้าย "บทที่ 1" (โจทย์มาจากหลายบท = "ข้อ 10") · ขวา ชื่อบท + "เหลือ 490 ข้อให้ฝึกก่อนสอบจริง" (config.total − จำนวนข้อที่ลองทำ)
     var band = el("div", "rs-band"), no = el("p", "no"), tt = el("p", "tt");
     no.appendChild(el("small", "", CH ? "บทที่" : "ข้อ")); no.appendChild(el("b", "", String(CH || Q.length)));
-    tt.appendChild(el("b", "", (CH && C.chapters && C.chapters[CH - 1]) || C.title)); tt.appendChild(el("span", "", "ทำครบ " + Q.length + " ข้อแล้ว"));
+    tt.appendChild(el("b", "", (CH && C.chapters && C.chapters[CH - 1]) || C.title)); tt.appendChild(el("span", "", C.total > Q.length ? "เหลือ " + (C.total - Q.length).toLocaleString("en-US") + " ข้อให้ฝึกก่อนสอบจริง" : "ทำครบ " + Q.length + " ข้อแล้ว"));
     band.appendChild(no); band.appendChild(tt); r.appendChild(band);
     var body = el("div", "rs-body");
     body.appendChild(el("p", "rs-k", "ผลการทำข้อสอบ"));
     body.appendChild(el("p", "rs-v" + (pct >= 80 ? " ok" : ""), lines[0]));
-    var when = thDate(Date.now()); if (when) body.appendChild(el("p", "rs-t", "ทำเสร็จ " + when));
+    // บรรทัดที่เหลือของข้อความใต้คำตัดสิน แต่ละบรรทัด (\n) เป็นก้อนของตัวเอง ให้จอแคบตัดบรรทัดแบบสมดุลได้ทีละบรรทัด
+    if (lines.length > 1) { var mp = el("p", "rs-msg"); lines.slice(1).forEach(function (t) { mp.appendChild(el("span", "", t)); }); body.appendChild(mp); }
     // การ์ดคะแนน
     var card = el("div", "rs-card"), sj = el("p", "sj"), row = el("div", "row"), num = el("p", "num"), nb = el("b", "", (0).toFixed(3));
     card.insertAdjacentHTML("beforeend", icon("y", "cn"));
@@ -752,19 +735,9 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     row.appendChild(el("span", "", "คะแนนที่ได้ / คะแนนเต็ม"));
     nb.setAttribute("aria-hidden", "true"); num.appendChild(nb); num.appendChild(el("span", "vh", got.toFixed(3))); num.appendChild(el("small", "", "/ 100"));
     row.appendChild(num); card.appendChild(row); body.appendChild(card);
-    // นับถอยหลังถึงวันจริงตัวที่ใกล้ที่สุด
-    var up = (C.countdown || []).map(function (x) { return { title: x.title, label: x.label, d: !!x.dateOnly, t: Date.parse(x.at) }; })
-      .filter(function (x) { return x.t > Date.now(); }).sort(function (a, b) { return a.t - b.t; })[0], cd = null, cb = [];
-    if (up) {
-      cd = el("div", "rs-cd");
-      var cp = el("p", "", up.title), on = thDate(up.t, up.d); if (on) cp.appendChild(el("small", "", up.label + " " + on));
-      var clk = el("div", "clk"); clk.setAttribute("aria-hidden", "true");
-      ["วัน", "ชั่วโมง", "นาที", "วินาที"].forEach(function (u) { var g = el("div", "u"), b = el("b"); g.appendChild(b); g.appendChild(el("span", "", u)); clk.appendChild(g); cb.push(b); });
-      cd.appendChild(cp); cd.appendChild(clk); body.appendChild(cd);
-    }
-    // ส่วนขาย: หัวข้อ = บรรทัดที่เหลือของข้อความ แต่ละบรรทัด (\n) เป็นก้อนของตัวเอง ให้จอแคบตัดบรรทัดแบบสมดุลได้ทีละบรรทัด
+    // ส่วนขาย: หัวข้อ config.more → แถวหน้าในเล่ม → ของแถม → ปุ่มเรียบ (ปุ่มซื้อ = แถบซื้อติดล่างจอ)
     var offer = el("div", "rs-offer"), rail = null;
-    if (lines.length > 1) { var mp = el("p", "rs-msg"); lines.slice(1).forEach(function (t) { mp.appendChild(el("span", "", t)); }); offer.appendChild(mp); }
+    if (C.more) offer.appendChild(el("p", "rs-more", C.more));
     // แถวหน้าในเล่ม: โคลนเฉพาะชุดจริงจากหน้าแรก (ไม่เอาชุดซ้ำที่สคริปต์เลื่อนเองต่อท้ายไว้ ซึ่งมี aria-hidden)
     var src = $("#info .rail.pgs .track");
     if (src) {
@@ -774,12 +747,6 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
       rail.appendChild(tr); offer.appendChild(rail);
     }
     var bo = $("#bonus"); if (bo && !bo.hidden) { var bc = bo.cloneNode(true); bc.removeAttribute("id"); offer.appendChild(bc); }
-    var buy = el("a", "btn pdf"); buy.href = C.buyUrl; buy.target = "_blank"; buy.rel = "noopener"; buy.setAttribute("data-buy", "quiz");
-    buy.innerHTML = PDF;
-    // "VOCAB 500 ข้อ ราคา 99 บาท" (ชื่อตัวใหญ่ title + ราคา) ตัวหนา + "(จากปกติ 189.-)" ตัวจาง (เจ้าของกำหนดจากรูป 5 ธ.ค. 69 ดึก เดิม "รับข้อเสนอ 99 บาท") · ไม่มีราคาเต็ม (was) = ไม่แสดง "(จากปกติ ...)"
-    buy.appendChild(el("b", "", C.title + " ราคา " + C.price + " บาท"));
-    if (C.was > C.price) buy.appendChild(el("small", "", "(จากปกติ " + C.was + ".-)"));
-    offer.appendChild(buy);
     var duo = el("div", "duo");
     var peek = el("button", "btn", "ดูตัวอย่างไฟล์"); peek.type = "button";
     peek.addEventListener("click", function () { openLb(0); });
@@ -789,35 +756,6 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     r.appendChild(body); box.appendChild(r);
     if (rail) autoRail(rail);
     countUp(nb, got);
-    clearInterval(cdTimer);
-    if (cd) {
-      var tick = function () {
-        var s = Math.floor((up.t - Date.now()) / 1000);
-        if (!cd.isConnected || s <= 0) { clearInterval(cdTimer); if (s <= 0) cd.hidden = true; return; }
-        put(cb[0], Math.floor(s / 86400)); put(cb[1], Math.floor(s % 86400 / 3600)); put(cb[2], Math.floor(s % 3600 / 60)); put(cb[3], s % 60);
-      };
-      tick(); cdTimer = setInterval(tick, 1000);
-    }
-  }
-  // นาฬิกานับถอยหลัง: เลขอย่างน้อย 2 หลัก (07) แต่ละหลักอยู่ช่องของตัวเอง หลักไหนเปลี่ยนค่อยพลิก หลักที่ไม่เปลี่ยนอยู่นิ่ง
-  // พลิกแบบ 3D เหมือนกลองหมุนลง (นับถอยหลัง ตามรูปที่เจ้าของส่งมา): เลขเก่าเลื่อนลง เอียงหนีไปข้างหลัง จางหาย · เลขใหม่ลงมาจากข้างบน (0.6 วินาที)
-  // ครั้งแรกที่ขึ้นเลข และเครื่องที่ตั้งลดการเคลื่อนไหว = เปลี่ยนเลขเฉยๆ ไม่พลิก
-  function put(b, n) {
-    var t = String(n); if (t.length < 2) t = "0" + t;
-    while (b.children.length < t.length) b.insertBefore(el("i", "dg"), b.firstChild);
-    while (b.children.length > t.length) b.removeChild(b.firstChild);
-    for (var i = 0; i < t.length; i++) roll(b.children[i], t.charAt(i));
-  }
-  function roll(slot, ch) {
-    var was = slot.getAttribute("data-v"); if (was === ch) return;
-    slot.setAttribute("data-v", ch);
-    var old = slot.lastElementChild, nu = el("span", "", ch);
-    if (was == null || !old || CALM.matches || !nu.animate) { slot.textContent = ""; slot.appendChild(nu); return; }
-    while (slot.firstElementChild !== old) slot.removeChild(slot.firstElementChild);
-    old.className = "go"; old.style.opacity = "0"; slot.appendChild(nu);
-    var o = { duration: 600, easing: "cubic-bezier(.45,0,.2,1)" };
-    old.animate([{ transform: "none", opacity: 1 }, { transform: "translate3d(0,60%,0) rotateX(-70deg)", opacity: 0 }], o).onfinish = function () { if (old.parentNode) old.parentNode.removeChild(old); };
-    nu.animate([{ transform: "translate3d(0,-60%,0) rotateX(70deg)", opacity: 0 }, { transform: "none", opacity: 1 }], o);
   }
   // เลขวิ่ง 0.000 → คะแนนจริง ราว 1.4 วินาที ช้าลงตอนใกล้ถึง · เครื่องที่ตั้งลดการเคลื่อนไหว = ขึ้นเลขจริงเลย
   function countUp(node, to) {
