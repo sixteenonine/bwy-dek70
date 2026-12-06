@@ -198,9 +198,9 @@ body::before{content:"";position:fixed;inset:-20vh 0;z-index:-1;pointer-events:n
 /* ---------- พื้นจุดแบบป้ายไฟ LED สีส้ม (เจ้าของส่งคลิปจุดไฟสีฟ้ามาเป็นแบบ 6 ธ.ค. 69 ขอโทนส้ม)
    จุดพื้น (body::before ห่าง 13px สี --dot ส้มจาง เดิมเทา) + canvas #leds วางทับพอดีตาราง ติดไฟเป็นกลุ่มๆ 3 ระดับ:
    จุดสว่าง → วงแหวนส้มเรืองแสง → วงแหวนส้มขาวสว่างจัด · กลุ่มไฟค่อยๆ เปลี่ยนรูปและเลื่อน (สคริปต์ leds · วาด 12 ครั้ง/วินาที ให้กระพริบแบบไฟ LED)
-   อยู่หลังเนื้อหาและใต้แถบสีด้านบน (เหมือนจุดพื้นเดิม) · ไม่โดนกด · ลดการเคลื่อนไหว = ภาพนิ่ง ---------- */
+   อยู่หลังเนื้อหาและใต้แถบสีด้านบน (เหมือนจุดพื้นเดิม) · ไม่โดนกด · ลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ภาพนิ่ง ---------- */
 .leds{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;animation:sparkin 1.8s ease-out .3s both}
-@media (prefers-reduced-motion:reduce){.leds{animation:none}}
+.calm .leds{animation:none}
 @media print{.leds{display:none}}
 button{font:inherit;color:inherit}
 .ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -230,7 +230,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .by{margin:0;font-size:.95rem;line-height:1.4;white-space:pre-line}.by b{font-weight:700}
 /* รายชื่อบท: การ์ดสี่เหลี่ยมจัตุรัสสีเข้ม เลื่อนเองช้าๆ วนไปเรื่อยๆ (สคริปต์ "รายชื่อบทเลื่อนเอง") ลาก/ปัดเองก็ได้
    กดค้าง / ชี้เมาส์ = หยุด · ชี้ (จอคอม) หรือแตะ (มือถือ) แล้วการ์ดเป็นสีส้มแดงสีแบรนด์ · ขอบซ้ายขวาค่อยๆ จางหาย ไม่ตัดขาด
-   .rail = กรอบ (มีขอบจาง) · .track = แถวการ์ดที่ขยับ · ถ้าสคริปต์ไม่ทำงานหรือเครื่องตั้งลดการเคลื่อนไหว กรอบจะเลื่อนด้วยนิ้วแบบปกติ */
+   .rail = กรอบ (มีขอบจาง) · .track = แถวการ์ดที่ขยับ · ถ้าสคริปต์ไม่ทำงาน (หรือปิด FORCE_MOTION แล้วเครื่องตั้งลดการเคลื่อนไหว) กรอบจะเลื่อนด้วยนิ้วแบบปกติ */
 .toc{margin-top:26px}
 .toc h2{display:flex;align-items:baseline;gap:8px;margin:0 4px 10px;font-size:1.06rem;font-weight:700}.toc h2 span{font-size:1rem;font-weight:400}
 .rail{margin:0 -16px -16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;
@@ -245,7 +245,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .sq span{margin-top:2px;font-weight:600;font-size:.98rem;line-height:1.25}
 .sq:active{background:var(--brand);border-color:transparent}.sq:active small{color:rgba(255,255,255,.85)}
 @media (hover:hover){.sq:hover{background:var(--brand);border-color:transparent;transform:translateY(-4px)}.sq:hover small{color:rgba(255,255,255,.85)}}
-@media (prefers-reduced-motion:no-preference){.sq{transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}}
+.sq{transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}.calm .sq{transition:none}
 /* แถบหน้าในเล่มเหนือการ์ดบท (เจ้าของขอ 5 ธ.ค. 69 ตอนแรกอยู่ใต้การ์ด แล้วขอสลับขึ้นบน): หน้าเปิดบท + โจทย์หน้าแรกของบทนั้น ทีละบท 1–8 → ตารางเฉลย → เฉลยแปลไทยบท 7, 8 เลื่อนสวนทางกับการ์ดบท (data-dir="right")
    แสดงกว้าง 146px เท่าการ์ดบท (เจ้าของขอให้ใหญ่ขึ้น 5 ธ.ค. 69) แต่ไฟล์กว้างแค่ 220px ตั้งใจให้หน้าเฉลยอ่านไม่ออก ห้ามใช้ไฟล์ใหญ่กว่านี้ · แตะแล้วไม่เปิดอะไร */
 /* ห่างจากการ์ดบท 20px (เจ้าของบอกว่า 10px ชิดเกิน): ที่ว่างใต้รูป 30px − ขอบ -16px ของ .rail + ที่ว่างเหนือการ์ด 6px · ไม่ต้องตั้งเพิ่ม */
@@ -271,7 +271,8 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
   box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 3px rgba(0,0,0,.12),0 10px 20px -10px rgba(50,160,0,.85)}
 .btn.line svg{width:26px;height:26px;flex:none}
 .btn svg{width:20px;height:20px}
-@media (prefers-reduced-motion:no-preference){.btn,.ch{transition:transform .18s cubic-bezier(.3,1.8,.5,1)}.btn:active,.ch:not([disabled]):active{transform:scale(.97)}}
+.btn,.ch{transition:transform .18s cubic-bezier(.3,1.8,.5,1)}.btn:active,.ch:not([disabled]):active{transform:scale(.97)}
+.calm .btn,.calm .ch{transition:none}.calm .btn:active,.calm .ch:not([disabled]):active{transform:none}
 .btn:focus-visible,.ch:focus-visible,.book:focus-visible,.crumb:focus-visible,.back:focus-visible,.lb button:focus-visible{outline:3px solid #4C8DFF;outline-offset:3px}
 
 /* ---------- แถบซื้อติดล่างจอ: "99 บาท (จาก 189.-)" / barName ซ้าย + ปุ่มเขียว "สั่งซื้อผ่าน LINE" ขวา
@@ -286,21 +287,22 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 
 /* ---------- เปิดหน้าครั้งแรก (เช่นกดมาจาก BearLink): ค่อยๆ จางขึ้นมาจากข้างล่างทีละก้อน เรียบๆ (เจ้าของขอ 6 ธ.ค. 69) ----------
    <html class="intro"> สคริปต์เอาคลาสออกเมื่อเล่นจบ (ไม่งั้นสลับหน้าแล้วจะเล่นซ้ำ) · ใช้ translate ไม่ใช้ transform (ปกจอคอมใช้ transform อยู่แล้ว)
-   ปก → หัวข้อ/ปุ่ม/ผู้ทำ/แถวตัวอย่าง/ของแถม ห่างกันทีละ 0.07 วินาที → แถบซื้อเลื่อนขึ้นจากใต้จอ · เครื่องที่ตั้งลดการเคลื่อนไหว = ไม่เล่น */
+   ปก → หัวข้อ/ปุ่ม/ผู้ทำ/แถวตัวอย่าง/ของแถม ห่างกันทีละ 0.07 วินาที → แถบซื้อเลื่อนขึ้นจากใต้จอ · เครื่องที่ตั้งลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ไม่เล่น */
 @keyframes rise{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
 @keyframes barup{from{translate:0 100%}to{translate:0 0}}
-@media (prefers-reduced-motion:no-preference){
+/* เคลื่อนไหวทุกเครื่อง (เจ้าของสั่ง 6 ธ.ค. 69) รวมเครื่องที่ตั้ง "ลดการเคลื่อนไหว" · html.calm = ปิดการเคลื่อนไหว สคริปต์ใส่ให้เมื่อ FORCE_MOTION = false และเครื่องตั้งลดการเคลื่อนไหว */
 .intro .book,.intro .view>*{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
 .intro .view>:nth-child(1){animation-delay:.12s}.intro .view>:nth-child(2){animation-delay:.19s}.intro .view>:nth-child(3){animation-delay:.26s}
 .intro .view>:nth-child(4){animation-delay:.33s}.intro .view>:nth-child(5){animation-delay:.4s}.intro .view>:nth-child(n+6){animation-delay:.47s}
-.intro .bar{animation:barup .8s cubic-bezier(.16,1,.3,1) .35s both}}
+.intro .bar{animation:barup .8s cubic-bezier(.16,1,.3,1) .35s both}
+.calm.intro .book,.calm.intro .view>*,.calm.intro .bar{animation:none}
 
 /* ---------- แสงระยิบรอบเล่ม (เจ้าของส่งคลิปมาเป็นแบบ 6 ธ.ค. 69: เม็ดแสงเรืองๆ หลายระยะ ลอยช้าๆ กะพริบ · ขอโทนส้มผสมขาว ไม่เยอะ ล้อมรอบเล่ม)
    canvas #sparks อยู่หลังปก สคริปต์ sparks วาด (จำนวน/ความเร็วตั้งในสคริปต์) · ค่อยๆ จางเข้ามาตอนเปิดหน้า · ไม่โดนกด
-   ไม่ใช้ mix-blend-mode: screen เพราะบนพื้นสว่าง (ส้มอ่อน/ขาว) แสงจะกลืนหายหมด แบบปกติยังเห็นรัศมีส้มเรืองๆ · ลดการเคลื่อนไหว = ภาพนิ่ง ---------- */
+   ไม่ใช้ mix-blend-mode: screen เพราะบนพื้นสว่าง (ส้มอ่อน/ขาว) แสงจะกลืนหายหมด แบบปกติยังเห็นรัศมีส้มเรืองๆ · ลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ภาพนิ่ง ---------- */
 .sparks{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;animation:sparkin 1.8s ease-out .5s both}
 @keyframes sparkin{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.sparks{animation:none}}
+.calm .sparks{animation:none}
 @media print{.sparks{display:none}}
 
 /* ---------- ลองทำ ---------- */
@@ -324,7 +326,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
    ---------- แสงกระจายตอนกดตอบ (เจ้าของขอ 6 ธ.ค. 69 เอาแบบจากแอป BearWithYou Daily แค่แสง ไม่เอาเด้ง/สั่น/ประกายไฟ):
    วงแสง 3 วงขยายออกจากขอบปุ่มทีละวง + แสงวาบรอบปุ่ม · ปุ่มที่กด = เขียว (ถูก) หรือแดง (ผิด) · ตอบผิด ปุ่มเฉลยเรืองเขียวตามมา
    แสงอยู่ในแผ่นใส .hitlay กว้างเท่าจอที่ตัดส่วนเกินทิ้ง (แสงเลยขอบจอแล้วหน้าไม่กว้างขึ้น/ไม่ส่ายข้าง) วางตามตำแหน่งในหน้า เลื่อนหน้าแล้วแสงไปพร้อมปุ่มเอง
-   อยู่ใต้แถบซื้อ · ลดการเคลื่อนไหว = ไม่มี ---------- */
+   อยู่ใต้แถบซื้อ · ลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ไม่มี ---------- */
 .hitlay{position:absolute;left:0;right:0;z-index:19;overflow:hidden;pointer-events:none}
 .hitfx{position:absolute;border-radius:16px}
 .hitfx i{position:absolute;inset:0;border-radius:inherit;border:var(--bw) solid var(--hc);box-shadow:0 0 10px var(--hc),0 0 24px var(--hc);opacity:0;animation:hitRing .7s cubic-bezier(.15,.7,.3,1) var(--dl) forwards}
@@ -512,6 +514,13 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   "use strict";
   var D = JSON.parse(document.getElementById("data").textContent), C = D.config, Q = D.quiz, P = D.pages, ID = C.id;
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  // ---------- เคลื่อนไหวทุกเครื่อง (เจ้าของสั่ง 6 ธ.ค. 69: "บังคับให้ทุกเครื่องเคลื่อนไหว") ----------
+  // FORCE_MOTION = true: ไม่สนค่า "ลดการเคลื่อนไหว" ของเครื่อง (iPhone: Reduce Motion · Android: ลบภาพเคลื่อนไหว · Windows: Animation effects ปิด)
+  //   ทุกอย่างขยับเหมือนกันทุกเครื่อง: ปกเลื่อนขึ้นตอนเปิด · แถวเลื่อนเอง · แสงรอบเล่ม · ไฟ LED · แสงตอนกดตอบ · เลขคะแนนวิ่ง · หน้าจางเข้า
+  // อยากกลับไปเคารพค่านี้ (คนที่เวียนหัวกับภาพเคลื่อนไหวมักเปิดไว้) แก้เป็น false บรรทัดเดียว CSS ตาม html.calm เอง
+  var FORCE_MOTION = true;
+  var REDUCE = FORCE_MOTION ? { matches: false } : matchMedia("(prefers-reduced-motion: reduce)");
+  document.documentElement.classList.toggle("calm", REDUCE.matches);
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var SVG = { y: '<path d="M5 12.5 10 17.5 19 7"/>', x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>' };
   function icon(k, cls) { return '<svg class="ico ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true">' + SVG[k] + "</svg>"; }
@@ -549,11 +558,11 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   // เม็ดแสง 3 แบบเหมือนในคลิปที่เจ้าของส่งมา: far = จุดเล็กคม อยู่ไกล กะพริบถี่ · mid = ดาวแกนขาวรัศมีส้ม · near = วงกลมเบลอสีส้ม (ใกล้ หลุดโฟกัส ลอยเร็วกว่า)
   // เกิดรอบๆ ปก (ยิ่งใกล้ขอบปกยิ่งเยอะ ตั้งที่ FALL) ลอยขึ้นช้าๆ เฉียงซ้ายนิดๆ ส่ายไปมา จางเข้า → กะพริบ → จางออก แล้วไปเกิดที่ใหม่
   // ใกล้ขอบ canvas ค่อยๆ จาง (ไม่โดนตัดเป็นเส้น) · มือถือ: กว้างเต็มจอ ลงมาเลยก้นปกนิดเดียว ไม่ทับข้อความ · จอคอม: ทั้งแผง + เลยขวาปก 40px (ไม่ถึงข้อความ)
-  // วาดเฉพาะตอนปกอยู่บนจอ · สลับแท็บแล้วหยุดเอง · ลดการเคลื่อนไหว = วาดครั้งเดียวเป็นภาพนิ่ง
+  // วาดเฉพาะตอนปกอยู่บนจอ · สลับแท็บแล้วหยุดเอง · ลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = วาดครั้งเดียวเป็นภาพนิ่ง
   (function () {
     var cv = $("#sparks"), book = $("#book"), stage = $(".stage");
     if (!cv || !book || !stage || !cv.getContext) return;
-    var ctx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var ctx = cv.getContext("2d"), still = REDUCE.matches;
     var COUNT = { far: 18, mid: 9, near: 6 }, FALL = 55, EDGE = 24;
     function sprite(stops) {
       var c = document.createElement("canvas"), x, g; c.width = c.height = 64; x = c.getContext("2d");
@@ -636,7 +645,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   (function () {
     var cv = $("#leds");
     if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches, darkQ = matchMedia("(prefers-color-scheme: dark)");
+    var ctx = cv.getContext("2d"), still = REDUCE.matches, darkQ = matchMedia("(prefers-color-scheme: dark)");
     var G = 13, FPS = 12, LV = [.62, .68, .74], S = 34; // LV: เจ้าของขอให้ไฟติดน้อยลง 6 ธ.ค. 69 (เดิม .57/.64/.71 ≈ ติด 31% ของจุด · ตอนนี้ ≈ 20%)
     var W = 0, H = 0, dpr = 1, oy = 0, AL = 1, spr = [], t0 = performance.now(), last = 0, raf = 0;
     // ไม่ให้ไฟติดหลังตัวหนังสือ (เจ้าของขอ 6 ธ.ค. 69): หาตัวหนังสือใน main ที่วางบนพื้นตรงๆ (ไม่อยู่ในการ์ด/ปุ่มที่มีพื้นของตัวเอง เช่น
@@ -710,7 +719,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
       sprites(); draw(performance.now());
     }
     function draw(now) {
-      var t = still ? 4 : (now - t0) / 1000, cols = Math.ceil(W / G) + 1, rows = Math.ceil(H / G) + 1; // ลดการเคลื่อนไหว = ลายเดิมตลอด
+      var t = still ? 4 : (now - t0) / 1000, cols = Math.ceil(W / G) + 1, rows = Math.ceil(H / G) + 1; // ลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ลายเดิมตลอด
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       for (var j = -1; j < rows; j++) for (var i = 0; i < cols; i++) {
         var X = i + t * .35, Y = j + t * .55, n = .62 * noise(X / 5.5, Y / 5.5, t * .22) + .38 * noise(X / 2.3, Y / 2.3, t * .5 + 7.3);
@@ -747,9 +756,9 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   // ต่อท้ายด้วยชุดเดิมอีกชุด แล้วขยับทั้งแถวด้วย transform ผ่าน Web Animations
   // (ขยับทีละเศษพิกเซลได้ และเครื่องวาดเองบนการ์ดจอ เลยลื่น ไม่สั่น ไม่กระตุก แบบเลื่อนด้วย scrollLeft ที่ขยับได้ทีละ 1 พิกเซล)
   // หยุดตอน: กดค้าง (นิ้ว/เมาส์) · ชี้เมาส์ค้างไว้ · ลากเอง (ปล่อยแล้วไหลต่อนิดหน่อย แล้วค่อยเลื่อนเองต่อ) · เลื่อนจอจนไม่เห็นแถวนั้น · แต่ละแถวหยุดแยกกัน
-  // เครื่องที่ตั้งลดการเคลื่อนไหว (prefers-reduced-motion) ไม่เลื่อนเอง ปัดเองได้แบบปกติ
+  // เครื่องที่ตั้งลดการเคลื่อนไหวก็เลื่อนเอง (FORCE_MOTION) · ถ้าปิด FORCE_MOTION เครื่องพวกนั้นไม่เลื่อนเอง ปัดเองได้แบบปกติ
   // หน้าคะแนนเรียก autoRail() กับแถวหน้าในเล่มที่โคลนไปใส่ด้วย (ดู result())
-  var RAIL_CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var RAIL_CALM = REDUCE.matches;
   function autoRail(rail) {
     if (RAIL_CALM) return;
     var row = $(".track", rail), items = row ? [].slice.call(row.children) : [];
@@ -854,8 +863,8 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   // ---------- หน้าใหม่ค่อยๆ ปรากฏ (fade) เจ้าของขอ 5 ธ.ค. 69 ----------
   // ใช้ 3 จุด: สลับรายละเอียด ↔ ลองทำ · ข้อต่อไป / ดูคะแนน / ทำใหม่ · เปิดและปิดดูตัวอย่างเต็มจอ
   // จางเข้าอย่างเดียว 0.22 วินาที (หน้าในเว็บเลื่อนขึ้นมานิดเดียวด้วย) ไม่จางของเดิมออกก่อน ปุ่มจะได้ไม่ช้า
-  // ไม่ใช้ตอนปัดหน้าในดูตัวอย่าง (มีสปริงอยู่แล้ว) · เครื่องที่ตั้งลดการเคลื่อนไหวไม่มี fade
-  var CALM = matchMedia("(prefers-reduced-motion: reduce)");
+  // ไม่ใช้ตอนปัดหน้าในดูตัวอย่าง (มีสปริงอยู่แล้ว) · ปิด FORCE_MOTION แล้วเครื่องที่ตั้งลดการเคลื่อนไหวไม่มี fade
+  var CALM = REDUCE;
   function fade(list, rise) {
     if (CALM.matches) return;
     var k = rise ? [{ opacity: 0, transform: "translate3d(0," + rise + "px,0)" }, { opacity: 1, transform: "none" }] : [{ opacity: 0 }, { opacity: 1 }];
@@ -1002,7 +1011,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     if (rail) autoRail(rail);
     countUp(nb, got);
   }
-  // เลขวิ่ง 0.000 → คะแนนจริง ราว 1.4 วินาที ช้าลงตอนใกล้ถึง · เครื่องที่ตั้งลดการเคลื่อนไหว = ขึ้นเลขจริงเลย
+  // เลขวิ่ง 0.000 → คะแนนจริง ราว 1.4 วินาที ช้าลงตอนใกล้ถึง · เครื่องที่ตั้งลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ขึ้นเลขจริงเลย
   function countUp(node, to) {
     if (CALM.matches || !to || !window.requestAnimationFrame) { node.textContent = to.toFixed(3); return; }
     var t0 = 0, DUR = 1400;
@@ -1035,7 +1044,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     return big;
   });
   var ths = $$("button", lbs);
-  var RM = matchMedia("(prefers-reduced-motion: reduce)"), anim = null, pos = 0;
+  var RM = REDUCE, anim = null, pos = 0;
   function wid() { return lbt.clientWidth || 1; }
   function setX(x) { pos = x; lbt.style.transform = "translate3d(" + x + "px,0,0)"; }
   function liveX() {
