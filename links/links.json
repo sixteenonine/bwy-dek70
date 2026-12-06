@@ -1,6 +1,21 @@
 {
   "blocks": [
     {
+      "badge": "แนะนำ",
+      "hidden": false,
+      "icon": "link",
+      "id": "vocab500",
+      "image": "img/vocab500-b587e2b3.webp",
+      "imageH": 599,
+      "imageStyle": "cover",
+      "imageW": 720,
+      "note": "",
+      "style": "main",
+      "title": "VOCAB 500",
+      "type": "button",
+      "url": "https://bearwithyou.pages.dev/vocab500"
+    },
+    {
       "badge": "รวม 178 ข้อ",
       "hidden": false,
       "icon": "folder",
@@ -15,21 +30,6 @@
       "title": "Google Drive",
       "type": "button",
       "url": "https://drive.google.com/drive/folders/1tSdpEq-BS-pVeHRoMoDGDK5kG5cLhAdD"
-    },
-    {
-      "badge": "แนะนำ",
-      "hidden": false,
-      "icon": "link",
-      "id": "vocab500",
-      "image": "img/vocab500-b587e2b3.webp",
-      "imageH": 599,
-      "imageStyle": "cover",
-      "imageW": 720,
-      "note": "",
-      "style": "main",
-      "title": "VOCAB 500",
-      "type": "button",
-      "url": "https://bearwithyou.pages.dev/vocab500"
     },
     {
       "badge": "เฉพาะ iOS",
