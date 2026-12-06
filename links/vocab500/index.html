@@ -4,6 +4,7 @@
        config  name = ชื่อสั้น (ตอนนี้ไม่ได้ขึ้นในหน้า เทสต์ยังเช็กว่ามี), title = ชื่อตัวใหญ่, kicker = บรรทัดเล็กเหนือชื่อ,
                by = ผู้ทำ (**คำ** = ตัวหนา, \n = ขึ้นบรรทัดใหม่), chapters = ชื่อบท, bonus = ของแถม (เว้นว่าง "" = ซ่อนกล่องของแถม), ราคา, ลิงก์ซื้อ
                was = ราคาเต็มก่อนลด แสดง "(จาก 189.-)" ในแถบซื้อ และ "(จากปกติ 189.-)" ในปุ่มหน้าคะแนน (ใส่ 0 = ไม่แสดง) · barName = บรรทัดล่างในแถบซื้อ
+               exams = วันสอบจริงที่หน้าคะแนนนับถอยหลัง (name ชื่อ, at วันเวลาสอบ +07:00 ต้องตรงกับ events.csv เทสต์เช็กให้) โชว์ตัวที่ใกล้ที่สุด ผ่านไปหมดแล้ว = ไม่โชว์
                (ถ้าแก้ชื่อ/ราคา/ชื่อบท แก้ที่เขียนไว้ในหน้าให้ตรงด้วย เทสต์จะเช็กให้)
        quiz    q = โจทย์ (**คำ** = ตัวหนา), choices = ตัวเลือก 4 ข้อ ตามลำดับในเล่ม, answer = ข้อที่ถูก (0 = ข้อแรก),
                th = คำแปลโจทย์ตามเฉลยในเล่ม (**คำ (word)** = ตัวหนา), explain = คำแปลคำตัวหนาและตัวเลือกตามเฉลยในเล่ม,
@@ -45,7 +46,11 @@
     "price": 99,
     "was": 189,
     "barName": "VOCAB 500 ข้อ (PDF)",
-    "buyUrl": "https://lin.ee/6InmLVq"
+    "buyUrl": "https://lin.ee/6InmLVq",
+    "exams": [
+      { "name": "TGAT", "at": "2027-01-30T13:00:00+07:00" },
+      { "name": "A-Level อังกฤษ", "at": "2027-03-14T11:00:00+07:00" }
+    ]
   },
   "quiz": [
     {
@@ -293,13 +298,46 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .fb .tr + .ex{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .fb .pg{margin:8px 0 0;color:var(--sub);font-size:.84rem}
 .next{margin-top:14px;width:100%}
-.res{text-align:center;padding:6px 4px 2px}
-.res .sc{margin:4px 0 0;font-size:3.2rem;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}.res .sc small{font-size:1.3rem;color:var(--sub);font-weight:600}
-.res .msg{margin:8px auto 16px;max-width:22em;font-size:1.04rem}.res .msg span{display:block;text-wrap:balance}
-/* ปุ่มซื้อหน้าคะแนน: "VOCAB 500 ข้อ ราคา 99 บาท" ตัวหนา + "(จากปกติ 189.-)" ตัวจาง · ปุ่มแคบจนไม่พอ ส่วนตัวจางขึ้นบรรทัดใหม่เอง */
-.res .btn.main{flex-wrap:wrap;column-gap:6px;row-gap:0}.res .btn.main b{font-weight:700}
+/* ---------- หน้าสรุปคะแนน แนวหน้าประกาศผลสอบ (เจ้าของส่งรูปหน้าผลสอบมาเป็นแบบ 6 ธ.ค. 69) ----------
+   แถบหัวสีเขียวน้ำทะเล (ช่องซ้าย "บทที่ 1") → "ผลการทำข้อสอบ" + คำตัดสินตัวใหญ่ + วันเวลาที่ทำเสร็จจริง
+   → การ์ดคะแนน (มุมสามเหลี่ยม · ชื่อวิชา · คะแนนที่ได้ / คะแนนเต็ม ทศนิยม 3 ตำแหน่ง เลขวิ่งจาก 0.000) → นับถอยหลังวันสอบจริง → ปุ่มซื้อแบบปุ่ม PDF
+   ไม่ใช้โลโก้/ชื่อของ ทปอ. หรือ myTCAS · ไม่มีเวลาหลอก ไม่มีหัวใจ "ตัดสินใจได้ 3 ครั้ง" (ไม่มีความหมายกับหน้านี้) */
+.res{--rs-bg:#EAFAFB;--rs-band:#0A7F8A;--rs-cell:#D3F4F6;--rs-cell-ink:#0A7F8A;--rs-head:#24466E;--rs-line:#6A7BDA;--rs-num-bg:#E9EEFC;--rs-num:#24508A;--rs-warn:#D9480F;--rs-cd:#D81B55;
+  --rs-pdf:linear-gradient(180deg,#1E8FDF 0%,#0B6BB7 100%);margin:-16px;border-radius:21px;overflow:hidden;background:var(--rs-bg);text-align:center}
+@media (prefers-color-scheme:dark){.res{--rs-bg:#0F2629;--rs-band:#0B6C76;--rs-cell:#16434A;--rs-cell-ink:#8BE6EE;--rs-head:#B7CDEB;--rs-line:#7F8EF0;--rs-num-bg:rgba(127,142,240,.16);--rs-num:#CBD6FF;--rs-warn:#FF9F66;--rs-cd:#FF6F96}}
+.rs-band{display:flex;align-items:stretch;margin:0;background:var(--rs-band);color:#fff;text-align:left}
+.rs-band .no{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:10px 4px;background:var(--rs-cell);color:var(--rs-cell-ink);font-weight:700;line-height:1.15}
+.rs-band .no small{font-size:.84rem;font-weight:700}.rs-band .no b{font-size:1.9rem;font-weight:700}
+.rs-band .tt{flex:1;min-width:0;margin:0;padding:13px 16px}
+.rs-band .tt b{display:block;font-size:1.28rem;font-weight:600;line-height:1.25;letter-spacing:.01em;overflow-wrap:anywhere}
+.rs-band .tt span{display:block;margin-top:3px;font-size:.92rem;opacity:.92}
+.rs-body{padding:20px 16px 16px}
+.rs-k{margin:0;color:var(--rs-head);font-size:1.04rem;font-weight:600}
+.rs-v{margin:4px 0 0;color:var(--rs-head);font-size:1.75rem;line-height:1.25;font-weight:700;text-wrap:balance}.rs-v.ok{color:var(--ok)}
+.rs-t{margin:6px 0 0;font-size:.92rem;font-variant-numeric:tabular-nums}
+/* การ์ดคะแนน: ขอบม่วงฟ้า มุมซ้ายบนสามเหลี่ยมมีเครื่องหมายถูก · แถวล่าง "คะแนนที่ได้ / คะแนนเต็ม" ซ้าย ตัวเลขในช่องสีอ่อนขวา (จอแคบ คำซ้ายขึ้น 2 บรรทัดได้) */
+.rs-card{position:relative;margin:20px 0 0;border:1.5px solid var(--rs-line);border-radius:12px;background:var(--card);text-align:left;overflow:hidden}
+.rs-card::before{content:"";position:absolute;left:0;top:0;width:46px;height:46px;background:var(--rs-line);clip-path:polygon(0 0,100% 0,0 100%)}
+.rs-card .cn{position:absolute;left:5px;top:5px;width:17px;height:17px;color:#fff;stroke-width:3}
+.rs-card .sj{margin:0;padding:16px 16px 14px 48px;line-height:1.5}
+.rs-card .sj b{display:block;font-weight:600;font-size:1.04rem}.rs-card .sj span{display:block;font-size:.94rem}.rs-card .sj small{display:block;color:var(--sub);font-size:.84rem}
+.rs-card .row{display:flex;align-items:stretch;border-top:1.5px solid var(--rs-line)}
+.rs-card .row>span{flex:1;min-width:0;display:flex;align-items:center;padding:12px 8px 12px 16px;font-size:.94rem;line-height:1.4}
+.rs-card .num{flex:none;display:flex;align-items:baseline;justify-content:center;gap:5px;min-width:47%;margin:0;padding:13px 12px;background:var(--rs-num-bg);color:var(--rs-num);white-space:nowrap}
+.rs-card .num b{font-size:clamp(1.55rem,7.2vw,1.9rem);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}.rs-card .num small{font-size:.96rem;font-weight:600;opacity:.8}
+/* นับถอยหลังวันสอบจริง: หัวข้อส้ม ตัวเลขแดงอมชมพู คำหน่วยใต้ตัวเลข (วัน ชั่วโมง นาที วินาที) */
+.rs-cd{margin:20px 0 0}
+.rs-cd>p{margin:0;color:var(--rs-warn);font-weight:600;font-size:1.04rem}.rs-cd>p small{display:block;color:var(--sub);font-weight:400;font-size:.84rem}
+.rs-cd ol{display:flex;justify-content:center;gap:clamp(12px,4.5vw,24px);margin:6px 0 0;padding:0;list-style:none;color:var(--rs-cd)}
+.rs-cd li{display:flex;flex-direction:column;align-items:center;min-width:2.6em}
+.rs-cd li b{font-size:2.1rem;line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums}.rs-cd li span{font-size:.86rem;font-weight:600}
+.rs-msg{margin:20px auto 0;max-width:22em;font-size:1rem}.rs-msg span{display:block;text-wrap:balance}
+/* ปุ่มซื้อหน้าคะแนน แบบปุ่ม PDF สีฟ้า: ไอคอนไฟล์ PDF + "VOCAB 500 ข้อ ราคา 99 บาท" ตัวหนา + "(จากปกติ 189.-)" ตัวจาง · ปุ่มแคบจนไม่พอ ส่วนตัวจางขึ้นบรรทัดใหม่เอง */
+.res .btn.pdf{flex-wrap:wrap;column-gap:6px;row-gap:0;margin-top:12px;border-radius:12px;background:var(--rs-pdf);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 2px 3px rgba(0,0,0,.12),0 10px 20px -10px rgba(11,107,183,.75)}
+.res .btn.pdf b{font-weight:700}.res .btn.pdf small{color:rgba(255,255,255,.82)}.res .btn.pdf svg{width:22px;height:22px;flex:none}
 .res .duo{margin-top:10px}
 .res .duo .btn{font-size:.96rem}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* ---------- ดูตัวอย่างหน้าเต็มจอ: ปัดซ้ายขวา · แถบหน้าเล็กด้านล่างบอกว่าอยู่หน้าไหน แตะเพื่อข้ามไปหน้านั้น ---------- */
 /* ปัดหน้าเองด้วยสคริปต์ (ไม่ใช้ scroll-snap ของเบราว์เซอร์ ซึ่งบน iPad/iPhone ค้างครึ่งหน้าได้):
@@ -653,27 +691,91 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     nx.focus({ preventScroll: true });
     var r = nx.getBoundingClientRect(); if (r.bottom > innerHeight - 80) nx.scrollIntoView({ behavior: "smooth", block: "center" });
   }
+  // ---------- หน้าสรุปคะแนน แนวหน้าประกาศผลสอบ (เจ้าของส่งรูปมาเป็นแบบ 6 ธ.ค. 69 · หน้าตาดู CSS ".res") ----------
+  // คะแนนเต็ม 100 ข้อละ 100/จำนวนข้อ (10 ข้อ = ข้อละ 10) ทศนิยม 3 ตำแหน่ง · วันเวลา = ตอนทำเสร็จจริง เวลาไทย
+  // คำตัดสินตัวใหญ่ = บรรทัดแรกของข้อความใน results บรรทัดที่เหลืออยู่เหนือปุ่มซื้อ · 80% ขึ้นไปสีเขียว
+  // นับถอยหลัง = วันสอบจริงตัวที่ใกล้ที่สุดใน config.exams (เทสต์เทียบกับ events.csv) เดินทุกวินาที ผ่านวันสอบทุกตัวแล้ว = ไม่โชว์
+  // ตัวเลขที่วิ่งและนับถอยหลังไม่ให้โปรแกรมอ่านหน้าจออ่านซ้ำทุกครั้งที่เปลี่ยน (กล่องนี้เป็น aria-live)
+  var CH = (function () { var n = 0; Q.forEach(function (q) { var m = /บทที่ (\d+)/.exec(q.from || ""), k = m ? +m[1] : -1; n = !n || n === k ? k : -1; }); return n > 0 ? n : 0; })();
+  var PDF = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h7l5 5v12.5a.5.5 0 0 1-.5.5H8.5a.5.5 0 0 1-.5-.5Z"/><path d="M15 3v5h5"/><rect x="3" y="11" width="13" height="7" rx="1.5" fill="currentColor" stroke="none"/><text x="9.5" y="16.6" text-anchor="middle" font-size="5.6" font-weight="700" fill="#0B6BB7" stroke="none" font-family="Arial,sans-serif">PDF</text></svg>';
+  var cdTimer = 0;
+  function thDate(t) {
+    try {
+      var d = new Date(t), z = "Asia/Bangkok";
+      return d.toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "2-digit", timeZone: z }) + " เวลา " +
+        d.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: z }).replace(":", ".") + " น.";
+    } catch (e) { return ""; }
+  }
   function result() {
     var pct = Math.round(score / Q.length * 100), msg = D.results.filter(function (r) { return pct >= r.min; })[0];
+    var lines = (msg ? msg.text : "").split("\n"), per = 100 / Q.length, got = score * per;
     track("done:" + score, "done");
     box.innerHTML = "";
     var r = el("div", "res");
-    r.appendChild(el("p", "", "คุณได้"));
-    var sc = el("p", "sc", String(score)); sc.appendChild(el("small", "", " / " + Q.length)); r.appendChild(sc);
-    // แต่ละบรรทัด (\n) เป็นก้อนของตัวเอง ให้จอแคบตัดบรรทัดแบบสมดุลได้ทีละบรรทัด
-    var mp = el("p", "msg"); (msg ? msg.text : "").split("\n").forEach(function (t) { mp.appendChild(el("span", "", t)); }); r.appendChild(mp);
-    var buy = el("a", "btn main"); buy.href = C.buyUrl; buy.target = "_blank"; buy.rel = "noopener"; buy.setAttribute("data-buy", "quiz");
+    // แถบหัว: ช่องซ้าย "บทที่ 1" (โจทย์มาจากหลายบท = "ข้อ 10") · ขวา ชื่อบท + ทำครบกี่ข้อ
+    var band = el("div", "rs-band"), no = el("p", "no"), tt = el("p", "tt");
+    no.appendChild(el("small", "", CH ? "บทที่" : "ข้อ")); no.appendChild(el("b", "", String(CH || Q.length)));
+    tt.appendChild(el("b", "", (CH && C.chapters && C.chapters[CH - 1]) || C.title)); tt.appendChild(el("span", "", "ทำครบ " + Q.length + " ข้อแล้ว"));
+    band.appendChild(no); band.appendChild(tt); r.appendChild(band);
+    var body = el("div", "rs-body");
+    body.appendChild(el("p", "rs-k", "ผลการทำข้อสอบ"));
+    body.appendChild(el("p", "rs-v" + (pct >= 80 ? " ok" : ""), lines[0]));
+    var when = thDate(Date.now()); if (when) body.appendChild(el("p", "rs-t", "ทำเสร็จ " + when));
+    // การ์ดคะแนน
+    var card = el("div", "rs-card"), sj = el("p", "sj"), row = el("div", "row"), num = el("p", "num"), nb = el("b", "", (0).toFixed(3));
+    card.insertAdjacentHTML("beforeend", icon("y", "cn"));
+    sj.appendChild(el("b", "", "ชื่อวิชา " + C.name));
+    sj.appendChild(el("span", "", "ถูก " + score + " ข้อ จาก " + Q.length + " ข้อ")); sj.appendChild(el("small", "", "ข้อละ " + Math.round(per * 100) / 100 + " คะแนน"));
+    card.appendChild(sj);
+    row.appendChild(el("span", "", "คะแนนที่ได้ / คะแนนเต็ม"));
+    nb.setAttribute("aria-hidden", "true"); num.appendChild(nb); num.appendChild(el("span", "vh", got.toFixed(3))); num.appendChild(el("small", "", "/ 100"));
+    row.appendChild(num); card.appendChild(row); body.appendChild(card);
+    // นับถอยหลังวันสอบจริงตัวที่ใกล้ที่สุด
+    var up = (C.exams || []).map(function (x) { return { n: x.name, t: Date.parse(x.at) }; })
+      .filter(function (x) { return x.t > Date.now(); }).sort(function (a, b) { return a.t - b.t; })[0], cd = null, cb = [];
+    if (up) {
+      cd = el("div", "rs-cd");
+      var cp = el("p", "", "เหลือเวลาเตรียมสอบ " + up.n), on = thDate(up.t); if (on) cp.appendChild(el("small", "", "สอบ " + on));
+      var ol = el("ol"); ol.setAttribute("aria-hidden", "true");
+      ["วัน", "ชั่วโมง", "นาที", "วินาที"].forEach(function (u) { var li = el("li"), b = el("b"); li.appendChild(b); li.appendChild(el("span", "", u)); ol.appendChild(li); cb.push(b); });
+      cd.appendChild(cp); cd.appendChild(ol); body.appendChild(cd);
+    }
+    // บรรทัดที่เหลือของข้อความ แต่ละบรรทัด (\n) เป็นก้อนของตัวเอง ให้จอแคบตัดบรรทัดแบบสมดุลได้ทีละบรรทัด
+    if (lines.length > 1) { var mp = el("p", "rs-msg"); lines.slice(1).forEach(function (t) { mp.appendChild(el("span", "", t)); }); body.appendChild(mp); }
+    var buy = el("a", "btn pdf"); buy.href = C.buyUrl; buy.target = "_blank"; buy.rel = "noopener"; buy.setAttribute("data-buy", "quiz");
+    buy.innerHTML = PDF;
     // "VOCAB 500 ข้อ ราคา 99 บาท" (ชื่อตัวใหญ่ title + ราคา) ตัวหนา + "(จากปกติ 189.-)" ตัวจาง (เจ้าของกำหนดจากรูป 5 ธ.ค. 69 ดึก เดิม "รับข้อเสนอ 99 บาท") · ไม่มีราคาเต็ม (was) = ไม่แสดง "(จากปกติ ...)"
     buy.appendChild(el("b", "", C.title + " ราคา " + C.price + " บาท"));
     if (C.was > C.price) buy.appendChild(el("small", "", "(จากปกติ " + C.was + ".-)"));
-    r.appendChild(buy);
+    body.appendChild(buy);
     var duo = el("div", "duo");
     var peek = el("button", "btn", "ดูตัวอย่างไฟล์"); peek.type = "button";
     peek.addEventListener("click", function () { openLb(0); });
     var again = el("button", "btn", "ทำใหม่"); again.type = "button";
     again.addEventListener("click", function () { qi = 0; score = 0; question(); fade([].slice.call(box.children), 8); show(); });
-    duo.appendChild(peek); duo.appendChild(again); r.appendChild(duo);
-    box.appendChild(r);
+    duo.appendChild(peek); duo.appendChild(again); body.appendChild(duo);
+    r.appendChild(body); box.appendChild(r);
+    countUp(nb, got);
+    clearInterval(cdTimer);
+    if (cd) {
+      var tick = function () {
+        var s = Math.floor((up.t - Date.now()) / 1000);
+        if (!cd.isConnected || s <= 0) { clearInterval(cdTimer); if (s <= 0) cd.hidden = true; return; }
+        cb[0].textContent = Math.floor(s / 86400); cb[1].textContent = Math.floor(s % 86400 / 3600); cb[2].textContent = Math.floor(s % 3600 / 60); cb[3].textContent = s % 60;
+      };
+      tick(); cdTimer = setInterval(tick, 1000);
+    }
+  }
+  // เลขวิ่ง 0.000 → คะแนนจริง ราว 1.4 วินาที ช้าลงตอนใกล้ถึง · เครื่องที่ตั้งลดการเคลื่อนไหว = ขึ้นเลขจริงเลย
+  function countUp(node, to) {
+    if (CALM.matches || !to || !window.requestAnimationFrame) { node.textContent = to.toFixed(3); return; }
+    var t0 = 0, DUR = 1400;
+    requestAnimationFrame(function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / DUR), e = 1 - Math.pow(1 - p, 3);
+      node.textContent = (to * e).toFixed(3);
+      if (p < 1 && node.isConnected) requestAnimationFrame(step);
+    });
   }
   question();
 
