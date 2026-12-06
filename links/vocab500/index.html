@@ -3,7 +3,9 @@
      แก้เนื้อหาที่ก้อนข้อมูล JSON (id="data") ด้านล่างเท่านั้น (ดู RUNBOOK.md หัวข้อ "หน้าลองทำก่อนซื้อ VOCAB 500")
        config  name = ชื่อสั้น (ตอนนี้ไม่ได้ขึ้นในหน้า เทสต์ยังเช็กว่ามี), title = ชื่อตัวใหญ่, kicker = บรรทัดเล็กเหนือชื่อ,
                by = ผู้ทำ (**คำ** = ตัวหนา, \n = ขึ้นบรรทัดใหม่), chapters = ชื่อบท, bonus = ของแถม (เว้นว่าง "" = ซ่อนกล่องของแถม), ราคา, ลิงก์ซื้อ
-               was = ราคาเต็มก่อนลด แสดง "(จาก 189.-)" ในแถบซื้อ และ "(จากปกติ 189.-)" ในปุ่มหน้าคะแนน (ใส่ 0 = ไม่แสดง) · barName = บรรทัดล่างในแถบซื้อ
+               was = ราคาเต็มก่อนลด แสดง "(จาก 189.-)" ในแถบซื้อ และ "(ปกติ 189.-)" ในกล่องซื้อหน้าคะแนน (ใส่ 0 = ไม่แสดง) · barName = บรรทัดล่างในแถบซื้อ
+               offerName = บรรทัดเหนือราคาในกล่องซื้อหน้าคะแนน
+               total = จำนวนข้อทั้งเล่ม (หน้าคะแนนเขียน "เหลือ <total − ข้อที่ลองทำ> ข้อให้ฝึกก่อนสอบจริง") · more = หัวข้อเหนือแถวหน้าตัวอย่างในหน้าคะแนน
                (ถ้าแก้ชื่อ/ราคา/ชื่อบท แก้ที่เขียนไว้ในหน้าให้ตรงด้วย เทสต์จะเช็กให้)
        quiz    q = โจทย์ (**คำ** = ตัวหนา), choices = ตัวเลือก 4 ข้อ ตามลำดับในเล่ม, answer = ข้อที่ถูก (0 = ข้อแรก),
                th = คำแปลโจทย์ตามเฉลยในเล่ม (**คำ (word)** = ตัวหนา), explain = คำแปลคำตัวหนาและตัวเลือกตามเฉลยในเล่ม,
@@ -11,7 +13,7 @@
        results ข้อความหลังทำจบ ตามคะแนนเป็น % (min) · \n = ขึ้นบรรทัดใหม่
        pages   รูปตัวอย่างหน้า เรียงตามลำดับที่โชว์ (ไฟล์ใน p/) w h = ขนาดรูปจริง, caption = ชื่อหน้า (อ่านออกเสียง/ชื่อรูป)
                ปกเล่มด้านบน = cover.webp (600x848) · รูปชีทของแถม = bonus.webp (300x387 พื้นใส) -->
-<html lang="th">
+<html lang="th" class="intro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -45,7 +47,10 @@
     "price": 99,
     "was": 189,
     "barName": "VOCAB 500 ข้อ (PDF)",
-    "buyUrl": "https://lin.ee/6InmLVq"
+    "offerName": "รับเล่มเต็ม 500 ข้อ + ชีท idioms 100",
+    "buyUrl": "https://lin.ee/6InmLVq",
+    "total": 500,
+    "more": "ศัพท์และสำนวนมากกว่า 2,000 คำ"
   },
   "quiz": [
     {
@@ -159,7 +164,7 @@
    สว่าง/มืดตามที่ตั้งในเครื่อง · พื้นไล่สี (เจ้าของกำหนด 4 ธ.ค. 69):
      โหมดสว่าง = ขอบดำ → ส้มแดง → หน้าเว็บสว่าง · โหมดมืด = ขอบขาว → ส้มแดง → หน้าเว็บมืด (กลับด้านกัน)
    --edge = สีขอบบนสุด (ดำ/ขาว) ใช้กับส่วนที่โผล่ตอนดึงหน้าเกินด้วย · --edge-ink = สีตัวหนังสือบนขอบ (ลิงก์ "ย้อนกลับ" ไปหน้ารวมลิงก์ BearLink) */
-:root{color-scheme:light;--paper:#FEFEFE;--dot:#E4E4E6;--card:#FFFFFF;--ink:#0B0B0C;--sub:#6B6B70;--mute:#A3A3A8;--line:#ECECEC;--chip:#F2F2F2;
+:root{color-scheme:light;--paper:#FEFEFE;--dot:#F6D8C6;--card:#FFFFFF;--ink:#0B0B0C;--sub:#6B6B70;--mute:#A3A3A8;--line:#ECECEC;--chip:#F2F2F2;
 --shadow:0 1px 2px rgba(0,0,0,.04),0 12px 28px -14px rgba(0,0,0,.18);--chip-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 14px -8px rgba(0,0,0,.18);
 --btn:linear-gradient(180deg,#3B3B3D 0%,#161617 55%,#050505 100%);--btn-ink:#FFFFFF;--btn-sub:rgba(255,255,255,.66);
 --btn-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 3px rgba(0,0,0,.18),0 10px 22px -6px rgba(0,0,0,.45);
@@ -170,10 +175,10 @@
 --edge:#000;--edge-ink:#fff;
 --lite:linear-gradient(180deg,#FFFFFF 0%,#F3F3F5 55%,#DFDFE3 100%);--lite-line:#D6D6DB;--lite-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.08),0 8px 18px -10px rgba(0,0,0,.3);
 --dark:linear-gradient(180deg,#3B3B3D 0%,#1C1C1E 55%,#0B0B0C 100%);--dark-line:transparent;--dark-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 3px rgba(0,0,0,.18),0 10px 22px -8px rgba(0,0,0,.45);
---ok:#15803D;--ok-bg:#EAF7EF;--ok-line:#9AD9B0;--no:#B42318;--no-bg:#FDEDEB;--no-line:#F2B1A9;
+--ok:#237A02;--ok-bg:#EBFAE6;--ok-line:#A6E88E;--ok-fill:linear-gradient(180deg,#52DA1E 0%,#3ACC04 55%,#32B504 100%);--no:#B42318;--no-bg:#FDEDEB;--no-line:#F2B1A9;
 --book:min(228px,60vw);--hang:calc(var(--book) * .44)}
 /* โหมดมืด: พื้นจุด ตัวหนังสือ การ์ด ปุ่ม แถบซื้อเป็นสีเข้ม · พื้นไล่สีกลับด้าน ขอบขาว → ส้มแดง → จางเป็นพื้นมืด */
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0F0F11;--dot:#232327;--card:#1B1B1E;--ink:#F4F4F6;--sub:#A3A3AA;--mute:#6E6E76;--line:#2B2B30;--chip:#26262B;
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0F0F11;--dot:#361A0D;--card:#1B1B1E;--ink:#F4F4F6;--sub:#A3A3AA;--mute:#6E6E76;--line:#2B2B30;--chip:#26262B;
 --glow:linear-gradient(180deg,#FFF 0%,#FFE4D5 10%,#FFA373 25%,var(--brand) 42%,#A83700 60%,#481705 78%,rgba(15,15,17,0) 100%);
 --glow-side:linear-gradient(180deg,#FFF 0%,#FFE4D5 13%,#FFA373 30%,var(--brand) 50%,#A83700 68%,#4A1806 85%,#1D0D08 100%);
 --book-shadow:0 2px 4px rgba(60,14,0,.25),0 30px 50px -18px rgba(0,0,0,.7);
@@ -183,13 +188,20 @@
 --btn-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 3px rgba(0,0,0,.4),0 10px 22px -6px rgba(0,0,0,.6);
 --lite-line:transparent;--lite-shadow:inset 0 1px 0 #fff,0 2px 3px rgba(0,0,0,.4),0 10px 22px -8px rgba(0,0,0,.6);
 --dark:linear-gradient(180deg,#3A3A40 0%,#2A2A2F 55%,#222226 100%);--dark-line:rgba(255,255,255,.1);--dark-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 22px -8px rgba(0,0,0,.6);
---ok:#5BE08A;--ok-bg:rgba(91,224,138,.1);--ok-line:rgba(91,224,138,.45);--no:#FF8A80;--no-bg:rgba(255,138,128,.1);--no-line:rgba(255,138,128,.45)}}
+--ok:#3ACC04;--ok-bg:rgba(58,204,4,.12);--ok-line:rgba(58,204,4,.5);--no:#FF8A80;--no-bg:rgba(255,138,128,.1);--no-line:rgba(255,138,128,.45)}}
 *,*::before,*::after{box-sizing:border-box}
 /* เลื่อนสุดแล้วไม่ให้หน้ายืด (iPhone / iPad / Android) · เครื่องเก่าที่ยังยืดได้ ส่วนบนที่โผล่มาเป็นสีดำต่อจากแถบสี (ดู body::after) */
 html,body{margin:0;overscroll-behavior-y:none}html{background:var(--paper);-webkit-text-size-adjust:100%}
 html,body,a,button{touch-action:manipulation}
 body{min-height:100vh;min-height:100dvh;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;font-family:"Prompt",-apple-system,BlinkMacSystemFont,"Sukhumvit Set","Thonburi","Leelawadee UI","Segoe UI",sans-serif}
 body::before{content:"";position:fixed;inset:-20vh 0;z-index:-1;pointer-events:none;background:radial-gradient(circle,var(--dot) 1.1px,transparent 1.6px) 0 0/13px 13px,var(--paper)}
+/* ---------- พื้นจุดแบบป้ายไฟ LED สีส้ม (เจ้าของส่งคลิปจุดไฟสีฟ้ามาเป็นแบบ 6 ธ.ค. 69 ขอโทนส้ม)
+   จุดพื้น (body::before ห่าง 13px สี --dot ส้มจาง เดิมเทา) + canvas #leds วางทับพอดีตาราง ติดไฟเป็นกลุ่มๆ 3 ระดับ:
+   จุดสว่าง → วงแหวนส้มเรืองแสง → วงแหวนส้มขาวสว่างจัด · กลุ่มไฟค่อยๆ เปลี่ยนรูปและเลื่อน (สคริปต์ leds · วาด 12 ครั้ง/วินาที ให้กระพริบแบบไฟ LED)
+   อยู่หลังเนื้อหาและใต้แถบสีด้านบน (เหมือนจุดพื้นเดิม) · ไม่โดนกด · ลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ภาพนิ่ง ---------- */
+.leds{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;animation:sparkin 1.8s ease-out .3s both}
+.calm .leds{animation:none}
+@media print{.leds{display:none}}
 button{font:inherit;color:inherit}
 .ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
@@ -205,7 +217,7 @@ body::after{content:"";position:absolute;z-index:-1;top:-60vh;left:0;right:0;hei
 .book{display:block;width:var(--book);margin:18px auto calc(var(--hang) * -1);padding:0;border:0;background:#fff;cursor:zoom-in;position:relative;border-radius:3px 9px 9px 3px;overflow:hidden;box-shadow:var(--book-shadow);-webkit-tap-highlight-color:transparent}
 .book img{display:block;width:100%;height:auto}
 .book::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,0) 5%,rgba(255,255,255,.35) 6.5%,rgba(255,255,255,0) 9%,rgba(0,0,0,0) 94%,rgba(0,0,0,.06))}
-main{max-width:480px;margin:0 auto;padding:calc(var(--hang) + 24px) max(16px,env(safe-area-inset-right,0px)) calc(104px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+main{max-width:480px;margin:0 auto;padding:calc(var(--hang) + 24px) max(16px,env(safe-area-inset-right,0px)) calc(var(--barh,150px) + 20px) max(16px,env(safe-area-inset-left,0px))}
 .view:focus{outline:0}
 
 /* ---------- รายละเอียด (เรียงตามแบบที่เจ้าของวาด 4 ธ.ค. 69: ชื่อ → ปุ่ม 2 ปุ่ม → จุดเด่น → ผู้ทำ → บท → ของแถม) ---------- */
@@ -218,7 +230,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .by{margin:0;font-size:.95rem;line-height:1.4;white-space:pre-line}.by b{font-weight:700}
 /* รายชื่อบท: การ์ดสี่เหลี่ยมจัตุรัสสีเข้ม เลื่อนเองช้าๆ วนไปเรื่อยๆ (สคริปต์ "รายชื่อบทเลื่อนเอง") ลาก/ปัดเองก็ได้
    กดค้าง / ชี้เมาส์ = หยุด · ชี้ (จอคอม) หรือแตะ (มือถือ) แล้วการ์ดเป็นสีส้มแดงสีแบรนด์ · ขอบซ้ายขวาค่อยๆ จางหาย ไม่ตัดขาด
-   .rail = กรอบ (มีขอบจาง) · .track = แถวการ์ดที่ขยับ · ถ้าสคริปต์ไม่ทำงานหรือเครื่องตั้งลดการเคลื่อนไหว กรอบจะเลื่อนด้วยนิ้วแบบปกติ */
+   .rail = กรอบ (มีขอบจาง) · .track = แถวการ์ดที่ขยับ · ถ้าสคริปต์ไม่ทำงาน (หรือปิด FORCE_MOTION แล้วเครื่องตั้งลดการเคลื่อนไหว) กรอบจะเลื่อนด้วยนิ้วแบบปกติ */
 .toc{margin-top:26px}
 .toc h2{display:flex;align-items:baseline;gap:8px;margin:0 4px 10px;font-size:1.06rem;font-weight:700}.toc h2 span{font-size:1rem;font-weight:400}
 .rail{margin:0 -16px -16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;
@@ -233,7 +245,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .sq span{margin-top:2px;font-weight:600;font-size:.98rem;line-height:1.25}
 .sq:active{background:var(--brand);border-color:transparent}.sq:active small{color:rgba(255,255,255,.85)}
 @media (hover:hover){.sq:hover{background:var(--brand);border-color:transparent;transform:translateY(-4px)}.sq:hover small{color:rgba(255,255,255,.85)}}
-@media (prefers-reduced-motion:no-preference){.sq{transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}}
+.sq{transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}.calm .sq{transition:none}
 /* แถบหน้าในเล่มเหนือการ์ดบท (เจ้าของขอ 5 ธ.ค. 69 ตอนแรกอยู่ใต้การ์ด แล้วขอสลับขึ้นบน): หน้าเปิดบท + โจทย์หน้าแรกของบทนั้น ทีละบท 1–8 → ตารางเฉลย → เฉลยแปลไทยบท 7, 8 เลื่อนสวนทางกับการ์ดบท (data-dir="right")
    แสดงกว้าง 146px เท่าการ์ดบท (เจ้าของขอให้ใหญ่ขึ้น 5 ธ.ค. 69) แต่ไฟล์กว้างแค่ 220px ตั้งใจให้หน้าเฉลยอ่านไม่ออก ห้ามใช้ไฟล์ใหญ่กว่านี้ · แตะแล้วไม่เปิดอะไร */
 /* ห่างจากการ์ดบท 20px (เจ้าของบอกว่า 10px ชิดเกิน): ที่ว่างใต้รูป 30px − ขอบ -16px ของ .rail + ที่ว่างเหนือการ์ด 6px · ไม่ต้องตั้งเพิ่ม */
@@ -254,20 +266,44 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .btn small{font-weight:400;color:var(--btn-sub);font-size:.86rem}
 .btn.lite{background:var(--lite);color:#0B0B0C;border-color:var(--lite-line);box-shadow:var(--lite-shadow)}
 .btn.dark{background:var(--dark);color:#fff;border-color:var(--dark-line);box-shadow:var(--dark-shadow)}
+/* ปุ่มเขียว "สั่งซื้อผ่าน LINE" + โลโก้ LINE (เจ้าของกำหนดสี #3ACC04 จากรูป 6 ธ.ค. 69) ใช้ทั้งแถบซื้อล่างจอและกล่องซื้อหน้าคะแนน */
+.btn.line{gap:10px;border:0;background:var(--ok-fill);color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(20,90,0,.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 3px rgba(0,0,0,.12),0 10px 20px -10px rgba(50,160,0,.85)}
+.btn.line svg{width:26px;height:26px;flex:none}
 .btn svg{width:20px;height:20px}
-@media (prefers-reduced-motion:no-preference){.btn,.ch{transition:transform .18s cubic-bezier(.3,1.8,.5,1)}.btn:active,.ch:not([disabled]):active{transform:scale(.97)}}
+.btn,.ch{transition:transform .18s cubic-bezier(.3,1.8,.5,1)}.btn:active,.ch:not([disabled]):active{transform:scale(.97)}
+.calm .btn,.calm .ch{transition:none}.calm .btn:active,.calm .ch:not([disabled]):active{transform:none}
 .btn:focus-visible,.ch:focus-visible,.book:focus-visible,.crumb:focus-visible,.back:focus-visible,.lb button:focus-visible{outline:3px solid #4C8DFF;outline-offset:3px}
 
-/* ---------- แถบซื้อติดล่างจอ ---------- */
+/* ---------- แถบซื้อติดล่างจอ: "99 บาท (จาก 189.-)" / barName ซ้าย + ปุ่มเขียว "สั่งซื้อผ่าน LINE" ขวา
+   โชว์ตลอดทุกหน้า ไม่หุบ (เจ้าของขอ 6 ธ.ค. 69 · เดิมซ่อนไว้จนเลื่อนถึงท้ายรายละเอียด) · ปุ่มเปลี่ยนจากดำเป็นเขียว (6 ธ.ค. 69)
+   เนื้อหาเว้นที่ด้านล่างเท่าความสูงแถบ (--barh สคริปต์วัดให้) จะได้ไม่โดนแถบบัง ---------- */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(0,0,0,.35)}
 .bar .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .bar .nm{flex:1;min-width:0;margin:0;line-height:1.3}.bar .nm b{display:block;font-size:1.02rem}.bar .nm>span{display:block;color:var(--sub);font-size:.88rem}
 .bar .was{font-weight:400;color:var(--sub);font-size:.9rem}.bar .was[hidden]{display:none}
-/* ปุ่มเว้นข้าง 16px (เดิม 20) ให้บรรทัดล่างของแถบซื้ออยู่บรรทัดเดียวบนจอ 360px แถบไม่สูงขึ้น */
-.bar .btn{min-height:48px;padding:8px 16px;font-size:.98rem;border-radius:16px}
-/* ซ่อนใต้จอไว้ก่อน สคริปต์ใส่ .on ตอนเลื่อนลงจนเห็นท้ายรายละเอียด แล้วเลื่อนขึ้นมา */
-.bar{transform:translateY(calc(100% + 28px));visibility:hidden}.bar.on{transform:none;visibility:visible}
-@media (prefers-reduced-motion:no-preference){.bar{transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}.bar.on{transition:transform .45s cubic-bezier(.2,.8,.2,1)}}
+/* ปุ่มเว้นข้างแคบ + โลโก้เล็กลง ให้บรรทัดล่างของแถบอยู่บรรทัดเดียวบนจอ 360px แถบไม่สูงขึ้น */
+.bar .btn{min-height:48px;padding:8px 12px;font-size:.98rem;border-radius:16px;gap:8px}.bar .btn.line svg{width:24px;height:24px}
+
+/* ---------- เปิดหน้าครั้งแรก (เช่นกดมาจาก BearLink): ค่อยๆ จางขึ้นมาจากข้างล่างทีละก้อน เรียบๆ (เจ้าของขอ 6 ธ.ค. 69) ----------
+   <html class="intro"> สคริปต์เอาคลาสออกเมื่อเล่นจบ (ไม่งั้นสลับหน้าแล้วจะเล่นซ้ำ) · ใช้ translate ไม่ใช้ transform (ปกจอคอมใช้ transform อยู่แล้ว)
+   ปก → หัวข้อ/ปุ่ม/ผู้ทำ/แถวตัวอย่าง/ของแถม ห่างกันทีละ 0.07 วินาที → แถบซื้อเลื่อนขึ้นจากใต้จอ · เครื่องที่ตั้งลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ไม่เล่น */
+@keyframes rise{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+@keyframes barup{from{translate:0 100%}to{translate:0 0}}
+/* เคลื่อนไหวทุกเครื่อง (เจ้าของสั่ง 6 ธ.ค. 69) รวมเครื่องที่ตั้ง "ลดการเคลื่อนไหว" · html.calm = ปิดการเคลื่อนไหว สคริปต์ใส่ให้เมื่อ FORCE_MOTION = false และเครื่องตั้งลดการเคลื่อนไหว */
+.intro .book,.intro .view>*{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+.intro .view>:nth-child(1){animation-delay:.12s}.intro .view>:nth-child(2){animation-delay:.19s}.intro .view>:nth-child(3){animation-delay:.26s}
+.intro .view>:nth-child(4){animation-delay:.33s}.intro .view>:nth-child(5){animation-delay:.4s}.intro .view>:nth-child(n+6){animation-delay:.47s}
+.intro .bar{animation:barup .8s cubic-bezier(.16,1,.3,1) .35s both}
+.calm.intro .book,.calm.intro .view>*,.calm.intro .bar{animation:none}
+
+/* ---------- แสงระยิบรอบเล่ม (เจ้าของส่งคลิปมาเป็นแบบ 6 ธ.ค. 69: เม็ดแสงเรืองๆ หลายระยะ ลอยช้าๆ กะพริบ · ขอโทนส้มผสมขาว ไม่เยอะ ล้อมรอบเล่ม)
+   canvas #sparks อยู่หลังปก สคริปต์ sparks วาด (จำนวน/ความเร็วตั้งในสคริปต์) · ค่อยๆ จางเข้ามาตอนเปิดหน้า · ไม่โดนกด
+   ไม่ใช้ mix-blend-mode: screen เพราะบนพื้นสว่าง (ส้มอ่อน/ขาว) แสงจะกลืนหายหมด แบบปกติยังเห็นรัศมีส้มเรืองๆ · ลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ภาพนิ่ง ---------- */
+.sparks{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;animation:sparkin 1.8s ease-out .5s both}
+@keyframes sparkin{from{opacity:0}}
+.calm .sparks{animation:none}
+@media print{.sparks{display:none}}
 
 /* ---------- ลองทำ ---------- */
 .quiz{padding:16px}
@@ -283,8 +319,20 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .ch[disabled]{cursor:default}
 .chs.done .ch{opacity:.5}
 .chs.done .ch.ok,.chs.done .ch.no{opacity:1}
-.ch.ok{border-color:var(--ok-line);background:var(--ok-bg)}.ch.ok .n{background:var(--ok);color:var(--card)}.ch.ok .mk.y{display:block;color:var(--ok)}
+.ch.ok{border-color:var(--ok-line);background:var(--ok-bg)}.ch.ok .n{background:var(--ok-fill);color:#fff;text-shadow:0 1px 2px rgba(20,90,0,.4)}.ch.ok .mk.y{display:block;color:var(--ok)}
 .ch.no{border-color:var(--no-line);background:var(--no-bg)}.ch.no .n{background:var(--no);color:var(--card)}.ch.no .mk.x{display:block;color:var(--no)}
+/* สีเขียวตอบถูกโทนเดียวกับปุ่ม LINE #3ACC04 (เจ้าของขอ 6 ธ.ค. 69 · เดิม #15803D): ช่องเลขใช้ไล่สีเดียวกับปุ่ม (--ok-fill)
+   เครื่องหมายถูกกับคำว่า "ถูกต้อง!" ในโหมดสว่างใช้เขียวเดียวกันแต่เข้มขึ้น (#237A02) ให้อ่านออกบนพื้นขาว · โหมดมืดใช้ #3ACC04 ตรงๆ
+   ---------- แสงกระจายตอนกดตอบ (เจ้าของขอ 6 ธ.ค. 69 เอาแบบจากแอป BearWithYou Daily แค่แสง ไม่เอาเด้ง/สั่น/ประกายไฟ):
+   วงแสง 3 วงขยายออกจากขอบปุ่มทีละวง + แสงวาบรอบปุ่ม · ปุ่มที่กด = เขียว (ถูก) หรือแดง (ผิด) · ตอบผิด ปุ่มเฉลยเรืองเขียวตามมา
+   แสงอยู่ในแผ่นใส .hitlay กว้างเท่าจอที่ตัดส่วนเกินทิ้ง (แสงเลยขอบจอแล้วหน้าไม่กว้างขึ้น/ไม่ส่ายข้าง) วางตามตำแหน่งในหน้า เลื่อนหน้าแล้วแสงไปพร้อมปุ่มเอง
+   อยู่ใต้แถบซื้อ · ลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ไม่มี ---------- */
+.hitlay{position:absolute;left:0;right:0;z-index:19;overflow:hidden;pointer-events:none}
+.hitfx{position:absolute;border-radius:16px}
+.hitfx i{position:absolute;inset:0;border-radius:inherit;border:var(--bw) solid var(--hc);box-shadow:0 0 10px var(--hc),0 0 24px var(--hc);opacity:0;animation:hitRing .7s cubic-bezier(.15,.7,.3,1) var(--dl) forwards}
+.hitfx b{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px var(--hc),0 0 18px var(--hc),0 0 40px color-mix(in srgb,var(--hc) 60%,transparent),inset 0 0 14px color-mix(in srgb,var(--hc) 50%,transparent);animation:hitFlash .5s ease-out forwards}
+@keyframes hitRing{0%{opacity:var(--op);inset:0;border-radius:16px}100%{opacity:0;inset:calc(var(--s) * -1);border-radius:calc(16px + var(--s))}}
+@keyframes hitFlash{0%{opacity:1}100%{opacity:0}}
 .fb{margin-top:14px;padding:14px;border-radius:16px;background:var(--chip)}
 .fb .v{margin:0;font-weight:700;font-size:1.02rem}.fb .v.ok{color:var(--ok)}.fb .v.no{color:var(--no)}
 .fb .ex{margin:6px 0 0;white-space:pre-line;font-size:.96rem;line-height:1.6}
@@ -293,13 +341,48 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .fb .tr + .ex{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .fb .pg{margin:8px 0 0;color:var(--sub);font-size:.84rem}
 .next{margin-top:14px;width:100%}
-.res{text-align:center;padding:6px 4px 2px}
-.res .sc{margin:4px 0 0;font-size:3.2rem;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}.res .sc small{font-size:1.3rem;color:var(--sub);font-weight:600}
-.res .msg{margin:8px auto 16px;max-width:22em;font-size:1.04rem}.res .msg span{display:block;text-wrap:balance}
-/* ปุ่มซื้อหน้าคะแนน: "VOCAB 500 ข้อ ราคา 99 บาท" ตัวหนา + "(จากปกติ 189.-)" ตัวจาง · ปุ่มแคบจนไม่พอ ส่วนตัวจางขึ้นบรรทัดใหม่เอง */
-.res .btn.main{flex-wrap:wrap;column-gap:6px;row-gap:0}.res .btn.main b{font-weight:700}
-.res .duo{margin-top:10px}
-.res .duo .btn{font-size:.96rem}
+/* ---------- หน้าสรุปคะแนน แนวหน้าประกาศผลสอบ (เจ้าของส่งรูปหน้าผลสอบมาเป็นแบบ 6 ธ.ค. 69) ----------
+   สีใช้แค่ ดำ ขาว ส้ม ไม่เอาน้ำเงิน/ฟ้า (เจ้าของกำหนด 6 ธ.ค. 69) · ส้มเป็นพื้น/ขอบใช้ --brand ส้มที่เป็นตัวหนังสือใช้ --rs-acc (เข้มกว่า อ่านง่ายบนพื้นขาว)
+   แถบหัวสีดำแบบปุ่มดำ (โหมดมืดเป็นขาว) ช่องซ้าย "บทที่ 1" สีส้ม ขวาชื่อบท + "เหลือ 490 ข้อให้ฝึกก่อนสอบจริง" → "ผลการทำข้อสอบ" + คำตัดสินตัวใหญ่ + ข้อความใต้คำตัดสิน
+   → การ์ดคะแนน (มุมสามเหลี่ยม · ชื่อวิชา · คะแนนที่ได้ / คะแนนเต็ม ทศนิยม 3 ตำแหน่ง เลขวิ่งจาก 0.000) → ส่วนขาย (ดู .rs-offer)
+   ไม่ใช้โลโก้/ชื่อของ ทปอ. หรือ myTCAS · ไม่มีเวลาหลอก ไม่มีหัวใจ "ตัดสินใจได้ 3 ครั้ง" (ไม่มีความหมายกับหน้านี้) */
+.res{--rs-acc:#C24100;--rs-num-bg:#FFF1E9;
+  margin:-16px;border-radius:21px;overflow:hidden;background:var(--card);text-align:center}
+@media (prefers-color-scheme:dark){.res{--rs-acc:#FF8A4C;--rs-num-bg:rgba(254,83,0,.14)}}
+.rs-band{display:flex;align-items:stretch;margin:0;background:var(--btn);color:var(--btn-ink);text-align:left}
+.rs-band .no{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:10px 4px;background:var(--brand);color:#0B0B0C;font-weight:700;line-height:1.15}
+.rs-band .no small{font-size:.84rem;font-weight:700}.rs-band .no b{font-size:1.9rem;font-weight:700}
+.rs-band .tt{flex:1;min-width:0;margin:0;padding:13px 16px}
+.rs-band .tt b{display:block;font-size:1.28rem;font-weight:600;line-height:1.25;letter-spacing:.01em;overflow-wrap:anywhere}
+.rs-band .tt span{display:block;margin-top:3px;font-size:.92rem;opacity:.92}
+.rs-body{padding:20px 16px 16px}
+.rs-k{margin:0;font-size:1.04rem;font-weight:600}
+.rs-v{margin:4px 0 0;font-size:1.75rem;line-height:1.25;font-weight:700;text-wrap:balance}.rs-v.ok{color:var(--rs-acc)}
+.rs-msg{margin:8px auto 0;max-width:22em;font-size:1rem;color:var(--sub)}.rs-msg span{display:block;text-wrap:balance}
+/* การ์ดคะแนน: ขอบส้ม มุมซ้ายบนสามเหลี่ยมส้มมีเครื่องหมายถูกสีขาว · แถวล่าง "คะแนนที่ได้ / คะแนนเต็ม" ซ้าย ตัวเลขในช่องสีอ่อนขวา (จอแคบ คำซ้ายขึ้น 2 บรรทัดได้) */
+.rs-card{position:relative;margin:20px 0 0;border:1.5px solid var(--brand);border-radius:12px;background:var(--card);text-align:left;overflow:hidden}
+.rs-card::before{content:"";position:absolute;left:0;top:0;width:46px;height:46px;background:var(--brand);clip-path:polygon(0 0,100% 0,0 100%)}
+.rs-card .cn{position:absolute;left:5px;top:5px;width:17px;height:17px;color:#fff;stroke-width:3}
+.rs-card .sj{margin:0;padding:16px 16px 14px 48px;line-height:1.5}
+.rs-card .sj b{display:block;font-weight:600;font-size:1.04rem}.rs-card .sj span{display:block;font-size:.94rem}.rs-card .sj small{display:block;color:var(--sub);font-size:.84rem}
+.rs-card .row{display:flex;align-items:stretch;border-top:1.5px solid var(--brand)}
+.rs-card .row>span{flex:1;min-width:0;display:flex;align-items:center;padding:12px 8px 12px 16px;font-size:.94rem;line-height:1.4}
+.rs-card .num{flex:none;display:flex;align-items:baseline;justify-content:center;gap:5px;min-width:47%;margin:0;padding:13px 12px;background:var(--rs-num-bg);color:var(--rs-acc);white-space:nowrap}
+.rs-card .num b{font-size:clamp(1.55rem,7.2vw,1.9rem);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}.rs-card .num small{font-size:.96rem;font-weight:600;opacity:.8}
+/* ส่วนขาย (เจ้าของขอ 6 ธ.ค. 69 ให้มีแถวหน้าตัวอย่างแบบหน้าแรก + รูปของแถม และให้หน้าคะแนนดูสะอาดตาขึ้น)
+   เส้นบางคั่นจากผลสอบ → หัวข้อ config.more ("ศัพท์และสำนวนมากกว่า 2,000 คำ") → แถวหน้าในเล่มเลื่อนเอง (โคลนจากหน้าแรก ใช้ autoRail ตัวเดียวกัน)
+   → ของแถม (โคลน #bonus ย่อลง) → กล่องซื้อตามรูปเจ้าของ (6 ธ.ค. 69): offerName → "99 บาท" ตัวใหญ่ + "(ปกติ 189.-)" จาง → ปุ่มเขียว "สั่งซื้อผ่าน LINE"
+   → "ดูตัวอย่างไฟล์" กับ "ทำใหม่" เป็นปุ่มเรียบไม่มีกรอบ */
+.rs-offer{margin:22px -16px 0;padding:20px 16px 0;border-top:1px solid var(--line)}
+.rs-more{margin:0 0 10px;font-size:1.02rem;font-weight:600}
+.rs-buy{margin:16px 0 0}.rs-buy .nm{margin:0;font-size:1rem}
+.rs-buy .pr{margin:0;line-height:1.2}.rs-buy .pr b{font-size:2.4rem;font-weight:700;letter-spacing:-.01em}.rs-buy .was{margin-left:8px;color:var(--sub);font-size:1.12rem}
+.rs-buy .btn.line{margin-top:8px;min-height:56px;font-size:1.2rem;border-radius:14px}
+.res .bonus{gap:12px;margin:4px 0 0}.res .bonus b{font-size:1.6rem}.res .bonus span{font-size:1.06rem}.res .bonus img{width:92px}
+.res .duo{margin-top:12px;gap:6px}
+.res .duo .btn{min-height:46px;font-size:.94rem;background:none;border-color:transparent;box-shadow:none;color:var(--sub)}
+@media (hover:hover){.res .duo .btn:hover{color:var(--ink);background:var(--chip)}}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* ---------- ดูตัวอย่างหน้าเต็มจอ: ปัดซ้ายขวา · แถบหน้าเล็กด้านล่างบอกว่าอยู่หน้าไหน แตะเพื่อข้ามไปหน้านั้น ---------- */
 /* ปัดหน้าเองด้วยสคริปต์ (ไม่ใช้ scroll-snap ของเบราว์เซอร์ ซึ่งบน iPad/iPhone ค้างครึ่งหน้าได้):
@@ -336,7 +419,7 @@ body::after{display:none}
 .stage .in{max-width:none;margin:0}
 .crumb{position:absolute;top:24px;left:24px}
 .book{margin:0;transform:translateX(calc(var(--over) * 100%))}
-main{max-width:none;margin:0 0 0 var(--side);padding:48px 48px 112px calc(var(--book) * var(--over) + var(--gap))}
+main{max-width:none;margin:0 0 0 var(--side);padding:48px 48px calc(var(--barh,150px) + 28px) calc(var(--book) * var(--over) + var(--gap))}
 main>*{max-width:540px}
 .bar{left:var(--side);padding-left:calc(var(--book) * var(--over) + var(--gap));padding-right:48px}
 .bar .in{max-width:540px;margin:0}
@@ -344,7 +427,9 @@ main>*{max-width:540px}
 </style>
 </head>
 <body>
+<canvas class="leds" id="leds" aria-hidden="true"></canvas>
 <header class="stage">
+<canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
 <div class="in">
 <a class="crumb" href="/" aria-label="ย้อนกลับไปหน้ารวมลิงก์ BearLink"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5"/></svg>ย้อนกลับ</a>
 <button type="button" class="book" id="book" aria-label="ดูตัวอย่างหน้าในเล่มเต็มจอ"><img src="/vocab500/cover.webp" width="600" height="848" alt="ปก โจทย์ Vocab 500 เสริมก่อนสอบ A-Level"></button>
@@ -408,11 +493,11 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
 </section>
 </main>
 
-<!-- แถบซื้อติดล่างจอ (เจ้าของขอคืน 4 ธ.ค. 69) · ซ่อนไว้ก่อน โผล่ตอนเลื่อนลงถึงท้ายรายละเอียด (เจ้าของขอ 5 ธ.ค. 69)
-     บรรทัดล่าง "VOCAB 500 ข้อ (PDF)" + ปุ่ม "สั่งซื้อผ่าน LINE" (เจ้าของกำหนดจากรูป 5 ธ.ค. 69 ดึก) -->
+<!-- แถบซื้อติดล่างจอ (เจ้าของขอคืน 4 ธ.ค. 69) · โชว์ตลอดทุกหน้า ไม่หุบ (เจ้าของขอ 6 ธ.ค. 69 · เดิมซ่อนไว้จนเลื่อนถึงท้ายรายละเอียด)
+     บรรทัดล่าง "VOCAB 500 ข้อ (PDF)" + ปุ่ม "สั่งซื้อผ่าน LINE" (เจ้าของกำหนดจากรูป 5 ธ.ค. 69 ดึก) · ปุ่มเปลี่ยนเป็นเขียวมีโลโก้ LINE 6 ธ.ค. 69 -->
 <div class="bar" id="bar">
 <div class="in"><p class="nm"><b><span data-c="price">99</span> บาท <span class="was" id="was">(จาก <span data-c="was">189</span>.-)</span></b><span data-c="barName">VOCAB 500 ข้อ (PDF)</span></p>
-<a class="btn main" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener"><span>สั่งซื้อผ่าน LINE</span></a></div>
+<a class="btn line" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener"><span>สั่งซื้อผ่าน LINE</span><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2BA503"/><path d="M16 6.5c-6 0-10.8 3.9-10.8 8.8 0 4.4 3.9 8 9.1 8.7.4.1.9.3 1 .6.1.3.1.7 0 1l-.2 1c0 .3-.2 1.1 1 .6s6.4-3.8 8.7-6.5c1.6-1.8 2.4-3.6 2.4-5.4 0-4.9-4.8-8.8-10.8-8.8Z" fill="#fff"/><text x="16" y="17.6" text-anchor="middle" font-size="6.2" font-weight="700" fill="#34B804" font-family="Arial,sans-serif">LINE</text></svg></a></div>
 </div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ตัวอย่างหน้าในเล่ม">
@@ -429,6 +514,13 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   "use strict";
   var D = JSON.parse(document.getElementById("data").textContent), C = D.config, Q = D.quiz, P = D.pages, ID = C.id;
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  // ---------- เคลื่อนไหวทุกเครื่อง (เจ้าของสั่ง 6 ธ.ค. 69: "บังคับให้ทุกเครื่องเคลื่อนไหว") ----------
+  // FORCE_MOTION = true: ไม่สนค่า "ลดการเคลื่อนไหว" ของเครื่อง (iPhone: Reduce Motion · Android: ลบภาพเคลื่อนไหว · Windows: Animation effects ปิด)
+  //   ทุกอย่างขยับเหมือนกันทุกเครื่อง: ปกเลื่อนขึ้นตอนเปิด · แถวเลื่อนเอง · แสงรอบเล่ม · ไฟ LED · แสงตอนกดตอบ · เลขคะแนนวิ่ง · หน้าจางเข้า
+  // อยากกลับไปเคารพค่านี้ (คนที่เวียนหัวกับภาพเคลื่อนไหวมักเปิดไว้) แก้เป็น false บรรทัดเดียว CSS ตาม html.calm เอง
+  var FORCE_MOTION = true;
+  var REDUCE = FORCE_MOTION ? { matches: false } : matchMedia("(prefers-reduced-motion: reduce)");
+  document.documentElement.classList.toggle("calm", REDUCE.matches);
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var SVG = { y: '<path d="M5 12.5 10 17.5 19 7"/>', x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>' };
   function icon(k, cls) { return '<svg class="ico ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true">' + SVG[k] + "</svg>"; }
@@ -454,6 +546,212 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
 
   // ---------- ข้อความจาก config ----------
   var CFG = { name: C.name, title: C.title, kicker: C.kicker, bonus: C.bonus, price: C.price, was: C.was, barName: C.barName };
+  // แถบซื้อโชว์ตลอด: เนื้อหาเว้นที่ด้านล่างเท่าความสูงแถบ (แถบสูงขึ้นได้ตอนจอแคบ/ตัวหนังสือใหญ่)
+  (function () {
+    var b = document.getElementById("bar"), set = function () { document.documentElement.style.setProperty("--barh", b.offsetHeight + "px"); };
+    set(); if (window.ResizeObserver) new ResizeObserver(set).observe(b); else addEventListener("resize", set);
+  })();
+  // แอนิเมชันเปิดหน้า เล่นครั้งเดียว: เอาคลาส intro ออกเมื่อจบ (กันเล่นซ้ำตอนสลับหน้า)
+  setTimeout(function () { document.documentElement.classList.remove("intro"); }, 1600);
+
+  // ---------- แสงระยิบรอบเล่ม (หน้าตาดู CSS .sparks) ----------
+  // เม็ดแสง 3 แบบเหมือนในคลิปที่เจ้าของส่งมา: far = จุดเล็กคม อยู่ไกล กะพริบถี่ · mid = ดาวแกนขาวรัศมีส้ม · near = วงกลมเบลอสีส้ม (ใกล้ หลุดโฟกัส ลอยเร็วกว่า)
+  // เกิดรอบๆ ปก (ยิ่งใกล้ขอบปกยิ่งเยอะ ตั้งที่ FALL) ลอยขึ้นช้าๆ เฉียงซ้ายนิดๆ ส่ายไปมา จางเข้า → กะพริบ → จางออก แล้วไปเกิดที่ใหม่
+  // ใกล้ขอบ canvas ค่อยๆ จาง (ไม่โดนตัดเป็นเส้น) · มือถือ: กว้างเต็มจอ ลงมาเลยก้นปกนิดเดียว ไม่ทับข้อความ · จอคอม: ทั้งแผง + เลยขวาปก 40px (ไม่ถึงข้อความ)
+  // วาดเฉพาะตอนปกอยู่บนจอ · สลับแท็บแล้วหยุดเอง · ลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = วาดครั้งเดียวเป็นภาพนิ่ง
+  (function () {
+    var cv = $("#sparks"), book = $("#book"), stage = $(".stage");
+    if (!cv || !book || !stage || !cv.getContext) return;
+    var ctx = cv.getContext("2d"), still = REDUCE.matches;
+    var COUNT = { far: 18, mid: 9, near: 6 }, FALL = 55, EDGE = 24;
+    function sprite(stops) {
+      var c = document.createElement("canvas"), x, g; c.width = c.height = 64; x = c.getContext("2d");
+      g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+      stops.forEach(function (st) { g.addColorStop(st[0], st[1]); });
+      x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c;
+    }
+    var SPR = {
+      far: sprite([[0, "rgba(255,255,255,1)"], [.3, "rgba(255,244,234,.95)"], [.55, "rgba(255,186,130,.38)"], [1, "rgba(255,120,40,0)"]]),
+      mid: sprite([[0, "rgba(255,255,255,1)"], [.14, "rgba(255,255,255,1)"], [.26, "rgba(255,232,210,.88)"], [.45, "rgba(255,160,90,.4)"], [.72, "rgba(254,104,24,.12)"], [1, "rgba(254,83,0,0)"]]),
+      near: sprite([[0, "rgba(255,140,70,.55)"], [.7, "rgba(255,128,58,.48)"], [.86, "rgba(255,175,120,.6)"], [1, "rgba(254,90,10,0)"]])
+    };
+    var W = 0, H = 0, B = { l: 0, t: 0, r: 0, b: 0 }, dpr = 1, P = [], raf = 0, last = 0, seen = true;
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    function place(p) {
+      var x = 0, y = 0;
+      for (var n = 0; n < 30; n++) {
+        x = Math.random() * W; y = Math.random() * H;
+        var dx = Math.max(B.l - x, 0, x - B.r), dy = Math.max(B.t - y, 0, y - B.b), d = Math.sqrt(dx * dx + dy * dy);
+        if (d > 3 && Math.random() < Math.exp(-d / FALL)) break;
+      }
+      p.x0 = x; p.y0 = y;
+    }
+    function spawn(p, k) {
+      p.k = k;
+      p.d = k === "far" ? rnd(3, 5) : k === "mid" ? rnd(10, 16) : rnd(5, 9);             // ขนาดที่วาด (px) · เจ้าของขอเล็กจิ๋ว 6 ธ.ค. 69 (เดิม 6–10 / 30–52 / 16–34)
+      p.a = k === "far" ? rnd(.7, 1) : k === "mid" ? rnd(.85, 1) : rnd(.3, .55);        // ความสว่าง
+      p.vy = -(k === "far" ? rnd(4, 9) : k === "mid" ? rnd(6, 13) : rnd(10, 20));        // ลอยขึ้นกี่ px/วินาที
+      p.vx = rnd(-4, 1.5);                                                               // เฉียงซ้ายนิดๆ แบบในคลิป
+      p.wa = rnd(3, 10); p.wf = 6.283 / rnd(4, 9); p.wp = rnd(0, 6.283);                 // ส่ายไปมา
+      p.tf = k === "far" ? rnd(2.2, 5) : rnd(.7, 1.8); p.tp = rnd(0, 6.283);             // กะพริบ
+      p.life = rnd(5, 11); p.age = 0;
+      place(p); return p;
+    }
+    function measure() {
+      var s = stage.getBoundingClientRect(), b = book.getBoundingClientRect();
+      if (!b.width) return;
+      W = Math.max(s.width, b.right + 40 - s.left); H = Math.max(s.height, b.bottom + 16 - s.top);
+      B = { l: b.left - s.left, t: b.top - s.top, r: b.right - s.left, b: b.bottom - s.top };
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.style.width = W + "px"; cv.style.height = H + "px";
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      // วัดใหม่ (หมุนจอ/ปกขยับ) ไม่ย้ายเม็ดที่ลอยอยู่ เม็ดที่หลุดขอบจะจางหายแล้วไปเกิดในกรอบใหม่เอง
+      if (!P.length) Object.keys(COUNT).forEach(function (k) { for (var i = 0; i < COUNT[k]; i++) { var p = spawn({}, k); p.age = still ? p.life / 2 : rnd(0, p.life); P.push(p); } });
+      draw(0);
+    }
+    function draw(dt) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalCompositeOperation = "lighter";
+      P.forEach(function (p) {
+        p.age += dt; if (p.age > p.life) spawn(p, p.k);
+        var t = p.age, x = p.x0 + p.vx * t + p.wa * Math.sin(t * p.wf + p.wp), y = p.y0 + p.vy * t;
+        var env = Math.min(1, t / 1.4, (p.life - t) / 1.8), tw = .5 + .5 * Math.sin(t * p.tf * 6.283 / 3 + p.tp);
+        tw = p.k === "far" ? .3 + .7 * tw * tw : p.k === "mid" ? .68 + .32 * tw : .85 + .15 * tw;
+        var edge = Math.max(0, Math.min(1, x / EDGE, (W - x) / EDGE, y / EDGE, (H - y) / EDGE));
+        var al = p.a * env * env * (3 - 2 * env) * tw * edge;
+        if (al <= .01) return;
+        ctx.globalAlpha = al; ctx.drawImage(SPR[p.k], x - p.d / 2, y - p.d / 2, p.d, p.d);
+      });
+    }
+    function loop(now) {
+      raf = 0; if (!seen || document.hidden) return;
+      draw(last ? Math.min(.05, (now - last) / 1000) : 0); last = now;
+      raf = requestAnimationFrame(loop);
+    }
+    function go() { if (!still && !raf && seen && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } }
+    measure();
+    addEventListener("resize", measure);
+    if ("ResizeObserver" in window) new ResizeObserver(function () { measure(); }).observe(stage);
+    setTimeout(measure, 1700); // ปกเลื่อนขึ้นตอนเปิดหน้า (intro) จบแล้ว วัดตำแหน่งใหม่
+    if (still) return;
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; go(); }).observe(cv);
+    document.addEventListener("visibilitychange", go);
+    go();
+  })();
+
+  // ---------- พื้นจุดไฟ LED สีส้ม (หน้าตาดู CSS .leds) ----------
+  // ทุกจุดในตาราง (ตรงกับจุดพื้นของ body::before) ดูค่าจาก noise 2 ชั้นที่เลื่อนไปตามเวลา: ค่าเกิน LV[0] = จุดสว่าง, LV[1] = วงแหวน, LV[2] = วงแหวนสว่างจัด
+  // ยิ่งค่า LV ต่ำ ไฟยิ่งติดเยอะ · AL = ความสว่างรวม (โหมดมืด/สว่าง) · FPS = วาดกี่ครั้งต่อวินาที
+  (function () {
+    var cv = $("#leds");
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d"), still = REDUCE.matches, darkQ = matchMedia("(prefers-color-scheme: dark)");
+    var G = 13, FPS = 12, LV = [.62, .68, .74], S = 34; // LV: เจ้าของขอให้ไฟติดน้อยลง 6 ธ.ค. 69 (เดิม .57/.64/.71 ≈ ติด 31% ของจุด · ตอนนี้ ≈ 20%)
+    var W = 0, H = 0, dpr = 1, oy = 0, AL = 1, spr = [], t0 = performance.now(), last = 0, raf = 0;
+    // ไม่ให้ไฟติดหลังตัวหนังสือ (เจ้าของขอ 6 ธ.ค. 69): หาตัวหนังสือใน main ที่วางบนพื้นตรงๆ (ไม่อยู่ในการ์ด/ปุ่มที่มีพื้นของตัวเอง เช่น
+    // "รวมโจทย์" ชื่อเล่ม ผู้ทำ หัวข้อ ของแถม "กลับไปรายละเอียด") แล้วเจาะไฟออกตรงบรรทัดตัวหนังสือ เผื่อขอบ PAD + ขอบนุ่ม SOFT
+    // หาใหม่เมื่อหน้าเปลี่ยน (สลับหน้า ทำโจทย์) · เลื่อนหน้าแล้วเจาะใหม่ทันที ช่องที่เจาะจะได้เลื่อนตามตัวหนังสือ
+    // ไฟเฟรมล่าสุดเก็บไว้ใน buf (ยังไม่เจาะ) เลื่อนหน้าแค่แปะ buf กลับแล้วเจาะใหม่ ไม่ต้องคำนวณไฟทั้งจอใหม่ (เร็วกว่าราว 70 เท่า)
+    var main = $("main"), TXT = null, PAD = 7, SOFT = 12, rg = document.createRange();
+    var buf = document.createElement("canvas"), bx = buf.getContext("2d");
+    function bare(e) {
+      for (; e && e !== document.body; e = e.parentElement) {
+        var cs = getComputedStyle(e);
+        if (cs.backgroundImage !== "none" || !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(cs.backgroundColor)) return false;
+      }
+      return true;
+    }
+    function texts() {
+      var out = [], w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), n, p;
+      while ((n = w.nextNode())) {
+        p = n.parentElement;
+        if (!n.textContent.trim() || out.indexOf(p) >= 0 || !p.getClientRects().length || !bare(p)) continue;
+        out.push(p);
+      }
+      return out.filter(function (e) { return !out.some(function (o) { return o !== e && o.contains(e); }); });
+    }
+    function cut() {
+      if (!main) return;
+      if (!TXT) TXT = texts();
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = ctx.shadowColor = "#000"; ctx.shadowBlur = SOFT * dpr;
+      TXT.forEach(function (e) {
+        rg.selectNodeContents(e);
+        [].forEach.call(rg.getClientRects(), function (r) {
+          if (!r.width || r.bottom < -PAD - SOFT || r.top > H + PAD + SOFT) return;
+          ctx.fillRect(r.left - PAD, r.top - PAD, r.width + PAD * 2, r.height + PAD * 2);
+        });
+      });
+      ctx.globalCompositeOperation = "source-over"; ctx.shadowBlur = 0;
+    }
+    function hash(x, y, z) {
+      var h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1440662683);
+      h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+    }
+    function noise(x, y, z) {
+      var xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), u = x - xi, v = y - yi, w = z - zi;
+      u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); w = w * w * (3 - 2 * w);
+      // ผสมค่ามุมทั้ง 8 ของกล่อง (เขียนตรงๆ ไม่สร้างฟังก์ชันย่อยทุกครั้ง: เรียกหลายพันครั้งต่อเฟรม)
+      var a0 = hash(xi, yi, zi), b0 = hash(xi + 1, yi, zi), c0 = hash(xi, yi + 1, zi), d0 = hash(xi + 1, yi + 1, zi);
+      var a1 = hash(xi, yi, zi + 1), b1 = hash(xi + 1, yi, zi + 1), c1 = hash(xi, yi + 1, zi + 1), d1 = hash(xi + 1, yi + 1, zi + 1);
+      a0 += (b0 - a0) * u; c0 += (d0 - c0) * u; a1 += (b1 - a1) * u; c1 += (d1 - c1) * u;
+      a0 += (c0 - a0) * v; a1 += (c1 - a1) * v;
+      return a0 + (a1 - a0) * w;
+    }
+    function mk(paint) {
+      var c = document.createElement("canvas"), x; c.width = c.height = Math.ceil(S * dpr); x = c.getContext("2d");
+      x.scale(dpr, dpr); x.translate(S / 2, S / 2); paint(x); return c;
+    }
+    function ring(x, col, lw, glow, blur, fill) {
+      x.shadowColor = glow; x.shadowBlur = blur * dpr;
+      x.beginPath(); x.arc(0, 0, 4.4, 0, 6.283); x.lineWidth = lw; x.strokeStyle = col; x.stroke();
+      x.shadowBlur = 0; x.fillStyle = fill; x.beginPath(); x.arc(0, 0, 3, 0, 6.283); x.fill();
+    }
+    function sprites() {
+      var dk = darkQ.matches; AL = dk ? .9 : .7;
+      spr = [
+        mk(function (x) { x.shadowColor = dk ? "rgba(254,96,20,.9)" : "rgba(254,83,0,.4)"; x.shadowBlur = 4 * dpr; x.fillStyle = dk ? "#FF7A33" : "#FE6A1A"; x.beginPath(); x.arc(0, 0, 1.7, 0, 6.283); x.fill(); }),
+        mk(function (x) { ring(x, dk ? "#FF6A1A" : "#FE5300", 1.3, dk ? "rgba(254,96,20,.95)" : "rgba(254,83,0,.4)", 6, dk ? "rgba(254,100,30,.22)" : "rgba(254,83,0,.1)"); }),
+        mk(function (x) { ring(x, dk ? "#FFD2B3" : "#E04A00", 1.6, dk ? "rgba(255,128,56,1)" : "rgba(254,83,0,.5)", 9, dk ? "rgba(255,168,110,.34)" : "rgba(254,83,0,.16)"); })
+      ];
+    }
+    function size() {
+      var r = cv.getBoundingClientRect(), top = parseFloat(getComputedStyle(document.body, "::before").top) || 0;
+      W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2); oy = ((top % G) + G) % G;
+      cv.width = buf.width = Math.round(W * dpr); cv.height = buf.height = Math.round(H * dpr);
+      sprites(); draw(performance.now());
+    }
+    // draw = คำนวณไฟเฟรมใหม่ลง buf (ยังไม่เจาะ) แล้ว show · show = แปะ buf ลงจอแล้วเจาะช่องตัวหนังสือ (เลื่อนหน้าใช้แค่ show)
+    function draw(now) {
+      var t = still ? 4 : (now - t0) / 1000, cols = Math.ceil(W / G) + 1, rows = Math.ceil(H / G) + 1; // ลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ลายเดิมตลอด
+      bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, buf.width, buf.height); bx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      for (var j = -1; j < rows; j++) for (var i = 0; i < cols; i++) {
+        var X = i + t * .35, Y = j + t * .55, n = .62 * noise(X / 5.5, Y / 5.5, t * .22) + .38 * noise(X / 2.3, Y / 2.3, t * .5 + 7.3);
+        if (n < LV[0]) continue;
+        var k = n >= LV[2] ? 2 : n >= LV[1] ? 1 : 0;
+        bx.globalAlpha = AL * Math.min(1, .3 + (n - LV[k]) / .05);
+        bx.drawImage(spr[k], 6.5 + i * G - S / 2, oy + 6.5 + j * G - S / 2, S, S);
+      }
+      show();
+    }
+    function show() {
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(buf, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cut();
+    }
+    function loop(now) {
+      raf = requestAnimationFrame(loop);
+      if (now - last < 1000 / FPS - 4) return;
+      last = now; draw(now);
+    }
+    size();
+    addEventListener("resize", function () { TXT = null; size(); });
+    if (darkQ.addEventListener) darkQ.addEventListener("change", size);
+    if (main && "MutationObserver" in window) new MutationObserver(function () { TXT = null; }).observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
+    var pend = 0;
+    addEventListener("scroll", function () { if (!pend) pend = requestAnimationFrame(function () { pend = 0; show(); }); }, { passive: true });
+    if (!still) raf = requestAnimationFrame(loop);
+  })();
   $$("[data-c]").forEach(function (e) { var v = CFG[e.getAttribute("data-c")]; if (v != null) e.textContent = v; });
   if (!(C.was > C.price)) $("#was").hidden = true; // ไม่มีราคาเต็ม (หรือไม่ได้ลด) = ไม่แสดง "(จาก ...)"
   $$("a[data-buy]").forEach(function (a) { a.href = C.buyUrl; });
@@ -467,8 +765,11 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   // ต่อท้ายด้วยชุดเดิมอีกชุด แล้วขยับทั้งแถวด้วย transform ผ่าน Web Animations
   // (ขยับทีละเศษพิกเซลได้ และเครื่องวาดเองบนการ์ดจอ เลยลื่น ไม่สั่น ไม่กระตุก แบบเลื่อนด้วย scrollLeft ที่ขยับได้ทีละ 1 พิกเซล)
   // หยุดตอน: กดค้าง (นิ้ว/เมาส์) · ชี้เมาส์ค้างไว้ · ลากเอง (ปล่อยแล้วไหลต่อนิดหน่อย แล้วค่อยเลื่อนเองต่อ) · เลื่อนจอจนไม่เห็นแถวนั้น · แต่ละแถวหยุดแยกกัน
-  // เครื่องที่ตั้งลดการเคลื่อนไหว (prefers-reduced-motion) ไม่เลื่อนเอง ปัดเองได้แบบปกติ
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) $$(".rail").forEach(function (rail) {
+  // เครื่องที่ตั้งลดการเคลื่อนไหวก็เลื่อนเอง (FORCE_MOTION) · ถ้าปิด FORCE_MOTION เครื่องพวกนั้นไม่เลื่อนเอง ปัดเองได้แบบปกติ
+  // หน้าคะแนนเรียก autoRail() กับแถวหน้าในเล่มที่โคลนไปใส่ด้วย (ดู result())
+  var RAIL_CALM = REDUCE.matches;
+  function autoRail(rail) {
+    if (RAIL_CALM) return;
     var row = $(".track", rail), items = row ? [].slice.call(row.children) : [];
     if (!items.length || !row.animate) return;
     items.forEach(function (li) {
@@ -565,13 +866,14 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     function seenNow(v) { seen = v; if (seen && !ready && !setup()) seen = false; sync(); }
     if (window.IntersectionObserver) new IntersectionObserver(function (es) { seenNow(es[es.length - 1].isIntersecting); }).observe(rail);
     else seenNow(true);
-  });
+  }
+  $$(".rail").forEach(autoRail);
 
   // ---------- หน้าใหม่ค่อยๆ ปรากฏ (fade) เจ้าของขอ 5 ธ.ค. 69 ----------
   // ใช้ 3 จุด: สลับรายละเอียด ↔ ลองทำ · ข้อต่อไป / ดูคะแนน / ทำใหม่ · เปิดและปิดดูตัวอย่างเต็มจอ
   // จางเข้าอย่างเดียว 0.22 วินาที (หน้าในเว็บเลื่อนขึ้นมานิดเดียวด้วย) ไม่จางของเดิมออกก่อน ปุ่มจะได้ไม่ช้า
-  // ไม่ใช้ตอนปัดหน้าในดูตัวอย่าง (มีสปริงอยู่แล้ว) · เครื่องที่ตั้งลดการเคลื่อนไหวไม่มี fade
-  var CALM = matchMedia("(prefers-reduced-motion: reduce)");
+  // ไม่ใช้ตอนปัดหน้าในดูตัวอย่าง (มีสปริงอยู่แล้ว) · ปิด FORCE_MOTION แล้วเครื่องที่ตั้งลดการเคลื่อนไหวไม่มี fade
+  var CALM = REDUCE;
   function fade(list, rise) {
     if (CALM.matches) return;
     var k = rise ? [{ opacity: 0, transform: "translate3d(0," + rise + "px,0)" }, { opacity: 1, transform: "none" }] : [{ opacity: 0 }, { opacity: 1 }];
@@ -585,7 +887,6 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     var v = views[name], r = v.getBoundingClientRect();
     if (r.top < 0 || r.top > innerHeight * 0.5) v.scrollIntoView({ block: "start" });
     if (name !== now) { now = name; fade([v], 8); }
-    barCheck(false);
   }
   function route() { view(location.hash === "#quiz" ? "quiz" : "info"); }
   addEventListener("popstate", route);
@@ -600,24 +901,13 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   });
   $("#peek").addEventListener("click", function (e) { e.preventDefault(); openLb(0); });
 
-  // ---------- แถบซื้อล่างจอ: ไม่โผล่ตอนเพิ่งเข้าหน้า โผล่เมื่อเลื่อนลงจนเห็นท้ายรายละเอียด แล้วอยู่ต่อ (เจ้าของขอ 5 ธ.ค. 69) ----------
-  // ดูตอนเลื่อนจอเท่านั้น · หน้าที่สั้นจนเลื่อนไม่ได้เลย (จอคอมใหญ่) เห็นท้ายหน้าอยู่แล้ว โผล่เลย ไม่งั้นจะไม่มีปุ่มซื้อ
-  var bar = $("#bar");
-  function barCheck(scrolled) {
-    if (bar.classList.contains("on") || views.info.hidden) return;
-    var flat = document.documentElement.scrollHeight <= innerHeight + 1;
-    if ((scrolled || flat) && views.info.getBoundingClientRect().bottom <= innerHeight + 8) bar.classList.add("on");
-  }
-  addEventListener("scroll", function () { barCheck(true); }, { passive: true });
-  addEventListener("resize", function () { barCheck(false); });
-  addEventListener("load", function () { barCheck(false); });
-  barCheck(false);
 
   // ---------- แบบทดสอบ ----------
   var box = $("#qbox"), qi = 0, score = 0, started = false;
   function show() { var r = box.getBoundingClientRect(); if (r.top < 0) box.scrollIntoView({ behavior: "smooth", block: "start" }); }
   function question() {
     var q = Q[qi];
+    $$(".hitlay").forEach(function (l) { l.remove(); });
     box.innerHTML = "";
     var head = el("div", "qhead"); head.appendChild(el("span", "", "ข้อ " + (qi + 1) + "/" + Q.length));
     var prog = el("span", "prog"); prog.innerHTML = '<i style="width:' + (qi / Q.length * 100) + '%"></i>'; head.appendChild(prog);
@@ -635,12 +925,28 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     box.appendChild(list);
     requestAnimationFrame(function () { var i = $(".prog i", box); if (i) i.style.width = ((qi + 1) / Q.length * 100) + "%"; });
   }
+  // แสงกระจายจากปุ่มคำตอบ (หน้าตาดู CSS .hitfx/.hitlay) · กดข้อต่อไปก่อนแสงหมด = question() ลบแสงทิ้ง
+  var HIT = [[0, 12, 2, .95], [70, 24, 1.5, .7], [140, 38, 1, .45]]; // [หน่วงกี่ ms, ขยายออกกี่ px, ความหนาเส้น, ความสว่างตอนเริ่ม]
+  function glow(b, c) {
+    if (CALM.matches || !b) return;
+    // ขนาดจริงของปุ่ม (ไม่เอาตอนยุบ .97 จากการกด) วางกลางปุ่ม · PAD = ที่เผื่อบนล่างให้วงแสงขยายได้ไม่โดนตัด
+    var r = b.getBoundingClientRect(), w = b.offsetWidth, h = b.offsetHeight, PAD = 80;
+    var lay = el("div", "hitlay"), d = el("div", "hitfx");
+    lay.style.cssText = "top:" + (r.top + r.height / 2 - h / 2 - PAD + scrollY) + "px;height:" + (h + PAD * 2) + "px";
+    d.style.cssText = "left:" + (r.left + r.width / 2 - w / 2 + scrollX) + "px;top:" + PAD + "px;width:" + w + "px;height:" + h + "px;--hc:" + c;
+    HIT.forEach(function (a) { var e = el("i"); e.style.cssText = "--dl:" + a[0] + "ms;--s:" + a[1] + "px;--bw:" + a[2] + "px;--op:" + a[3]; d.appendChild(e); });
+    d.appendChild(el("b"));
+    lay.appendChild(d); document.body.appendChild(lay);
+    setTimeout(function () { lay.remove(); }, 900);
+  }
   function pick(i, list) {
     var q = Q[qi], right = i === q.answer, bs = $$(".ch", list);
     if (!started) { started = true; track("start"); }
     if (right) score++;
     list.classList.add("done");
     bs.forEach(function (b, j) { b.disabled = true; if (j === q.answer) b.classList.add("ok"); else if (j === i) b.classList.add("no"); });
+    glow(bs[i], right ? "#3ACC04" : "#FF3B30");
+    if (!right) setTimeout(function () { glow(bs[q.answer], "#3ACC04"); }, 90);
     var fb = el("div", "fb");
     fb.appendChild(el("p", "v " + (right ? "ok" : "no"), right ? "ถูกต้อง!" : "ยังไม่ใช่ คำตอบคือข้อ " + (q.answer + 1)));
     if (q.th) { var tr = el("p", "tr"); q.th.split("**").forEach(function (t, i) { tr.appendChild(i % 2 ? el("b", "", t) : document.createTextNode(t)); }); fb.appendChild(tr); }
@@ -653,27 +959,77 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     nx.focus({ preventScroll: true });
     var r = nx.getBoundingClientRect(); if (r.bottom > innerHeight - 80) nx.scrollIntoView({ behavior: "smooth", block: "center" });
   }
+  // ---------- หน้าสรุปคะแนน แนวหน้าประกาศผลสอบ (เจ้าของส่งรูปมาเป็นแบบ 6 ธ.ค. 69 · หน้าตาดู CSS ".res") ----------
+  // คะแนนเต็ม 100 ข้อละ 100/จำนวนข้อ (10 ข้อ = ข้อละ 10) ทศนิยม 3 ตำแหน่ง
+  // คำตัดสินตัวใหญ่ = บรรทัดแรกของข้อความใน results บรรทัดที่เหลืออยู่ใต้คำตัดสิน · 80% ขึ้นไปสีส้ม
+  // (นับถอยหลังวันสมัคร/สอบ กับ "ทำเสร็จ <วันเวลา>" เจ้าของให้เอาออก 6 ธ.ค. 69 · ดูใน git ก่อน commit นี้ถ้าจะเอากลับ)
+  // ตัวเลขที่วิ่งไม่ให้โปรแกรมอ่านหน้าจออ่านซ้ำทุกครั้งที่เปลี่ยน (กล่องนี้เป็น aria-live)
+  var CH = (function () { var n = 0; Q.forEach(function (q) { var m = /บทที่ (\d+)/.exec(q.from || ""), k = m ? +m[1] : -1; n = !n || n === k ? k : -1; }); return n > 0 ? n : 0; })();
   function result() {
     var pct = Math.round(score / Q.length * 100), msg = D.results.filter(function (r) { return pct >= r.min; })[0];
+    var lines = (msg ? msg.text : "").split("\n"), per = 100 / Q.length, got = score * per;
     track("done:" + score, "done");
     box.innerHTML = "";
     var r = el("div", "res");
-    r.appendChild(el("p", "", "คุณได้"));
-    var sc = el("p", "sc", String(score)); sc.appendChild(el("small", "", " / " + Q.length)); r.appendChild(sc);
-    // แต่ละบรรทัด (\n) เป็นก้อนของตัวเอง ให้จอแคบตัดบรรทัดแบบสมดุลได้ทีละบรรทัด
-    var mp = el("p", "msg"); (msg ? msg.text : "").split("\n").forEach(function (t) { mp.appendChild(el("span", "", t)); }); r.appendChild(mp);
-    var buy = el("a", "btn main"); buy.href = C.buyUrl; buy.target = "_blank"; buy.rel = "noopener"; buy.setAttribute("data-buy", "quiz");
-    // "VOCAB 500 ข้อ ราคา 99 บาท" (ชื่อตัวใหญ่ title + ราคา) ตัวหนา + "(จากปกติ 189.-)" ตัวจาง (เจ้าของกำหนดจากรูป 5 ธ.ค. 69 ดึก เดิม "รับข้อเสนอ 99 บาท") · ไม่มีราคาเต็ม (was) = ไม่แสดง "(จากปกติ ...)"
-    buy.appendChild(el("b", "", C.title + " ราคา " + C.price + " บาท"));
-    if (C.was > C.price) buy.appendChild(el("small", "", "(จากปกติ " + C.was + ".-)"));
-    r.appendChild(buy);
+    // แถบหัว: ช่องซ้าย "บทที่ 1" (โจทย์มาจากหลายบท = "ข้อ 10") · ขวา ชื่อบท + "เหลือ 490 ข้อให้ฝึกก่อนสอบจริง" (config.total − จำนวนข้อที่ลองทำ)
+    var band = el("div", "rs-band"), no = el("p", "no"), tt = el("p", "tt");
+    no.appendChild(el("small", "", CH ? "บทที่" : "ข้อ")); no.appendChild(el("b", "", String(CH || Q.length)));
+    tt.appendChild(el("b", "", (CH && C.chapters && C.chapters[CH - 1]) || C.title)); tt.appendChild(el("span", "", C.total > Q.length ? "เหลือ " + (C.total - Q.length).toLocaleString("en-US") + " ข้อให้ฝึกก่อนสอบจริง" : "ทำครบ " + Q.length + " ข้อแล้ว"));
+    band.appendChild(no); band.appendChild(tt); r.appendChild(band);
+    var body = el("div", "rs-body");
+    body.appendChild(el("p", "rs-k", "ผลการทำข้อสอบ"));
+    body.appendChild(el("p", "rs-v" + (pct >= 80 ? " ok" : ""), lines[0]));
+    // บรรทัดที่เหลือของข้อความใต้คำตัดสิน แต่ละบรรทัด (\n) เป็นก้อนของตัวเอง ให้จอแคบตัดบรรทัดแบบสมดุลได้ทีละบรรทัด
+    if (lines.length > 1) { var mp = el("p", "rs-msg"); lines.slice(1).forEach(function (t) { mp.appendChild(el("span", "", t)); }); body.appendChild(mp); }
+    // การ์ดคะแนน
+    var card = el("div", "rs-card"), sj = el("p", "sj"), row = el("div", "row"), num = el("p", "num"), nb = el("b", "", (0).toFixed(3));
+    card.insertAdjacentHTML("beforeend", icon("y", "cn"));
+    sj.appendChild(el("b", "", "ชื่อวิชา " + C.name));
+    sj.appendChild(el("span", "", "ถูก " + score + " ข้อ จาก " + Q.length + " ข้อ"));
+    card.appendChild(sj);
+    row.appendChild(el("span", "", "คะแนนที่ได้ / คะแนนเต็ม"));
+    nb.setAttribute("aria-hidden", "true"); num.appendChild(nb); num.appendChild(el("span", "vh", got.toFixed(3))); num.appendChild(el("small", "", "/ 100"));
+    row.appendChild(num); card.appendChild(row); body.appendChild(card);
+    // ส่วนขาย: หัวข้อ config.more → แถวหน้าในเล่ม → ของแถม → กล่องซื้อ (offerName / ราคา / ปุ่มเขียว LINE) → ปุ่มเรียบ
+    var offer = el("div", "rs-offer"), rail = null;
+    if (C.more) offer.appendChild(el("p", "rs-more", C.more));
+    // แถวหน้าในเล่ม: โคลนเฉพาะชุดจริงจากหน้าแรก (ไม่เอาชุดซ้ำที่สคริปต์เลื่อนเองต่อท้ายไว้ ซึ่งมี aria-hidden)
+    var src = $("#info .rail.pgs .track");
+    if (src) {
+      rail = el("div", "rail pgs"); rail.setAttribute("data-dir", "right");
+      var tr = el("ol", "track"); tr.setAttribute("aria-label", "ตัวอย่างหน้าในเล่ม");
+      $$(":scope > li:not([aria-hidden])", src).forEach(function (li) { tr.appendChild(li.cloneNode(true)); });
+      rail.appendChild(tr); offer.appendChild(rail);
+    }
+    var bo = $("#bonus"); if (bo && !bo.hidden) { var bc = bo.cloneNode(true); bc.removeAttribute("id"); offer.appendChild(bc); }
+    // กล่องซื้อ (เจ้าของส่งรูปมา 6 ธ.ค. 69): ไม่มีราคาเต็ม (was) = ไม่แสดง "(ปกติ ...)" · โลโก้ LINE โคลนจากปุ่มในแถบซื้อ
+    var bz = el("div", "rs-buy"), pr = el("p", "pr"), buy = el("a", "btn line");
+    if (C.offerName) bz.appendChild(el("p", "nm", C.offerName));
+    pr.appendChild(el("b", "", C.price + " บาท")); if (C.was > C.price) pr.appendChild(el("span", "was", "(ปกติ " + C.was + ".-)")); bz.appendChild(pr);
+    buy.href = C.buyUrl; buy.target = "_blank"; buy.rel = "noopener"; buy.setAttribute("data-buy", "quiz");
+    buy.appendChild(el("span", "", "สั่งซื้อผ่าน LINE"));
+    var lg = $("#bar .btn.line svg"); if (lg) buy.appendChild(lg.cloneNode(true));
+    bz.appendChild(buy); offer.appendChild(bz);
     var duo = el("div", "duo");
     var peek = el("button", "btn", "ดูตัวอย่างไฟล์"); peek.type = "button";
     peek.addEventListener("click", function () { openLb(0); });
     var again = el("button", "btn", "ทำใหม่"); again.type = "button";
     again.addEventListener("click", function () { qi = 0; score = 0; question(); fade([].slice.call(box.children), 8); show(); });
-    duo.appendChild(peek); duo.appendChild(again); r.appendChild(duo);
-    box.appendChild(r);
+    duo.appendChild(peek); duo.appendChild(again); offer.appendChild(duo); body.appendChild(offer);
+    r.appendChild(body); box.appendChild(r);
+    if (rail) autoRail(rail);
+    countUp(nb, got);
+  }
+  // เลขวิ่ง 0.000 → คะแนนจริง ราว 1.4 วินาที ช้าลงตอนใกล้ถึง · เครื่องที่ตั้งลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ขึ้นเลขจริงเลย
+  function countUp(node, to) {
+    if (CALM.matches || !to || !window.requestAnimationFrame) { node.textContent = to.toFixed(3); return; }
+    var t0 = 0, DUR = 1400;
+    requestAnimationFrame(function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / DUR), e = 1 - Math.pow(1 - p, 3);
+      node.textContent = (to * e).toFixed(3);
+      if (p < 1 && node.isConnected) requestAnimationFrame(step);
+    });
   }
   question();
 
@@ -697,7 +1053,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     return big;
   });
   var ths = $$("button", lbs);
-  var RM = matchMedia("(prefers-reduced-motion: reduce)"), anim = null, pos = 0;
+  var RM = REDUCE, anim = null, pos = 0;
   function wid() { return lbt.clientWidth || 1; }
   function setX(x) { pos = x; lbt.style.transform = "translate3d(" + x + "px,0,0)"; }
   function liveX() {
