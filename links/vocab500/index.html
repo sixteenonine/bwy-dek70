@@ -637,7 +637,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     var cv = $("#leds");
     if (!cv || !cv.getContext) return;
     var ctx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches, darkQ = matchMedia("(prefers-color-scheme: dark)");
-    var G = 13, FPS = 12, LV = [.57, .64, .71], S = 34;
+    var G = 13, FPS = 12, LV = [.62, .68, .74], S = 34; // LV: เจ้าของขอให้ไฟติดน้อยลง 6 ธ.ค. 69 (เดิม .57/.64/.71 ≈ ติด 31% ของจุด · ตอนนี้ ≈ 20%)
     var W = 0, H = 0, dpr = 1, oy = 0, AL = 1, spr = [], t0 = performance.now(), last = 0, raf = 0;
     function hash(x, y, z) {
       var h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1440662683);
