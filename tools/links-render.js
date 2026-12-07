@@ -119,7 +119,7 @@ ${(cfg.blocks || []).map(block).filter(Boolean).join("\n")}
   const RESERVED = ["home", "index", "fonts", "404", "og", "icon", "jedi", "links", "api", "stats"];
   // โฟลเดอร์ใน links/ ที่เป็นหน้าของตัวเอง (เช่น /vocab500 หน้าลองทำก่อนซื้อ) ลิงก์แปะ bio / ลิงก์ย่อ ห้ามใช้ชื่อซ้ำ ไม่งั้น /ชื่อ จะชนกัน
   // เพิ่มโฟลเดอร์ใหม่ใน links/ ต้องเพิ่มชื่อตรงนี้ด้วย (เทสต์จะเช็กให้)
-  const FOLDERS = ["img", "vocab500"];
+  const FOLDERS = ["img", "vocab500", "score"];
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   function check(cfg) {
     const errs = [], warn = [];
