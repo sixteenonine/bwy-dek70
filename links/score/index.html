@@ -90,9 +90,11 @@ body::before{content:"";position:fixed;inset:-20vh 0;z-index:-2;pointer-events:n
 .band .no small{font-size:.86rem}.band .no b{font-size:2rem}
 .band .tt{flex:1;min-width:0;padding:13px 16px}.band .tt b{display:block;font-size:1.2rem;font-weight:600;line-height:1.3}.band .tt span{display:block;margin-top:2px;font-size:.9rem;color:var(--btn-sub)}
 .body{padding:18px 16px 16px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.tile{padding:10px 8px 9px;border-radius:14px;background:var(--acc-bg);text-align:center}
-.tile span{display:block;font-size:.8rem;color:var(--sub)}.tile b{display:block;font-size:1.5rem;line-height:1.25;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}.tile b small{font-size:.86rem;font-weight:600;color:var(--sub)}
+/* ตัวเลขสรุป 3 ช่อง แบบมินิมอล (เจ้าของขอ 7 ธ.ค. 69): ไม่มีกล่องพื้นสี · ตัวเลขดำบน คำอธิบายจางล่าง · คั่นด้วยเส้นบาง */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{padding:2px 4px;text-align:center}.tile+.tile{border-left:1px solid var(--line)}
+.tile b{display:block;font-size:1.6rem;line-height:1.2;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}.tile b small{font-size:.82rem;font-weight:400;color:var(--mute)}
+.tile span{display:block;margin-top:2px;font-size:.8rem;color:var(--sub)}
 .h2{margin:22px 0 4px;font-size:1.08rem;font-weight:600}
 .hint{margin:0 0 10px;font-size:.88rem;color:var(--sub)}
 /* แถวคะแนน: คะแนน · แท่ง · จำนวนคน · ดีกว่ากี่ % */
@@ -404,7 +406,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     res.textContent = "";
     var band = el("div", "band"), no = el("p", "no"); no.style.margin = "0";
     no.appendChild(el("small", "", "Pt.")); no.appendChild(el("b", "", String(x.p)));
-    var tt = el("p", "tt"); tt.style.margin = "0"; tt.appendChild(el("b", "", "Vocab Practice")); tt.appendChild(el("span", "", n ? "มีคนส่งแล้ว " + n.toLocaleString("th-TH") + " ครั้ง" : "ยังไม่มีคนส่ง"));
+    var tt = el("p", "tt"); tt.style.margin = "0"; tt.appendChild(el("b", "", "Vocab Practice")); tt.appendChild(el("span", "", "ข้อสอบ " + mx + " ข้อ · TGAT / A-Level"));
     band.appendChild(no); band.appendChild(tt); res.appendChild(band);
     var body = el("div", "body"); res.appendChild(body);
     if (!n) { body.appendChild(el("p", "msg", "ยังไม่มีคนทำพาร์ตนี้ ลองเป็นคนแรกเลย")); addStart(body, x); return; }
@@ -412,7 +414,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     var sum = 0; x.dist.forEach(function (c, s) { sum += c * s; });
     var tiles = el("div", "tiles");
     [["คะแนนเฉลี่ย", (sum / n).toFixed(1), "/" + mx], ["ได้เต็ม " + mx, pct(x.dist[mx], n) + "%", ""], ["ส่งแล้ว", n.toLocaleString("th-TH"), "ครั้ง"]].forEach(function (t) {
-      var d = el("div", "tile"); d.appendChild(el("span", "", t[0])); var b = el("b", "", t[1]); if (t[2]) b.appendChild(el("small", "", " " + t[2])); d.appendChild(b); tiles.appendChild(d);
+      var d = el("div", "tile"), b = el("b", "", t[1]); if (t[2]) b.appendChild(el("small", "", " " + t[2])); d.appendChild(b); d.appendChild(el("span", "", t[0])); tiles.appendChild(d);
     });
     body.appendChild(tiles);
 
