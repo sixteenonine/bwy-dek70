@@ -3,8 +3,9 @@
      แก้เนื้อหาที่ก้อนข้อมูล JSON (id="data") ด้านล่างเท่านั้น (ดู RUNBOOK.md หัวข้อ "หน้าลองทำก่อนซื้อ VOCAB 500")
        config  name = ชื่อสั้น (ตอนนี้ไม่ได้ขึ้นในหน้า เทสต์ยังเช็กว่ามี), title = ชื่อตัวใหญ่, kicker = บรรทัดเล็กเหนือชื่อ,
                by = ผู้ทำ (**คำ** = ตัวหนา, \n = ขึ้นบรรทัดใหม่), chapters = ชื่อบท, bonus = ของแถม (เว้นว่าง "" = ซ่อนกล่องของแถม), ราคา, ลิงก์ซื้อ
-               was = ราคาเต็มก่อนลด แสดง "(จาก 189.-)" ในแถบซื้อ และ "(ปกติ 189.-)" ในกล่องซื้อหน้าคะแนน (ใส่ 0 = ไม่แสดง) · barName = บรรทัดล่างในแถบซื้อ
+               was = ราคาเต็มก่อนลด แสดง "(ลดจาก 189.-)" ในแถบซื้อ และ "(ปกติ 189.-)" ในกล่องซื้อหน้าคะแนน (ใส่ 0 = ไม่แสดง) · barName = บรรทัดบนข้างราคาในแถบซื้อ
                offerName = บรรทัดเหนือราคาในกล่องซื้อหน้าคะแนน
+               lineId = ไอดี LINE OA (ร้านเดียวกับ buyUrl) ใช้ในกล่องสำรองตอนกดสั่งซื้อจากในแอป X / TikTok ซึ่งเปิด LINE ไม่ได้ (ใส่ "" = ไม่มีกล่องนี้)
                total = จำนวนข้อทั้งเล่ม (หน้าคะแนนเขียน "เหลือ <total − ข้อที่ลองทำ> ข้อให้ฝึกก่อนสอบจริง") · more = หัวข้อเหนือแถวหน้าตัวอย่างในหน้าคะแนน
                (ถ้าแก้ชื่อ/ราคา/ชื่อบท แก้ที่เขียนไว้ในหน้าให้ตรงด้วย เทสต์จะเช็กให้)
        quiz    q = โจทย์ (**คำ** = ตัวหนา), choices = ตัวเลือก 4 ข้อ ตามลำดับในเล่ม, answer = ข้อที่ถูก (0 = ข้อแรก),
@@ -46,9 +47,10 @@
     "bonus": "แถมฟรีชีท\nidioms 100",
     "price": 99,
     "was": 189,
-    "barName": "VOCAB 500 ข้อ (PDF)",
+    "barName": "เล่มเต็ม 500 โจทย์",
     "offerName": "รับเล่มเต็ม 500 ข้อ + ชีท idioms 100",
     "buyUrl": "https://lin.ee/6InmLVq",
+    "lineId": "@406hvyuh",
     "total": 500,
     "more": "ศัพท์และสำนวนมากกว่า 2,000 คำ"
   },
@@ -228,9 +230,8 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 /* รูปผู้ทำ: วงกลมส้มมีคนล้นออกนอกวง (พื้นใส) ไม่ตัดขอบ */
 .author img{flex:none;width:55px;height:60px}
 .by{margin:0;font-size:.95rem;line-height:1.4;white-space:pre-line}.by b{font-weight:700}
-/* รายชื่อบท: การ์ดสี่เหลี่ยมจัตุรัสสีเข้ม เลื่อนเองช้าๆ วนไปเรื่อยๆ (สคริปต์ "รายชื่อบทเลื่อนเอง") ลาก/ปัดเองก็ได้
-   กดค้าง / ชี้เมาส์ = หยุด · ชี้ (จอคอม) หรือแตะ (มือถือ) แล้วการ์ดเป็นสีส้มแดงสีแบรนด์ · ขอบซ้ายขวาค่อยๆ จางหาย ไม่ตัดขาด
-   .rail = กรอบ (มีขอบจาง) · .track = แถวการ์ดที่ขยับ · ถ้าสคริปต์ไม่ทำงาน (หรือปิด FORCE_MOTION แล้วเครื่องตั้งลดการเคลื่อนไหว) กรอบจะเลื่อนด้วยนิ้วแบบปกติ */
+/* แถวเลื่อนเอง (.rail = กรอบมีขอบจางซ้ายขวา · .track = แถวที่ขยับ) ใช้กับแถบหน้าในเล่ม · ลาก/ปัดเองได้ กดค้าง/ชี้เมาส์ = หยุด
+   (การ์ดรายชื่อบทสีดำที่เคยเลื่อนอยู่ใต้แถบนี้ เจ้าของสั่งเอาออก 8 ธ.ค. 69 · ดูใน git ถ้าจะเอากลับ) */
 .toc{margin-top:26px}
 .toc h2{display:flex;align-items:baseline;gap:8px;margin:0 4px 10px;font-size:1.06rem;font-weight:700}.toc h2 span{font-size:1rem;font-weight:400}
 .rail{margin:0 -16px -16px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;
@@ -239,25 +240,20 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .rail.auto{overflow:hidden;touch-action:pan-y;cursor:grab}.rail.drag{cursor:grabbing}
 .track{list-style:none;display:flex;gap:10px;width:max-content;margin:0;padding:6px 16px 30px}
 .rail.auto .track{will-change:transform}
-.sq{flex:0 0 146px;aspect-ratio:1;display:flex;flex-direction:column;padding:15px;border-radius:22px;background:var(--dark);border:1px solid var(--dark-line);box-shadow:var(--dark-shadow);color:#fff;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.sq svg{width:24px;height:24px;flex:none}
-.sq small{margin-top:auto;color:rgba(255,255,255,.62);font-size:.78rem;font-weight:600}
-.sq span{margin-top:2px;font-weight:600;font-size:.98rem;line-height:1.25}
-.sq:active{background:var(--brand);border-color:transparent}.sq:active small{color:rgba(255,255,255,.85)}
-@media (hover:hover){.sq:hover{background:var(--brand);border-color:transparent;transform:translateY(-4px)}.sq:hover small{color:rgba(255,255,255,.85)}}
-.sq{transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s}.calm .sq{transition:none}
-/* แถบหน้าในเล่มเหนือการ์ดบท (เจ้าของขอ 5 ธ.ค. 69 ตอนแรกอยู่ใต้การ์ด แล้วขอสลับขึ้นบน): หน้าเปิดบท + โจทย์หน้าแรกของบทนั้น ทีละบท 1–8 → ตารางเฉลย → เฉลยแปลไทยบท 7, 8 เลื่อนสวนทางกับการ์ดบท (data-dir="right")
+/* แถบหน้าในเล่ม (เจ้าของขอ 5 ธ.ค. 69 ตอนแรกอยู่ใต้การ์ด แล้วขอสลับขึ้นบน): หน้าเปิดบท + โจทย์หน้าแรกของบทนั้น ทีละบท 1–8 → ตารางเฉลย → เฉลยแปลไทยบท 7, 8 เลื่อนสวนทางกับการ์ดบท (data-dir="right")
    แสดงกว้าง 146px เท่าการ์ดบท (เจ้าของขอให้ใหญ่ขึ้น 5 ธ.ค. 69) แต่ไฟล์กว้างแค่ 220px ตั้งใจให้หน้าเฉลยอ่านไม่ออก ห้ามใช้ไฟล์ใหญ่กว่านี้ · แตะแล้วไม่เปิดอะไร */
-/* ห่างจากการ์ดบท 20px (เจ้าของบอกว่า 10px ชิดเกิน): ที่ว่างใต้รูป 30px − ขอบ -16px ของ .rail + ที่ว่างเหนือการ์ด 6px · ไม่ต้องตั้งเพิ่ม */
 .pg{flex:0 0 146px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pg img{display:block;width:100%;height:auto;aspect-ratio:220/311;border-radius:4px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--chip-shadow);-webkit-user-drag:none;pointer-events:none}
-/* ของแถม: ข้อความซ้าย รูปชีทขวา */
-.bonus{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px 4px 0}
+/* ของแถม: เรียงบนลงล่างตามรูปที่เจ้าของส่งมา 8 ธ.ค. 69 — "เป็นคน 1%" ตัวใหญ่หนา / "ที่เตรียมตัวเร็วกว่า" หนา → รูปชีท → "แถมฟรีชีท / idioms 100" ตัวเอียงบาง
+   (เดิม: "*ซื้อวันนี้ แถมฟรีชีท idioms 100" ซ้าย รูปชีทขวา) */
+.bonus{display:flex;flex-direction:column;align-items:center;gap:14px;margin:26px 4px 0;text-align:center}
 .bonus[hidden]{display:none}
-.bonus p{margin:0;text-align:center}
-.bonus b{display:block;font-size:2.1rem;line-height:1.15;font-weight:700}
-.bonus span{display:block;margin-top:2px;font-size:1.3rem;line-height:1.2;font-style:italic;white-space:pre-line}
-.bonus img{flex:none;width:120px;height:auto}
+.bonus p{margin:0}
+.bonus .hk b{display:block;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.bonus .hk b:first-child{font-size:2.35rem;line-height:1.15}
+.bonus .hk b+b{font-size:1.6rem}
+.bonus span{display:block;font-size:1.85rem;line-height:1.2;font-weight:400;font-style:italic;white-space:pre-line}
+.bonus img{flex:none;width:150px;height:auto}
 /* ปุ่มกลับในหน้าลองทำ */
 .back{display:inline-flex;align-items:center;gap:2px;min-height:40px;margin:0 0 8px;padding:4px 10px 5px 2px;border:0;background:none;color:var(--sub);font-weight:600;font-size:.94rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .back svg{width:18px;height:18px}
@@ -275,15 +271,38 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .calm .btn,.calm .ch{transition:none}.calm .btn:active,.calm .ch:not([disabled]):active{transform:none}
 .btn:focus-visible,.ch:focus-visible,.book:focus-visible,.crumb:focus-visible,.back:focus-visible,.lb button:focus-visible{outline:3px solid #4C8DFF;outline-offset:3px}
 
-/* ---------- แถบซื้อติดล่างจอ: "99 บาท (จาก 189.-)" / barName ซ้าย + ปุ่มเขียว "สั่งซื้อผ่าน LINE" ขวา
+/* ---------- แถบซื้อติดล่างจอ ตามรูปที่เจ้าของส่งมา 8 ธ.ค. 69 ("ลองขยับไปใกล้ปุ่ม") ชิดขวาทั้งก้อน เรียงซ้ายไปขวา:
+   barName "เล่มเต็ม 500 โจทย์" ตัวหนา / "(ลดจาก 189.-)" จาง (2 บรรทัด ชิดขวา) → เลข 99 ตัวใหญ่ + "บาท" → ปุ่มเขียว "สั่งซื้อผ่าน LINE"
+   (ก่อนหน้า: "99 บาท (จาก 189.-)" / "VOCAB 500 ข้อ (PDF)" ชิดซ้าย · เจ้าของบอกเลข 99 เล็กไป)
    โชว์ตลอดทุกหน้า ไม่หุบ (เจ้าของขอ 6 ธ.ค. 69 · เดิมซ่อนไว้จนเลื่อนถึงท้ายรายละเอียด) · ปุ่มเปลี่ยนจากดำเป็นเขียว (6 ธ.ค. 69)
    เนื้อหาเว้นที่ด้านล่างเท่าความสูงแถบ (--barh สคริปต์วัดให้) จะได้ไม่โดนแถบบัง ---------- */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(0,0,0,.35)}
 .bar .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.bar .nm{flex:1;min-width:0;margin:0;line-height:1.3}.bar .nm b{display:block;font-size:1.02rem}.bar .nm>span{display:block;color:var(--sub);font-size:.88rem}
-.bar .was{font-weight:400;color:var(--sub);font-size:.9rem}.bar .was[hidden]{display:none}
-/* ปุ่มเว้นข้างแคบ + โลโก้เล็กลง ให้บรรทัดล่างของแถบอยู่บรรทัดเดียวบนจอ 360px แถบไม่สูงขึ้น */
+.bar .in{justify-content:flex-end}
+.bar .nm{flex:1;min-width:0;margin:0;display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.bar .tx{display:flex;flex-direction:column;align-items:flex-end;text-align:right;line-height:1.25;min-width:0}
+.bar .tx b{font-size:.95rem;white-space:nowrap}
+.bar .was{font-weight:400;color:var(--sub);font-size:.86rem;white-space:nowrap}.bar .was[hidden]{display:none}
+.bar .pr{display:flex;align-items:baseline;gap:4px;font-weight:700;white-space:nowrap}.bar .pr span{font-size:2.5rem;line-height:1;letter-spacing:-.03em}.bar .pr small{font-size:.95rem}
+/* ปุ่มเว้นข้างแคบ + โลโก้เล็กลง ให้ราคาอยู่บรรทัดเดียวบนจอ 360px ขึ้นไป · จอแคบกว่านั้น "(จาก 189.-)" ลงบรรทัดใหม่ทั้งก้อน ไม่โดนปุ่มบัง */
 .bar .btn{min-height:48px;padding:8px 12px;font-size:.98rem;border-radius:16px;gap:8px}.bar .btn.line svg{width:24px;height:24px}
+/* จอมือถือ (กว้างไม่เกิน 420px) ย่อทุกอย่างลงนิดให้ทั้งแถวพอดีบรรทัดเดียว · จอแคบมาก (ไม่เกิน 350px เช่น 320px) เอาโลโก้ LINE ในปุ่มออก */
+@media (max-width:420px){.bar{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}.bar .in{gap:10px}.bar .nm{gap:8px}.bar .tx b{font-size:.8rem}.bar .was{font-size:.74rem}.bar .pr span{font-size:2.05rem}.bar .pr small{font-size:.82rem}
+.bar .btn{padding:8px 10px;font-size:.9rem;gap:6px}.bar .btn.line svg{width:22px;height:22px}}
+@media (max-width:350px){.bar .btn.line svg{display:none}.bar .tx b{font-size:.74rem}.bar .was{font-size:.68rem}.bar .pr span{font-size:1.85rem}.bar .pr small{font-size:.76rem}.bar .btn{font-size:.86rem}}
+/* กล่องสำรองตอนกดสั่งซื้อในแอป X / TikTok (เจ้าของเจอ 8 ธ.ค. 69: ในสองแอปนี้กดปุ่มแล้ว LINE ไม่เปิด แอปอื่นกดได้ปกติ)
+   แผ่นขึ้นจากล่างจอ: หัวข้อ → วิธีแอดเอง 3 ขั้น (ไอดีกดค้างคัดลอกได้) → ปุ่มดำคัดลอกไอดี → ปุ่มเขียวลองเปิดแอป LINE → วิธีเปิดในเบราว์เซอร์ → ปิด */
+.ls{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);overscroll-behavior:contain}
+.ls[hidden]{display:none}
+.ls-in{width:100%;max-width:440px;padding:22px 20px calc(14px + env(safe-area-inset-bottom,0px));background:var(--paper);color:var(--ink);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px -12px rgba(0,0,0,.5);animation:lsup .35s cubic-bezier(.16,1,.3,1)}
+@keyframes lsup{from{transform:translateY(40px);opacity:0}}
+.ls h2{margin:0;font-size:1.3rem;line-height:1.3}
+.ls-why{margin:4px 0 12px;color:var(--sub);font-size:.94rem;line-height:1.45}
+.ls-st{margin:0 0 12px;padding-left:1.3em;line-height:1.6}
+.ls-st .id{font-size:1.12rem;font-weight:700;-webkit-user-select:all;user-select:all}
+.ls .btn{width:100%;margin-top:8px}
+.ls-alt{margin:12px 0 0;color:var(--sub);font-size:.88rem;line-height:1.45;text-align:center}
+.ls .ls-x{margin-top:6px;min-height:44px;background:none;border-color:transparent;box-shadow:none;color:var(--sub)}
 
 /* ---------- เปิดหน้าครั้งแรก (เช่นกดมาจาก BearLink): ค่อยๆ จางขึ้นมาจากข้างล่างทีละก้อน เรียบๆ (เจ้าของขอ 6 ธ.ค. 69) ----------
    <html class="intro"> สคริปต์เอาคลาสออกเมื่อเล่นจบ (ไม่งั้นสลับหน้าแล้วจะเล่นซ้ำ) · ใช้ translate ไม่ใช้ transform (ปกจอคอมใช้ transform อยู่แล้ว)
@@ -378,7 +397,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .rs-buy{margin:16px 0 0}.rs-buy .nm{margin:0;font-size:1rem}
 .rs-buy .pr{margin:0;line-height:1.2}.rs-buy .pr b{font-size:2.4rem;font-weight:700;letter-spacing:-.01em}.rs-buy .was{margin-left:8px;color:var(--sub);font-size:1.12rem}
 .rs-buy .btn.line{margin-top:8px;min-height:56px;font-size:1.2rem;border-radius:14px}
-.res .bonus{gap:12px;margin:4px 0 0}.res .bonus b{font-size:1.6rem}.res .bonus span{font-size:1.06rem}.res .bonus img{width:92px}
+.res .bonus{gap:10px;margin:8px 0 0}.res .bonus .hk b:first-child{font-size:1.75rem}.res .bonus .hk b+b{font-size:1.2rem}.res .bonus span{font-size:1.35rem}.res .bonus img{width:112px}
 .res .duo{margin-top:12px;gap:6px}
 .res .duo .btn{min-height:46px;font-size:.94rem;background:none;border-color:transparent;box-shadow:none;color:var(--sub)}
 @media (hover:hover){.res .duo .btn:hover{color:var(--ink);background:var(--chip)}}
@@ -472,19 +491,9 @@ main>*{max-width:540px}
 <li class="pg"><img src="/vocab500/s/22-f2e065d1.webp" width="220" height="311" alt="หน้าเปิดเฉลย บทที่ 8" loading="lazy"></li>
 <li class="pg"><img src="/vocab500/s/23-c2ff4b78.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 8" loading="lazy"></li>
 <li class="pg"><img src="/vocab500/s/24-f243a838.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 8" loading="lazy"></li>
-</ol></div>
-<div class="rail"><ol class="track">
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg><small>บทที่ 1</small><span data-ch>Personality &amp; Emotions</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8M16 5a3.2 3.2 0 0 1 0 6.2M17.5 14.4c1.7.6 2.8 2.2 3.1 4.6"/></svg><small>บทที่ 2</small><span data-ch>Society &amp; Culture</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 17.5 6-6 4 4 7-7M15 8.5h5.5V14"/></svg><small>บทที่ 3</small><span data-ch>Business &amp; Economy</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><small>บทที่ 4</small><span data-ch>Travel &amp; Hospitality</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></svg><small>บทที่ 5</small><span data-ch>Job &amp; Career</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6Z"/></svg><small>บทที่ 6</small><span data-ch>Health &amp; Medicine</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.7c-3-2-6-2.2-9-1.2v13c3-1 6-.8 9 1.2 3-2 6-2.2 9-1.2v-13c-3-1-6-.8-9 1.2ZM12 6.7v13"/></svg><small>บทที่ 7</small><span data-ch>Academic Vocab</span></li>
-<li class="sq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10.5H10L5.5 19v-3.5H4Z"/></svg><small>บทที่ 8</small><span data-ch>Idioms</span></li>
 </ol></div></section>
-<aside class="bonus" id="bonus"><p><b>*ซื้อวันนี้</b><span data-c="bonus">แถมฟรีชีท
-idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" alt="ตัวอย่างชีท idioms ที่แถม" loading="lazy" decoding="async"></aside>
+<aside class="bonus" id="bonus"><p class="hk"><b>เป็นคน 1%</b><b>ที่เตรียมตัวเร็วกว่า</b></p><img src="/vocab500/bonus.webp" width="300" height="387" alt="ตัวอย่างชีท idioms ที่แถม" loading="lazy" decoding="async"><p><span data-c="bonus">แถมฟรีชีท
+idioms 100</span></p></aside>
 </section>
 
 <section class="view" id="quiz" tabindex="-1" aria-label="ลองทำ" hidden>
@@ -496,8 +505,24 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
 <!-- แถบซื้อติดล่างจอ (เจ้าของขอคืน 4 ธ.ค. 69) · โชว์ตลอดทุกหน้า ไม่หุบ (เจ้าของขอ 6 ธ.ค. 69 · เดิมซ่อนไว้จนเลื่อนถึงท้ายรายละเอียด)
      บรรทัดล่าง "VOCAB 500 ข้อ (PDF)" + ปุ่ม "สั่งซื้อผ่าน LINE" (เจ้าของกำหนดจากรูป 5 ธ.ค. 69 ดึก) · ปุ่มเปลี่ยนเป็นเขียวมีโลโก้ LINE 6 ธ.ค. 69 -->
 <div class="bar" id="bar">
-<div class="in"><p class="nm"><b><span data-c="price">99</span> บาท <span class="was" id="was">(จาก <span data-c="was">189</span>.-)</span></b><span data-c="barName">VOCAB 500 ข้อ (PDF)</span></p>
+<div class="in"><p class="nm"><span class="tx"><b data-c="barName">เล่มเต็ม 500 โจทย์</b><span class="was" id="was">(ลดจาก <span data-c="was">189</span>.-)</span></span><b class="pr"><span data-c="price">99</span> <small>บาท</small></b></p>
 <a class="btn line" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener"><span>สั่งซื้อผ่าน LINE</span><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2BA503"/><path d="M16 6.5c-6 0-10.8 3.9-10.8 8.8 0 4.4 3.9 8 9.1 8.7.4.1.9.3 1 .6.1.3.1.7 0 1l-.2 1c0 .3-.2 1.1 1 .6s6.4-3.8 8.7-6.5c1.6-1.8 2.4-3.6 2.4-5.4 0-4.9-4.8-8.8-10.8-8.8Z" fill="#fff"/><text x="16" y="17.6" text-anchor="middle" font-size="6.2" font-weight="700" fill="#34B804" font-family="Arial,sans-serif">LINE</text></svg></a></div>
+</div>
+
+<div class="ls" id="ls" hidden role="dialog" aria-modal="true" aria-labelledby="ls-h">
+<div class="ls-in">
+<h2 id="ls-h">แอด LINE เพื่อสั่งซื้อ</h2>
+<p class="ls-why">แอปนี้มักเปิด LINE ให้ไม่ได้ ทำตามนี้แทนได้เลย</p>
+<ol class="ls-st">
+<li>คัดลอกไอดี <span class="id" data-c="lineId">@406hvyuh</span></li>
+<li>เปิด LINE → เพิ่มเพื่อน → ค้นหา → วางไอดี</li>
+<li>แอดแล้วพิมพ์ <b data-c="price">99</b> ในแชท</li>
+</ol>
+<button type="button" class="btn main" id="ls-copy">คัดลอกไอดี</button>
+<a class="btn line" id="ls-open" href="https://lin.ee/6InmLVq"><span>ลองเปิดแอป LINE</span></a>
+<p class="ls-alt">หรือกด ⋯ มุมขวาบน → เปิดในเบราว์เซอร์ แล้วกดสั่งซื้ออีกครั้ง</p>
+<button type="button" class="btn ls-x" id="ls-x">ปิด</button>
+</div>
 </div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ตัวอย่างหน้าในเล่ม">
@@ -545,7 +570,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-buy]"); if (a) track("buy:" + a.getAttribute("data-buy"), "buy"); });
 
   // ---------- ข้อความจาก config ----------
-  var CFG = { name: C.name, title: C.title, kicker: C.kicker, bonus: C.bonus, price: C.price, was: C.was, barName: C.barName };
+  var CFG = { name: C.name, title: C.title, kicker: C.kicker, bonus: C.bonus, price: C.price, was: C.was, barName: C.barName, lineId: C.lineId };
   // แถบซื้อโชว์ตลอด: เนื้อหาเว้นที่ด้านล่างเท่าความสูงแถบ (แถบสูงขึ้นได้ตอนจอแคบ/ตัวหนังสือใหญ่)
   (function () {
     var b = document.getElementById("bar"), set = function () { document.documentElement.style.setProperty("--barh", b.offsetHeight + "px"); };
@@ -753,14 +778,53 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     if (!still) raf = requestAnimationFrame(loop);
   })();
   $$("[data-c]").forEach(function (e) { var v = CFG[e.getAttribute("data-c")]; if (v != null) e.textContent = v; });
-  if (!(C.was > C.price)) $("#was").hidden = true; // ไม่มีราคาเต็ม (หรือไม่ได้ลด) = ไม่แสดง "(จาก ...)"
+  if (!(C.was > C.price)) $("#was").hidden = true; // ไม่มีราคาเต็ม (หรือไม่ได้ลด) = ไม่แสดง "(ลดจาก ...)"
   $$("a[data-buy]").forEach(function (a) { a.href = C.buyUrl; });
-  if (C.chapters) $$("[data-ch]").forEach(function (e, i) { if (C.chapters[i]) e.textContent = C.chapters[i]; });
+
+  // ---------- ปุ่มสั่งซื้อในแอป X / TikTok (เจ้าของเจอ 8 ธ.ค. 69): เบราว์เซอร์ในสองแอปนี้ไม่ยอมเปิดแอป LINE กดแล้วค้าง
+  // แอปอื่น (IG FB LINE Lemon8 Safari Chrome) กดได้ปกติ ไม่แตะ · ในสองแอปนี้กดปุ่มซื้อแล้วขึ้นกล่อง #ls แทน:
+  // คัดลอกไอดี config.lineId ไปค้นหาใน LINE · ปุ่มลองเปิดแอป LINE ตรงๆ (Android = intent:// ไม่มีแอปก็ไปหน้าแอดเพื่อนเดิม · iPhone = line://) · บอกวิธีเปิดในเบราว์เซอร์
+  // รู้ว่าอยู่ในแอปไหน: User-Agent แบบเดียวกับ appFrom ใน lib/stats.js (Lemon8 ก็มีคำว่า Bytedance แต่กดได้ปกติ เลยตัดออก)
+  // + X บน iPhone บางรุ่นไม่บอกชื่อแอปใน User-Agent เลยดูว่ามาจากหน้ารวมลิงก์ /x หรือลิงก์ t.co ด้วย
+  (function () {
+    var box = $("#ls"), id = C.lineId;
+    if (!box || !id) return;
+    var ua = navigator.userAgent, from = "";
+    try { var r = document.referrer ? new URL(document.referrer) : null; if (r) from = r.hostname === location.hostname ? r.pathname : r.hostname; } catch (e) {}
+    var inApp = (!/lemon8/i.test(ua) && /musical_ly|bytedance|tiktok/i.test(ua)) || /twitter/i.test(ua) ||
+      /^\/x(\.html)?$/.test(from) || /(^|\.)(t\.co|x\.com|twitter\.com|tiktok\.com)$/.test(from) || /[?&]inapp=1\b/.test(location.search);
+    if (!inApp) return;
+    var copy = $("#ls-copy"), open = $("#ls-open"), close = $("#ls-x"), back = null;
+    open.href = /android/i.test(ua)
+      ? "intent://ti/p/" + id + "#Intent;scheme=line;package=jp.naver.line.android;S.browser_fallback_url=" + encodeURIComponent(C.buyUrl) + ";end"
+      : "line://ti/p/" + id;
+    function hide() { box.hidden = true; if (back && back.focus) back.focus(); }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[data-buy]");
+      if (!a) return;
+      e.preventDefault(); back = a; copy.textContent = "คัดลอกไอดี"; box.hidden = false; copy.focus();
+    });
+    function said(ok) { copy.textContent = ok ? "คัดลอกแล้ว ✓" : "กดค้างที่ไอดีด้านบนเพื่อคัดลอก"; }
+    function legacy() {
+      var t = el("textarea"); t.value = id; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(t); t.select(); t.setSelectionRange(0, 99);
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.remove(); return ok;
+    }
+    copy.addEventListener("click", function () {
+      track("line:copy", "line:copy");
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(id).then(function () { said(true); }, function () { said(legacy()); });
+      else said(legacy());
+    });
+    open.addEventListener("click", function () { track("line:open", "line:open"); });
+    close.addEventListener("click", hide);
+    box.addEventListener("click", function (e) { if (e.target === box) hide(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) hide(); });
+  })();
   // by: **คำ** = ตัวหนา
   if (C.by) { var by = $("#by"); by.textContent = ""; C.by.split("**").forEach(function (t, i) { by.appendChild(i % 2 ? el("b", "", t) : document.createTextNode(t)); }); }
   if (!C.bonus) $("#bonus").hidden = true;
 
-  // ---------- แถบหน้าในเล่ม และรายชื่อบทใต้แถบนั้น เลื่อนเอง: ช้าๆ วนไม่จบ ----------
+  // ---------- แถบหน้าในเล่มเลื่อนเอง: ช้าๆ วนไม่จบ ----------
   // ใช้กับทุก .rail: รายชื่อบทเลื่อนไปทางซ้าย แถบหน้าในเล่ม (data-dir="right") เลื่อนสวนไปทางขวา
   // ต่อท้ายด้วยชุดเดิมอีกชุด แล้วขยับทั้งแถวด้วย transform ผ่าน Web Animations
   // (ขยับทีละเศษพิกเซลได้ และเครื่องวาดเองบนการ์ดจอ เลยลื่น ไม่สั่น ไม่กระตุก แบบเลื่อนด้วย scrollLeft ที่ขยับได้ทีละ 1 พิกเซล)
@@ -774,7 +838,6 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
     if (!items.length || !row.animate) return;
     items.forEach(function (li) {
       var c = li.cloneNode(true); c.setAttribute("aria-hidden", "true");
-      $$("[data-ch]", c).forEach(function (s) { s.removeAttribute("data-ch"); });
       row.appendChild(c);
     });
     // ตอนเลื่อนเอง = Web Animations (เครื่องขยับเองบนการ์ดจอ ลื่น) · ตอนหยุด/ลาก/ไหลต่อ = ไม่มี animation เลย ขยับด้วย style.transform ตรงๆ
