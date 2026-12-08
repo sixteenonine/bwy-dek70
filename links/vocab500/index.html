@@ -5,6 +5,7 @@
                by = ผู้ทำ (**คำ** = ตัวหนา, \n = ขึ้นบรรทัดใหม่), chapters = ชื่อบท, bonus = ของแถม (เว้นว่าง "" = ซ่อนกล่องของแถม), ราคา, ลิงก์ซื้อ
                was = ราคาเต็มก่อนลด แสดง "(ลดจาก 189.-)" ในแถบซื้อ และ "(ปกติ 189.-)" ในกล่องซื้อหน้าคะแนน (ใส่ 0 = ไม่แสดง) · barName = บรรทัดบนข้างราคาในแถบซื้อ
                offerName = บรรทัดเหนือราคาในกล่องซื้อหน้าคะแนน
+               lineId = ไอดี LINE OA (ร้านเดียวกับ buyUrl) ใช้ในกล่องสำรองตอนกดสั่งซื้อจากในแอป X / TikTok ซึ่งเปิด LINE ไม่ได้ (ใส่ "" = ไม่มีกล่องนี้)
                total = จำนวนข้อทั้งเล่ม (หน้าคะแนนเขียน "เหลือ <total − ข้อที่ลองทำ> ข้อให้ฝึกก่อนสอบจริง") · more = หัวข้อเหนือแถวหน้าตัวอย่างในหน้าคะแนน
                (ถ้าแก้ชื่อ/ราคา/ชื่อบท แก้ที่เขียนไว้ในหน้าให้ตรงด้วย เทสต์จะเช็กให้)
        quiz    q = โจทย์ (**คำ** = ตัวหนา), choices = ตัวเลือก 4 ข้อ ตามลำดับในเล่ม, answer = ข้อที่ถูก (0 = ข้อแรก),
@@ -49,6 +50,7 @@
     "barName": "เล่มเต็ม 500 โจทย์",
     "offerName": "รับเล่มเต็ม 500 ข้อ + ชีท idioms 100",
     "buyUrl": "https://lin.ee/6InmLVq",
+    "lineId": "@406hvyuh",
     "total": 500,
     "more": "ศัพท์และสำนวนมากกว่า 2,000 คำ"
   },
@@ -288,6 +290,19 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 @media (max-width:420px){.bar{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}.bar .in{gap:10px}.bar .nm{gap:8px}.bar .tx b{font-size:.8rem}.bar .was{font-size:.74rem}.bar .pr span{font-size:2.05rem}.bar .pr small{font-size:.82rem}
 .bar .btn{padding:8px 10px;font-size:.9rem;gap:6px}.bar .btn.line svg{width:22px;height:22px}}
 @media (max-width:350px){.bar .btn.line svg{display:none}.bar .tx b{font-size:.74rem}.bar .was{font-size:.68rem}.bar .pr span{font-size:1.85rem}.bar .pr small{font-size:.76rem}.bar .btn{font-size:.86rem}}
+/* กล่องสำรองตอนกดสั่งซื้อในแอป X / TikTok (เจ้าของเจอ 8 ธ.ค. 69: ในสองแอปนี้กดปุ่มแล้ว LINE ไม่เปิด แอปอื่นกดได้ปกติ)
+   แผ่นขึ้นจากล่างจอ: หัวข้อ → วิธีแอดเอง 3 ขั้น (ไอดีกดค้างคัดลอกได้) → ปุ่มดำคัดลอกไอดี → ปุ่มเขียวลองเปิดแอป LINE → วิธีเปิดในเบราว์เซอร์ → ปิด */
+.ls{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);overscroll-behavior:contain}
+.ls[hidden]{display:none}
+.ls-in{width:100%;max-width:440px;padding:22px 20px calc(14px + env(safe-area-inset-bottom,0px));background:var(--paper);color:var(--ink);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px -12px rgba(0,0,0,.5);animation:lsup .35s cubic-bezier(.16,1,.3,1)}
+@keyframes lsup{from{transform:translateY(40px);opacity:0}}
+.ls h2{margin:0;font-size:1.3rem;line-height:1.3}
+.ls-why{margin:4px 0 12px;color:var(--sub);font-size:.94rem;line-height:1.45}
+.ls-st{margin:0 0 12px;padding-left:1.3em;line-height:1.6}
+.ls-st .id{font-size:1.12rem;font-weight:700;-webkit-user-select:all;user-select:all}
+.ls .btn{width:100%;margin-top:8px}
+.ls-alt{margin:12px 0 0;color:var(--sub);font-size:.88rem;line-height:1.45;text-align:center}
+.ls .ls-x{margin-top:6px;min-height:44px;background:none;border-color:transparent;box-shadow:none;color:var(--sub)}
 
 /* ---------- เปิดหน้าครั้งแรก (เช่นกดมาจาก BearLink): ค่อยๆ จางขึ้นมาจากข้างล่างทีละก้อน เรียบๆ (เจ้าของขอ 6 ธ.ค. 69) ----------
    <html class="intro"> สคริปต์เอาคลาสออกเมื่อเล่นจบ (ไม่งั้นสลับหน้าแล้วจะเล่นซ้ำ) · ใช้ translate ไม่ใช้ transform (ปกจอคอมใช้ transform อยู่แล้ว)
@@ -494,6 +509,22 @@ idioms 100</span></p></aside>
 <a class="btn line" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener"><span>สั่งซื้อผ่าน LINE</span><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2BA503"/><path d="M16 6.5c-6 0-10.8 3.9-10.8 8.8 0 4.4 3.9 8 9.1 8.7.4.1.9.3 1 .6.1.3.1.7 0 1l-.2 1c0 .3-.2 1.1 1 .6s6.4-3.8 8.7-6.5c1.6-1.8 2.4-3.6 2.4-5.4 0-4.9-4.8-8.8-10.8-8.8Z" fill="#fff"/><text x="16" y="17.6" text-anchor="middle" font-size="6.2" font-weight="700" fill="#34B804" font-family="Arial,sans-serif">LINE</text></svg></a></div>
 </div>
 
+<div class="ls" id="ls" hidden role="dialog" aria-modal="true" aria-labelledby="ls-h">
+<div class="ls-in">
+<h2 id="ls-h">แอด LINE เพื่อสั่งซื้อ</h2>
+<p class="ls-why">แอปนี้มักเปิด LINE ให้ไม่ได้ ทำตามนี้แทนได้เลย</p>
+<ol class="ls-st">
+<li>คัดลอกไอดี <span class="id" data-c="lineId">@406hvyuh</span></li>
+<li>เปิด LINE → เพิ่มเพื่อน → ค้นหา → วางไอดี</li>
+<li>แอดแล้วพิมพ์ <b data-c="price">99</b> ในแชท</li>
+</ol>
+<button type="button" class="btn main" id="ls-copy">คัดลอกไอดี</button>
+<a class="btn line" id="ls-open" href="https://lin.ee/6InmLVq"><span>ลองเปิดแอป LINE</span></a>
+<p class="ls-alt">หรือกด ⋯ มุมขวาบน → เปิดในเบราว์เซอร์ แล้วกดสั่งซื้ออีกครั้ง</p>
+<button type="button" class="btn ls-x" id="ls-x">ปิด</button>
+</div>
+</div>
+
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="ตัวอย่างหน้าในเล่ม">
 <div class="lb-track" id="lbt"></div>
 <p class="cnt" id="lbn"></p>
@@ -539,7 +570,7 @@ idioms 100</span></p></aside>
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-buy]"); if (a) track("buy:" + a.getAttribute("data-buy"), "buy"); });
 
   // ---------- ข้อความจาก config ----------
-  var CFG = { name: C.name, title: C.title, kicker: C.kicker, bonus: C.bonus, price: C.price, was: C.was, barName: C.barName };
+  var CFG = { name: C.name, title: C.title, kicker: C.kicker, bonus: C.bonus, price: C.price, was: C.was, barName: C.barName, lineId: C.lineId };
   // แถบซื้อโชว์ตลอด: เนื้อหาเว้นที่ด้านล่างเท่าความสูงแถบ (แถบสูงขึ้นได้ตอนจอแคบ/ตัวหนังสือใหญ่)
   (function () {
     var b = document.getElementById("bar"), set = function () { document.documentElement.style.setProperty("--barh", b.offsetHeight + "px"); };
@@ -749,6 +780,46 @@ idioms 100</span></p></aside>
   $$("[data-c]").forEach(function (e) { var v = CFG[e.getAttribute("data-c")]; if (v != null) e.textContent = v; });
   if (!(C.was > C.price)) $("#was").hidden = true; // ไม่มีราคาเต็ม (หรือไม่ได้ลด) = ไม่แสดง "(ลดจาก ...)"
   $$("a[data-buy]").forEach(function (a) { a.href = C.buyUrl; });
+
+  // ---------- ปุ่มสั่งซื้อในแอป X / TikTok (เจ้าของเจอ 8 ธ.ค. 69): เบราว์เซอร์ในสองแอปนี้ไม่ยอมเปิดแอป LINE กดแล้วค้าง
+  // แอปอื่น (IG FB LINE Lemon8 Safari Chrome) กดได้ปกติ ไม่แตะ · ในสองแอปนี้กดปุ่มซื้อแล้วขึ้นกล่อง #ls แทน:
+  // คัดลอกไอดี config.lineId ไปค้นหาใน LINE · ปุ่มลองเปิดแอป LINE ตรงๆ (Android = intent:// ไม่มีแอปก็ไปหน้าแอดเพื่อนเดิม · iPhone = line://) · บอกวิธีเปิดในเบราว์เซอร์
+  // รู้ว่าอยู่ในแอปไหน: User-Agent แบบเดียวกับ appFrom ใน lib/stats.js (Lemon8 ก็มีคำว่า Bytedance แต่กดได้ปกติ เลยตัดออก)
+  // + X บน iPhone บางรุ่นไม่บอกชื่อแอปใน User-Agent เลยดูว่ามาจากหน้ารวมลิงก์ /x หรือลิงก์ t.co ด้วย
+  (function () {
+    var box = $("#ls"), id = C.lineId;
+    if (!box || !id) return;
+    var ua = navigator.userAgent, from = "";
+    try { var r = document.referrer ? new URL(document.referrer) : null; if (r) from = r.hostname === location.hostname ? r.pathname : r.hostname; } catch (e) {}
+    var inApp = (!/lemon8/i.test(ua) && /musical_ly|bytedance|tiktok/i.test(ua)) || /twitter/i.test(ua) ||
+      /^\/x(\.html)?$/.test(from) || /(^|\.)(t\.co|x\.com|twitter\.com|tiktok\.com)$/.test(from) || /[?&]inapp=1\b/.test(location.search);
+    if (!inApp) return;
+    var copy = $("#ls-copy"), open = $("#ls-open"), close = $("#ls-x"), back = null;
+    open.href = /android/i.test(ua)
+      ? "intent://ti/p/" + id + "#Intent;scheme=line;package=jp.naver.line.android;S.browser_fallback_url=" + encodeURIComponent(C.buyUrl) + ";end"
+      : "line://ti/p/" + id;
+    function hide() { box.hidden = true; if (back && back.focus) back.focus(); }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[data-buy]");
+      if (!a) return;
+      e.preventDefault(); back = a; copy.textContent = "คัดลอกไอดี"; box.hidden = false; copy.focus();
+    });
+    function said(ok) { copy.textContent = ok ? "คัดลอกแล้ว ✓" : "กดค้างที่ไอดีด้านบนเพื่อคัดลอก"; }
+    function legacy() {
+      var t = el("textarea"); t.value = id; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+      document.body.appendChild(t); t.select(); t.setSelectionRange(0, 99);
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.remove(); return ok;
+    }
+    copy.addEventListener("click", function () {
+      track("line:copy", "line:copy");
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(id).then(function () { said(true); }, function () { said(legacy()); });
+      else said(legacy());
+    });
+    open.addEventListener("click", function () { track("line:open", "line:open"); });
+    close.addEventListener("click", hide);
+    box.addEventListener("click", function (e) { if (e.target === box) hide(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) hide(); });
+  })();
   // by: **คำ** = ตัวหนา
   if (C.by) { var by = $("#by"); by.textContent = ""; C.by.split("**").forEach(function (t, i) { by.appendChild(i % 2 ? el("b", "", t) : document.createTextNode(t)); }); }
   if (!C.bonus) $("#bonus").hidden = true;
