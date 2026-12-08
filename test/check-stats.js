@@ -287,6 +287,7 @@ function scoreSide() {
   const og = (html.match(/property="og:image" content="([^"]+)"/) || [])[1] || "";
   ok(html.includes(`<link rel="canonical" href="${site}/score/">`) && og.startsWith(site + "/") && fs.existsSync(path.join(root, "links", og.slice(site.length + 1))), "score: ลิงก์หลัก (canonical) และรูปตอนแชร์ลิงก์ (og:image) ถูกต้อง มีไฟล์จริง");
   ok(html.includes('"https://bwy-widget.pages.dev/api/e"') && html.includes('"https://test.bwy-widget.pages.dev/api/e"') && html.includes('once("x:" + ID + ":open")') && html.includes("navigator.webdriver") && !/cookie|deviceId|uuid/i.test(html.replace(/ไม่มี cookie/g, "")), "score: นับสถิติแบบเดียวกับ /vocab500 (เว็บทดสอบส่งไปเว็บทดสอบ ไม่มีรหัสเครื่อง)");
+  ok(html.includes("var keep = picked && cur >= 0") && html.includes("if (user) picked = true") && html.includes("best[x.p]"), "score: เปิดแท็บตาม ?p= ในลิงก์เสมอจนกว่าน้องจะกดเปลี่ยนเอง (แม้มีชุดตัวเลขเก่าในเครื่อง) และพาร์ตซ้ำโชว์อันเดียว");
   ok(!/innerHTML/.test(html.match(/<script>([\s\S]*?)<\/script>/)[1]), "score: ตัวหนังสือจากฟอร์ม (คำในโจทย์) ใส่ด้วย textContent เท่านั้น ไม่ใช้ innerHTML");
 }
 
