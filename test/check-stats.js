@@ -271,10 +271,12 @@ function scoreSide() {
   const C = D.config || {}, VC = V.config || {};
   const site = JSON.parse(fs.readFileSync(path.join(root, "links/links.json"), "utf8")).site;
   ok(C.id === "score" && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec\?format=json$/.test(C.api || ""), "score: config.id ตรงชื่อโฟลเดอร์ และ config.api เป็นลิงก์ Apps Script (?format=json)");
-  ok(["price", "was", "buyUrl", "barName", "offerName", "by", "bonus"].every(k => C[k] === VC[k]) && JSON.stringify(C.chapters) === JSON.stringify(VC.chapters), "score: ราคา ลิงก์ซื้อ ชื่อในแถบซื้อ กล่องซื้อ ผู้ทำ ของแถม ชื่อบท ตรงกับ /vocab500 (แก้ที่หนึ่งต้องแก้อีกที่ด้วย)");
+  ok(["price", "was", "buyUrl", "barName", "offerName", "by", "bonus", "lineId"].every(k => C[k] === VC[k]) && JSON.stringify(C.chapters) === JSON.stringify(VC.chapters), "score: ราคา ลิงก์ซื้อ ไอดี LINE ชื่อในแถบซื้อ กล่องซื้อ ผู้ทำ ของแถม ชื่อบท ตรงกับ /vocab500 (แก้ที่หนึ่งต้องแก้อีกที่ด้วย)");
   const noScript = html.replace(/<script[\s\S]*?<\/script>/g, "");
   const buyHrefs = [...html.matchAll(/<a [^>]*data-buy="[^"]*"[^>]*>/g)].map(m => (m[0].match(/href="([^"]*)"/) || [])[1]);
   ok(buyHrefs.length >= 2 && buyHrefs.every(h => h === C.buyUrl) && /<a [^>]*data-buy="bar"/.test(html) && /<a [^>]*data-buy="box"/.test(html), "score: ปุ่มซื้อ (กล่องซื้อ + แถบล่างจอ) พาไปลิงก์ซื้อใน config (กดได้แม้ JavaScript ไม่ทำงาน)");
+  { const box = h => (h.match(/<div class="ls" id="ls"[\s\S]*?<\/div>\n<\/div>\n/) || [""])[0], vh = fs.readFileSync(path.join(root, "links/vocab500/index.html"), "utf8");
+    ok(!C.lineId || (box(html) !== "" && box(html) === box(vh) && html.includes('$("#ls")')), "score: กล่องแอด LINE ตอนกดซื้อในแอป X / TikTok (QR ร้าน + ไอดี) มีและเหมือน /vocab500 ทุกตัวอักษร"); }
   const shown = k => [...noScript.matchAll(new RegExp(`data-c="${k}">([^<]*)<`, "g"))].map(m => m[1]);
   ok(["price", "was", "barName", "offerName", "title", "kicker", "productTitle", "more"].every(k => shown(k).length && shown(k).every(v => v === String(C[k]))), "score: ข้อความที่เขียนไว้ในหน้าตรงกับ config");
   const chShown = [...noScript.matchAll(/<li><i>\d+<\/i>([^<]*)<\/li>/g)].map(m => m[1].replace(/&amp;/g, "&"));
