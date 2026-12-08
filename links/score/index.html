@@ -461,7 +461,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   $$(".rail").forEach(autoRail);
 
   // ---------- ผลสอบ: ดึงตัวเลขจาก Apps Script (เก็บชุดล่าสุดไว้ในเครื่อง เปิดซ้ำขึ้นทันที แล้วค่อยอัปเดต) ----------
-  var KEY = "bwy-score", parts = [], cur = -1;
+  var KEY = "bwy-score", parts = [], cur = -1, picked = false; // picked = น้องกดเลือกแท็บเองแล้ว (ก่อนนั้นยึด ?p= ในลิงก์)
   var want = parseInt(new URLSearchParams(location.search).get("p"), 10) || 0;
   var res = $("#res"), tabs = $("#tabs");
   function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
@@ -476,7 +476,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   }
 
   function show(i, user) {
-    cur = i; drawTabs();
+    cur = i; if (user) picked = true; drawTabs();
     var x = parts[i], mx = x.dist.length - 1, n = x.n;
     if (user) { try { var u = new URL(location.href); u.searchParams.set("p", x.p); history.replaceState(null, "", u); } catch (e) {} }
     res.textContent = "";
@@ -529,8 +529,11 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
 
   function render(j) {
     if (!valid(j) || !j.parts.length) return false;
-    var keep = cur >= 0 && parts[cur] ? parts[cur].p : want;
-    parts = j.parts.slice().sort(function (a, b) { return a.p - b.p; });
+    // แท็บที่จะเปิด: ยึด ?p= ในลิงก์ไว้ก่อนเสมอ (รวมตอนชุดตัวเลขเก่าในเครื่องโชว์ก่อนแล้วค่อยอัปเดต) จนกว่าน้องจะกดเปลี่ยนแท็บเอง
+    var keep = picked && cur >= 0 && parts[cur] ? parts[cur].p : want;
+    // กันซ้ำ: พาร์ตเดียวกันหลายฟอร์ม (ไฟล์ค้างจากรันโค้ดซ้ำ) โชว์ฟอร์มที่มีคนส่งเยอะสุดอันเดียว (Apps Script กันไว้แล้ว อันนี้กันซ้ำอีกชั้น)
+    var best = {}; j.parts.forEach(function (x) { if (!best[x.p] || x.n > best[x.p].n) best[x.p] = x; });
+    parts = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return a.p - b.p; });
     var i = parts.length - 1; parts.forEach(function (x, k) { if (x.p === keep) i = k; });
     show(i, false); return true;
   }
