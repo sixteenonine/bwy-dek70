@@ -242,13 +242,16 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
    แสดงกว้าง 146px เท่าการ์ดบท (เจ้าของขอให้ใหญ่ขึ้น 5 ธ.ค. 69) แต่ไฟล์กว้างแค่ 220px ตั้งใจให้หน้าเฉลยอ่านไม่ออก ห้ามใช้ไฟล์ใหญ่กว่านี้ · แตะแล้วไม่เปิดอะไร */
 .pg{flex:0 0 146px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pg img{display:block;width:100%;height:auto;aspect-ratio:220/311;border-radius:4px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--chip-shadow);-webkit-user-drag:none;pointer-events:none}
-/* ของแถม: ข้อความซ้าย รูปชีทขวา */
-.bonus{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px 4px 0}
+/* ของแถม: เรียงบนลงล่างตามรูปที่เจ้าของส่งมา 8 ธ.ค. 69 — "เป็นคน 1%" ตัวใหญ่หนา / "ที่เตรียมตัวเร็วกว่า" หนา → รูปชีท → "แถมฟรีชีท / idioms 100" ตัวเอียงบาง
+   (เดิม: "*ซื้อวันนี้ แถมฟรีชีท idioms 100" ซ้าย รูปชีทขวา) */
+.bonus{display:flex;flex-direction:column;align-items:center;gap:14px;margin:26px 4px 0;text-align:center}
 .bonus[hidden]{display:none}
-.bonus p{margin:0;text-align:center}
-.bonus b{display:block;font-size:2.1rem;line-height:1.15;font-weight:700}
-.bonus span{display:block;margin-top:2px;font-size:1.3rem;line-height:1.2;font-style:italic;white-space:pre-line}
-.bonus img{flex:none;width:120px;height:auto}
+.bonus p{margin:0}
+.bonus .hk b{display:block;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.bonus .hk b:first-child{font-size:2.35rem;line-height:1.15}
+.bonus .hk b+b{font-size:1.6rem}
+.bonus span{display:block;font-size:1.85rem;line-height:1.2;font-weight:400;font-style:italic;white-space:pre-line}
+.bonus img{flex:none;width:150px;height:auto}
 /* ปุ่มกลับในหน้าลองทำ */
 .back{display:inline-flex;align-items:center;gap:2px;min-height:40px;margin:0 0 8px;padding:4px 10px 5px 2px;border:0;background:none;color:var(--sub);font-weight:600;font-size:.94rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .back svg{width:18px;height:18px}
@@ -379,7 +382,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .rs-buy{margin:16px 0 0}.rs-buy .nm{margin:0;font-size:1rem}
 .rs-buy .pr{margin:0;line-height:1.2}.rs-buy .pr b{font-size:2.4rem;font-weight:700;letter-spacing:-.01em}.rs-buy .was{margin-left:8px;color:var(--sub);font-size:1.12rem}
 .rs-buy .btn.line{margin-top:8px;min-height:56px;font-size:1.2rem;border-radius:14px}
-.res .bonus{gap:12px;margin:4px 0 0}.res .bonus b{font-size:1.6rem}.res .bonus span{font-size:1.06rem}.res .bonus img{width:92px}
+.res .bonus{gap:10px;margin:8px 0 0}.res .bonus .hk b:first-child{font-size:1.75rem}.res .bonus .hk b+b{font-size:1.2rem}.res .bonus span{font-size:1.35rem}.res .bonus img{width:112px}
 .res .duo{margin-top:12px;gap:6px}
 .res .duo .btn{min-height:46px;font-size:.94rem;background:none;border-color:transparent;box-shadow:none;color:var(--sub)}
 @media (hover:hover){.res .duo .btn:hover{color:var(--ink);background:var(--chip)}}
@@ -474,8 +477,8 @@ main>*{max-width:540px}
 <li class="pg"><img src="/vocab500/s/23-c2ff4b78.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 8" loading="lazy"></li>
 <li class="pg"><img src="/vocab500/s/24-f243a838.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 8" loading="lazy"></li>
 </ol></div></section>
-<aside class="bonus" id="bonus"><p><b>*ซื้อวันนี้</b><span data-c="bonus">แถมฟรีชีท
-idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" alt="ตัวอย่างชีท idioms ที่แถม" loading="lazy" decoding="async"></aside>
+<aside class="bonus" id="bonus"><p class="hk"><b>เป็นคน 1%</b><b>ที่เตรียมตัวเร็วกว่า</b></p><img src="/vocab500/bonus.webp" width="300" height="387" alt="ตัวอย่างชีท idioms ที่แถม" loading="lazy" decoding="async"><p><span data-c="bonus">แถมฟรีชีท
+idioms 100</span></p></aside>
 </section>
 
 <section class="view" id="quiz" tabindex="-1" aria-label="ลองทำ" hidden>
