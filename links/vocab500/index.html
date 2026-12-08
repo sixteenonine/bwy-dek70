@@ -291,15 +291,22 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .bar .btn{padding:8px 10px;font-size:.9rem;gap:6px}.bar .btn.line svg{width:22px;height:22px}}
 @media (max-width:350px){.bar .btn.line svg{display:none}.bar .tx b{font-size:.74rem}.bar .was{font-size:.68rem}.bar .pr span{font-size:1.85rem}.bar .pr small{font-size:.76rem}.bar .btn{font-size:.86rem}}
 /* กล่องสำรองตอนกดสั่งซื้อในแอป X / TikTok (เจ้าของเจอ 8 ธ.ค. 69: ในสองแอปนี้กดปุ่มแล้ว LINE ไม่เปิด แอปอื่นกดได้ปกติ)
-   แผ่นขึ้นจากล่างจอ: หัวข้อ → วิธีแอดเอง 3 ขั้น (ไอดีกดค้างคัดลอกได้) → ปุ่มดำคัดลอกไอดี → ปุ่มเขียวลองเปิดแอป LINE → วิธีเปิดในเบราว์เซอร์ → ปิด */
+   แผ่นขึ้นจากล่างจอ: หัวข้อ → วิธีที่ 1 QR เพิ่มเพื่อน (line-qr.svg ให้แคปหน้าจอไปสแกนจากอัลบั้มใน LINE · เจ้าของขอเพิ่ม 8 ธ.ค. 69 · พื้นขาวทั้งโหมดสว่าง/มืด)
+   → วิธีที่ 2 คัดลอกไอดี (ไอดีกดค้างคัดลอกได้) + ปุ่มดำคัดลอก → ปุ่มเขียวลองเปิดแอป LINE → "แอดแล้วพิมพ์ 99" → วิธีเปิดในเบราว์เซอร์ → ปิด
+   แผ่นสูงเกินจอ (จอเตี้ย) เลื่อนในแผ่นได้ */
 .ls{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);overscroll-behavior:contain}
 .ls[hidden]{display:none}
 .ls-in{width:100%;max-width:440px;padding:22px 20px calc(14px + env(safe-area-inset-bottom,0px));background:var(--paper);color:var(--ink);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px -12px rgba(0,0,0,.5);animation:lsup .35s cubic-bezier(.16,1,.3,1)}
 @keyframes lsup{from{transform:translateY(40px);opacity:0}}
 .ls h2{margin:0;font-size:1.3rem;line-height:1.3}
 .ls-why{margin:4px 0 12px;color:var(--sub);font-size:.94rem;line-height:1.45}
-.ls-st{margin:0 0 12px;padding-left:1.3em;line-height:1.6}
-.ls-st .id{font-size:1.12rem;font-weight:700;-webkit-user-select:all;user-select:all}
+.ls-in{max-height:100%;overflow-y:auto;overscroll-behavior:contain}
+.ls-qr{display:flex;align-items:center;gap:14px;margin:0 0 12px}
+.ls-qr img{flex:none;width:148px;height:148px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.ls-qr p,.ls-m2{margin:0;font-size:.95rem;line-height:1.5}
+.ls-m2 .id{font-size:1.08rem;font-weight:700;-webkit-user-select:all;user-select:all}
+.ls-99{margin:12px 0 0;padding:9px 12px;border-radius:12px;background:var(--chip);text-align:center;font-size:1rem}
+.ls-99 b{color:var(--brand);font-size:1.15rem}
 .ls .btn{width:100%;margin-top:8px}
 .ls-alt{margin:12px 0 0;color:var(--sub);font-size:.88rem;line-height:1.45;text-align:center}
 .ls .ls-x{margin-top:6px;min-height:44px;background:none;border-color:transparent;box-shadow:none;color:var(--sub)}
@@ -512,14 +519,12 @@ idioms 100</span></p></aside>
 <div class="ls" id="ls" hidden role="dialog" aria-modal="true" aria-labelledby="ls-h">
 <div class="ls-in">
 <h2 id="ls-h">แอด LINE เพื่อสั่งซื้อ</h2>
-<p class="ls-why">แอปนี้มักเปิด LINE ให้ไม่ได้ ทำตามนี้แทนได้เลย</p>
-<ol class="ls-st">
-<li>คัดลอกไอดี <span class="id" data-c="lineId">@406hvyuh</span></li>
-<li>เปิด LINE → เพิ่มเพื่อน → ค้นหา → วางไอดี</li>
-<li>แอดแล้วพิมพ์ <b data-c="price">99</b> ในแชท</li>
-</ol>
+<p class="ls-why">แอปนี้มักเปิด LINE ให้ไม่ได้ ใช้วิธีไหนก็ได้</p>
+<div class="ls-qr"><img src="/vocab500/line-qr.svg" width="148" height="148" alt="QR เพิ่มเพื่อน LINE" loading="lazy" decoding="async"><p><b>วิธีที่ 1</b> แคปหน้าจอนี้ไว้ แล้วเปิด LINE → เพิ่มเพื่อน → สแกน QR → เลือกรูปที่แคปจากอัลบั้ม</p></div>
+<p class="ls-m2"><b>วิธีที่ 2</b> คัดลอกไอดี <span class="id" data-c="lineId">@406hvyuh</span> แล้วเปิด LINE → เพิ่มเพื่อน → ค้นหา → วาง</p>
 <button type="button" class="btn main" id="ls-copy">คัดลอกไอดี</button>
 <a class="btn line" id="ls-open" href="https://lin.ee/6InmLVq"><span>ลองเปิดแอป LINE</span></a>
+<p class="ls-99">แอดแล้วพิมพ์ <b data-c="price">99</b> ในแชทได้เลย</p>
 <p class="ls-alt">หรือกด ⋯ มุมขวาบน → เปิดในเบราว์เซอร์ แล้วกดสั่งซื้ออีกครั้ง</p>
 <button type="button" class="btn ls-x" id="ls-x">ปิด</button>
 </div>

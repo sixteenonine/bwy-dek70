@@ -224,6 +224,13 @@ function examSide() {
   ok(Array.isArray(PT) && ptShown.length === PT.length && ptShown.every((v, i) => v === PT[i]), "vocab500: จุดเด่น (เครื่องหมายถูก) ที่เขียนไว้ในหน้าตรงกับ config.points (จำนวนและลำดับเดียวกัน · ไม่มี points = ไม่มีรายการ)");
   ok(/<a [^>]*data-buy="bar"/.test(html) && html.includes('id="bar"'), "vocab500: มีแถบซื้อติดล่างจอ (ปุ่ม data-buy=\"bar\")");
   ok(C.lineId === undefined || C.lineId === "" || (/^@[a-z0-9._-]+$/i.test(C.lineId) && html.includes('id="ls"') && shown("lineId").length === 1 && shown("lineId")[0] === C.lineId), "vocab500: config.lineId (ไอดี LINE OA) ตรงกับที่เขียนในกล่องสำรองตอนกดซื้อจากแอป X / TikTok");
+  { // QR เพิ่มเพื่อนในกล่องสำรอง (tools/make-qr.js): ไฟล์ตรงกับ lineId · ตัวสร้าง QR ตรงตัวอย่างมาตรฐาน (Reed-Solomon / ข้อมูลรูปแบบ) · อ่านกลับได้ข้อความเดิม
+    const Q = require("../tools/make-qr.js"), url = "https://line.me/R/ti/p/" + C.lineId, f = path.join(dir, "line-qr.svg");
+    ok(!C.lineId || (html.includes('src="/vocab500/line-qr.svg"') && fs.existsSync(f) && fs.readFileSync(f, "utf8") === Q.svg(url) && Q.decode(Q.encode(url)) === url),
+      "vocab500: QR เพิ่มเพื่อน (line-qr.svg) ตรงกับ config.lineId (ถ้าแดง: node tools/make-qr.js \"" + url + "\" links/vocab500/line-qr.svg)");
+    ok(Q.rsRemainder([32, 91, 11, 120, 209, 114, 220, 77, 67, 64, 236, 17, 236, 17, 236, 17], Q.rsDivisor(10)).join() === "196,35,39,119,235,215,231,226,93,23" && Q.formatBits(0) === 0x5412 && Q.formatBits(5) === 0x40CE,
+      "qr: ตัวสร้าง QR ตรงตัวอย่างมาตรฐาน (ช่องแก้ผิด HELLO WORLD 1-M · ข้อมูลรูปแบบ M)");
+  }
   ok(shown("price").length && shown("price").every(v => v === String(C.price)) && shown("name").every(v => v === C.name) && shown("was").every(v => v === String(C.was)) && shown("barName").every(v => v === C.barName) && shown("count").every(v => v === String(Q.length)) && [...noScript.matchAll(/(\d+)(?:<\/[a-z]+>)?\s*บาท/g)].every(m => m[1] === String(C.price)), "vocab500: ชื่อ ราคา ราคาเต็ม ชื่อในแถบซื้อ จำนวนข้อ ที่เขียนไว้ในหน้าตรงกับ config");
   // หน้าคะแนน: แถบหัวเขียน "เหลือ <total − จำนวนข้อที่ลองทำ> ข้อให้ฝึกก่อนสอบจริง" · หัวข้อส่วนขาย = more · ไม่มีนับถอยหลังแล้ว (เจ้าของเอาออก 6 ธ.ค. 69)
   ok(Number.isInteger(C.total) && C.total > 0 && C.title.includes(String(C.total)) && C.barName.includes(String(C.total)) && typeof C.offerName === "string" && C.offerName.includes(String(C.total)), "vocab500: config.total (จำนวนข้อทั้งเล่ม) เป็นเลขเดียวกับใน title, barName และ offerName (กล่องซื้อหน้าคะแนน)");
@@ -235,7 +242,7 @@ function examSide() {
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
   const files = walk(dir).map(f => path.relative(dir, f).split(path.sep).join("/"));
   // ไฟล์ที่ใช้ = index.html, og.jpg, รูปตัวอย่างหน้า และรูปที่หน้าเรียกด้วย "/vocab500/..." (ปก รูปของแถม) ซึ่งต้องมีไฟล์จริง
-  const used = [...noScript.matchAll(/"\/vocab500\/((?:s\/)?[a-z0-9-]+\.(?:webp|jpg|png))"/g)].map(m => m[1]);
+  const used = [...noScript.matchAll(/"\/vocab500\/((?:s\/)?[a-z0-9-]+\.(?:webp|jpg|png|svg))"/g)].map(m => m[1]);
   ok(used.length >= 1 && used.every(f => fs.existsSync(path.join(dir, f))), "vocab500: รูปที่หน้าเรียกใช้ (ปก รูปของแถม แถบหน้าในเล่ม) มีไฟล์จริง");
   // แถบหน้าในเล่มเหนือการ์ดบท (s/): มีหน้าเฉลยด้วย จึงต้องเป็นรูปเล็ก (กว้างไม่เกิน 220px) ให้อ่านเฉลยไม่ออก · ชื่อ <ลำดับ>-<hash>.webp เรียง 01, 02, ...
   const webpSize = b => { const t = b.toString("ascii", 12, 16); return t === "VP8 " ? [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff] : t === "VP8L" ? [(b.readUInt32LE(21) & 0x3fff) + 1, ((b.readUInt32LE(21) >>> 14) & 0x3fff) + 1] : t === "VP8X" ? [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1] : [0, 0]; };
