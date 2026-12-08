@@ -291,18 +291,27 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .bar .btn{padding:8px 10px;font-size:.9rem;gap:6px}.bar .btn.line svg{width:22px;height:22px}}
 @media (max-width:350px){.bar .btn.line svg{display:none}.bar .tx b{font-size:.74rem}.bar .was{font-size:.68rem}.bar .pr span{font-size:1.85rem}.bar .pr small{font-size:.76rem}.bar .btn{font-size:.86rem}}
 /* กล่องสำรองตอนกดสั่งซื้อในแอป X / TikTok (เจ้าของเจอ 8 ธ.ค. 69: ในสองแอปนี้กดปุ่มแล้ว LINE ไม่เปิด แอปอื่นกดได้ปกติ)
-   แผ่นขึ้นจากล่างจอ: หัวข้อ → วิธีแอดเอง 3 ขั้น (ไอดีกดค้างคัดลอกได้) → ปุ่มดำคัดลอกไอดี → ปุ่มเขียวลองเปิดแอป LINE → วิธีเปิดในเบราว์เซอร์ → ปิด */
-.ls{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);overscroll-behavior:contain}
+   หน้าตาตามรูปที่เจ้าของส่งมา 8 ธ.ค. 69 · พื้นดำตัวขาวทั้งโหมดสว่าง/มืด · ตรงกลางทั้งแผ่น:
+   "Add LINE เพื่อสั่งซื้อ" (คำว่า LINE สีเขียว) → "แคปรูป > สแกน > เพิ่มเพื่อน" → QR ใหญ่บนกล่องขาว (line-qr.png = QR ของร้านที่เจ้าของส่งมา)
+   → "หรือ / เพิ่มเพื่อนด้วย LINE ID" → ช่องเทาเข้มมีไอดี (กดค้างคัดลอกได้) + ปุ่มขาว "คัดลอก" → ปุ่มเขียว "ลองเปิด LINE" · ปิดด้วยกากบาทมุมขวาบน หรือแตะนอกแผ่น
+   แผ่นสูงเกินจอ (จอเตี้ย) เลื่อนในแผ่นได้ */
+.ls{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);overscroll-behavior:contain}
 .ls[hidden]{display:none}
-.ls-in{width:100%;max-width:440px;padding:22px 20px calc(14px + env(safe-area-inset-bottom,0px));background:var(--paper);color:var(--ink);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px -12px rgba(0,0,0,.5);animation:lsup .35s cubic-bezier(.16,1,.3,1)}
+.ls-in{position:relative;width:100%;max-width:440px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;padding:24px 20px calc(18px + env(safe-area-inset-bottom,0px));background:#111112;color:#fff;text-align:center;border-radius:22px 22px 0 0;box-shadow:0 -12px 40px -12px rgba(0,0,0,.6);animation:lsup .35s cubic-bezier(.16,1,.3,1)}
 @keyframes lsup{from{transform:translateY(40px);opacity:0}}
-.ls h2{margin:0;font-size:1.3rem;line-height:1.3}
-.ls-why{margin:4px 0 12px;color:var(--sub);font-size:.94rem;line-height:1.45}
-.ls-st{margin:0 0 12px;padding-left:1.3em;line-height:1.6}
-.ls-st .id{font-size:1.12rem;font-weight:700;-webkit-user-select:all;user-select:all}
-.ls .btn{width:100%;margin-top:8px}
-.ls-alt{margin:12px 0 0;color:var(--sub);font-size:.88rem;line-height:1.45;text-align:center}
-.ls .ls-x{margin-top:6px;min-height:44px;background:none;border-color:transparent;box-shadow:none;color:var(--sub)}
+.ls .g{color:#3ACC04}
+.ls h2{margin:0;font-size:1.4rem;line-height:1.3;font-weight:700}
+.ls-sub{margin:2px 0 16px;font-size:1.1rem;line-height:1.4}
+.ls-qr{width:min(290px,82%);margin:0 auto;padding:10px;background:#fff;border-radius:12px}
+.ls-qr img{display:block;width:100%;height:auto;aspect-ratio:1}
+.ls-or{margin:18px 0 10px;font-size:1.02rem;line-height:1.35}
+.ls-or b{display:block;font-size:1.15rem;font-weight:700}
+.ls-id{display:flex;justify-content:center;gap:10px}
+.ls-id .id{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:4px;background:#3A3A3C;color:#fff;font-size:1.2rem;-webkit-user-select:all;user-select:all}
+.ls-id button{min-height:48px;min-width:122px;padding:0 16px;border:0;border-radius:4px;background:#fff;color:#0B0B0C;font:inherit;font-size:1.15rem;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ls .btn.line{width:100%;margin-top:20px;min-height:58px;font-size:1.2rem;border-radius:18px}
+.ls-x{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;color:rgba(255,255,255,.55);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ls-x svg{width:22px;height:22px}
 
 /* ---------- เปิดหน้าครั้งแรก (เช่นกดมาจาก BearLink): ค่อยๆ จางขึ้นมาจากข้างล่างทีละก้อน เรียบๆ (เจ้าของขอ 6 ธ.ค. 69) ----------
    <html class="intro"> สคริปต์เอาคลาสออกเมื่อเล่นจบ (ไม่งั้นสลับหน้าแล้วจะเล่นซ้ำ) · ใช้ translate ไม่ใช้ transform (ปกจอคอมใช้ transform อยู่แล้ว)
@@ -511,17 +520,13 @@ idioms 100</span></p></aside>
 
 <div class="ls" id="ls" hidden role="dialog" aria-modal="true" aria-labelledby="ls-h">
 <div class="ls-in">
-<h2 id="ls-h">แอด LINE เพื่อสั่งซื้อ</h2>
-<p class="ls-why">แอปนี้มักเปิด LINE ให้ไม่ได้ ทำตามนี้แทนได้เลย</p>
-<ol class="ls-st">
-<li>คัดลอกไอดี <span class="id" data-c="lineId">@406hvyuh</span></li>
-<li>เปิด LINE → เพิ่มเพื่อน → ค้นหา → วางไอดี</li>
-<li>แอดแล้วพิมพ์ <b data-c="price">99</b> ในแชท</li>
-</ol>
-<button type="button" class="btn main" id="ls-copy">คัดลอกไอดี</button>
-<a class="btn line" id="ls-open" href="https://lin.ee/6InmLVq"><span>ลองเปิดแอป LINE</span></a>
-<p class="ls-alt">หรือกด ⋯ มุมขวาบน → เปิดในเบราว์เซอร์ แล้วกดสั่งซื้ออีกครั้ง</p>
-<button type="button" class="btn ls-x" id="ls-x">ปิด</button>
+<button type="button" class="ls-x" id="ls-x" aria-label="ปิด"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+<h2 id="ls-h">Add <span class="g">LINE</span> เพื่อสั่งซื้อ</h2>
+<p class="ls-sub">แคปรูป &gt; สแกน &gt; เพิ่มเพื่อน</p>
+<div class="ls-qr"><img src="/vocab500/line-qr.png" width="540" height="540" alt="QR เพิ่มเพื่อน LINE ของร้าน" loading="lazy" decoding="async"></div>
+<p class="ls-or">หรือ<b>เพิ่มเพื่อนด้วย <span class="g">LINE ID</span></b></p>
+<div class="ls-id"><span class="id" data-c="lineId">@406hvyuh</span><button type="button" id="ls-copy">คัดลอก</button></div>
+<a class="btn line" id="ls-open" href="https://lin.ee/6InmLVq"><span>ลองเปิด LINE</span></a>
 </div>
 </div>
 
@@ -783,7 +788,7 @@ idioms 100</span></p></aside>
 
   // ---------- ปุ่มสั่งซื้อในแอป X / TikTok (เจ้าของเจอ 8 ธ.ค. 69): เบราว์เซอร์ในสองแอปนี้ไม่ยอมเปิดแอป LINE กดแล้วค้าง
   // แอปอื่น (IG FB LINE Lemon8 Safari Chrome) กดได้ปกติ ไม่แตะ · ในสองแอปนี้กดปุ่มซื้อแล้วขึ้นกล่อง #ls แทน:
-  // คัดลอกไอดี config.lineId ไปค้นหาใน LINE · ปุ่มลองเปิดแอป LINE ตรงๆ (Android = intent:// ไม่มีแอปก็ไปหน้าแอดเพื่อนเดิม · iPhone = line://) · บอกวิธีเปิดในเบราว์เซอร์
+  // QR ของร้าน (แคปไปสแกน) · คัดลอกไอดี config.lineId ไปค้นหาใน LINE · ปุ่มลองเปิด LINE ตรงๆ (Android = intent:// ไม่มีแอปก็ไปหน้าแอดเพื่อนเดิม · iPhone = line://) 
   // รู้ว่าอยู่ในแอปไหน: User-Agent แบบเดียวกับ appFrom ใน lib/stats.js (Lemon8 ก็มีคำว่า Bytedance แต่กดได้ปกติ เลยตัดออก)
   // + X บน iPhone บางรุ่นไม่บอกชื่อแอปใน User-Agent เลยดูว่ามาจากหน้ารวมลิงก์ /x หรือลิงก์ t.co ด้วย
   (function () {
@@ -795,6 +800,7 @@ idioms 100</span></p></aside>
       /^\/x(\.html)?$/.test(from) || /(^|\.)(t\.co|x\.com|twitter\.com|tiktok\.com)$/.test(from) || /[?&]inapp=1\b/.test(location.search);
     if (!inApp) return;
     var copy = $("#ls-copy"), open = $("#ls-open"), close = $("#ls-x"), back = null;
+    var qr = $(".ls-qr img"); if (qr) qr.loading = "eager"; // โหลดรูป QR ไว้ก่อนเลยเฉพาะคนที่อยู่ในสองแอปนี้ กดแล้วเห็นทันที (คนอื่นไม่โหลด)
     open.href = /android/i.test(ua)
       ? "intent://ti/p/" + id + "#Intent;scheme=line;package=jp.naver.line.android;S.browser_fallback_url=" + encodeURIComponent(C.buyUrl) + ";end"
       : "line://ti/p/" + id;
@@ -802,9 +808,9 @@ idioms 100</span></p></aside>
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[data-buy]");
       if (!a) return;
-      e.preventDefault(); back = a; copy.textContent = "คัดลอกไอดี"; box.hidden = false; copy.focus();
+      e.preventDefault(); back = a; copy.textContent = "คัดลอก"; box.hidden = false; copy.focus();
     });
-    function said(ok) { copy.textContent = ok ? "คัดลอกแล้ว ✓" : "กดค้างที่ไอดีด้านบนเพื่อคัดลอก"; }
+    function said(ok) { copy.textContent = ok ? "คัดลอกแล้ว ✓" : "กดค้างที่ไอดี"; }
     function legacy() {
       var t = el("textarea"); t.value = id; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
       document.body.appendChild(t); t.select(); t.setSelectionRange(0, 99);
