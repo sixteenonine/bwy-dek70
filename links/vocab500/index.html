@@ -277,6 +277,9 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
    โชว์ตลอดทุกหน้า ไม่หุบ (เจ้าของขอ 6 ธ.ค. 69 · เดิมซ่อนไว้จนเลื่อนถึงท้ายรายละเอียด) · ปุ่มเปลี่ยนจากดำเป็นเขียว (6 ธ.ค. 69)
    เนื้อหาเว้นที่ด้านล่างเท่าความสูงแถบ (--barh สคริปต์วัดให้) จะได้ไม่โดนแถบบัง ---------- */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(0,0,0,.35)}
+/* ต่อพื้นแถบลงไปใต้ขอบล่าง (เจ้าของเจอ 8 ธ.ค. 69): เบราว์เซอร์ในแอป X วาง bottom:0 ไว้เหนือแถบปุ่มของแอป แต่ยังวาดหน้าเว็บต่อลงไปใต้แถบปุ่ม
+   เลยเห็นเนื้อหาโผล่ใต้แถบซื้อ ดูลอย · ก้อนนี้อยู่นอกจอในเบราว์เซอร์ปกติ ไม่บังอะไรและไม่ทำให้หน้าเลื่อนได้ยาวขึ้น */
+.bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:50vh;background:var(--paper)}
 .bar .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .bar .in{justify-content:flex-end}
 .bar .nm{flex:1;min-width:0;margin:0;display:flex;align-items:center;justify-content:flex-end;gap:10px}

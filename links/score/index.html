@@ -163,6 +163,8 @@ body::before{content:"";position:fixed;inset:-20vh 0;z-index:-2;pointer-events:n
 @media (hover:hover){.try:hover{color:var(--ink);background:var(--chip)}}
 /* แถบซื้อติดล่างจอ (แบบเดียวกับ /vocab500) */
 .barbuy{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(0,0,0,.35)}
+/* ต่อพื้นแถบลงไปใต้ขอบล่าง กันเนื้อหาโผล่ใต้แถบในเบราว์เซอร์ของแอป X (เหมือน /vocab500 · 8 ธ.ค. 69) */
+.barbuy::after{content:"";position:absolute;left:0;right:0;top:100%;height:50vh;background:var(--paper)}
 .barbuy .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .barbuy .nm{flex:1;min-width:0;margin:0;line-height:1.3}.barbuy .nm b{display:block;font-size:1.02rem}.barbuy .nm>span{display:block;color:var(--sub);font-size:.88rem}
 .barbuy .was{font-weight:400;color:var(--sub);font-size:.9rem}
