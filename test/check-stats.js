@@ -261,11 +261,39 @@ function examSide() {
   ok(!D.placeholder, "vocab500: ไม่มีข้อมูลตัวอย่างค้าง (ใส่โจทย์และรูปจริงแล้ว ลบ \"placeholder\" ออก)");
 }
 
+// หน้าผลสอบรวม Vocab Practice (links/score/): ตัวเลขดึงสดจาก Apps Script · ส่วนขายต้องตรงกับ /vocab500
+function scoreSide() {
+  const dir = path.join(root, "links/score"), html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+  const read = h => { try { return JSON.parse(h.match(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/)[1]); } catch (e) { return null; } };
+  const D = read(html), V = read(fs.readFileSync(path.join(root, "links/vocab500/index.html"), "utf8"));
+  ok(!!D && !!V, "score: ก้อนข้อมูล JSON ในหน้าอ่านได้ (ถ้าแดง เช็กเครื่องหมาย , \" { } ที่เพิ่งแก้)");
+  if (!D || !V) return;
+  const C = D.config || {}, VC = V.config || {};
+  const site = JSON.parse(fs.readFileSync(path.join(root, "links/links.json"), "utf8")).site;
+  ok(C.id === "score" && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec\?format=json$/.test(C.api || ""), "score: config.id ตรงชื่อโฟลเดอร์ และ config.api เป็นลิงก์ Apps Script (?format=json)");
+  ok(["price", "was", "buyUrl", "barName", "offerName", "by", "bonus"].every(k => C[k] === VC[k]) && JSON.stringify(C.chapters) === JSON.stringify(VC.chapters), "score: ราคา ลิงก์ซื้อ ชื่อในแถบซื้อ กล่องซื้อ ผู้ทำ ของแถม ชื่อบท ตรงกับ /vocab500 (แก้ที่หนึ่งต้องแก้อีกที่ด้วย)");
+  const noScript = html.replace(/<script[\s\S]*?<\/script>/g, "");
+  const buyHrefs = [...html.matchAll(/<a [^>]*data-buy="[^"]*"[^>]*>/g)].map(m => (m[0].match(/href="([^"]*)"/) || [])[1]);
+  ok(buyHrefs.length >= 2 && buyHrefs.every(h => h === C.buyUrl) && /<a [^>]*data-buy="bar"/.test(html) && /<a [^>]*data-buy="box"/.test(html), "score: ปุ่มซื้อ (กล่องซื้อ + แถบล่างจอ) พาไปลิงก์ซื้อใน config (กดได้แม้ JavaScript ไม่ทำงาน)");
+  const shown = k => [...noScript.matchAll(new RegExp(`data-c="${k}">([^<]*)<`, "g"))].map(m => m[1]);
+  ok(["price", "was", "barName", "offerName", "title", "kicker", "productTitle", "more"].every(k => shown(k).length && shown(k).every(v => v === String(C[k]))), "score: ข้อความที่เขียนไว้ในหน้าตรงกับ config");
+  const chShown = [...noScript.matchAll(/<li><i>\d+<\/i>([^<]*)<\/li>/g)].map(m => m[1].replace(/&amp;/g, "&"));
+  ok(chShown.length === C.chapters.length && chShown.every((v, i) => v === C.chapters[i]), "score: รายชื่อบทที่เขียนไว้ในหน้าตรงกับ config.chapters");
+  const used = [...noScript.matchAll(/src="(\/[a-z0-9/_-]+\.(?:webp|jpg|png))"/g)].map(m => m[1]);
+  ok(used.length >= 1 && used.every(f => fs.existsSync(path.join(root, "links", f))), "score: รูปที่หน้าเรียกใช้มีไฟล์จริง");
+  ok(fs.readdirSync(dir).every(f => f === "index.html"), "score: ในโฟลเดอร์มีแค่ index.html (รูปใช้ของ /vocab500)");
+  const og = (html.match(/property="og:image" content="([^"]+)"/) || [])[1] || "";
+  ok(html.includes(`<link rel="canonical" href="${site}/score/">`) && og.startsWith(site + "/") && fs.existsSync(path.join(root, "links", og.slice(site.length + 1))), "score: ลิงก์หลัก (canonical) และรูปตอนแชร์ลิงก์ (og:image) ถูกต้อง มีไฟล์จริง");
+  ok(html.includes('"https://bwy-widget.pages.dev/api/e"') && html.includes('"https://test.bwy-widget.pages.dev/api/e"') && html.includes('once("x:" + ID + ":open")') && html.includes("navigator.webdriver") && !/cookie|deviceId|uuid/i.test(html.replace(/ไม่มี cookie/g, "")), "score: นับสถิติแบบเดียวกับ /vocab500 (เว็บทดสอบส่งไปเว็บทดสอบ ไม่มีรหัสเครื่อง)");
+  ok(!/innerHTML/.test(html.match(/<script>([\s\S]*?)<\/script>/)[1]), "score: ตัวหนังสือจากฟอร์ม (คำในโจทย์) ใส่ด้วย textContent เท่านั้น ไม่ใช้ innerHTML");
+}
+
 (async () => {
   await widgetSide();
   await serverSide();
   linksSide();
   examSide();
+  scoreSide();
   if (failed) { console.log(`\n❌ ไม่ผ่าน ${failed} ข้อ`); process.exit(1); }
   console.log("\n✅ สถิติผ่านทั้งหมด");
 })().catch(e => { console.error(e); process.exit(1); });
