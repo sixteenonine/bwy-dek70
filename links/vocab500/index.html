@@ -3,7 +3,7 @@
      แก้เนื้อหาที่ก้อนข้อมูล JSON (id="data") ด้านล่างเท่านั้น (ดู RUNBOOK.md หัวข้อ "หน้าลองทำก่อนซื้อ VOCAB 500")
        config  name = ชื่อสั้น (ตอนนี้ไม่ได้ขึ้นในหน้า เทสต์ยังเช็กว่ามี), title = ชื่อตัวใหญ่, kicker = บรรทัดเล็กเหนือชื่อ,
                by = ผู้ทำ (**คำ** = ตัวหนา, \n = ขึ้นบรรทัดใหม่), chapters = ชื่อบท, bonus = ของแถม (เว้นว่าง "" = ซ่อนกล่องของแถม), ราคา, ลิงก์ซื้อ
-               was = ราคาเต็มก่อนลด แสดง "(จาก 189.-)" ในแถบซื้อ และ "(ปกติ 189.-)" ในกล่องซื้อหน้าคะแนน (ใส่ 0 = ไม่แสดง) · barName = บรรทัดล่างในแถบซื้อ
+               was = ราคาเต็มก่อนลด แสดง "(จาก 189.-)" ในแถบซื้อ และ "(ปกติ 189.-)" ในกล่องซื้อหน้าคะแนน (ใส่ 0 = ไม่แสดง)
                offerName = บรรทัดเหนือราคาในกล่องซื้อหน้าคะแนน
                total = จำนวนข้อทั้งเล่ม (หน้าคะแนนเขียน "เหลือ <total − ข้อที่ลองทำ> ข้อให้ฝึกก่อนสอบจริง") · more = หัวข้อเหนือแถวหน้าตัวอย่างในหน้าคะแนน
                (ถ้าแก้ชื่อ/ราคา/ชื่อบท แก้ที่เขียนไว้ในหน้าให้ตรงด้วย เทสต์จะเช็กให้)
@@ -46,7 +46,6 @@
     "bonus": "แถมฟรีชีท\nidioms 100",
     "price": 99,
     "was": 189,
-    "barName": "VOCAB 500 ข้อ (PDF)",
     "offerName": "รับเล่มเต็ม 500 ข้อ + ชีท idioms 100",
     "buyUrl": "https://lin.ee/6InmLVq",
     "total": 500,
@@ -275,14 +274,15 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .calm .btn,.calm .ch{transition:none}.calm .btn:active,.calm .ch:not([disabled]):active{transform:none}
 .btn:focus-visible,.ch:focus-visible,.book:focus-visible,.crumb:focus-visible,.back:focus-visible,.lb button:focus-visible{outline:3px solid #4C8DFF;outline-offset:3px}
 
-/* ---------- แถบซื้อติดล่างจอ: "99 บาท (จาก 189.-)" / barName ซ้าย + ปุ่มเขียว "สั่งซื้อผ่าน LINE" ขวา
+/* ---------- แถบซื้อติดล่างจอ: "99 บาท (จาก 189.-)" บรรทัดเดียว เลขราคาตัวใหญ่ ซ้าย + ปุ่มเขียว "สั่งซื้อผ่าน LINE" ขวา
+   (เจ้าของขอ 8 ธ.ค. 69: เลข 99 เล็กไป เอาบรรทัดล่าง "VOCAB 500 ข้อ (PDF)" ออก ให้เหลือบรรทัดเดียว ขยายเลข 99)
    โชว์ตลอดทุกหน้า ไม่หุบ (เจ้าของขอ 6 ธ.ค. 69 · เดิมซ่อนไว้จนเลื่อนถึงท้ายรายละเอียด) · ปุ่มเปลี่ยนจากดำเป็นเขียว (6 ธ.ค. 69)
    เนื้อหาเว้นที่ด้านล่างเท่าความสูงแถบ (--barh สคริปต์วัดให้) จะได้ไม่โดนแถบบัง ---------- */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(0,0,0,.35)}
 .bar .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.bar .nm{flex:1;min-width:0;margin:0;line-height:1.3}.bar .nm b{display:block;font-size:1.02rem}.bar .nm>span{display:block;color:var(--sub);font-size:.88rem}
-.bar .was{font-weight:400;color:var(--sub);font-size:.9rem}.bar .was[hidden]{display:none}
-/* ปุ่มเว้นข้างแคบ + โลโก้เล็กลง ให้บรรทัดล่างของแถบอยู่บรรทัดเดียวบนจอ 360px แถบไม่สูงขึ้น */
+.bar .nm{flex:1;min-width:0;margin:0;line-height:1.1}.bar .nm b{font-size:1.05rem;white-space:nowrap}.bar .pr{font-size:2.1rem;font-weight:700;letter-spacing:-.02em;vertical-align:-.08em}
+.bar .was{font-weight:400;color:var(--sub);font-size:.86rem;white-space:nowrap}.bar .was[hidden]{display:none}
+/* ปุ่มเว้นข้างแคบ + โลโก้เล็กลง ให้ราคาอยู่บรรทัดเดียวบนจอ 360px ขึ้นไป · จอแคบกว่านั้น "(จาก 189.-)" ลงบรรทัดใหม่ทั้งก้อน ไม่โดนปุ่มบัง */
 .bar .btn{min-height:48px;padding:8px 12px;font-size:.98rem;border-radius:16px;gap:8px}.bar .btn.line svg{width:24px;height:24px}
 
 /* ---------- เปิดหน้าครั้งแรก (เช่นกดมาจาก BearLink): ค่อยๆ จางขึ้นมาจากข้างล่างทีละก้อน เรียบๆ (เจ้าของขอ 6 ธ.ค. 69) ----------
@@ -496,7 +496,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
 <!-- แถบซื้อติดล่างจอ (เจ้าของขอคืน 4 ธ.ค. 69) · โชว์ตลอดทุกหน้า ไม่หุบ (เจ้าของขอ 6 ธ.ค. 69 · เดิมซ่อนไว้จนเลื่อนถึงท้ายรายละเอียด)
      บรรทัดล่าง "VOCAB 500 ข้อ (PDF)" + ปุ่ม "สั่งซื้อผ่าน LINE" (เจ้าของกำหนดจากรูป 5 ธ.ค. 69 ดึก) · ปุ่มเปลี่ยนเป็นเขียวมีโลโก้ LINE 6 ธ.ค. 69 -->
 <div class="bar" id="bar">
-<div class="in"><p class="nm"><b><span data-c="price">99</span> บาท <span class="was" id="was">(จาก <span data-c="was">189</span>.-)</span></b><span data-c="barName">VOCAB 500 ข้อ (PDF)</span></p>
+<div class="in"><p class="nm"><b><span class="pr" data-c="price">99</span> บาท</b> <span class="was" id="was">(จาก <span data-c="was">189</span>.-)</span></p>
 <a class="btn line" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener"><span>สั่งซื้อผ่าน LINE</span><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2BA503"/><path d="M16 6.5c-6 0-10.8 3.9-10.8 8.8 0 4.4 3.9 8 9.1 8.7.4.1.9.3 1 .6.1.3.1.7 0 1l-.2 1c0 .3-.2 1.1 1 .6s6.4-3.8 8.7-6.5c1.6-1.8 2.4-3.6 2.4-5.4 0-4.9-4.8-8.8-10.8-8.8Z" fill="#fff"/><text x="16" y="17.6" text-anchor="middle" font-size="6.2" font-weight="700" fill="#34B804" font-family="Arial,sans-serif">LINE</text></svg></a></div>
 </div>
 
@@ -545,7 +545,7 @@ idioms 100</span></p><img src="/vocab500/bonus.webp" width="300" height="387" al
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-buy]"); if (a) track("buy:" + a.getAttribute("data-buy"), "buy"); });
 
   // ---------- ข้อความจาก config ----------
-  var CFG = { name: C.name, title: C.title, kicker: C.kicker, bonus: C.bonus, price: C.price, was: C.was, barName: C.barName };
+  var CFG = { name: C.name, title: C.title, kicker: C.kicker, bonus: C.bonus, price: C.price, was: C.was };
   // แถบซื้อโชว์ตลอด: เนื้อหาเว้นที่ด้านล่างเท่าความสูงแถบ (แถบสูงขึ้นได้ตอนจอแคบ/ตัวหนังสือใหญ่)
   (function () {
     var b = document.getElementById("bar"), set = function () { document.documentElement.style.setProperty("--barh", b.offsetHeight + "px"); };
