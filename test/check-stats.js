@@ -218,8 +218,7 @@ function examSide() {
   ok(buyHrefs.length >= 1 && buyHrefs.every(h => h === C.buyUrl), "vocab500: ปุ่มซื้อทุกปุ่มพาไปลิงก์ซื้อใน config (กดได้แม้ JavaScript ไม่ทำงาน)");
   const shown = k => [...html.matchAll(new RegExp(`data-c="${k}">([^<]*)<`, "g"))].map(m => m[1]);
   const noScript = html.replace(/<script[\s\S]*?<\/script>/g, "");
-  const chShown = [...noScript.matchAll(/<span data-ch>([^<]*)<\/span>/g)].map(m => m[1].replace(/&amp;/g, "&"));
-  ok(Array.isArray(C.chapters) && C.chapters.length >= 1 && chShown.length === C.chapters.length && chShown.every((v, i) => v === C.chapters[i]), "vocab500: รายชื่อบทที่เขียนไว้ในหน้าตรงกับ config.chapters (จำนวนและลำดับเดียวกัน)");
+  ok(Array.isArray(C.chapters) && C.chapters.length >= 1 && !/class="sq"|data-ch/.test(html), "vocab500: มี config.chapters (ชื่อบทในหน้าคะแนน) · ไม่มีการ์ดรายชื่อบทสีดำแล้ว (เจ้าของเอาออก 8 ธ.ค. 69)");
   const ptShown = [...noScript.matchAll(/<span data-pt>([^<]*)<\/span>/g)].map(m => m[1].replace(/&amp;/g, "&"));
   const PT = C.points || []; // จุดเด่นมีเครื่องหมายถูก เจ้าของเอาออก 5 ธ.ค. 69 (ไม่มี points = ไม่มีรายการในหน้า)
   ok(Array.isArray(PT) && ptShown.length === PT.length && ptShown.every((v, i) => v === PT[i]), "vocab500: จุดเด่น (เครื่องหมายถูก) ที่เขียนไว้ในหน้าตรงกับ config.points (จำนวนและลำดับเดียวกัน · ไม่มี points = ไม่มีรายการ)");
