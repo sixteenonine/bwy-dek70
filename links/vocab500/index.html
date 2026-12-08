@@ -277,9 +277,10 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
    โชว์ตลอดทุกหน้า ไม่หุบ (เจ้าของขอ 6 ธ.ค. 69 · เดิมซ่อนไว้จนเลื่อนถึงท้ายรายละเอียด) · ปุ่มเปลี่ยนจากดำเป็นเขียว (6 ธ.ค. 69)
    เนื้อหาเว้นที่ด้านล่างเท่าความสูงแถบ (--barh สคริปต์วัดให้) จะได้ไม่โดนแถบบัง ---------- */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -10px 24px -18px rgba(0,0,0,.35)}
-/* ต่อพื้นแถบลงไปใต้ขอบล่าง (เจ้าของเจอ 8 ธ.ค. 69): เบราว์เซอร์ในแอป X วาง bottom:0 ไว้เหนือแถบปุ่มของแอป แต่ยังวาดหน้าเว็บต่อลงไปใต้แถบปุ่ม
-   เลยเห็นเนื้อหาโผล่ใต้แถบซื้อ ดูลอย · ก้อนนี้อยู่นอกจอในเบราว์เซอร์ปกติ ไม่บังอะไรและไม่ทำให้หน้าเลื่อนได้ยาวขึ้น */
-.bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:50vh;background:var(--paper)}
+/* พื้นต่อใต้แถบซื้อ ในแอป X / TikTok (เจ้าของเจอ 8 ธ.ค. 69): เบราว์เซอร์ในแอปวางแถบ bottom:0 ไว้เหนือแถบปุ่มของแอป แต่ยังวาดหน้าเว็บต่อลงไปใต้แถบปุ่ม
+   เนื้อหาเลยโผล่ใต้แถบซื้อ ดูลอย · ใช้ ::after ต่อจากแถบไม่ได้ (รอบแรกลองแล้ว): Safari/WebKit ของ iOS 26 ไม่วาดของที่ fixed เลยขอบล่างลงไป
+   เลยใช้ก้อนธรรมดาที่เลื่อนไปกับหน้า (.barfill) สคริปต์วางให้ชิดใต้แถบทุกครั้งที่เลื่อน · ไม่เกินท้ายหน้า เลยไม่ทำให้หน้ายาวขึ้น · มีเฉพาะในแอป X / TikTok */
+.barfill{position:absolute;z-index:19;background:var(--paper)}
 .bar .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .bar .in{justify-content:flex-end}
 .bar .nm{flex:1;min-width:0;margin:0;display:flex;align-items:center;justify-content:flex-end;gap:10px}
@@ -583,6 +584,26 @@ idioms 100</span></p></aside>
   (function () {
     var b = document.getElementById("bar"), set = function () { document.documentElement.style.setProperty("--barh", b.offsetHeight + "px"); };
     set(); if (window.ResizeObserver) new ResizeObserver(set).observe(b); else addEventListener("resize", set);
+  })();
+  // พื้นต่อใต้แถบซื้อในแอป X / TikTok (ดู .barfill ใน CSS) · รู้ว่าอยู่ในแอปไหนแบบเดียวกับกล่องสั่งซื้อ #ls ด้านล่าง
+  (function () {
+    var ua = navigator.userAgent, from = "", bar = document.getElementById("bar");
+    try { var r = document.referrer ? new URL(document.referrer) : null; if (r) from = r.hostname === location.hostname ? r.pathname : r.hostname; } catch (e) {}
+    var inApp = (!/lemon8/i.test(ua) && /musical_ly|bytedance|tiktok/i.test(ua)) || /twitter/i.test(ua) ||
+      /^\/x(\.html)?$/.test(from) || /(^|\.)(t\.co|x\.com|twitter\.com|tiktok\.com)$/.test(from) || /[?&]inapp=1\b/.test(location.search);
+    if (!inApp || !bar) return;
+    var f = document.createElement("div"), pend = 0, t0 = Date.now();
+    f.className = "barfill"; f.setAttribute("aria-hidden", "true"); document.body.appendChild(f);
+    function put() {
+      pend = 0;
+      var b = bar.getBoundingClientRect(), top = Math.floor(b.bottom + scrollY) - 1; // ซ้อนใต้แถบ 1px กันเส้นรอยต่อ
+      var h = Math.max(0, Math.min(innerHeight, document.body.offsetHeight - top)); // ไม่ยาวเกินท้ายหน้า
+      f.style.cssText = "top:" + top + "px;left:" + (b.left + scrollX) + "px;width:" + b.width + "px;height:" + h + "px";
+    }
+    function soon() { if (!pend) pend = requestAnimationFrame(put); }
+    addEventListener("scroll", soon, { passive: true }); addEventListener("resize", soon);
+    if (window.ResizeObserver) { var ro = new ResizeObserver(soon); ro.observe(bar); ro.observe(document.body); }
+    (function follow() { put(); if (Date.now() - t0 < 2500) requestAnimationFrame(follow); })(); // ตามแถบทุกเฟรมช่วงแอนิเมชันเปิดหน้า
   })();
   // แอนิเมชันเปิดหน้า เล่นครั้งเดียว: เอาคลาส intro ออกเมื่อจบ (กันเล่นซ้ำตอนสลับหน้า)
   setTimeout(function () { document.documentElement.classList.remove("intro"); }, 1600);
