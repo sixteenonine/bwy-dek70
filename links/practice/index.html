@@ -413,7 +413,11 @@ function merge(p){
 }
 function pull(p, rev){
   if (!S.dirty) { S.ans = (p && p.ans) || {}; S.hint = (p && p.hint) || {}; S.rev = rev; }
-  else if (rev !== S.rev) { merge(p); S.rev = rev; }
+  else if (rev !== S.rev) {
+    merge(p); S.rev = rev;
+    /* the last send went through as the page closed (no reply seen): nothing new here, so nothing to send */
+    if (JSON.stringify({ans: S.ans, hint: S.hint}) === JSON.stringify({ans: (p && p.ans) || {}, hint: (p && p.hint) || {}})) S.dirty = false;
+  }
   save();
   if (S.dirty) push();
 }
