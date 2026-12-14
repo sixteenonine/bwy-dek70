@@ -425,13 +425,16 @@ function changed(){
   S.dirty = true; edits++; save();
   if (!pushTimer) pushTimer = setTimeout(() => { pushTimer = null; push(); }, 60000);
 }
+/* progress belongs to S.owner (the code it was loaded for), so it is sent under that code even after logging out */
 async function push(leaving){
-  if (!S.dirty || !S.code || pushing) return;
+  if (!S.dirty || !S.owner || pushing) return;
   pushing = true;
+  const who = S.owner;
   try {
     for (let tries = 0; tries < 2 && S.dirty; tries++) {
       const at = edits, body = JSON.stringify({rev: S.rev || 0, data: {ans: S.ans, hint: S.hint}});
-      const r = await fetch('/api/progress', {method: 'PUT', headers: Object.assign({'Content-Type': 'application/json'}, auth()), body, keepalive: !!leaving && body.length < 60000});
+      const r = await fetch('/api/progress', {method: 'PUT', headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + who}, body, keepalive: !!leaving && body.length < 60000});
+      if (S.owner !== who) break;
       if (r.ok) { S.rev = (await r.json()).rev; if (edits === at) S.dirty = false; save(); break; }
       if (r.status !== 409) break;
       const j = await r.json(); merge(j.progress); S.rev = j.rev; save();
@@ -943,7 +946,7 @@ document.addEventListener('submit', e => {
   const v = normCode(e.target.code.value);
   if (!v) { ui.err = 'กรุณาใส่รหัส'; render(); return; }
   if (!CODE_RE.test(v)) { ui.err = 'รหัสมี 8 ตัว (ตัวอักษรภาษาอังกฤษกับตัวเลข) ลองเช็กอีกครั้ง'; render(); return; }
-  S.code = v; save(); boot();
+  useCode(v);
 });
 document.addEventListener('keydown', e => {
   if (ui.view !== 'quiz' || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -956,14 +959,25 @@ document.addEventListener('keydown', e => {
 });
 
 /* code from the LINE link: …/practice/?openExternalBrowser=1#CODE (or ?c=CODE), then take it out of the address bar */
-let urlCode = '';
-try {
-  const h = normCode(decodeURIComponent(location.hash.slice(1)));
-  urlCode = CODE_RE.test(h) ? h : normCode(new URLSearchParams(location.search).get('c'));
-  if (location.hash || location.search) history.replaceState(null, '', location.pathname);
-} catch (e) {}
-if (CODE_RE.test(urlCode)) { S.code = urlCode; save(); }
-if (S.code) boot(); else render();
+function codeFromUrl(){
+  let c = '';
+  try {
+    const h = normCode(decodeURIComponent(location.hash.slice(1)));
+    c = CODE_RE.test(h) ? h : normCode(new URLSearchParams(location.search).get('c'));
+    if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+  } catch (e) {}
+  return CODE_RE.test(c) ? c : '';
+}
+/* switching to another code on this device: send the old code's unsent answers first, then load the new one */
+async function useCode(c){
+  if (S.dirty && S.owner && S.owner !== c) await push();
+  S.code = c; save(); boot();
+}
+/* a LINE link opened in a tab that already has the page only changes the #, which does not reload it */
+addEventListener('hashchange', () => { const c = codeFromUrl(); if (c && c !== S.code) useCode(c); });
+const urlCode = codeFromUrl();
+if (urlCode && urlCode !== S.code) useCode(urlCode);
+else if (S.code) boot(); else render();
 }
 </script>
 </body>
