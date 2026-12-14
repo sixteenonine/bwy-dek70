@@ -1,0 +1,27 @@
+# ตั้งค่าโปรเจกต์ Cloudflare Pages "bearwithyou" (โฟลเดอร์ links/)
+# ไฟล์นี้เป็นตัวจริงของการตั้งค่า (แก้ binding ในหน้า Cloudflare ไม่ได้แล้ว ให้แก้ที่นี่)
+# ใช้กับ API เว็บฝึก Vocab 500 (functions/api/) เท่านั้น หน้าอื่นเป็นไฟล์ธรรมดาเหมือนเดิม
+#   ค่าด้านบน = เว็บทดสอบ (branch test → test.bearwithyou.pages.dev) ใช้ฐานข้อมูล -test
+#   [env.production] = เว็บจริง (branch main) ใช้ฐานข้อมูลจริง ที่บอท LINE เขียนรหัสให้
+# id ด้านล่างไม่ใช่ความลับ (ใช้ได้เฉพาะในบัญชี Cloudflare ของเรา)
+name = "bearwithyou"
+pages_build_output_dir = "."
+compatibility_date = "2026-11-21"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bwy-practice-test"
+database_id = "7ec84f6f-7135-4d4e-b161-bae549337e44"
+
+[[kv_namespaces]]
+binding = "ITEMS"
+id = "432e837d05d84d1c8bad1a11a3ec89f9"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "bwy-practice"
+database_id = "79d03226-ddca-45d1-9459-28d03cded6bf"
+
+[[env.production.kv_namespaces]]
+binding = "ITEMS"
+id = "1424d2c345c24df9ad04153e24b74f24"
