@@ -232,6 +232,7 @@ header.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;pa
 .inner details.th .dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;align-items:baseline;margin:0 0 14px;font-size:15px;line-height:1.6;color:var(--text)}
 .inner details.th .who{text-align:right;white-space:nowrap;color:var(--muted)}
 .inner details.th .say{margin:0}
+.inner details.th .wait{font-size:13px;color:var(--muted)}
 .inner details.th b{background:color-mix(in srgb,var(--acc) 38%,transparent);color:var(--ink);padding:1px 5px;border-radius:4px;font-weight:600}
 .qact{margin-top:24px}
 .fbar{width:100%;display:flex;align-items:center;gap:16px}
@@ -564,7 +565,7 @@ const glossFill = o => String((o.glosses_th || [])[o.key - 1] || '').replace(/\s
 const thLine = (it, t) => esc(t).replace(/\{(\d+)\}/g, (s, n) => {
   if (+n === blankNo(it)) return `<b>${esc(glossFill(it))}</b>`;
   const o = convItem(it, +n);
-  return o && convDone(o) ? esc(glossFill(o)) : `(${n})`;
+  return o && convDone(o) ? `<b>${esc(glossFill(o))}</b>` : `(${n})`;
 });
 function passage(it, answered){
   if (it.type === 'cloze_conversation') {
@@ -641,11 +642,16 @@ function explain(it){
   return `<p class="tr">${esc(t)}</p>`;
 }
 
-/* the whole conversation in Thai, closed until tapped so the screen stays short */
+/* the whole conversation in Thai, closed until tapped so the screen stays short.
+   A line whose blank isn't done yet keeps its Thai hidden: its translation would hint at that item's answer. */
 function convTh(it){
   const c = it.conv;
   if (it.type !== 'cloze_conversation' || !c || !Array.isArray(c.lines) || !c.lines.every(l => l[2])) return '';
-  const rows = c.lines.map(([w, , t]) => `<span class="who">${esc(w)} :</span><p class="say">${thLine(it, t)}</p>`).join('');
+  const open = n => n !== blankNo(it) && !(o => o && convDone(o))(convItem(it, n));
+  const rows = c.lines.map(([w, en, t]) => {
+    const wait = [...String(en).matchAll(/\{(\d+)\}/g)].map(m => +m[1]).filter(open);
+    return `<span class="who">${esc(w)} :</span><p class="say">${wait.length ? `<span class="wait">คำแปลจะขึ้นหลังทำข้อ ${wait.join(', ')}</span>` : thLine(it, t)}</p>`;
+  }).join('');
   return `<details class="note th"><summary>ดูคำแปลทั้งบทสนทนา</summary>${c.situation_th ? `<p class="sit">${esc(c.situation_th)}</p>` : ''}<div class="dl">${rows}</div></details>`;
 }
 
