@@ -172,7 +172,11 @@ function linksSide() {
   const guide = fs.readFileSync(path.join(root, "index.html"), "utf8");
   ok(guide.includes('localStorage.setItem("bwy-seen", JSON.stringify({ d: DAY, k: seen }))') && !guide.includes("sessionStorage"), "index.html: หน้าติดตั้ง Widget นับเครื่องละไม่เกิน 1 ครั้งต่อวัน");
   ok(out["links/tt.html"].includes('u.searchParams.set("src",((u.searchParams.get("src")||"bio")+"-"+SRC)'), "links: ปุ่มไปหน้า Widget บอกต่อว่ามาจาก bio ของแอปไหน (bio-tt)");
-  ok(!fs.existsSync(path.join(root, "links/functions")) && !fs.existsSync(path.join(root, "links/_routes.json")), "links: เป็นไฟล์ static ล้วน ไม่มี Functions");
+  // Functions มีได้เฉพาะ API เว็บฝึก (links/functions/api/) หน้าอื่นเป็นไฟล์ static ไม่กินโควตา Functions
+  const fnFiles = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? fnFiles(path.join(d, e.name)) : [path.relative(path.join(root, "links/functions"), path.join(d, e.name)).replace(/\\/g, "/")]);
+  const fns = fs.existsSync(path.join(root, "links/functions")) ? fnFiles(path.join(root, "links/functions")) : [];
+  const routes = fs.existsSync(path.join(root, "links/_routes.json")) ? JSON.parse(fs.readFileSync(path.join(root, "links/_routes.json"), "utf8")) : null;
+  ok(fns.every(f => f.startsWith("api/")) && (!routes || JSON.stringify(routes.include) === '["/api/*"]'), "links: Functions มีเฉพาะ /api/* (เว็บฝึก) หน้าอื่นเป็นไฟล์ static ล้วน" + (fns.some(f => !f.startsWith("api/")) ? " (เกิน: " + fns.join(", ") + ")" : ""));
   const hdr = fs.readFileSync(path.join(root, "links/_headers"), "utf8");
   ok(/\/img\/\*\n\s+Cache-Control: public, max-age=31536000, immutable/.test(hdr) && ML.stale(out).every(f => !f.endsWith("_headers")), "links: รูปปุ่มและฟอนต์ให้เบราว์เซอร์จำไว้ได้นาน (ชื่อไฟล์เปลี่ยนตามเนื้อรูป)");
   ok(["fonts/prompt-thai-600.woff2", "fonts/OFL.txt", "jedi.webp", "og.jpg", "icon.png"].every(f => fs.existsSync(path.join(root, "links", f))), "links: มีฟอนต์ รูป og.jpg icon.png ในโฟลเดอร์ตัวเอง (คนละโดเมน)");

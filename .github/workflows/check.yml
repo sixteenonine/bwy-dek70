@@ -19,3 +19,5 @@ jobs:
         run: node test/check-loader.js
       - name: สถิติ (widget.js ส่งสัญญาณ + functions/ นับถูก)
         run: node test/check-stats.js
+      - name: เว็บฝึก Vocab 500 (API รหัส/สิทธิ์/ความคืบหน้า + ไม่มีข้อสอบหลุดใน repo)
+        run: node test/check-practice.js

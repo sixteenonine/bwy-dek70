@@ -1,0 +1,146 @@
+// ทดสอบ API เว็บฝึก Vocab 500 (links/functions/api/[[path]].js) และหน้า links/practice/
+//  - รหัสผิด/ไม่มีรหัส เข้าไม่ได้ · เห็นเฉพาะบทที่ซื้อ · ETag/304 · ความคืบหน้าเขียนทับกันข้ามเครื่องไม่ได้
+//  - ไม่มีข้อสอบหลุดอยู่ใน repo (ไฟล์ข้อสอบอยู่ใน KV เท่านั้น)
+// ใช้: node test/check-practice.js   (Node 22 ขึ้นไป ใช้ node:sqlite แทน D1)
+"use strict";
+process.removeAllListeners("warning"); process.on("warning", w => { if (!/SQLite/i.test(w.message)) console.warn(w); });
+const fs = require("fs"), path = require("path");
+const root = path.join(__dirname, "..");
+let failed = 0;
+const ok = (cond, label) => { if (!cond) failed++; console.log(`${cond ? "✅" : "❌"} ${label}`); };
+
+// ตัวจำลอง D1 ด้วย node:sqlite (prepare → bind → first/run/all)
+function fakeD1() {
+  const { DatabaseSync } = require("node:sqlite");
+  const db = new DatabaseSync(":memory:");
+  db.exec(`CREATE TABLE members (user_id TEXT PRIMARY KEY, code TEXT NOT NULL UNIQUE, bought TEXT NOT NULL,
+    updated INTEGER NOT NULL, progress TEXT, rev INTEGER NOT NULL DEFAULT 0)`);
+  const stmt = (sql, args = []) => ({
+    bind: (...a) => stmt(sql, a),
+    first: async () => db.prepare(sql).get(...args) ?? null,
+    run: async () => { db.prepare(sql).run(...args); return { success: true }; },
+    all: async () => ({ results: db.prepare(sql).all(...args) }),
+  });
+  return { db, prepare: sql => stmt(sql) };
+}
+
+// ตัวจำลอง KV (getWithMetadata)
+function fakeKV() {
+  const m = new Map();
+  return {
+    m,
+    put: (k, value, v) => m.set(k, { value, metadata: { v } }),
+    getWithMetadata: async k => m.get(k) ?? { value: null, metadata: null },
+  };
+}
+
+const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze", stem: "a ___ b", options: ["w", "x", "y", "z"], key: 1 });
+
+(async () => {
+  const api = await import("file://" + path.join(root, "links/functions/api/[[path]].js"));
+  const DB = fakeD1(), ITEMS = fakeKV();
+  const env = { DB, ITEMS };
+  const add = (user, code, bought) => DB.db.prepare("INSERT INTO members (user_id, code, bought, updated) VALUES (?, ?, ?, 0)").run(user, code, JSON.stringify(bought));
+  add("Ufull", "FUZZAAAA", ["full"]);
+  add("Uch", "CHAPTER2", ["ch1", "ch7-8"]);
+  add("Ufullch", "BXTHAAAA", ["ch1", "full"]);
+  add("Unone", "NXNEAAAA", ["ch3"]);
+  const all = [item(1, 1), item(1, 2), item(7, 1), item(8, 1), item(3, 1)];
+  ITEMS.put("full", JSON.stringify(all), "v1");
+  ITEMS.put("ch1", JSON.stringify(all.filter(i => i.chapter === 1)), "c1");
+  ITEMS.put("ch7-8", JSON.stringify(all.filter(i => i.chapter >= 7)), "c78");
+
+  const call = (method, p, code, { body, headers = {}, e = env } = {}) => {
+    const h = new Headers(headers);
+    if (code !== undefined) h.set("Authorization", `Bearer ${code}`);
+    const request = new Request(`https://test.bearwithyou.pages.dev/api/${p}`, { method, headers: h, body });
+    return api.onRequest({ request, env: e, params: { path: p.split("/") } });
+  };
+
+  // ---------- รหัส ----------
+  const rc = c => api.readCode(new Request("https://x/", { headers: c === undefined ? {} : { Authorization: c } }));
+  ok(rc("Bearer FUZZAAAA") === "FUZZAAAA", "รหัส: อ่านจาก Authorization: Bearer");
+  ok(rc("Bearer fuzzaaaa") === "FUZZAAAA" && rc("Bearer FUZZ-AAAA") === "FUZZAAAA" && rc("Bearer FUZZ AAAA") === "FUZZAAAA", "รหัส: ตัวเล็ก/ขีด/เว้นวรรค ที่ลูกค้าพิมพ์เอง ใช้ได้");
+  ok(rc(undefined) === null && rc("FUZZAAAA") === null && rc("Bearer ") === null, "รหัส: ไม่มี header หรือไม่มี Bearer = ไม่มีรหัส");
+  ok(["Bearer FUZZAAA0", "Bearer FUZZAAAO", "Bearer FUZZAAA1", "Bearer FUZZAAAI", "Bearer FUZZAAAL", "Bearer FUZZAAA", "Bearer FUZZAAAAA"].every(c => rc(c) === null),
+    "รหัส: มี 0 O 1 I L หรือไม่ครบ 8 ตัว = ผิดรูปแบบ (ไม่ถาม D1 ให้เปลือง)");
+
+  // ---------- สินค้า → คีย์ข้อสอบ ----------
+  ok(JSON.stringify(api.itemKeys(["ch1", "full"])) === '["full"]', "สิทธิ์: มีชุดเต็มอ่านแค่คีย์ full คีย์เดียว");
+  ok(JSON.stringify(api.itemKeys(["ch1", "ch7-8", "ch1"])) === '["ch1","ch7-8"]', "สิทธิ์: ซื้อรายบท อ่านเฉพาะบทที่ซื้อ ไม่ซ้ำ");
+  ok(api.itemKeys(["mock80"]).length === 0 && api.itemKeys(null).length === 0, "สิทธิ์: สินค้าที่ไม่ใช่ข้อสอบ Vocab หรือข้อมูลเสีย = ไม่มีบท");
+
+  // ---------- /api/me ----------
+  let r = await call("GET", "me", "FUZZAAAA");
+  let j = await r.json();
+  ok(r.status === 200 && JSON.stringify(j.bought) === '["full"]' && j.progress === null && j.rev === 0, "me: รหัสถูก ได้สิทธิ์ ความคืบหน้าว่าง rev 0");
+  ok(r.headers.get("X-Robots-Tag") === "noindex" && r.headers.get("Cache-Control") === "no-store", "me: ไม่ให้ค้นเจอ ไม่ให้ cache");
+  ok((await call("GET", "me", "ZZZZZZZZ")).status === 401, "me: รหัสที่ไม่มีในระบบ = 401");
+  ok((await call("GET", "me")).status === 401, "me: ไม่ส่งรหัส = 401");
+  ok((await call("GET", "me", "FUZZAAAA", { e: {} })).status === 503, "ยังไม่ผูกฐานข้อมูล = 503 ไม่พัง");
+  ok((await call("POST", "me", "FUZZAAAA")).status === 405 && (await call("GET", "xyz", "FUZZAAAA")).status === 404, "เส้นทางผิด/วิธีผิด = 404/405");
+
+  // ---------- /api/items ----------
+  r = await call("GET", "items", "FUZZAAAA");
+  j = await r.json();
+  const tag = r.headers.get("ETag");
+  ok(r.status === 200 && j.length === 5, "items: ชุดเต็มได้ทุกข้อ");
+  ok(tag && r.headers.get("Cache-Control") === "private, no-cache" && r.headers.get("Vary") === "Authorization", "items: มี ETag, เบราว์เซอร์เก็บได้แต่ต้องถามก่อนใช้, แยกตามรหัส");
+  ok((await call("GET", "items", "FUZZAAAA", { headers: { "If-None-Match": tag } })).status === 304, "items: ไม่เปลี่ยน = 304 ไม่ส่งซ้ำ");
+  ok((await call("GET", "items", "FUZZAAAA", { headers: { "If-None-Match": "W/" + tag } })).status === 304, "items: ETag แบบ W/ (Cloudflare บีบอัด) ก็ได้ 304");
+  ITEMS.put("full", JSON.stringify(all), "v2");
+  r = await call("GET", "items", "FUZZAAAA", { headers: { "If-None-Match": tag } });
+  ok(r.status === 200 && r.headers.get("ETag") !== tag, "items: แก้ QC แล้ว (เวอร์ชันเปลี่ยน) ได้ของใหม่ทันที");
+  r = await call("GET", "items", "CHAPTER2");
+  j = await r.json();
+  ok(r.status === 200 && j.map(i => i.id).join() === "C1-1,C1-2,C7-1,C8-1", "items: ซื้อบท 1 + บท 7-8 ได้เฉพาะ 4 ข้อนั้น ไม่มีบท 3");
+  j = await (await call("GET", "items", "BXTHAAAA")).json();
+  ok(j.length === 5, "items: ซื้อบท 1 แล้วซื้อชุดเต็ม ได้ชุดเต็มไม่ซ้ำ");
+  ok((await call("GET", "items", "NXNEAAAA")).status === 503, "items: ข้อสอบของบทนั้นยังไม่อัป = 503 (ไม่ใช่ array ว่างที่ดูเหมือนไม่มีสิทธิ์)");
+  ok((await call("GET", "items", "ZZZZZZZZ")).status === 401 && (await call("GET", "items")).status === 401, "items: รหัสผิด/ไม่มีรหัส = 401 ไม่ได้ข้อสอบ");
+  DB.db.prepare("UPDATE members SET bought = ? WHERE code = ?").run("[]", "NXNEAAAA");
+  r = await call("GET", "items", "NXNEAAAA");
+  ok(r.status === 200 && (await r.text()) === "[]", "items: ไม่มีบทไหนเลย = array ว่าง");
+
+  // ---------- /api/progress ----------
+  const put = (code, body, raw) => call("PUT", "progress", code, { body: raw ?? JSON.stringify(body) });
+  r = await put("FUZZAAAA", { rev: 0, data: { ans: { "C1-1": 0, "C1-2": 3 }, hint: { "C1-1": 1 } } });
+  ok(r.status === 200 && (await r.json()).rev === 1, "progress: เขียนครั้งแรก rev 0 → 1");
+  j = await (await call("GET", "me", "FUZZAAAA")).json();
+  ok(j.rev === 1 && j.progress.ans["C1-2"] === 3 && j.progress.hint["C1-1"] === 1, "progress: เปิดอีกเครื่อง (me) ได้ความคืบหน้าล่าสุด");
+  r = await put("FUZZAAAA", { rev: 0, data: { ans: { "C1-1": 2 }, hint: {} } });
+  j = await r.json();
+  ok(r.status === 409 && j.rev === 1 && j.progress.ans["C1-2"] === 3, "progress: อีกเครื่องส่ง rev เก่า = 409 + ของล่าสุดให้รวม ไม่เขียนทับ");
+  r = await put("FUZZAAAA", { rev: 1, data: { ans: { "C1-1": 2, "bad id!": 1, "C1-9": 7, "C2-1": "x" }, hint: { "C1-1": 1 }, extra: "x" } });
+  j = await (await call("GET", "me", "FUZZAAAA")).json();
+  ok(r.status === 200 && JSON.stringify(j.progress) === '{"ans":{"C1-1":2},"hint":{"C1-1":1}}', "progress: เก็บเฉพาะคำตอบ 0–3 กับคำใบ้ ทิ้งค่าแปลกๆ");
+  ok((await put("CHAPTER2", { rev: 0, data: { ans: {}, hint: {} } })).status === 200, "progress: แต่ละรหัสแยกกัน ไม่ชนกัน");
+  ok((await put("ZZZZZZZZ", { rev: 0, data: { ans: {}, hint: {} } })).status === 401, "progress: รหัสผิด = 401");
+  ok((await put("FUZZAAAA", null, "{oops")).status === 400 && (await put("FUZZAAAA", { rev: -1, data: {} })).status === 400 && (await put("FUZZAAAA", { rev: 2 })).status === 400, "progress: ข้อมูลเสีย = 400");
+  const big = { ans: {} };
+  for (let i = 0; i < 4000; i++) big.ans[`C9-${i}`] = 1;
+  ok((await put("FUZZAAAA", { rev: 2, data: big })).status === 413, "progress: ใหญ่เกิน 32KB = 413");
+  ok((await call("GET", "progress", "FUZZAAAA")).status === 405, "progress: GET ไม่ได้ (ใช้ /api/me)");
+
+  // ---------- ตั้งค่าและไฟล์ใน repo ----------
+  const toml = fs.readFileSync(path.join(root, "links/wrangler.toml"), "utf8");
+  const [top, prod] = toml.split("[[env.production.d1_databases]]");
+  ok(/binding = "DB"/.test(top) && /binding = "ITEMS"/.test(top) && /bwy-practice-test/.test(top), "wrangler.toml: เว็บทดสอบผูก DB + ITEMS ตัวทดสอบ");
+  ok(prod && /binding = "DB"/.test(prod) && /\[\[env\.production\.kv_namespaces\]\][\s\S]*binding = "ITEMS"/.test(prod) && /database_name = "bwy-practice"\n/.test(prod), "wrangler.toml: เว็บจริงผูก DB + ITEMS ตัวจริง ครบทั้งสองอย่าง");
+  const ids = t => [...t.matchAll(/id = "([0-9a-f-]+)"/g)].map(m => m[1]);
+  ok(ids(top).length === 2 && ids(prod).length === 2 && ids(top).every(i => !ids(prod).includes(i)), "wrangler.toml: เว็บทดสอบกับเว็บจริงไม่ใช้ฐานเดียวกัน");
+
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.name === ".git" || e.name === "node_modules" || e.name === "line-exam-shop" || e.name === ".claude" ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  const leaked = walk(root).filter(f => /\.(json|js|html)$/.test(f) && fs.statSync(f).size > 50000 && /"explanation_th"/.test(fs.readFileSync(f, "utf8")));
+  ok(leaked.length === 0, "repo: ไม่มีไฟล์ข้อสอบ+เฉลยหลุดอยู่ใน repo สาธารณะ" + (leaked.length ? ` (${leaked.join(", ")})` : ""));
+  const page = path.join(root, "links/practice/index.html");
+  if (fs.existsSync(page)) {
+    const html = fs.readFileSync(page, "utf8");
+    ok(!/items\.json/.test(html) && !/"C1-1"/.test(html), "หน้าเว็บฝึก: ไม่มีข้อสอบหรือคำเฉลยในไฟล์ โหลดจาก /api เท่านั้น");
+    ok(/\/api\/me/.test(html) && /\/api\/items/.test(html) && /\/api\/progress/.test(html), "หน้าเว็บฝึก: เรียก /api/me, /api/items, /api/progress");
+    ok(!/<script[^>]+src=/i.test(html), "หน้าเว็บฝึก: ไม่โหลดสคริปต์จากที่อื่น (รหัสอยู่ใน localStorage)");
+  } else ok(false, "หน้าเว็บฝึก links/practice/index.html ยังไม่มี");
+
+  console.log(failed ? `\n❌ ไม่ผ่าน ${failed} ข้อ` : "\n✅ ผ่านทั้งหมด");
+  process.exit(failed ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

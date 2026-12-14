@@ -6,3 +6,7 @@
   Cache-Control: public, max-age=31536000, immutable
 /*
   X-Content-Type-Options: nosniff
+# เว็บฝึก Vocab 500 สำหรับคนที่ซื้อแล้ว ไม่ให้ค้นเจอ และไม่ส่งที่อยู่หน้า (อาจมีรหัส) ไปเว็บอื่น
+/practice/*
+  X-Robots-Tag: noindex
+  Referrer-Policy: no-referrer
