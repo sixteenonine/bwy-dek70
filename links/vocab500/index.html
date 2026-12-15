@@ -223,10 +223,11 @@ body::after{content:"";position:absolute;z-index:-1;top:-60vh;left:0;right:0;hei
 .book img{display:block;width:100%;height:auto}
 .book::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,0) 5%,rgba(255,255,255,.35) 6.5%,rgba(255,255,255,0) 9%,rgba(0,0,0,0) 94%,rgba(0,0,0,.06))}
 /* iPad ซ้อนหลังปก (เจ้าของขอ 15 ธ.ค. 69) จอโชว์หน้าเว็บทำโจทย์ออนไลน์ /practice จากรูปที่เจ้าของแคปจาก iPad (ipad.webp 720x1036)
-   กรอบดำวาดด้วย CSS · ขนาดเทียบกับปก: กว้างเท่าปก โผล่ออกซ้ายปก --peek (60% ของความกว้างปก · เจ้าของขอให้เห็นชัดขึ้น เดิมกว้าง 90% โผล่ 44%) · ขอบบนตรงกับปก อยู่ระนาบเดียวกัน (เจ้าของขอ 15 ธ.ค. 69 ไม่ให้สูงกว่าปก)
+   กรอบดำวาดด้วย CSS · ขนาดเทียบกับปก: กว้าง 98.5% ของปก (สูงน้อยกว่าปกนิด) โผล่ออกซ้ายปก --peek (60% ของความกว้างปก · เจ้าของขอให้เห็นชัดขึ้น เดิมกว้าง 90% โผล่ 44%) · อยู่ระนาบเดียวกับปก (เจ้าของขอ 15 ธ.ค. 69 ไม่ให้สูงกว่าปก) วางกลางแนวตั้ง ขอบบน/ล่างหลบเข้าไปหลังปก 2–4px
+   (ถ้าขอบบนตรงกับปกพอดี ขอบ iPad 1px โผล่เหนือปกเป็นเส้นบางๆ เจ้าของเห็น 15 ธ.ค. 69 · ถ้าแก้ขนาด ต้องให้ iPad เตี้ยกว่าปกเสมอ)
    มือถือ: ปกเล็กลงนิดเมื่อจอแคบ (ปก + ส่วนที่ iPad โผล่ ต้องพอดีจอ ดู --book ด้านบน) · ไม่โดนกด (แตะแล้วไม่เปิดอะไร) · เปลี่ยนรูปจอ: ย่อรูปแคปกว้าง 720px เป็น webp ทับ ipad.webp แล้วแก้ height ใน <img> ให้ตรง */
 :root{--peek:.6}
-.pad{position:absolute;z-index:0;left:calc(var(--book) * var(--peek) * -1);top:0;width:var(--book);padding:calc(var(--book) * .036);
+.pad{position:absolute;z-index:0;left:calc(var(--book) * var(--peek) * -1);top:calc(var(--book) * .0138);width:calc(var(--book) * .985);padding:calc(var(--book) * .036);
 background:#0B0B0C;border-radius:calc(var(--book) * .066);pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 0 0 1px rgba(0,0,0,.55),var(--book-shadow)}
 .pad::before{content:"";position:absolute;top:calc(var(--book) * .015);left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#26262B}
 .pad img{display:block;width:100%;height:auto;border-radius:calc(var(--book) * .03)}
