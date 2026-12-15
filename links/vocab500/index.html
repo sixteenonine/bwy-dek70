@@ -13,7 +13,7 @@
                from = ข้อนี้อยู่ตรงไหนในเล่ม
        results ข้อความหลังทำจบ ตามคะแนนเป็น % (min) · \n = ขึ้นบรรทัดใหม่
        pages   รูปตัวอย่างหน้า เรียงตามลำดับที่โชว์ (ไฟล์ใน p/) w h = ขนาดรูปจริง, caption = ชื่อหน้า (อ่านออกเสียง/ชื่อรูป)
-               ปกเล่มด้านบน = cover.webp (600x848) · รูปชีทของแถม = bonus.webp (300x387 พื้นใส) -->
+               ปกเล่มด้านบน = cover.webp (600x848) · จอ iPad หลังปก = ipad.webp (560x806 แคปหน้าเว็บทำโจทย์ออนไลน์) · รูปชีทของแถม = bonus.webp (300x387 พื้นใส) -->
 <html lang="th" class="intro">
 <head>
 <meta charset="UTF-8">
@@ -216,9 +216,19 @@ body::after{content:"";position:absolute;z-index:-1;top:-60vh;left:0;right:0;hei
 .stage .in{max-width:448px;margin:0 auto;display:flow-root}
 .crumb{display:inline-flex;align-items:center;gap:2px;min-height:36px;padding:4px 8px 5px 2px;color:var(--edge-ink);text-decoration:none;font-weight:600;font-size:.9rem;border-radius:999px}
 .crumb svg{width:18px;height:18px}
-.book{display:block;width:var(--book);margin:18px auto calc(var(--hang) * -1);padding:0;border:0;background:#fff;cursor:zoom-in;position:relative;border-radius:3px 9px 9px 3px;overflow:hidden;box-shadow:var(--book-shadow);-webkit-tap-highlight-color:transparent}
+/* .hero = ปก + iPad ด้านหลัง (ขยับเป็นก้อนเดียวกัน) · มือถือเลื่อนทั้งก้อนไปขวาครึ่งหนึ่งของส่วนที่ iPad โผล่ ก้อนจะได้อยู่กลางจอ */
+.hero{position:relative;width:var(--book);margin:18px auto calc(var(--hang) * -1);transform:translateX(calc(var(--book) * var(--peek) / 2))}
+.book{display:block;width:var(--book);margin:0;padding:0;border:0;background:#fff;cursor:zoom-in;position:relative;border-radius:3px 9px 9px 3px;overflow:hidden;box-shadow:var(--book-shadow);-webkit-tap-highlight-color:transparent}
 .book img{display:block;width:100%;height:auto}
 .book::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,0) 5%,rgba(255,255,255,.35) 6.5%,rgba(255,255,255,0) 9%,rgba(0,0,0,0) 94%,rgba(0,0,0,.06))}
+/* iPad ซ้อนหลังปก (เจ้าของขอ 15 ธ.ค. 69) จอโชว์หน้าเว็บทำโจทย์ออนไลน์ /practice จากรูปที่เจ้าของแคปจาก iPad (ipad.webp 560x806)
+   กรอบดำวาดด้วย CSS · ขนาดเทียบกับปก: กว้าง 90% ของปก โผล่ออกซ้ายปก --peek (44% ของความกว้างปก) · กลางแนวตั้งพอดีปก
+   ไม่โดนกด (แตะแล้วไม่เปิดอะไร) · เปลี่ยนรูปจอ: ย่อรูปแคปกว้าง 560px เป็น webp ทับ ipad.webp แล้วแก้ height ใน <img> ให้ตรง */
+:root{--peek:.44}
+.pad{position:absolute;z-index:0;left:calc(var(--book) * var(--peek) * -1);top:calc(var(--book) * .075);width:calc(var(--book) * .9);padding:calc(var(--book) * .036);
+background:#0B0B0C;border-radius:calc(var(--book) * .066);pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 0 0 1px rgba(0,0,0,.55),var(--book-shadow)}
+.pad::before{content:"";position:absolute;top:calc(var(--book) * .015);left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#26262B}
+.pad img{display:block;width:100%;height:auto;border-radius:calc(var(--book) * .03)}
 main{max-width:480px;margin:0 auto;padding:calc(var(--hang) + 24px) max(16px,env(safe-area-inset-right,0px)) calc(var(--barh,150px) + 20px) max(16px,env(safe-area-inset-left,0px))}
 .view:focus{outline:0}
 
@@ -323,11 +333,11 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 @keyframes rise{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
 @keyframes barup{from{translate:0 100%}to{translate:0 0}}
 /* เคลื่อนไหวทุกเครื่อง (เจ้าของสั่ง 6 ธ.ค. 69) รวมเครื่องที่ตั้ง "ลดการเคลื่อนไหว" · html.calm = ปิดการเคลื่อนไหว สคริปต์ใส่ให้เมื่อ FORCE_MOTION = false และเครื่องตั้งลดการเคลื่อนไหว */
-.intro .book,.intro .view>*{animation:rise .9s cubic-bezier(.16,1,.3,1) both}
+.intro .book,.intro .view>*{animation:rise .9s cubic-bezier(.16,1,.3,1) both}.intro .pad{animation:rise .9s cubic-bezier(.16,1,.3,1) .08s both}
 .intro .view>:nth-child(1){animation-delay:.12s}.intro .view>:nth-child(2){animation-delay:.19s}.intro .view>:nth-child(3){animation-delay:.26s}
 .intro .view>:nth-child(4){animation-delay:.33s}.intro .view>:nth-child(5){animation-delay:.4s}.intro .view>:nth-child(n+6){animation-delay:.47s}
 .intro .bar{animation:barup .8s cubic-bezier(.16,1,.3,1) .35s both}
-.calm.intro .book,.calm.intro .view>*,.calm.intro .bar{animation:none}
+.calm.intro .book,.calm.intro .pad,.calm.intro .view>*,.calm.intro .bar{animation:none}
 
 /* ---------- แสงระยิบรอบเล่ม (เจ้าของส่งคลิปมาเป็นแบบ 6 ธ.ค. 69: เม็ดแสงเรืองๆ หลายระยะ ลอยช้าๆ กะพริบ · ขอโทนส้มผสมขาว ไม่เยอะ ล้อมรอบเล่ม)
    canvas #sparks อยู่หลังปก สคริปต์ sparks วาด (จำนวน/ความเร็วตั้งในสคริปต์) · ค่อยๆ จางเข้ามาตอนเปิดหน้า · ไม่โดนกด
@@ -450,7 +460,7 @@ body::after{display:none}
 .stage{position:fixed;top:0;bottom:0;left:0;width:var(--side);background:var(--glow-side);border-radius:0 28px 28px 0;padding:0;display:flex;align-items:center;justify-content:flex-end}
 .stage .in{max-width:none;margin:0}
 .crumb{position:absolute;top:24px;left:24px}
-.book{margin:0;transform:translateX(calc(var(--over) * 100%))}
+.hero{margin:0;transform:translateX(calc(var(--over) * 100%))}
 main{max-width:none;margin:0 0 0 var(--side);padding:48px 48px calc(var(--barh,150px) + 28px) calc(var(--book) * var(--over) + var(--gap))}
 main>*{max-width:540px}
 .bar{left:var(--side);padding-left:calc(var(--book) * var(--over) + var(--gap));padding-right:48px}
@@ -464,7 +474,10 @@ main>*{max-width:540px}
 <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
 <div class="in">
 <a class="crumb" href="/" aria-label="ย้อนกลับไปหน้ารวมลิงก์ BearLink"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5"/></svg>ย้อนกลับ</a>
+<div class="hero">
+<div class="pad"><img src="/vocab500/ipad.webp" width="560" height="806" alt="เว็บทำโจทย์ Vocab 500 แบบออนไลน์บน iPad"></div>
 <button type="button" class="book" id="book" aria-label="ดูตัวอย่างหน้าในเล่มเต็มจอ"><img src="/vocab500/cover.webp" width="600" height="848" alt="ปก โจทย์ Vocab 500 เสริมก่อนสอบ A-Level"></button>
+</div>
 </div>
 </header>
 
@@ -614,7 +627,7 @@ idioms 100</span></p></aside>
   // ใกล้ขอบ canvas ค่อยๆ จาง (ไม่โดนตัดเป็นเส้น) · มือถือ: กว้างเต็มจอ ลงมาเลยก้นปกนิดเดียว ไม่ทับข้อความ · จอคอม: ทั้งแผง + เลยขวาปก 40px (ไม่ถึงข้อความ)
   // วาดเฉพาะตอนปกอยู่บนจอ · สลับแท็บแล้วหยุดเอง · ลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = วาดครั้งเดียวเป็นภาพนิ่ง
   (function () {
-    var cv = $("#sparks"), book = $("#book"), stage = $(".stage");
+    var cv = $("#sparks"), book = $("#book"), stage = $(".stage"), pad = $(".pad");
     if (!cv || !book || !stage || !cv.getContext) return;
     var ctx = cv.getContext("2d"), still = REDUCE.matches;
     var COUNT = { far: 18, mid: 9, near: 6 }, FALL = 55, EDGE = 24;
@@ -652,10 +665,11 @@ idioms 100</span></p></aside>
       place(p); return p;
     }
     function measure() {
-      var s = stage.getBoundingClientRect(), b = book.getBoundingClientRect();
+      var s = stage.getBoundingClientRect(), b = book.getBoundingClientRect(), d = pad ? pad.getBoundingClientRect() : b;
       if (!b.width) return;
-      W = Math.max(s.width, b.right + 40 - s.left); H = Math.max(s.height, b.bottom + 16 - s.top);
-      B = { l: b.left - s.left, t: b.top - s.top, r: b.right - s.left, b: b.bottom - s.top };
+      // เลยขวาปก 40px แต่ไม่เกินขอบจอ (มือถือปกขยับไปขวาเพื่อเว้นที่ให้ iPad ถ้าเกินจอหน้าจะเลื่อนข้างได้) · เม็ดแสงเกิดรอบปก + iPad
+      W = Math.max(s.width, Math.min(b.right + 40, document.documentElement.clientWidth) - s.left); H = Math.max(s.height, b.bottom + 16 - s.top);
+      B = { l: Math.min(b.left, d.left) - s.left, t: Math.min(b.top, d.top) - s.top, r: b.right - s.left, b: b.bottom - s.top };
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       cv.style.width = W + "px"; cv.style.height = H + "px";
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
