@@ -13,7 +13,7 @@
                from = ข้อนี้อยู่ตรงไหนในเล่ม
        results ข้อความหลังทำจบ ตามคะแนนเป็น % (min) · \n = ขึ้นบรรทัดใหม่
        pages   รูปตัวอย่างหน้า เรียงตามลำดับที่โชว์ (ไฟล์ใน p/) w h = ขนาดรูปจริง, caption = ชื่อหน้า (อ่านออกเสียง/ชื่อรูป)
-               ปกเล่มด้านบน = cover.webp (600x848) · จอ iPad หลังปก = ipad.webp (560x806 แคปหน้าเว็บทำโจทย์ออนไลน์) · รูปชีทของแถม = bonus.webp (300x387 พื้นใส) -->
+               ปกเล่มด้านบน = cover.webp (600x848) · จอ iPad หลังปก = ipad.webp (720x1036 แคปหน้าเว็บทำโจทย์ออนไลน์) · รูปชีทของแถม = bonus.webp (300x387 พื้นใส) -->
 <html lang="th" class="intro">
 <head>
 <meta charset="UTF-8">
@@ -178,7 +178,7 @@
 --lite:linear-gradient(180deg,#FFFFFF 0%,#F3F3F5 55%,#DFDFE3 100%);--lite-line:#D6D6DB;--lite-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.08),0 8px 18px -10px rgba(0,0,0,.3);
 --dark:linear-gradient(180deg,#3B3B3D 0%,#1C1C1E 55%,#0B0B0C 100%);--dark-line:transparent;--dark-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 3px rgba(0,0,0,.18),0 10px 22px -8px rgba(0,0,0,.45);
 --ok:#237A02;--ok-bg:#EBFAE6;--ok-line:#A6E88E;--ok-fill:linear-gradient(180deg,#52DA1E 0%,#3ACC04 55%,#32B504 100%);--no:#B42318;--no-bg:#FDEDEB;--no-line:#F2B1A9;
---book:min(228px,60vw);--hang:calc(var(--book) * .44)}
+--book:min(228px,60vw,calc((100vw - 40px) / 1.6));--hang:calc(var(--book) * .44)}
 /* โหมดมืด: พื้นจุด ตัวหนังสือ การ์ด ปุ่ม แถบซื้อเป็นสีเข้ม · พื้นไล่สีกลับด้าน ขอบขาว → ส้มแดง → จางเป็นพื้นมืด */
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0F0F11;--dot:#361A0D;--card:#1B1B1E;--ink:#F4F4F6;--sub:#A3A3AA;--mute:#6E6E76;--line:#2B2B30;--chip:#26262B;
 --glow:linear-gradient(180deg,#FFF 0%,#FFE4D5 10%,#FFA373 25%,var(--brand) 42%,#A83700 60%,#481705 78%,rgba(15,15,17,0) 100%);
@@ -221,11 +221,11 @@ body::after{content:"";position:absolute;z-index:-1;top:-60vh;left:0;right:0;hei
 .book{display:block;width:var(--book);margin:0;padding:0;border:0;background:#fff;cursor:zoom-in;position:relative;border-radius:3px 9px 9px 3px;overflow:hidden;box-shadow:var(--book-shadow);-webkit-tap-highlight-color:transparent}
 .book img{display:block;width:100%;height:auto}
 .book::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,0) 5%,rgba(255,255,255,.35) 6.5%,rgba(255,255,255,0) 9%,rgba(0,0,0,0) 94%,rgba(0,0,0,.06))}
-/* iPad ซ้อนหลังปก (เจ้าของขอ 15 ธ.ค. 69) จอโชว์หน้าเว็บทำโจทย์ออนไลน์ /practice จากรูปที่เจ้าของแคปจาก iPad (ipad.webp 560x806)
-   กรอบดำวาดด้วย CSS · ขนาดเทียบกับปก: กว้าง 90% ของปก โผล่ออกซ้ายปก --peek (44% ของความกว้างปก) · กลางแนวตั้งพอดีปก
-   ไม่โดนกด (แตะแล้วไม่เปิดอะไร) · เปลี่ยนรูปจอ: ย่อรูปแคปกว้าง 560px เป็น webp ทับ ipad.webp แล้วแก้ height ใน <img> ให้ตรง */
-:root{--peek:.44}
-.pad{position:absolute;z-index:0;left:calc(var(--book) * var(--peek) * -1);top:calc(var(--book) * .075);width:calc(var(--book) * .9);padding:calc(var(--book) * .036);
+/* iPad ซ้อนหลังปก (เจ้าของขอ 15 ธ.ค. 69) จอโชว์หน้าเว็บทำโจทย์ออนไลน์ /practice จากรูปที่เจ้าของแคปจาก iPad (ipad.webp 720x1036)
+   กรอบดำวาดด้วย CSS · ขนาดเทียบกับปก: กว้างเท่าปก โผล่ออกซ้ายปก --peek (60% ของความกว้างปก · เจ้าของขอให้เห็นชัดขึ้น เดิมกว้าง 90% โผล่ 44%) · สูงกว่าปกนิดหน่อย (ดูซ้อนกันเป็นชั้น)
+   มือถือ: ปกเล็กลงนิดเมื่อจอแคบ (ปก + ส่วนที่ iPad โผล่ ต้องพอดีจอ ดู --book ด้านบน) · ไม่โดนกด (แตะแล้วไม่เปิดอะไร) · เปลี่ยนรูปจอ: ย่อรูปแคปกว้าง 720px เป็น webp ทับ ipad.webp แล้วแก้ height ใน <img> ให้ตรง */
+:root{--peek:.6}
+.pad{position:absolute;z-index:0;left:calc(var(--book) * var(--peek) * -1);top:calc(var(--book) * -.05);width:var(--book);padding:calc(var(--book) * .036);
 background:#0B0B0C;border-radius:calc(var(--book) * .066);pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 0 0 1px rgba(0,0,0,.55),var(--book-shadow)}
 .pad::before{content:"";position:absolute;top:calc(var(--book) * .015);left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#26262B}
 .pad img{display:block;width:100%;height:auto;border-radius:calc(var(--book) * .03)}
@@ -453,9 +453,10 @@ noscript p{padding:14px 16px;margin:0}
 
 /* ---------- จอคอม: แผงไล่สีอยู่ซ้าย (ดำบน → ส้มแดง → ส้มอ่อนล่าง) ปกเล่มล้นขอบมาทางขวา ----------
    --side = ความกว้างแผง · --over = ปกล้นออกนอกแผงกี่ส่วน · --gap = ระยะปกถึงข้อความ
-   (4 ธ.ค. 69 เจ้าของบอกว่าข้อความชิดขวาเกิน: แผงแคบลงจาก 38vw และข้อความขยับมาชิดปกขึ้น) */
+   (4 ธ.ค. 69 เจ้าของบอกว่าข้อความชิดขวาเกิน: แผงแคบลงจาก 38vw และข้อความขยับมาชิดปกขึ้น)
+   (15 ธ.ค. 69 ปกล้น .3 → .4 ให้มีที่ในแผงสำหรับ iPad ที่โผล่ซ้ายปก) */
 @media (min-width:880px){
-:root{--book:min(300px,22vw);--side:clamp(300px,30vw,540px);--over:.3;--gap:48px}
+:root{--book:min(300px,22vw);--side:clamp(300px,30vw,540px);--over:.4;--gap:48px}
 body::after{display:none}
 .stage{position:fixed;top:0;bottom:0;left:0;width:var(--side);background:var(--glow-side);border-radius:0 28px 28px 0;padding:0;display:flex;align-items:center;justify-content:flex-end}
 .stage .in{max-width:none;margin:0}
@@ -475,7 +476,7 @@ main>*{max-width:540px}
 <div class="in">
 <a class="crumb" href="/" aria-label="ย้อนกลับไปหน้ารวมลิงก์ BearLink"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5"/></svg>ย้อนกลับ</a>
 <div class="hero">
-<div class="pad"><img src="/vocab500/ipad.webp" width="560" height="806" alt="เว็บทำโจทย์ Vocab 500 แบบออนไลน์บน iPad"></div>
+<div class="pad"><img src="/vocab500/ipad.webp" width="720" height="1036" alt="เว็บทำโจทย์ Vocab 500 แบบออนไลน์บน iPad"></div>
 <button type="button" class="book" id="book" aria-label="ดูตัวอย่างหน้าในเล่มเต็มจอ"><img src="/vocab500/cover.webp" width="600" height="848" alt="ปก โจทย์ Vocab 500 เสริมก่อนสอบ A-Level"></button>
 </div>
 </div>
