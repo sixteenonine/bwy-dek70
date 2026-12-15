@@ -178,7 +178,7 @@
 --lite:linear-gradient(180deg,#FFFFFF 0%,#F3F3F5 55%,#DFDFE3 100%);--lite-line:#D6D6DB;--lite-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.08),0 8px 18px -10px rgba(0,0,0,.3);
 --dark:linear-gradient(180deg,#3B3B3D 0%,#1C1C1E 55%,#0B0B0C 100%);--dark-line:transparent;--dark-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 3px rgba(0,0,0,.18),0 10px 22px -8px rgba(0,0,0,.45);
 --ok:#237A02;--ok-bg:#EBFAE6;--ok-line:#A6E88E;--ok-fill:linear-gradient(180deg,#52DA1E 0%,#3ACC04 55%,#32B504 100%);--no:#B42318;--no-bg:#FDEDEB;--no-line:#F2B1A9;
---book:min(228px,60vw,calc((100vw - 52px) / 1.6));--nudge:10px;--hang:calc(var(--book) * .44)}
+--book:min(228px,60vw,calc((100vw - 40px) / 1.6));--hang:calc(var(--book) * .44)}
 /* โหมดมืด: พื้นจุด ตัวหนังสือ การ์ด ปุ่ม แถบซื้อเป็นสีเข้ม · พื้นไล่สีกลับด้าน ขอบขาว → ส้มแดง → จางเป็นพื้นมืด */
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0F0F11;--dot:#361A0D;--card:#1B1B1E;--ink:#F4F4F6;--sub:#A3A3AA;--mute:#6E6E76;--line:#2B2B30;--chip:#26262B;
 --glow:linear-gradient(180deg,#FFF 0%,#FFE4D5 10%,#FFA373 25%,var(--brand) 42%,#A83700 60%,#481705 78%,rgba(15,15,17,0) 100%);
@@ -216,9 +216,8 @@ body::after{content:"";position:absolute;z-index:-1;top:-60vh;left:0;right:0;hei
 .stage .in{max-width:448px;margin:0 auto;display:flow-root}
 .crumb{display:inline-flex;align-items:center;gap:2px;min-height:36px;padding:4px 8px 5px 2px;color:var(--edge-ink);text-decoration:none;font-weight:600;font-size:.9rem;border-radius:999px}
 .crumb svg{width:18px;height:18px}
-/* .hero = ปก + iPad ด้านหลัง (ขยับเป็นก้อนเดียวกัน) · มือถือเลื่อนทั้งก้อนไปขวาครึ่งหนึ่งของส่วนที่ iPad โผล่ ก้อนจะได้อยู่กลางจอ
-   แล้วเลื่อนขวาอีก --nudge (เจ้าของบอก 15 ธ.ค. 69 ว่ารวม iPad แล้วหนักซ้ายไปนิด · มือถือ 10px จอคอม 16px) */
-.hero{position:relative;width:var(--book);margin:18px auto calc(var(--hang) * -1);transform:translateX(calc(var(--book) * var(--peek) / 2 + var(--nudge)))}
+/* .hero = ปก + iPad ด้านหลัง (ขยับเป็นก้อนเดียวกัน) · มือถือเลื่อนทั้งก้อนไปขวาครึ่งหนึ่งของส่วนที่ iPad โผล่ ก้อนจะได้อยู่กลางจอ */
+.hero{position:relative;width:var(--book);margin:18px auto calc(var(--hang) * -1);transform:translateX(calc(var(--book) * var(--peek) / 2))}
 .book{display:block;width:var(--book);margin:0;padding:0;border:0;background:#fff;cursor:zoom-in;position:relative;border-radius:3px 9px 9px 3px;overflow:hidden;box-shadow:var(--book-shadow);-webkit-tap-highlight-color:transparent}
 .book img{display:block;width:100%;height:auto}
 .book::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,0) 5%,rgba(255,255,255,.35) 6.5%,rgba(255,255,255,0) 9%,rgba(0,0,0,0) 94%,rgba(0,0,0,.06))}
@@ -456,14 +455,15 @@ noscript p{padding:14px 16px;margin:0}
 /* ---------- จอคอม: แผงไล่สีอยู่ซ้าย (ดำบน → ส้มแดง → ส้มอ่อนล่าง) ปกเล่มล้นขอบมาทางขวา ----------
    --side = ความกว้างแผง · --over = ปกล้นออกนอกแผงกี่ส่วน · --gap = ระยะปกถึงข้อความ
    (4 ธ.ค. 69 เจ้าของบอกว่าข้อความชิดขวาเกิน: แผงแคบลงจาก 38vw และข้อความขยับมาชิดปกขึ้น)
-   (15 ธ.ค. 69 ปกล้น .3 → .4 ให้มีที่ในแผงสำหรับ iPad ที่โผล่ซ้ายปก · ปก + iPad เลื่อนขวาอีก --nudge 16px ข้อความอยู่ที่เดิม เลยห่างปก 32px) */
+   (15 ธ.ค. 69 ปกล้น .3 → .4 ให้มีที่ในแผงสำหรับ iPad ที่โผล่ซ้ายปก · แผงกว้างขึ้น 30vw → 34vw เพราะเจ้าของบอกว่าจอแนวนอนทั้งหน้าหนักซ้ายไปนิด
+    แผง iPad ปก ข้อความ แถบซื้อ เลยเลื่อนขวาไปด้วยกันทั้งหน้า ระยะระหว่างกันเท่าเดิม · มือถือ/จอแนวตั้งไม่เปลี่ยน) */
 @media (min-width:880px){
-:root{--book:min(300px,22vw);--side:clamp(300px,30vw,540px);--over:.4;--gap:48px;--nudge:16px}
+:root{--book:min(300px,22vw);--side:clamp(300px,34vw,620px);--over:.4;--gap:48px}
 body::after{display:none}
 .stage{position:fixed;top:0;bottom:0;left:0;width:var(--side);background:var(--glow-side);border-radius:0 28px 28px 0;padding:0;display:flex;align-items:center;justify-content:flex-end}
 .stage .in{max-width:none;margin:0}
 .crumb{position:absolute;top:24px;left:24px}
-.hero{margin:0;transform:translateX(calc(var(--over) * 100% + var(--nudge)))}
+.hero{margin:0;transform:translateX(calc(var(--over) * 100%))}
 main{max-width:none;margin:0 0 0 var(--side);padding:48px 48px calc(var(--barh,150px) + 28px) calc(var(--book) * var(--over) + var(--gap))}
 main>*{max-width:540px}
 .bar{left:var(--side);padding-left:calc(var(--book) * var(--over) + var(--gap));padding-right:48px}
