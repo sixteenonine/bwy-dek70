@@ -77,7 +77,10 @@ button.brand{padding:10px 0;min-height:44px;text-align:left}
 .pal button.tg.on{background:var(--acc);box-shadow:none}
 .pal button.tg.on::after{transform:translateX(18px)}
 .pal button.tg:active{transform:none}
-.chip{font-size:13px;color:var(--muted);padding:10px 0;min-height:44px}
+/* the account button in the top bar: a gear (the ID and log-out are on the page it opens) */
+.chip{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border-radius:50%;color:var(--muted);transition:color .15s,transform .4s ease}
+.chip svg{width:22px;height:22px;stroke-width:1.8}
+.chip:hover{transform:rotate(45deg)}
 .chip:hover{color:var(--ink)}
 .cd{position:relative;display:flex;align-items:center;gap:6px;min-height:44px;min-width:0;flex:0 1 auto;font-size:13px;color:var(--muted);white-space:nowrap;transition:color .15s}
 .cd:hover{color:var(--ink)}
@@ -394,7 +397,8 @@ const IC = {
   lock:'<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
   chev:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
   bulb:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>',
-  close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
 };
 
 let S = {code:'', ans:{}};
@@ -609,7 +613,7 @@ function homeView(){
   }).join('') + Object.keys(CH_NAME).map(Number).filter(n => !CH.some(c => c.n === n)).map(n =>
     /* chapters not bought: shown under the bought ones, faded with a lock, not tappable */
     `<li><div class="chr off" role="group" aria-label="บทที่ ${n} ${esc(chName(n))} ยังไม่ได้ซื้อ"><span class="no">${String(n).padStart(2, '0')}</span><span><b>${esc(chName(n))}</b><small>บทที่ ${n}${CH_COUNT[n] ? ` · ${CH_COUNT[n]} ข้อ` : ''}</small></span><span></span>${IC.lock}</div></li>`).join('');
-  return `<div class="wrap"><header class="top"><div class="bw"><button class="brand" data-act="pal" aria-label="เปลี่ยนสีหลัก" aria-expanded="${ui.pal ? 'true' : 'false'}">BearWithYou<span>.</span></button>${ui.pal ? palette() : ''}</div>${countdown()}<button class="chip" data-act="acct" aria-label="ID ${esc(S.code)} · ออกจากระบบ">ID ${esc(S.code)}</button></header>
+  return `<div class="wrap"><header class="top"><div class="bw"><button class="brand" data-act="pal" aria-label="เปลี่ยนสีหลัก" aria-expanded="${ui.pal ? 'true' : 'false'}">BearWithYou<span>.</span></button>${ui.pal ? palette() : ''}</div>${countdown()}<button class="chip" data-act="acct" aria-label="ตั้งค่า · ID ${esc(S.code)} · ออกจากระบบ" title="ตั้งค่า">${IC.gear}</button></header>
     <section class="hero"><div class="card hcard"><div class="ht"><p class="eb">โจทย์ศัพท์เสริมก่อนสอบ A-Level</p><h1>Vocab <em>500</em></h1><p class="meta">${meta}</p></div>${ring(st.done, st.total)}</div>
       <div class="cta">${cont}<button class="btn q stg" role="switch" aria-checked="${stemOn()}" data-act="stem"><span>แสดงโจทย์</span><i class="tgl" aria-hidden="true"></i></button>${wr ? `<button class="btn rvb" data-act="review" aria-label="ทบทวนข้อที่ผิด ${wr} ข้อ">ทบทวน</button>` : ''}</div></section>
     <div class="sec"><h3>เลือกบท</h3><span>${st.done ? `ทำแล้ว ${st.done} ข้อ` : ''}</span></div><ul class="chl">${rows}</ul></div>${tabbar()}`;
