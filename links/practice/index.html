@@ -149,8 +149,14 @@ h2{font-size:18px;margin:0 0 12px}
 .chr .no{font:400 26px/1 "Instrument Serif",Georgia,serif;color:var(--muted)}
 .chr b{display:block;font-size:17px;font-weight:500}
 .chr small{font-size:13px;color:var(--muted)}
-.chr .pr{font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}
-.chr .pr small{color:var(--muted)}
+/* progress of a chapter: a small ring that fills as questions are done, and turns into a tick when the chapter is complete */
+.chr .pr{display:grid;place-items:center;width:28px;height:28px}
+.chr .pr svg{width:28px;height:28px;color:inherit;transform:rotate(-90deg)}
+.chr .pr circle{fill:none;stroke-width:3}
+.chr .pr .t{stroke:color-mix(in srgb,var(--ink) 16%,transparent)}
+.chr .pr .f{stroke:var(--acc);stroke-linecap:round;transition:stroke-dasharray .4s ease}
+.chr .pr.ok{border-radius:50%;background:var(--acc);color:#fff}
+.chr .pr.ok svg{width:16px;height:16px;transform:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .chr svg{color:var(--muted);width:18px;height:18px}
 .chr .ln{position:absolute;left:0;bottom:-1px;height:1px;background:var(--acc)}
 .chr.cur .no{color:var(--acc)}
@@ -615,7 +621,8 @@ function homeView(){
     const s = stats(ch.items);
     return `<li><button class="chr${nx && nx.ch === ch.n ? ' cur' : ''}" data-ch="${ch.n}" aria-label="บทที่ ${ch.n} ${esc(chName(ch.n))} ทำแล้ว ${s.done} จาก ${s.total}">
       <span class="no">${String(ch.n).padStart(2, '0')}</span><span><b>${esc(chName(ch.n))}</b><small>บทที่ ${ch.n}</small></span>
-      <span class="pr">${s.done}<small>/${s.total}</small></span>${IC.chev}<i class="ln" style="width:${s.done / s.total * 100}%"></i></button></li>`;
+      ${s.done >= s.total ? `<span class="pr ok" aria-hidden="true">${IC.ok}</span>`
+        : `<span class="pr" aria-hidden="true"><svg viewBox="0 0 28 28"><circle class="t" cx="14" cy="14" r="11"/>${s.done ? `<circle class="f" cx="14" cy="14" r="11" pathLength="100" stroke-dasharray="${Math.max(4, Math.round(s.done / s.total * 100))} 100"/>` : ''}</svg></span>`}${IC.chev}<i class="ln" style="width:${s.done / s.total * 100}%"></i></button></li>`;
   }).join('') + Object.keys(CH_NAME).map(Number).filter(n => !CH.some(c => c.n === n)).map(n =>
     /* chapters not bought: shown under the bought ones, faded with a lock, not tappable */
     `<li><div class="chr off" role="group" aria-label="บทที่ ${n} ${esc(chName(n))} ยังไม่ได้ซื้อ"><span class="no">${String(n).padStart(2, '0')}</span><span><b>${esc(chName(n))}</b><small>บทที่ ${n}${CH_COUNT[n] ? ` · ${CH_COUNT[n]} ข้อ` : ''}</small></span><span></span>${IC.lock}</div></li>`).join('');
