@@ -115,13 +115,14 @@ button.brand{padding:10px 0;min-height:44px;text-align:left}
 .cta .btn.go:active:not(:disabled){box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px color-mix(in srgb,var(--acc) 50%,transparent),0 6px 14px -8px color-mix(in srgb,var(--acc) 75%,transparent)}
 .cta .btn.go:disabled{opacity:.5;box-shadow:none}
 .cta .btn.go{order:3;margin-left:auto;min-width:240px}
-/* "แสดงโจทย์" and "ทบทวน" (.q) are plain text, no pill: the one raised button is "ทำต่อ" at the right end */
+/* "แสดงโจทย์" (.q) is plain text, no pill; "ทบทวน" (.rvb) is a frosted-glass button the size of "ทำต่อ", with no glow */
 .cta .btn.q{height:44px;padding:0 4px;background:none;box-shadow:none;border-radius:0;color:var(--text)}
 .cta .btn.q:hover:not(:disabled){background:none;color:var(--ink)}
 .cta .btn.q:active:not(:disabled){transform:none;box-shadow:none;opacity:.6}
-.cta .btn.q + .btn.q{margin-left:16px}
-.cta .btn[data-act=review]{gap:8px}
-.cta .btn[data-act=review]::after{content:"";width:7px;height:7px;margin-left:2px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.55}
+.cta .btn.rvb{order:2;margin-left:auto;min-width:160px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--n) 55%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.cta .btn.rvb:hover:not(:disabled){background:color-mix(in srgb,var(--n) 70%,transparent)}
+.cta .btn.rvb:active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.cta:has(.rvb) .btn.go{margin-left:0}
 /* "แสดงโจทย์" switch on the home page: the words, then a small switch */
 .cta .btn.stg{justify-content:flex-start;gap:10px}
 .stg .tgl{position:relative;flex:none;width:40px;height:24px;border-radius:12px;background:color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:inset 0 1px 2px rgba(0,0,0,.14);transition:background .25s}
@@ -168,10 +169,10 @@ h2{font-size:18px;margin:0 0 12px}
 .hero h1{font-size:44px;margin-bottom:10px}
 .hero .eb{margin-bottom:6px}
 .hero .meta:has(span){display:grid;grid-auto-columns:1fr;margin-top:16px}
-.cta{display:grid;grid-template-columns:1fr 1fr;gap:0}
-.cta .btn.go{order:0;grid-column:1/-1;min-width:0;height:54px;font-size:17px;margin:0 0 10px}
-.cta .btn.q{height:48px;justify-content:center;border-top:1px solid var(--line)}
-.cta .btn.q + .btn.q{margin-left:0;border-left:1px solid var(--line)}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:14px}
+.cta .btn.go{order:0;grid-column:1/-1;min-width:0;height:54px;font-size:17px;margin:0}
+.cta .btn.q{height:54px;justify-content:center}
+.cta .btn.rvb{order:1;min-width:0;height:54px;margin:0}
 .cta .btn.stg:last-child{grid-column:1/-1}
 .chr{padding:16px 0;gap:12px}
 .chr:not(.off) > span:nth-child(2) small{display:none}}
@@ -610,7 +611,7 @@ function homeView(){
     `<li><div class="chr off" role="group" aria-label="บทที่ ${n} ${esc(chName(n))} ยังไม่ได้ซื้อ"><span class="no">${String(n).padStart(2, '0')}</span><span><b>${esc(chName(n))}</b><small>บทที่ ${n}${CH_COUNT[n] ? ` · ${CH_COUNT[n]} ข้อ` : ''}</small></span><span></span>${IC.lock}</div></li>`).join('');
   return `<div class="wrap"><header class="top"><div class="bw"><button class="brand" data-act="pal" aria-label="เปลี่ยนสีหลัก" aria-expanded="${ui.pal ? 'true' : 'false'}">BearWithYou<span>.</span></button>${ui.pal ? palette() : ''}</div>${countdown()}<button class="chip" data-act="acct" aria-label="ID ${esc(S.code)} · ออกจากระบบ">ID ${esc(S.code)}</button></header>
     <section class="hero"><div class="card hcard"><div class="ht"><p class="eb">โจทย์ศัพท์เสริมก่อนสอบ A-Level</p><h1>Vocab <em>500</em></h1><p class="meta">${meta}</p></div>${ring(st.done, st.total)}</div>
-      <div class="cta">${cont}<button class="btn q stg" role="switch" aria-checked="${stemOn()}" data-act="stem"><span>แสดงโจทย์</span><i class="tgl" aria-hidden="true"></i></button>${wr ? `<button class="btn q" data-act="review" aria-label="ทบทวนข้อที่ผิด ${wr} ข้อ">ทบทวน</button>` : ''}</div></section>
+      <div class="cta">${cont}<button class="btn q stg" role="switch" aria-checked="${stemOn()}" data-act="stem"><span>แสดงโจทย์</span><i class="tgl" aria-hidden="true"></i></button>${wr ? `<button class="btn rvb" data-act="review" aria-label="ทบทวนข้อที่ผิด ${wr} ข้อ">ทบทวน</button>` : ''}</div></section>
     <div class="sec"><h3>เลือกบท</h3><span>${st.done ? `ทำแล้ว ${st.done} ข้อ` : ''}</span></div><ul class="chl">${rows}</ul></div>${tabbar()}`;
 }
 
