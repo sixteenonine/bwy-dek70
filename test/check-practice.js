@@ -150,6 +150,9 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     ok(/ctx\.drawImage\(MK\.c, MK\.x, MK\.y - scrollY\)/.test(cutFn) && !/shadowBlur|fillRect/.test(cutFn), "ไฟ LED หน้าแรก: ขอบฟุ้งรอบตัวหนังสือวาดครั้งเดียวแล้วใช้ซ้ำ (ไม่ทำเงาเบลอใหม่ทุกเฟรม)");
     const ring = (html.match(/\.hitfx i\{[^}]*\}/) || [""])[0];
     ok(/box-shadow:0 0 10px var\(--hc\),0 0 24px var\(--hc\)/.test(ring) && /animation:hitRing/.test(ring) && !/\.hitfx span\{/.test(html), "วงแสงรอบปุ่ม: แสงฟุ้งติดอยู่กับวงที่ขยายด้วย inset (แบบขยายด้วย scale ทำให้แสงยืด เจ้าของร้านไม่เอา)");
+    const fontFiles = [...new Set([...html.matchAll(/url\(\/fonts\/([\w.-]+)\)/g)].map(m => m[1]))];
+    ok(!/fonts\.googleapis|fonts\.gstatic|https?:\/\/[^"')\s]*\.woff2/.test(html) && fontFiles.length >= 13 && fontFiles.every(f => fs.existsSync(path.join(root, "links", "fonts", f))), "ฟอนต์หน้าเว็บฝึก: โหลดจาก /fonts ของเว็บเอง (ไม่ไป Google) และมีไฟล์ครบทุกตัวที่หน้าเรียก");
+    ok(["OFL.txt", "OFL-anuphan.txt", "OFL-instrument-serif.txt", "OFL-literata.txt"].every(f => fs.existsSync(path.join(root, "links", "fonts", f))), "ฟอนต์หน้าเว็บฝึก: มีไฟล์สัญญาอนุญาต (SIL OFL) ของทั้ง 4 ฟอนต์อยู่ด้วย");
   } else ok(false, "หน้าเว็บฝึก links/practice/index.html ยังไม่มี");
 
   console.log(failed ? `\n❌ ไม่ผ่าน ${failed} ข้อ` : "\n✅ ผ่านทั้งหมด");
