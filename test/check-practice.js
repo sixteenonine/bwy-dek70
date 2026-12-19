@@ -139,10 +139,10 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     ok(!/items\.json/.test(html) && !/"C1-1"/.test(html), "หน้าเว็บฝึก: ไม่มีข้อสอบหรือคำเฉลยในไฟล์ โหลดจาก /api เท่านั้น");
     ok(/\/api\/me/.test(html) && /\/api\/items/.test(html) && /\/api\/progress/.test(html), "หน้าเว็บฝึก: เรียก /api/me, /api/items, /api/progress");
     ok(!/<script[^>]+src=/i.test(html), "หน้าเว็บฝึก: ไม่โหลดสคริปต์จากที่อื่น (รหัสอยู่ใน localStorage)");
-    ok(/data-act="drill"/.test(html) && /function drillView\(/.test(html) && /function startDrill\(/.test(html), "ทบทวนคำศัพท์: มีปุ่มบนหน้าแรก หน้าเลือกชุด และเริ่มทบทวนได้");
-    ok(/const drWords = list => list\.filter\(it => it\.type === 'bold_target'/.test(html), "ทบทวนคำศัพท์: ใช้เฉพาะข้อคำเหมือนที่มีคำตัวหนา");
-    ok(/if \(ui\.q\.mode !== 'dr'\) \{ S\.ans\[it\.id\] = ui\.sel; changed\(\); \}/.test(html), "ทบทวนคำศัพท์: คำตอบไม่ไปเปลี่ยนคะแนนในบท และไม่ส่งขึ้นเซิร์ฟเวอร์");
-    ok(/canHint = !dr &&/.test(html), "ทบทวนคำศัพท์: ไม่มีปุ่มใบ้ความหมาย (คำใบ้คือคำตอบ)");
+    ok(/role="switch" aria-checked="\$\{stemOn\(\)\}" data-act="stem"/.test(html) && /case 'stem': S\.stem = !stemOn\(\)/.test(html), "สวิตช์แสดงโจทย์: มีบนหน้าแรก กดแล้วสลับเปิด/ปิด");
+    ok(/const bare = bareOf\(it\)/.test(html) && /const body = bare \? solo\(it, answered\)/.test(html), "สวิตช์แสดงโจทย์: ปิดแล้วทุกข้อไม่มีประโยคโจทย์ (เหลือคำศัพท์ หรือความหมายของคำตอบ)");
+    ok(/canHint = !bare &&/.test(html), "สวิตช์แสดงโจทย์: ปิดโจทย์แล้วไม่มีปุ่มใบ้ความหมาย (คำใบ้คือคำตอบ)");
+    ok(/data: \{ans: S\.ans, hint: S\.hint\}/.test(html), "สวิตช์แสดงโจทย์: เก็บในเครื่องเท่านั้น ส่งขึ้นเซิร์ฟเวอร์แค่คำตอบกับคำใบ้");
   } else ok(false, "หน้าเว็บฝึก links/practice/index.html ยังไม่มี");
 
   console.log(failed ? `\n❌ ไม่ผ่าน ${failed} ข้อ` : "\n✅ ผ่านทั้งหมด");

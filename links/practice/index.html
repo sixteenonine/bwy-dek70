@@ -87,9 +87,11 @@ button.brand{padding:10px 0;min-height:44px;text-align:left}
 .cd .dot{opacity:.5}
 .cd select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none;border:0}
 .cd:focus-within{color:var(--ink)}
-/* header card: eyebrow, title, score line and the ring; the buttons sit under it */
+/* header card (frosted glass, the LED lights show through blurred): eyebrow, title, score line and the ring; the buttons sit under it */
 .hero{margin-bottom:56px}
-.hcard{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:center;padding:28px 32px;margin-bottom:20px;box-shadow:var(--sh-raise)}
+.hcard{--n:#FFFFFF;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:center;padding:28px 32px;margin-bottom:20px;background:color-mix(in srgb,var(--n) 50%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-color:color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.22)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hcard{--n:#141416}}
+:root[data-theme=dark] .hcard{--n:#141416}
 .eb{margin:0 0 10px;font-size:14px;color:var(--muted)}
 .hero h1{font:400 clamp(52px,11vw,84px)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:0 0 18px}
 .hero h1 em{font-style:italic;color:var(--acc)}
@@ -135,22 +137,22 @@ h2{font-size:18px;margin:0 0 12px}
 .row b{display:block;font-size:17px}.row small{font-size:13px;color:var(--muted)}
 .row .a{font-size:13px;text-align:right;line-height:1.4}.row .a s{color:var(--no);text-decoration:none}.row .a em{font-style:normal;color:var(--ok)}
 .empty{padding:32px 20px;text-align:center;color:var(--muted)}
-/* word drill: pick a set, then only the word and 4 choices */
-.drnote{margin:0 0 4px;font-size:13px;color:var(--muted)}
-.row .n{font-size:15px;color:var(--text);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
-.row .n svg{width:18px;height:18px;color:var(--muted)}
-.row.mix b{color:var(--acc)}
-.drword{text-align:center;margin:0 0 var(--gap-block)}
-.drword b{display:block;font:600 clamp(36px,10vw,52px)/1.1 Literata,"Times New Roman",serif;color:var(--ink);letter-spacing:-.01em;overflow-wrap:anywhere}
-.drword span{display:inline-block;margin-top:12px;font:500 16px/1.4 Prompt,system-ui,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--acc) 38%,transparent);padding:2px 10px;border-radius:6px;animation:fadein .3s ease-out}
-.inner.answered .drword{margin-bottom:20px}
-.inner details.ctx .passage{font-size:16px;margin:0 0 10px}
+/* "แสดงโจทย์" switch on the home page, the same button as "ทำต่อ" with a switch inside */
+.stg{justify-content:space-between;gap:16px}
+.stg .tgl{position:relative;flex:none;width:44px;height:26px;border-radius:13px;background:color-mix(in srgb,var(--pri-ink) 22%,transparent);transition:background .25s}
+.stg .tgl::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3),0 2px 6px rgba(0,0,0,.12);transition:transform .25s cubic-bezier(.3,1.3,.5,1)}
+.stg[aria-checked=true] .tgl{background:var(--acc)}
+.stg[aria-checked=true] .tgl::after{transform:translateX(18px)}
+/* an item with the sentence off: the bold word alone, or the answer's Thai meaning */
+.solo{text-align:center;margin:0 0 var(--gap-block)}
+.solo b{display:block;font:600 clamp(36px,10vw,52px)/1.1 Literata,"Times New Roman",serif;color:var(--ink);letter-spacing:-.01em;overflow-wrap:anywhere}
+.solo.th b{font:600 clamp(24px,6.5vw,32px)/1.35 Prompt,Anuphan,system-ui,sans-serif}
+.solo i{display:block;margin-bottom:6px;font:italic 500 15px/1 Literata,Georgia,serif;color:var(--muted)}
+.solo span{display:inline-block;margin-top:12px;font:500 16px/1.4 Prompt,system-ui,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--acc) 38%,transparent);padding:2px 10px;border-radius:6px;animation:fadein .3s ease-out}
+.inner.answered .solo{margin-bottom:20px}
+.inner details.ctx .passage,.inner details.ctx .conv{font-size:16px;margin:0 0 10px}
+.inner details.ctx .conv{box-shadow:none;background:var(--card2)}
 .inner details.ctx .tr{background:none;box-shadow:none;padding:0;animation:none}
-.drsum{padding:28px 24px;text-align:center;display:grid;gap:12px;margin-bottom:14px}
-.drsum .eb{margin:0}
-.drsum .big{font:400 64px/1 "Instrument Serif",Georgia,serif;color:var(--ink)}
-.drsum .big small{font-size:28px;color:var(--muted)}
-.drsum p{margin:0 0 8px;color:var(--muted)}
 
 /* mock */
 .lock{padding:36px 24px;text-align:center}
@@ -417,8 +419,7 @@ const ui = {view:'code', q:null, sel:null, flash:null, err:'', sheet:false, arm:
 if (!S.hint || typeof S.hint !== 'object') S.hint = {};
 const L4 = ['A','B','C','D'];
 const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* ui.q.mode: 'ch' a chapter (answers saved), 'rv' wrong answers again (saved), 'dr' word drill (kept on this screen only) */
-const hinted = it => ui.q.mode !== 'ch' ? !!ui.q.sh[it.id] : !!S.hint[it.id];
+const hinted = it => ui.q.mode === 'rv' ? !!ui.q.sh[it.id] : !!S.hint[it.id];
 
 /* ---------- code + API (same site: /api/me, /api/items, /api/progress) ----------
    The code comes from the LINE link (#CODE) or is typed in, and is sent as Authorization: Bearer.
@@ -501,14 +502,19 @@ function stats(list){
 }
 const wrongList = () => ITEMS.filter(it => it.id in S.ans && !isRight(it));
 const curItem = () => BY[ui.q.list[ui.q.i]];
-const pickOf = it => ui.q.mode !== 'ch' ? ui.q.sa[it.id] : S.ans[it.id];
+const pickOf = it => ui.q.mode === 'rv' ? ui.q.sa[it.id] : S.ans[it.id];
 
-/* word drill: only the bold word and its 4 choices, no sentence. Only bold_target items have a word to show
-   (a cloze item's word is its answer). Answers stay in this drill and do not change the chapter scores. */
-const DR_N = 20;
-const drWords = list => list.filter(it => it.type === 'bold_target' && it.target && it.target[0] && it.options.length === 4);
-const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const drName = s => s === 'mix' ? `สุ่ม ${DR_N} คำ` : s === 'wrong' ? 'คำที่เคยตอบผิด' : s === 'redo' ? 'คำที่ผิดรอบนี้' : `บทที่ ${s}`;
+/* "แสดงโจทย์" switch on the home page (S.stem, kept on this device only, not sent to the server).
+   Off: every item in every chapter (and in the wrong-answer review) shows without its sentence, answers saved as usual:
+   a bold-word item shows the word alone, a fill-in or conversation item shows the answer's Thai meaning.
+   Once answered, the sentence waits in a closed panel. An item with no word or meaning to show keeps its sentence. */
+const stemOn = () => S.stem !== false;
+const bareOf = it => !stemOn() && (it.type === 'bold_target' ? !!(it.target && it.target[0]) : !!(it.glosses_th && it.glosses_th[it.key - 1]));
+const BARE_TASK = {
+  bold_target:'เลือกคำที่ความหมายใกล้เคียงที่สุด',
+  cloze:'เลือกคำที่ตรงกับความหมายนี้',
+  cloze_conversation:'เลือกสำนวนที่ตรงกับความหมายนี้'
+};
 /* the bold word's Thai, the same words explain() highlights in the translated sentence */
 function tgTh(it){
   const t = it.explanation_th || '', w = it.target[0], i = t.indexOf('(' + w + ')');
@@ -516,8 +522,11 @@ function tgTh(it){
   const pre = t.slice(0, i);
   return (it.hl && pre.trimEnd().endsWith(it.hl) ? it.hl : thaiSpan(pre, (it.glosses_th || [])[it.key - 1])).trim();
 }
-/* order of the choices on screen: shuffled in a drill so the letter from the book doesn't give it away */
-const ordOf = it => ui.q.mode === 'dr' && ui.q.ord[it.id] || it.options.map((o, i) => i);
+function solo(it, answered){
+  if (it.type === 'bold_target') { const th = answered ? tgTh(it) : ''; return `<div class="solo"><b lang="en">${esc(it.target[0])}</b>${th ? `<span>${esc(th)}</span>` : ''}</div>`; }
+  const ps = (it.pos || [])[it.key - 1];
+  return `<div class="solo th">${ps ? `<i lang="en">${esc(ps)}</i>` : ''}<b>${esc(it.glosses_th[it.key - 1])}</b></div>`;
+}
 
 /* ---------- rendering pieces ---------- */
 function ring(done, total){
@@ -560,7 +569,7 @@ function homeView(){
     `<li><div class="chr off" role="group" aria-label="บทที่ ${n} ${esc(chName(n))} ยังไม่ได้ซื้อ"><span class="no">${String(n).padStart(2, '0')}</span><span><b>${esc(chName(n))}</b><small>บทที่ ${n}${CH_COUNT[n] ? ` · ${CH_COUNT[n]} ข้อ` : ''}</small></span><span></span>${IC.lock}</div></li>`).join('');
   return `<div class="wrap"><header class="top"><div class="bw"><button class="brand" data-act="pal" aria-label="เปลี่ยนสีหลัก" aria-expanded="${ui.pal ? 'true' : 'false'}">BearWithYou<span>.</span></button>${ui.pal ? palette() : ''}</div>${countdown()}<button class="chip" data-act="acct" aria-label="ID ${esc(S.code)} · ออกจากระบบ">ID ${esc(S.code)}</button></header>
     <section class="hero"><div class="card hcard"><div class="ht"><p class="eb">โจทย์ศัพท์เสริมก่อนสอบ A-Level</p><h1>Vocab <em>500</em></h1><p class="meta">${meta}</p></div>${ring(st.done, st.total)}</div>
-      <div class="cta">${cont}${drWords(ITEMS).length ? `<button class="btn main" data-act="drill">ทบทวนคำศัพท์</button>` : ''}${wr ? `<button class="link" data-act="review">ทบทวนข้อที่ผิด ${wr} ข้อ</button>` : ''}</div></section>
+      <div class="cta">${cont}<button class="btn main stg" role="switch" aria-checked="${stemOn()}" data-act="stem"><span>แสดงโจทย์</span><i class="tgl" aria-hidden="true"></i></button>${wr ? `<button class="link" data-act="review">ทบทวนข้อที่ผิด ${wr} ข้อ</button>` : ''}</div></section>
     <div class="sec"><h3>เลือกบท</h3><span>${st.done ? `ทำแล้ว ${st.done} ข้อ` : ''}</span></div><ul class="chl">${rows}</ul></div>${tabbar()}`;
 }
 
@@ -573,33 +582,6 @@ function reviewView(){
   }).join('');
   return `<div class="wrap"><div class="sub"><button class="ib" data-act="home" aria-label="กลับหน้าหลัก">${IC.back}</button><div><h1>ข้อที่ตอบผิด</h1><p>${list.length ? `${list.length} ข้อ · กดข้อไหนก็ได้เพื่อเริ่มทำใหม่` : 'ยังไม่มีข้อที่ตอบผิด'}</p></div></div>
     ${list.length ? `<button class="btn main wide" data-act="rvall">เริ่มทบทวน ${list.length} ข้อ</button><div class="rows">${rows}</div>` : `<div class="card empty">ข้อที่ตอบผิดจะมารวมอยู่ที่นี่</div>`}</div>${tabbar()}`;
-}
-
-/* word drill: choose a set */
-function drillView(){
-  const all = drWords(ITEMS), wrong = drWords(wrongList());
-  const row = (set, title, sub, n, cls = '') => `<button class="card row${cls}" data-dr="${set}" aria-label="${esc(title)} ${n} คำ"><span><b>${esc(title)}</b><small>${esc(sub)}</small></span><span class="n">${n} คำ${IC.chev}</span></button>`;
-  const rows = [
-    row('mix', `สุ่ม ${Math.min(DR_N, all.length)} คำ`, 'คละทุกบทที่มี', Math.min(DR_N, all.length), ' mix'),
-    wrong.length ? row('wrong', 'คำที่เคยตอบผิด', 'ข้อคำเหมือนที่ตอบผิดในบท', wrong.length) : '',
-    ...CH.map(ch => { const n = drWords(ch.items).length; return n ? row(ch.n, chName(ch.n), `บทที่ ${ch.n}`, n) : ''; })
-  ].join('');
-  return `<div class="wrap"><div class="sub"><button class="ib" data-act="home" aria-label="กลับหน้าหลัก">${IC.back}</button><div><h1>ทบทวนคำศัพท์</h1><p>โชว์แค่คำศัพท์กับตัวเลือก 4 ตัว ไม่มีประโยคโจทย์</p></div></div>
-    ${all.length ? `<p class="drnote">ใช้คำตัวหนาจากข้อคำเหมือน · ตัวเลือกสลับที่ทุกรอบ · ไม่นับรวมกับคะแนนในบท</p><div class="rows">${rows}</div>` : `<div class="card empty">บทที่ซื้อไว้ไม่มีข้อคำเหมือน</div>`}</div>${tabbar()}`;
-}
-/* word drill: score at the end, the words missed, and another round */
-function drillEndView(){
-  const q = ui.q, its = q.list.map(id => BY[id]);
-  const done = its.filter(it => q.sa[it.id] !== undefined), miss = done.filter(it => q.sa[it.id] !== it.key - 1), ok = done.length - miss.length;
-  const rows = miss.map(it => `<div class="card row"><span><b>${esc(it.target[0])}</b><small>${esc(tgTh(it))}</small></span>
-    <span class="a"><s>ตอบ ${esc(it.options[q.sa[it.id]])}</s><br><em>เฉลย ${esc(it.options[it.key - 1])}</em></span></div>`).join('');
-  const again = miss.length ? `<button class="btn main wide" data-act="dragain">ทำคำที่ผิดอีกรอบ · ${miss.length} คำ</button>`
-    : `<button class="btn main wide" data-act="drsame">${q.set === 'mix' ? `สุ่มอีก ${DR_N} คำ` : 'ทำชุดนี้อีกรอบ'}</button>`;
-  return `<div class="wrap"><div class="sub"><button class="ib" data-act="drill" aria-label="กลับไปเลือกชุด">${IC.back}</button><div><h1>ทบทวนคำศัพท์</h1><p>${esc(drName(q.set))}</p></div></div>
-    <section class="card drsum"><p class="eb">ถูก</p><b class="big">${ok}<small>/${done.length}</small></b>
-    <p>${done.length < its.length ? `ทำ ${done.length} จาก ${its.length} คำ · ` : ''}${miss.length ? `ผิด ${miss.length} คำ` : done.length ? 'ถูกหมดทุกคำ' : 'ยังไม่ได้ตอบ'}</p>
-    ${again}<button class="btn wide" data-act="drill">เลือกชุดอื่น</button></section>
-    ${rows ? `<div class="sec"><h3>คำที่ตอบผิด</h3></div><div class="rows">${rows}</div>` : ''}</div>${tabbar()}`;
 }
 
 function mockView(){
@@ -720,11 +702,9 @@ function quizView(){
   const q = ui.q, it = curItem(), picked = pickOf(it), answered = picked !== undefined;
   const right = it.key - 1, n = q.list.length;
   const done = q.list.filter(id => pickOf(BY[id]) !== undefined).length;
-  const dr = q.mode === 'dr', ord = ordOf(it);
-  const title = dr ? 'ทบทวนคำศัพท์' : q.mode === 'rv' ? 'ทบทวนข้อที่ผิด' : `บทที่ ${q.ch}`;
-  const sub = q.mode !== 'ch' ? `${q.i + 1}/${n} · บทที่ ${it.chapter} ข้อ ${it.num}` : `ข้อ ${it.num}/${n}`;
-  const opts = ord.map((i, p) => {
-    const o = it.options[i];
+  const title = q.mode === 'rv' ? 'ทบทวนข้อที่ผิด' : `บทที่ ${q.ch}`;
+  const sub = q.mode === 'rv' ? `${q.i + 1}/${n} · บทที่ ${it.chapter} ข้อ ${it.num}` : `ข้อ ${it.num}/${n}`;
+  const opts = it.options.map((o, i) => {
     let c = 'opt', mk = '';
     if (answered) {
       c += i === right ? ' right' : i === picked ? ' wrong' : ' dim';
@@ -733,30 +713,30 @@ function quizView(){
     } else if (ui.sel === i) c += ' sel';
         const gl = (it.glosses_th || [])[i] || '', ps = (it.pos || [])[i] || '';
     const g = answered && (gl || ps) ? `<span class="g">${ps ? `<i>${esc(ps)}</i>` : ''}${esc(gl)}</span>` : '';
-    return `<button class="${c}" data-pick="${i}" ${answered ? 'disabled' : ''} aria-pressed="${ui.sel === i}"><svg class="c" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"/><text x="15" y="20.2" text-anchor="middle">${L4[p]}</text></svg><span class="lbl"><span class="w">${esc(o)}</span>${g}</span>${mk}</button>`;
+    return `<button class="${c}" data-pick="${i}" ${answered ? 'disabled' : ''} aria-pressed="${ui.sel === i}"><svg class="c" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"/><text x="15" y="20.2" text-anchor="middle">${L4[i]}</text></svg><span class="lbl"><span class="w">${esc(o)}</span>${g}</span>${mk}</button>`;
   }).join('');
-  /* no hint in a drill: the hint is the word's meaning, which is the whole question here */
-  const last = q.i === n - 1, used = hinted(it), canHint = !dr && !!(it.glosses_th && it.glosses_th[right]);
+  /* with the sentence off there is no hint: the hint is the meaning, which is the whole question then */
+  const bare = bareOf(it);
+  const last = q.i === n - 1, used = hinted(it), canHint = !bare && !!(it.glosses_th && it.glosses_th[right]);
   const hintBtn = canHint ? `<button class="perk-btn" data-act="hint" ${used ? 'disabled' : ''} aria-label="ตัวช่วย คำใบ้ความหมาย">${IC.bulb}<span>${used ? 'ใช้แล้ว' : 'ใบ้ความหมาย'}</span></button>` : '<span></span>';
   const hintBox = !answered && used && canHint ? `<p class="perk-hint"><span>คำใบ้</span>${it.type === 'bold_target' && it.target[0] ? `<b>${esc(it.target[0])}</b> แปลว่า` : it.type === 'cloze' ? 'คำที่เติมแปลว่า' : 'ข้อความที่เติมแปลว่า'} ${esc(it.glosses_th[right])}</p>` : '';
   const prev = q.i > 0 ? `<button class="ibtn ghost" data-act="prev" aria-label="ข้อก่อนหน้า" title="ข้อก่อนหน้า">${IC.prev}</button>` : '';
   const foot = answered
-    ? `<div class="fbar"><span class="sr" aria-live="polite">${picked === right ? 'ถูกต้อง' : 'ยังไม่ใช่ คำตอบคือ ' + L4[ord.indexOf(right)]}</span>
+    ? `<div class="fbar"><span class="sr" aria-live="polite">${picked === right ? 'ถูกต้อง' : 'ยังไม่ใช่ คำตอบคือ ' + L4[right]}</span>
        <div class="acts">${prev}<button class="ibtn main" data-act="next" aria-label="${last ? 'จบชุดนี้' : 'ข้อต่อไป'}" title="${last ? 'จบชุดนี้' : 'ข้อต่อไป'}">${IC.next}</button></div></div>`
     : `<div class="fbar">${hintBtn}<div class="acts">${prev}<button class="ibtn main" data-act="check" ${ui.sel === null ? 'disabled' : ''} aria-label="ตรวจคำตอบ" title="ตรวจคำตอบ">${IC.ok}</button></div></div>`;
   const redo = answered ? `<button class="navredo" data-act="redo" aria-label="ทำข้อนี้ใหม่">${IC.redo}<span>ทำใหม่</span></button>` : '<span></span>';
-  const eyebrow = q.mode !== 'ch' ? `ทบทวน ${q.i + 1}/${n} · ${esc(chName(it.chapter))} ข้อ ${it.num}` : `${esc(chName(q.ch))} · ข้อ ${it.num}`;
-  /* a drill shows the bold word alone (its Thai once answered) in place of the sentence; the sentence waits in a closed panel */
-  const th = dr && answered ? tgTh(it) : '';
-  const body = dr ? `<div class="drword"><b lang="en">${esc(it.target[0])}</b>${th ? `<span>${esc(th)}</span>` : ''}</div>`
-    : `${passage(it, answered)}${hintBox}${answered ? explain(it) : ''}`;
-  const ctx = dr && answered ? `<details class="note ctx"><summary>ดูประโยคในโจทย์</summary>${passage(it, true)}${explain(it)}</details>` : '';
+  const eyebrow = q.mode === 'rv' ? `ทบทวน ${q.i + 1}/${n} · ${esc(chName(it.chapter))} ข้อ ${it.num}` : `${esc(chName(q.ch))} · ข้อ ${it.num}`;
+  const body = bare ? solo(it, answered) : `${passage(it, answered)}${hintBox}${answered ? explain(it) : ''}`;
+  const after = !answered ? '' : bare
+    ? `<details class="note ctx"><summary>${it.type === 'cloze_conversation' ? 'ดูบทสนทนา' : 'ดูประโยคในโจทย์'}</summary>${passage(it, true)}${explain(it)}</details>`
+    : convTh(it);
   return `<div class="qv"><header class="nav"><button class="navback" data-act="exit" aria-label="กลับ" title="กลับ">${IC.back}</button>
-      <button class="navc" data-act="grid" aria-label="เลือกข้อ · ${esc(title)} ${sub}"><span class="navt">${esc(title)} <small>· ${q.mode !== 'ch' ? `${q.i + 1}/${n}` : `${it.num}/${n}`}</small></span>
+      <button class="navc" data-act="grid" aria-label="เลือกข้อ · ${esc(title)} ${sub}"><span class="navt">${esc(title)} <small>· ${q.mode === 'rv' ? `${q.i + 1}/${n}` : `${it.num}/${n}`}</small></span>
       <span class="nbar" role="progressbar" aria-label="ทำแล้ว ${done} จาก ${n}" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="${n}"><i style="width:${done / n * 100}%"></i></span></button>${redo}</header>
-    <main><div class="inner${answered ? ' answered' : ''}"><p class="eyebrow">${eyebrow}</p><p class="task">${dr ? 'เลือกคำที่ความหมายใกล้เคียงที่สุด' : TASK[it.type] || ''}</p>${body}
+    <main><div class="inner${answered ? ' answered' : ''}"><p class="eyebrow">${eyebrow}</p><p class="task">${(bare ? BARE_TASK : TASK)[it.type] || ''}</p>${body}
       <div class="opts">${opts}</div>
-      ${answered ? convTh(it) : ''}${ctx}${answered && it.note_th ? `<details class="note"><summary>คำอธิบายเพิ่มเติม</summary><p>${esc(it.note_th)}</p></details>` : ''}<div class="qact">${foot}</div></div></main></div>`;
+      ${after}${answered && it.note_th ? `<details class="note"><summary>คำอธิบายเพิ่มเติม</summary><p>${esc(it.note_th)}</p></details>` : ''}<div class="qact">${foot}</div></div></main></div>`;
 }
 
 function sheetView(){
@@ -764,7 +744,7 @@ function sheetView(){
   const cells = q.list.map((id, i) => {
     const it = BY[id], p = pickOf(it);
     const c = p === undefined ? '' : p === it.key - 1 ? 'ok' : 'no';
-    return `<button class="${c}${i === q.i ? ' cur' : ''}" data-jump="${i}" aria-label="ข้อ ${q.mode !== 'ch' ? i + 1 : it.num}">${q.mode !== 'ch' ? i + 1 : it.num}</button>`;
+    return `<button class="${c}${i === q.i ? ' cur' : ''}" data-jump="${i}" aria-label="ข้อ ${q.mode === 'rv' ? i + 1 : it.num}">${q.mode === 'rv' ? i + 1 : it.num}</button>`;
   }).join('');
   const reset = q.mode === 'ch' ? `<button class="btn wide" data-act="reset">${ui.arm ? 'กดอีกครั้งเพื่อล้างคำตอบทั้งบท' : 'เริ่มบทนี้ใหม่'}</button>` : '';
   return `<div class="sheet"><div class="shade" data-act="close"></div><div class="panel" role="dialog" aria-modal="true" aria-label="เลือกข้อ">
@@ -774,7 +754,7 @@ function sheetView(){
 
 function render(){
   const v = ui.view;
-  app.innerHTML = v === 'code' ? gateView() : v === 'home' ? homeView() : v === 'review' ? reviewView() : v === 'drill' ? drillView() : v === 'drend' ? drillEndView() : v === 'mock' ? mockView() : v === 'out' ? outView() : v === 'quiz' ? quizView() : '';
+  app.innerHTML = v === 'code' ? gateView() : v === 'home' ? homeView() : v === 'review' ? reviewView() : v === 'mock' ? mockView() : v === 'out' ? outView() : v === 'quiz' ? quizView() : '';
   sheet.innerHTML = ui.sheet && v === 'quiz' ? sheetView() : '';
   ui.flash = null;
   fadeIn();
@@ -949,32 +929,17 @@ function startReview(id){
   ui.q = {mode:'rv', list, i, sa:{}, sh:{}};
   ui.sel = null; goView('quiz');
 }
-/* set: 'mix' (DR_N random words), 'wrong' (bold words answered wrong in the chapters), a chapter number,
-   or 'redo' with the ids missed in the last round */
-function startDrill(set, ids){
-  let list;
-  if (ids) list = ids;
-  else if (set === 'mix') list = shuffle(drWords(ITEMS)).slice(0, DR_N).map(i => i.id);
-  else if (set === 'wrong') list = drWords(wrongList()).map(i => i.id);
-  else { const ch = CH.find(c => c.n === +set); list = ch ? drWords(ch.items).map(i => i.id) : []; }
-  if (!list.length) return;
-  list = shuffle(list);
-  const ord = {}; list.forEach(id => { ord[id] = shuffle(BY[id].options.map((o, i) => i)); });
-  ui.q = {mode:'dr', set, list, i:0, sa:{}, sh:{}, ord};
-  ui.sel = null; goView('quiz');
-}
-const exitView = () => ui.q.mode === 'rv' ? 'review' : ui.q.mode === 'dr' ? 'drill' : 'home';
 function move(d){
   const q = ui.q, j = q.i + d;
   if (j < 0) return;
-  if (j >= q.list.length) { goView(q.mode === 'dr' ? 'drend' : exitView()); return; }
+  if (j >= q.list.length) { goView(q.mode === 'rv' ? 'review' : 'home'); return; }
   q.i = j; ui.sel = null; ui.arm = false; render(); scrollTo(0, 0);
 }
 function check(){
   if (ui.sel === null) return;
   const it = curItem(), ok = ui.sel === it.key - 1;
-  if (ui.q.mode !== 'ch') ui.q.sa[it.id] = ui.sel;
-  if (ui.q.mode !== 'dr') { S.ans[it.id] = ui.sel; changed(); }
+  if (ui.q.mode === 'rv') ui.q.sa[it.id] = ui.sel;
+  S.ans[it.id] = ui.sel; changed();
   ui.flash = it.id; ui.sel = null; render();
   if (RM()) return;
   document.querySelectorAll('.opt.wrong,.opt.right').forEach((el, k) => { el.classList.add('justfade'); setTimeout(() => hitFx(el, el.classList.contains('right') ? '#34C759' : '#FF3B30', {r:16}), k * 90); });
@@ -1040,7 +1005,7 @@ function pick(i){
 }
 function useHint(){
   const it = curItem();
-  if (pickOf(it) !== undefined || hinted(it) || ui.q.mode === 'dr') return;
+  if (pickOf(it) !== undefined || hinted(it)) return;
   if (ui.q.mode === 'rv') ui.q.sh[it.id] = 1; else { S.hint[it.id] = 1; changed(); }
   render();
   const fx = document.querySelector('.perk-hint');
@@ -1048,7 +1013,7 @@ function useHint(){
 }
 function redo(){
   const it = curItem();
-  if (ui.q.mode !== 'ch') { delete ui.q.sa[it.id]; delete ui.q.sh[it.id]; } else { delete S.ans[it.id]; delete S.hint[it.id]; changed(); }
+  if (ui.q.mode === 'rv') { delete ui.q.sa[it.id]; delete ui.q.sh[it.id]; } else { delete S.ans[it.id]; delete S.hint[it.id]; changed(); }
   save(); ui.sel = null; render();
 }
 async function boot(){
@@ -1069,7 +1034,6 @@ document.addEventListener('click', e => {
   if (d.pick != null) { pick(+d.pick); return; }
   if (d.ch) { navigate(() => startChapter(+d.ch)); return; }
   if (d.rv) { navigate(() => startReview(d.rv)); return; }
-  if (d.dr) { navigate(() => startDrill(d.dr)); return; }
   if (d.jump != null) { const j = +d.jump, bk = j < ui.q.i; ui.sheet = false; ui.arm = false; sheet.innerHTML = ''; navigate(() => { ui.q.i = j; ui.sel = null; render(); scrollTo(0, 0); }, bk); return; }
   switch (d.act) {
     case 'home': navigate(() => goView('home'), true); break;
@@ -1077,12 +1041,10 @@ document.addEventListener('click', e => {
     case 'acct': navigate(() => goView('out')); break;
     case 'review': navigate(() => goView('review')); break;
     case 'rvall': navigate(() => startReview()); break;
-    case 'drill': navigate(() => goView('drill'), ui.view === 'drend'); break;
-    case 'dragain': { const q = ui.q, miss = q.list.filter(id => q.sa[id] !== undefined && q.sa[id] !== BY[id].key - 1); navigate(() => startDrill('redo', miss)); break; }
-    case 'drsame': { const q = ui.q; navigate(() => startDrill(q.set, q.set === 'redo' ? q.list : null)); break; }
+    case 'stem': S.stem = !stemOn(); save(); b.setAttribute('aria-checked', stemOn()); hitFx(b, ACC(), {r:14}); break;
     case 'cont': { hitFx(b, ACC(), {r:14}); const nx = firstOpen(); navigate(() => { if (nx) startChapter(nx.ch, nx.i); else startChapter(CH[0].n, 0); }); break; }
     case 'logout': push(true); S.code = ''; save(); ui.err = ''; navigate(() => goView('code'), true); break;
-    case 'exit': navigate(() => goView(exitView()), true); break;
+    case 'exit': navigate(() => goView(ui.q.mode === 'rv' ? 'review' : 'home'), true); break;
     case 'check': check(); break;
     case 'next': case 'skip': navigate(() => move(1)); break;
     case 'prev': navigate(() => move(-1), true); break;
@@ -1118,7 +1080,7 @@ document.addEventListener('keydown', e => {
   if (ui.view !== 'quiz' || e.metaKey || e.ctrlKey || e.altKey) return;
   if (ui.sheet) { if (e.key === 'Escape') { ui.sheet = false; render(); } return; }
   const it = curItem(), answered = pickOf(it) !== undefined;
-  if (/^[1-4]$/.test(e.key) && !answered) { const i = ordOf(it)[+e.key - 1]; if (i !== undefined) pick(i); }
+  if (/^[1-4]$/.test(e.key) && !answered) pick(+e.key - 1);
   else if (e.key === 'Enter' && !e.target.closest('button')) { if (answered) navigate(() => move(1)); else check(); }
   else if (e.key === 'ArrowRight' && pickOf(curItem()) !== undefined) navigate(() => move(1));
   else if (e.key === 'ArrowLeft' && ui.q.i > 0) navigate(() => move(-1), true);
