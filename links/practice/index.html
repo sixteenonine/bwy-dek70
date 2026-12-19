@@ -88,14 +88,16 @@ button.brand{padding:10px 0;min-height:44px;text-align:left}
 .cd select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none;border:0}
 .cd:focus-within{color:var(--ink)}
 /* header card (frosted glass, the LED lights show through blurred): eyebrow, title, score line and the ring; the buttons sit under it */
-.hero{margin-bottom:56px}
-.hcard{--n:#FFFFFF;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:center;padding:28px 32px;margin-bottom:20px;background:color-mix(in srgb,var(--n) 50%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-color:color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.22)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hcard{--n:#141416}}
-:root[data-theme=dark] .hcard{--n:#141416}
+.hero{--n:#FFFFFF;margin-bottom:56px}
+.hcard{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:center;padding:28px 32px;margin-bottom:20px;background:color-mix(in srgb,var(--n) 50%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-color:color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.22)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{--n:#141416}}
+:root[data-theme=dark] .hero{--n:#141416}
 .eb{margin:0 0 10px;font-size:14px;color:var(--muted)}
 .hero h1{font:400 clamp(52px,11vw,84px)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:0 0 18px}
 .hero h1 em{font-style:italic;color:var(--acc)}
 .meta{margin:0;font-size:15px;color:var(--muted)}
+/* the score line: each part in its own span (a phone may lay them out as columns), joined by a dot */
+.meta span+span::before{content:"·";margin:0 .45em}
 .meta b{font-weight:500;color:var(--text)}
 /* home buttons: soft raised pills, white with a crisp under-edge and a soft drop shadow;
    "ทำต่อ" (.go) is filled with the theme colour and glows in it */
@@ -109,12 +111,20 @@ button.brand{padding:10px 0;min-height:44px;text-align:left}
 .cta .btn.go:hover:not(:disabled){background:var(--acc)}
 .cta .btn.go:active:not(:disabled){box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px color-mix(in srgb,var(--acc) 50%,transparent),0 6px 14px -8px color-mix(in srgb,var(--acc) 75%,transparent)}
 .cta .btn.go:disabled{opacity:.5;box-shadow:none}
-/* "แสดงโจทย์" switch on the home page: a white pill with the switch set in at its right end */
-.cta .btn.stg{justify-content:space-between;gap:12px;padding:0 8px 0 22px}
-.stg .tgl{position:relative;flex:none;width:48px;height:30px;border-radius:15px;background:color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:inset 0 1px 2px rgba(0,0,0,.14);transition:background .25s}
-.stg .tgl::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.15);transition:transform .25s cubic-bezier(.3,1.3,.5,1)}
+.cta .btn.go{order:3;margin-left:auto}
+/* "แสดงโจทย์" and "ทบทวน" (.q) are plain text, no pill: the one raised button is "ทำต่อ" at the right end */
+.cta .btn.q{height:44px;padding:0 4px;background:none;box-shadow:none;border-radius:0;color:var(--text)}
+.cta .btn.q:hover:not(:disabled){background:none;color:var(--ink)}
+.cta .btn.q:active:not(:disabled){transform:none;box-shadow:none;opacity:.6}
+.cta .btn.q + .btn.q{margin-left:16px}
+.cta .btn[data-act=review]{gap:8px}
+.cta .btn[data-act=review]::after{content:"";width:7px;height:7px;margin-left:2px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.55}
+/* "แสดงโจทย์" switch on the home page: the words, then a small switch */
+.cta .btn.stg{justify-content:flex-start;gap:10px}
+.stg .tgl{position:relative;flex:none;width:40px;height:24px;border-radius:12px;background:color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:inset 0 1px 2px rgba(0,0,0,.14);transition:background .25s}
+.stg .tgl::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.15);transition:transform .25s cubic-bezier(.3,1.3,.5,1)}
 .stg[aria-checked=true] .tgl{background:var(--acc)}
-.stg[aria-checked=true] .tgl::after{transform:translateX(18px)}
+.stg[aria-checked=true] .tgl::after{transform:translateX(16px)}
 .link{min-height:44px;font-size:15px;color:var(--text);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:5px}
 .link:hover{text-decoration-color:var(--acc)}
 .ring{position:relative;width:180px;height:180px}
@@ -144,8 +154,28 @@ h2{font-size:18px;margin:0 0 12px}
 .out .eb{margin:0}
 .out .code{font:600 30px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--ink);user-select:all}
 .out p{margin:0 auto 8px;color:var(--muted);max-width:34ch}
-@media(max-width:560px){.hero{margin-bottom:40px}.hcard{column-gap:12px;padding:20px 18px;margin-bottom:16px}.hero .ring{width:100px;height:100px;align-self:start;margin-top:20px}.ring b{font-size:34px}.ring small{font-size:12px;margin-top:4px}.hero h1{font-size:46px;margin-bottom:14px}.cta{gap:8px}.cta .btn{flex:1 1 auto;height:50px;padding:0 16px;border-radius:20px}.cta .btn.stg{padding:0 6px 0 16px;gap:10px}.top{margin-bottom:28px}}
-@media(max-width:359px){.cta{gap:6px}.cta .btn{padding:0 12px;font-size:14px}.cta .btn.stg{padding:0 5px 0 12px;gap:8px}.stg .tgl{width:40px;height:24px}.stg .tgl::after{width:18px;height:18px}.stg[aria-checked=true] .tgl::after{transform:translateX(16px)}}
+/* phone: one glass card holds it all, centred: the ring on top, then the title, correct and wrong in two columns,
+   "ทำต่อ" full width, and under it the switch and the review split by hairlines */
+@media(max-width:560px){.top{margin-bottom:28px}
+.hero{margin-bottom:40px;padding:24px 18px 4px;border-radius:24px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);background:color-mix(in srgb,var(--n) 50%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.22)}
+.hcard{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0;margin:0 0 20px;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hcard .ht{width:100%}
+.hero .ring{order:-1;width:124px;height:124px;margin:0 0 18px;align-self:center}
+.hero .ring b{font-size:42px}.ring small{font-size:12px;margin-top:4px}
+.hero h1{font-size:44px;margin-bottom:10px}
+.hero .eb{margin-bottom:6px}
+.hero .meta:has(span){display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:16px}
+.hero .meta span{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;font-size:12px;color:var(--muted)}
+.hero .meta span+span{border-left:1px solid var(--line)}
+.hero .meta span+span::before{content:none}
+.hero .meta b{font:600 21px/1.2 Prompt,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.cta .btn.go{order:0;grid-column:1/-1;height:54px;font-size:17px;margin:0 0 10px}
+.cta .btn.q{height:48px;justify-content:center;border-top:1px solid var(--line)}
+.cta .btn.q + .btn.q{margin-left:0;border-left:1px solid var(--line)}
+.cta .btn.stg:last-child{grid-column:1/-1}
+.chr{padding:16px 0;gap:12px}
+.chr:not(.off) > span:nth-child(2) small{display:none}}
 /* review */
 .sub{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .sub h1{font-size:24px}.sub p{margin:0;color:var(--muted);font-size:14px}
@@ -570,7 +600,7 @@ function homeView(){
   const cont = !st.done ? `<button class="btn go" data-act="cont" aria-label="เริ่มทำข้อแรก">เริ่มทำ</button>`
     : nx ? `<button class="btn go" data-act="cont" aria-label="ทำต่อ บทที่ ${nx.ch} ข้อ ${CH.find(c => c.n === nx.ch).items[nx.i].num}">ทำต่อ</button>`
     : `<button class="btn go" disabled aria-label="ทำครบ ${st.total} ข้อแล้ว">ทำครบแล้ว</button>`;
-  const meta = st.done ? `ถูก <b>${st.ok}</b> · ผิด <b>${wr}</b> · แม่นยำ <b>${Math.round(st.ok / st.done * 100)}%</b>` : `${CH.length} บท · ${st.total} ข้อ · มีเฉลยภาษาไทยทุกข้อ`;
+  const meta = st.done ? `<span>ถูก <b>${st.ok}</b></span><span>ผิด <b>${wr}</b></span>` : `${CH.length} บท · ${st.total} ข้อ · มีเฉลยภาษาไทยทุกข้อ`;
   const rows = CH.map(ch => {
     const s = stats(ch.items);
     return `<li><button class="chr${nx && nx.ch === ch.n ? ' cur' : ''}" data-ch="${ch.n}" aria-label="บทที่ ${ch.n} ${esc(chName(ch.n))} ทำแล้ว ${s.done} จาก ${s.total}">
@@ -581,7 +611,7 @@ function homeView(){
     `<li><div class="chr off" role="group" aria-label="บทที่ ${n} ${esc(chName(n))} ยังไม่ได้ซื้อ"><span class="no">${String(n).padStart(2, '0')}</span><span><b>${esc(chName(n))}</b><small>บทที่ ${n}${CH_COUNT[n] ? ` · ${CH_COUNT[n]} ข้อ` : ''}</small></span><span></span>${IC.lock}</div></li>`).join('');
   return `<div class="wrap"><header class="top"><div class="bw"><button class="brand" data-act="pal" aria-label="เปลี่ยนสีหลัก" aria-expanded="${ui.pal ? 'true' : 'false'}">BearWithYou<span>.</span></button>${ui.pal ? palette() : ''}</div>${countdown()}<button class="chip" data-act="acct" aria-label="ID ${esc(S.code)} · ออกจากระบบ">ID ${esc(S.code)}</button></header>
     <section class="hero"><div class="card hcard"><div class="ht"><p class="eb">โจทย์ศัพท์เสริมก่อนสอบ A-Level</p><h1>Vocab <em>500</em></h1><p class="meta">${meta}</p></div>${ring(st.done, st.total)}</div>
-      <div class="cta">${cont}<button class="btn stg" role="switch" aria-checked="${stemOn()}" data-act="stem"><span>แสดงโจทย์</span><i class="tgl" aria-hidden="true"></i></button>${wr ? `<button class="btn" data-act="review" aria-label="ทบทวนข้อที่ผิด ${wr} ข้อ">ทบทวน</button>` : ''}</div></section>
+      <div class="cta">${cont}<button class="btn q stg" role="switch" aria-checked="${stemOn()}" data-act="stem"><span>แสดงโจทย์</span><i class="tgl" aria-hidden="true"></i></button>${wr ? `<button class="btn q" data-act="review" aria-label="ทบทวนข้อที่ผิด ${wr} ข้อ">ทบทวน</button>` : ''}</div></section>
     <div class="sec"><h3>เลือกบท</h3><span>${st.done ? `ทำแล้ว ${st.done} ข้อ` : ''}</span></div><ul class="chl">${rows}</ul></div>${tabbar()}`;
 }
 
