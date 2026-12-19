@@ -24,7 +24,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button:disabled{cursor:default}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.wrap{max-width:760px;margin:0 auto;padding:16px 16px 120px}
+.wrap{--n:#FFFFFF;max-width:760px;margin:0 auto;padding:16px 16px 120px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border:1px solid transparent;border-radius:14px;font-weight:500;background:var(--card);color:var(--ink);box-shadow:var(--sh-raise);white-space:nowrap;transition:background .15s,box-shadow .15s}
 .btn:hover:not(:disabled){background:var(--card2)}
@@ -91,10 +91,10 @@ button.brand{padding:10px 0;min-height:44px;text-align:left}
 .cd select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none;border:0}
 .cd:focus-within{color:var(--ink)}
 /* header card (frosted glass, the LED lights show through blurred): eyebrow, title, score line and the ring; the buttons sit under it */
-.hero{--n:#FFFFFF;margin-bottom:56px}
+.hero{margin-bottom:56px}
 .hcard{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:center;padding:28px 32px;margin-bottom:20px;background:color-mix(in srgb,var(--n) 50%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-color:color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.22)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{--n:#141416}}
-:root[data-theme=dark] .hero{--n:#141416}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wrap{--n:#141416}}
+:root[data-theme=dark] .wrap{--n:#141416}
 .eb{margin:0 0 10px;font-size:14px;color:var(--muted)}
 .hero h1{font:400 clamp(52px,11vw,84px)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:0 0 18px}
 .hero h1 em{font-style:italic;color:var(--acc)}
@@ -113,10 +113,10 @@ button.brand{padding:10px 0;min-height:44px;text-align:left}
 .cta .btn{height:52px;padding:0 24px;border:0;border-radius:22px;background:var(--pill);color:var(--ink);box-shadow:var(--pill-sh);transition:transform .12s ease-out,box-shadow .15s,background .15s}
 .cta .btn:hover:not(:disabled){background:var(--pill)}
 .cta .btn:active:not(:disabled){transform:translateY(1px);box-shadow:var(--pill-sh-down)}
-.cta .btn.go{background:var(--acc);color:#fff;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 4px -1px color-mix(in srgb,var(--acc) 50%,transparent),0 14px 26px -10px color-mix(in srgb,var(--acc) 75%,transparent)}
-.cta .btn.go:hover:not(:disabled){background:var(--acc)}
-.cta .btn.go:active:not(:disabled){box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px color-mix(in srgb,var(--acc) 50%,transparent),0 6px 14px -8px color-mix(in srgb,var(--acc) 75%,transparent)}
-.cta .btn.go:disabled{opacity:.5;box-shadow:none}
+:is(.cta,.rvp) .btn.go{background:var(--acc);color:#fff;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 4px -1px color-mix(in srgb,var(--acc) 50%,transparent),0 14px 26px -10px color-mix(in srgb,var(--acc) 75%,transparent)}
+:is(.cta,.rvp) .btn.go:hover:not(:disabled){background:var(--acc)}
+:is(.cta,.rvp) .btn.go:active:not(:disabled){box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px color-mix(in srgb,var(--acc) 50%,transparent),0 6px 14px -8px color-mix(in srgb,var(--acc) 75%,transparent)}
+:is(.cta,.rvp) .btn.go:disabled{opacity:.5;box-shadow:none}
 .cta .btn.go{order:3;margin-left:auto;min-width:240px}
 /* "แสดงโจทย์" (.q) is plain text, no pill; "ทบทวน" (.rvb) is a frosted-glass button the size of "ทำต่อ", with no glow */
 .cta .btn.q{height:44px;padding:0 4px;background:none;box-shadow:none;border-radius:0;color:var(--text)}
@@ -184,6 +184,13 @@ h2{font-size:18px;margin:0 0 12px}
 .sub h1{font-size:24px}.sub p{margin:0;color:var(--muted);font-size:14px}
 .rows{display:grid;gap:8px;margin-top:14px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:14px 16px}
+/* review page: the home page buttons. "เริ่มทบทวน" in the theme colour with its glow; the back button and the rows in frosted glass */
+.rvp .btn.go{height:54px;border:0;border-radius:22px;font-size:17px;transition:transform .12s ease-out,box-shadow .15s}
+.rvp :is(.ib,.row){background:color-mix(in srgb,var(--n) 55%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.rvp .ib{border-radius:50%}
+.rvp .row{border-radius:22px;transition:background .15s,transform .12s ease-out}
+.rvp :is(.ib,.row):hover{background:color-mix(in srgb,var(--n) 75%,transparent)}
+.rvp :is(.ib,.row):active{transform:translateY(1px)}
 .row b{display:block;font-size:17px}.row small{font-size:13px;color:var(--muted)}
 .row .a{font-size:13px;text-align:right;line-height:1.4}.row .a s{color:var(--no);text-decoration:none}.row .a em{font-style:normal;color:var(--ok)}
 .empty{padding:32px 20px;text-align:center;color:var(--muted)}
@@ -626,8 +633,8 @@ function reviewView(){
     return `<button class="card row" data-rv="${esc(it.id)}"><span><b>${esc(word)}</b><small>บทที่ ${it.chapter} ข้อ ${it.num} · ${TYPE_TH[it.type]}</small></span>
       <span class="a"><s>ตอบ ${esc(it.options[S.ans[it.id]])}</s><br><em>เฉลย ${esc(it.options[it.key - 1])}</em></span></button>`;
   }).join('');
-  return `<div class="wrap"><div class="sub"><button class="ib" data-act="home" aria-label="กลับหน้าหลัก">${IC.back}</button><div><h1>ข้อที่ตอบผิด</h1><p>${list.length ? `${list.length} ข้อ · กดข้อไหนก็ได้เพื่อเริ่มทำใหม่` : 'ยังไม่มีข้อที่ตอบผิด'}</p></div></div>
-    ${list.length ? `<button class="btn main wide" data-act="rvall">เริ่มทบทวน ${list.length} ข้อ</button><div class="rows">${rows}</div>` : `<div class="card empty">ข้อที่ตอบผิดจะมารวมอยู่ที่นี่</div>`}</div>${tabbar()}`;
+  return `<div class="wrap rvp"><div class="sub"><button class="ib" data-act="home" aria-label="กลับหน้าหลัก">${IC.back}</button><div><h1>ข้อที่ตอบผิด</h1><p>${list.length ? `${list.length} ข้อ · กดข้อไหนก็ได้เพื่อเริ่มทำใหม่` : 'ยังไม่มีข้อที่ตอบผิด'}</p></div></div>
+    ${list.length ? `<button class="btn go wide" data-act="rvall">เริ่มทบทวน ${list.length} ข้อ</button><div class="rows">${rows}</div>` : `<div class="card empty">ข้อที่ตอบผิดจะมารวมอยู่ที่นี่</div>`}</div>${tabbar()}`;
 }
 
 function mockView(){
