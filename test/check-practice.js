@@ -149,7 +149,7 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     const cutFn = (html.match(/function cut\(\)\{[\s\S]*?\n  \}/) || [""])[0];
     ok(/ctx\.drawImage\(MK\.c, MK\.x, MK\.y - scrollY\)/.test(cutFn) && !/shadowBlur|fillRect/.test(cutFn), "ไฟ LED หน้าแรก: ขอบฟุ้งรอบตัวหนังสือวาดครั้งเดียวแล้วใช้ซ้ำ (ไม่ทำเงาเบลอใหม่ทุกเฟรม)");
     const ring = (html.match(/\.hitfx i\{[^}]*\}/) || [""])[0];
-    ok(ring && !/box-shadow/.test(ring) && /\.hitfx span\{[^}]*box-shadow/.test(html) && /g\.animate\(\[\{opacity: op, transform: 'none'\}/.test(html), "วงแสงรอบปุ่ม: แสงฟุ้งขยายด้วย scale ให้การ์ดจอทำ เส้นวงที่วาดใหม่ทุกเฟรมไม่มีเงาเบลอ");
+    ok(/box-shadow:0 0 10px var\(--hc\),0 0 24px var\(--hc\)/.test(ring) && /animation:hitRing/.test(ring) && !/\.hitfx span\{/.test(html), "วงแสงรอบปุ่ม: แสงฟุ้งติดอยู่กับวงที่ขยายด้วย inset (แบบขยายด้วย scale ทำให้แสงยืด เจ้าของร้านไม่เอา)");
   } else ok(false, "หน้าเว็บฝึก links/practice/index.html ยังไม่มี");
 
   console.log(failed ? `\n❌ ไม่ผ่าน ${failed} ข้อ` : "\n✅ ผ่านทั้งหมด");

@@ -357,8 +357,7 @@ header.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;pa
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 @keyframes tick{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 .hitfx{position:fixed;z-index:30;pointer-events:none;border-radius:var(--r,16px)}
-.hitfx i{position:absolute;inset:0;border-radius:inherit;border:var(--bw) solid var(--hc);opacity:0;animation:hitRing .7s cubic-bezier(.15,.7,.3,1) var(--dl) forwards}
-.hitfx span{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 10px var(--hc),0 0 24px var(--hc);opacity:0}
+.hitfx i{position:absolute;inset:0;border-radius:inherit;border:var(--bw) solid var(--hc);box-shadow:0 0 10px var(--hc),0 0 24px var(--hc);opacity:0;animation:hitRing .7s cubic-bezier(.15,.7,.3,1) var(--dl) forwards}
 .hitfx b{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px var(--hc),0 0 18px var(--hc),0 0 40px color-mix(in srgb,var(--hc) 60%,transparent),inset 0 0 14px color-mix(in srgb,var(--hc) 50%,transparent);animation:hitFlash .5s ease-out forwards}
 @keyframes hitRing{0%{opacity:var(--op);inset:0;border-radius:var(--r,16px)}100%{opacity:0;inset:calc(var(--s) * -1);border-radius:calc(var(--r,16px) + var(--s))}}
 @keyframes hitFlash{0%{opacity:1}100%{opacity:0}}
@@ -1045,16 +1044,10 @@ function hitFx(el, color, o = {}){
   const cx = r.left + r.width / 2, cy = r.top + r.height / 2, d = document.createElement('div');
   d.className = 'hitfx';
   d.style.cssText = `left:${cx - w / 2}px;top:${cy - hh / 2}px;width:${w}px;height:${hh}px;--hc:${color};--r:${rad}px`;
-  if (!w || !hh) return;
-  const RINGS = [[0, 12, 2, .95], [70, 24, 1.5, .7], [140, 38, 1, .45]];
-  d.innerHTML = RINGS.map(([dl, s, bw, op]) => `<i style="--dl:${dl}ms;--s:${s}px;--bw:${bw}px;--op:${op}"></i><span></span>`).join('') + '<b></b>';
+  /* the glow stays on the ring itself and the ring grows by inset, so the glow keeps its width and the corners stay round
+     as it spreads (a GPU-only version grown by scale was tried on 12-19 and rejected by the owner: it stretched the glow) */
+  d.innerHTML = [[0, 12, 2, .95], [70, 24, 1.5, .7], [140, 38, 1, .45]].map(([dl, s, bw, op]) => `<i style="--dl:${dl}ms;--s:${s}px;--bw:${bw}px;--op:${op}"></i>`).join('') + '<b></b>';
   document.body.appendChild(d); setTimeout(() => d.remove(), 900);
-  // the soft glow of each ring grows by scale alone, so the GPU does it; only the thin line is redrawn as it grows
-  d.querySelectorAll('span').forEach((g, j) => {
-    const [dl, s, , op] = RINGS[j];
-    g.animate([{opacity: op, transform: 'none'}, {opacity: 0, transform: `scale(${(w + 2 * s) / w},${(hh + 2 * s) / hh})`}],
-      {duration: 700, delay: dl, easing: 'cubic-bezier(.15,.7,.3,1)', fill: 'forwards'});
-  });
 }
 function optFlash(el){
   const f = document.createElement('span'); f.className = 'optflash'; el.appendChild(f);
