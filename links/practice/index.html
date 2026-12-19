@@ -87,12 +87,13 @@ button.brand{padding:10px 0;min-height:44px;text-align:left}
 .cd .dot{opacity:.5}
 .cd select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none;border:0}
 .cd:focus-within{color:var(--ink)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t r" "c r";column-gap:32px;align-items:end;margin-bottom:56px}
-.ht{grid-area:t}.cta{grid-area:c}.hero .ring{grid-area:r;align-self:center}
+/* header card: eyebrow, title, score line and the ring; the buttons sit under it */
+.hero{margin-bottom:56px}
+.hcard{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:center;padding:28px 32px;margin-bottom:20px;box-shadow:var(--sh-raise)}
 .eb{margin:0 0 10px;font-size:14px;color:var(--muted)}
 .hero h1{font:400 clamp(52px,11vw,84px)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:0 0 18px}
 .hero h1 em{font-style:italic;color:var(--acc)}
-.meta{margin:0 0 28px;font-size:15px;color:var(--muted)}
+.meta{margin:0;font-size:15px;color:var(--muted)}
 .meta b{font-weight:500;color:var(--text)}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 .cta .btn.main{padding:0 26px}
@@ -125,7 +126,7 @@ h2{font-size:18px;margin:0 0 12px}
 .out .eb{margin:0}
 .out .code{font:600 30px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--ink);user-select:all}
 .out p{margin:0 auto 8px;color:var(--muted);max-width:34ch}
-@media(max-width:560px){.hero{grid-template-areas:"t r" "c c";column-gap:16px;margin-bottom:40px}.hero .ring{width:108px;height:108px;align-self:start;margin-top:22px}.ring b{font-size:36px}.ring small{font-size:12px;margin-top:4px}.hero h1{font-size:50px}.meta{margin-bottom:22px}.cta .btn.main{flex:1 1 100%}.top{margin-bottom:28px}}
+@media(max-width:560px){.hero{margin-bottom:40px}.hcard{column-gap:12px;padding:20px 18px;margin-bottom:16px}.hero .ring{width:100px;height:100px;align-self:start;margin-top:20px}.ring b{font-size:34px}.ring small{font-size:12px;margin-top:4px}.hero h1{font-size:46px;margin-bottom:14px}.cta .btn.main{flex:1 1 100%}.top{margin-bottom:28px}}
 /* review */
 .sub{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .sub h1{font-size:24px}.sub p{margin:0;color:var(--muted);font-size:14px}
@@ -558,8 +559,8 @@ function homeView(){
     /* chapters not bought: shown under the bought ones, faded with a lock, not tappable */
     `<li><div class="chr off" role="group" aria-label="บทที่ ${n} ${esc(chName(n))} ยังไม่ได้ซื้อ"><span class="no">${String(n).padStart(2, '0')}</span><span><b>${esc(chName(n))}</b><small>บทที่ ${n}${CH_COUNT[n] ? ` · ${CH_COUNT[n]} ข้อ` : ''}</small></span><span></span>${IC.lock}</div></li>`).join('');
   return `<div class="wrap"><header class="top"><div class="bw"><button class="brand" data-act="pal" aria-label="เปลี่ยนสีหลัก" aria-expanded="${ui.pal ? 'true' : 'false'}">BearWithYou<span>.</span></button>${ui.pal ? palette() : ''}</div>${countdown()}<button class="chip" data-act="acct" aria-label="ID ${esc(S.code)} · ออกจากระบบ">ID ${esc(S.code)}</button></header>
-    <section class="hero"><div class="ht"><p class="eb">โจทย์ศัพท์เสริมก่อนสอบ A-Level</p><h1>Vocab <em>500</em></h1><p class="meta">${meta}</p></div>
-      <div class="cta">${cont}${drWords(ITEMS).length ? `<button class="btn main" data-act="drill">ทบทวนคำศัพท์</button>` : ''}${wr ? `<button class="link" data-act="review">ทบทวนข้อที่ผิด ${wr} ข้อ</button>` : ''}</div>${ring(st.done, st.total)}</section>
+    <section class="hero"><div class="card hcard"><div class="ht"><p class="eb">โจทย์ศัพท์เสริมก่อนสอบ A-Level</p><h1>Vocab <em>500</em></h1><p class="meta">${meta}</p></div>${ring(st.done, st.total)}</div>
+      <div class="cta">${cont}${drWords(ITEMS).length ? `<button class="btn main" data-act="drill">ทบทวนคำศัพท์</button>` : ''}${wr ? `<button class="link" data-act="review">ทบทวนข้อที่ผิด ${wr} ข้อ</button>` : ''}</div></section>
     <div class="sec"><h3>เลือกบท</h3><span>${st.done ? `ทำแล้ว ${st.done} ข้อ` : ''}</span></div><ul class="chl">${rows}</ul></div>${tabbar()}`;
 }
 
