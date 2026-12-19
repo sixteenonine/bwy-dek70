@@ -82,14 +82,6 @@ button.brand{padding:10px 0;min-height:44px;text-align:left}
 .chip svg{width:22px;height:22px;stroke-width:1.8}
 .chip:hover{transform:rotate(45deg)}
 .chip:hover{color:var(--ink)}
-.cd{position:relative;display:flex;align-items:center;gap:6px;min-height:44px;min-width:0;flex:0 1 auto;font-size:13px;color:var(--muted);white-space:nowrap;transition:color .15s}
-.cd:hover{color:var(--ink)}
-.cd b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-.cd .cl{display:flex;align-items:center;gap:4px;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.cd .cl svg{width:9px;height:9px;flex:none;opacity:.7}
-.cd .dot{opacity:.5}
-.cd select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none;border:0}
-.cd:focus-within{color:var(--ink)}
 /* header card (frosted glass, the LED lights show through blurred): eyebrow, title, score line and the ring; the buttons sit under it */
 .hero{margin-bottom:56px}
 .hcard{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:center;padding:28px 32px;margin-bottom:20px;background:color-mix(in srgb,var(--n) 50%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-color:color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.22)}
@@ -139,7 +131,12 @@ button.brand{padding:10px 0;min-height:44px;text-align:left}
 .ring .rb{stroke:var(--track)}.ring .rf{stroke:var(--acc);stroke-width:2.5;transition:stroke-dasharray .6s}
 .ring span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1}
 .ring b{font:400 54px/1 "Instrument Serif",Georgia,serif}
-.ring small{font-size:13px;color:var(--muted);margin-top:8px}
+.ring small{font-size:13px;color:var(--muted);margin-top:4px}
+.ring b.w{font-size:34px}
+.ring em{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:6px;font:500 12px/1.2 inherit;font-style:normal;color:var(--text)}
+.ring em svg{width:9px;height:9px;opacity:.7}
+.ring{cursor:pointer}.ring:hover em,.ring:focus-within em{color:var(--ink)}
+.ring select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;-webkit-appearance:none;appearance:none;border:0;border-radius:50%}
 h2{font-size:18px;margin:0 0 12px}
 .sec{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px}
 .sec h3{margin:0;font-size:15px;font-weight:500;color:var(--muted)}
@@ -174,7 +171,7 @@ h2{font-size:18px;margin:0 0 12px}
 .hcard{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0;margin:0 0 20px;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .hcard .ht{width:100%}
 .hero .ring{order:-1;width:124px;height:124px;margin:0 0 18px;align-self:center}
-.hero .ring b{font-size:42px}.ring small{font-size:12px;margin-top:4px}
+.hero .ring b{font-size:42px}.hero .ring b.w{font-size:26px}.ring small{font-size:12px;margin-top:2px}.ring em{margin-top:4px;font-size:11px}
 .hero h1{font-size:44px;margin-bottom:10px}
 .hero .eb{margin-bottom:6px}
 .hero .meta:has(span){display:grid;grid-auto-columns:1fr;margin-top:16px}
@@ -429,8 +426,15 @@ const EXAMS = [
 ];
 const examOf = () => EXAMS.find(x => x.id === S.exam) || EXAMS[3];
 const daysTo = d => Math.round(Date.parse(d + 'T00:00:00Z') / 86400e3) - Math.floor((Date.now() + 7 * 3600e3) / 86400e3);
-const cdInner = () => { const x = examOf(), n = daysTo(x.d); const big = n > 0 ? `<b>${n}</b> วัน` : n === 0 ? '<b>วันนี้</b>' : 'สอบแล้ว'; return `<span>${big}</span><span class="dot">·</span><span class="cl">${esc(x.short)}<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`; };
-const countdown = () => `<label class="cd" title="นับถอยหลังวันสอบ"><span class="cd-in" style="display:contents">${cdInner()}</span><select data-cd aria-label="เลือกวันสอบที่จะนับถอยหลัง">${EXAMS.map(x => `<option value="${x.id}"${x.id === examOf().id ? ' selected' : ''}>${esc(x.full)}</option>`).join('')}</select></label>`;
+/* the big ring on the home page counts down the days to the chosen exam; tap it to pick another exam.
+   The arc is the last 100 days: full at 100 days or more, empty on exam day. */
+function examRing(){
+  const x = examOf(), n = daysTo(x.d), r = 47, c = 2 * Math.PI * r, f = c * Math.max(0, Math.min(1, n / 100));
+  const big = n > 0 ? `<b>${n}</b><small>วัน</small>` : n === 0 ? '<b class="w">วันนี้</b>' : '<b class="w">สอบแล้ว</b>';
+  return `<label class="ring" title="นับถอยหลังวันสอบ"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${r}" class="rb"/><circle cx="50" cy="50" r="${r}" class="rf" stroke-dasharray="${f} ${c}" transform="rotate(-90 50 50)"/></svg>`
+    + `<span aria-hidden="true">${big}<em>${esc(x.short)}<svg viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>`
+    + `<select data-cd aria-label="นับถอยหลัง ${n > 0 ? `${n} วัน` : n === 0 ? 'สอบวันนี้' : 'สอบแล้ว'} ถึง ${esc(x.full)} · เลือกวันสอบ">${EXAMS.map(e => `<option value="${e.id}"${e.id === x.id ? ' selected' : ''}>${esc(e.full)}</option>`).join('')}</select></label>`;
+}
 /* accent colour (S.acc); orange is the stylesheet default */
 const ACCENTS = [
   {id:'orange', name:'ส้ม', sw:'#FF5A26'},
@@ -586,10 +590,6 @@ function solo(it, answered){
 }
 
 /* ---------- rendering pieces ---------- */
-function ring(done, total){
-  const r = 47, c = 2 * Math.PI * r, f = total ? c * done / total : 0;
-  return `<div class="ring" role="img" aria-label="ทำแล้ว ${done} จาก ${total} ข้อ"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" class="rb"/><circle cx="50" cy="50" r="${r}" class="rf" stroke-dasharray="${f} ${c}" transform="rotate(-90 50 50)"/></svg><span><b>${done}</b><small>จาก ${total} ข้อ</small></span></div>`;
-}
 const cover = () => `<div class="cover" aria-hidden="true"><small>by BearWithYou</small><b>โจทย์</b><b>Vocab</b><strong>500</strong><i></i><em>A-LEVEL</em></div>`;
 function tabbar(){
   const on = ui.view === 'mock' ? 'mock' : 'v500';
@@ -626,8 +626,8 @@ function homeView(){
   }).join('') + Object.keys(CH_NAME).map(Number).filter(n => !CH.some(c => c.n === n)).map(n =>
     /* chapters not bought: shown under the bought ones, faded with a lock, not tappable */
     `<li><div class="chr off" role="group" aria-label="บทที่ ${n} ${esc(chName(n))} ยังไม่ได้ซื้อ"><span class="no">${String(n).padStart(2, '0')}</span><span><b>${esc(chName(n))}</b><small>บทที่ ${n}${CH_COUNT[n] ? ` · ${CH_COUNT[n]} ข้อ` : ''}</small></span><span></span>${IC.lock}</div></li>`).join('');
-  return `<div class="wrap"><header class="top"><div class="bw"><button class="brand" data-act="pal" aria-label="เปลี่ยนสีหลัก" aria-expanded="${ui.pal ? 'true' : 'false'}">BearWithYou<span>.</span></button>${ui.pal ? palette() : ''}</div>${countdown()}<button class="chip" data-act="acct" aria-label="ตั้งค่า · ID ${esc(S.code)} · ออกจากระบบ" title="ตั้งค่า">${IC.gear}</button></header>
-    <section class="hero"><div class="card hcard"><div class="ht"><p class="eb">โจทย์ศัพท์เสริมก่อนสอบ A-Level</p><h1>Vocab <em>500</em></h1><p class="meta">${meta}</p></div>${ring(st.done, st.total)}</div>
+  return `<div class="wrap"><header class="top"><div class="bw"><button class="brand" data-act="pal" aria-label="เปลี่ยนสีหลัก" aria-expanded="${ui.pal ? 'true' : 'false'}">BearWithYou<span>.</span></button>${ui.pal ? palette() : ''}</div><button class="chip" data-act="acct" aria-label="ตั้งค่า · ID ${esc(S.code)} · ออกจากระบบ" title="ตั้งค่า">${IC.gear}</button></header>
+    <section class="hero"><div class="card hcard"><div class="ht"><p class="eb">โจทย์ศัพท์เสริมก่อนสอบ A-Level</p><h1>Vocab <em>500</em></h1><p class="meta">${meta}</p></div>${examRing()}</div>
       <div class="cta">${cont}<button class="btn q stg" role="switch" aria-checked="${stemOn()}" data-act="stem"><span>แสดงโจทย์</span><i class="tgl" aria-hidden="true"></i></button>${wr ? `<button class="btn rvb" data-act="review" aria-label="ทบทวนข้อที่ผิด ${wr} ข้อ">ทบทวน</button>` : ''}</div></section>
     <div class="sec"><h3>เลือกบท</h3><span>${st.done ? `ทำแล้ว ${st.done} ข้อ` : ''}</span></div><ul class="chl">${rows}</ul></div>${tabbar()}`;
 }
@@ -1155,7 +1155,7 @@ document.addEventListener('change', e => {
   if (e.target.closest && e.target.closest('input[data-cus]')) { save(); return; }
   const s = e.target.closest && e.target.closest('select[data-cd]'); if (!s) return;
   S.exam = s.value; save();
-  const w = s.closest('.cd').querySelector('.cd-in'); if (w) w.innerHTML = cdInner();
+  const w = s.closest('.ring'); if (w) { w.outerHTML = examRing(); const ns = document.querySelector('.ring select'); if (ns) ns.focus(); }
 });
 document.addEventListener('submit', e => {
   if (e.target.id !== 'gate') return;
