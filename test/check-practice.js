@@ -143,6 +143,8 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     ok(/const bare = bareOf\(it\)/.test(html) && /const body = bare \? solo\(it, answered\)/.test(html), "สวิตช์แสดงโจทย์: ปิดแล้วทุกข้อไม่มีประโยคโจทย์ (เหลือคำศัพท์ หรือความหมายของคำตอบ)");
     ok(/canHint = !bare &&/.test(html), "สวิตช์แสดงโจทย์: ปิดโจทย์แล้วไม่มีปุ่มใบ้ความหมาย (คำใบ้คือคำตอบ)");
     ok(/data: \{ans: S\.ans, hint: S\.hint\}/.test(html), "สวิตช์แสดงโจทย์: เก็บในเครื่องเท่านั้น ส่งขึ้นเซิร์ฟเวอร์แค่คำตอบกับคำใบ้");
+    const warp = (html.match(/function warp\(\)\{[\s\S]*?\n\}/) || [""])[0];
+    ok(/s\.animate\(U\.map/.test(warp) && !/canvas|getContext|requestAnimationFrame|mixBlendMode/.test(warp), "แสงตอบถูก: ขยับด้วย transform/opacity ให้การ์ดจอทำ ไม่วาด canvas ทุกเฟรม (เดิมกระตุก)");
   } else ok(false, "หน้าเว็บฝึก links/practice/index.html ยังไม่มี");
 
   console.log(failed ? `\n❌ ไม่ผ่าน ${failed} ข้อ` : "\n✅ ผ่านทั้งหมด");
