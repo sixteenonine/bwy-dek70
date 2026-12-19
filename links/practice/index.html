@@ -1102,7 +1102,8 @@ function glideRender(){
   ghosts.forEach(g => {
     (qv || document.body).appendChild(g);
     g.animate([{translate: '0 0'}, {translate: `0 ${ev}px`}], T);
-    g.animate([{opacity: 1}, {opacity: 0}], {duration: 140, fill: 'forwards'}).onfinish = () => g.remove();
+    g.animate([{opacity: 1}, {opacity: 0}], {duration: 140, fill: 'forwards'});
+    setTimeout(() => g.remove(), 200);   // by the clock, so it goes even where animations are held back
   });
 }
 function check(){
