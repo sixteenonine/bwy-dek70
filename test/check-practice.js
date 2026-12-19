@@ -145,6 +145,7 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     ok(/data: \{ans: S\.ans, hint: S\.hint\}/.test(html), "สวิตช์แสดงโจทย์: เก็บในเครื่องเท่านั้น ส่งขึ้นเซิร์ฟเวอร์แค่คำตอบกับคำใบ้");
     const warp = (html.match(/function warp\(\)\{[\s\S]*?\n\}/) || [""])[0];
     ok(/s\.animate\(U\.map/.test(warp) && !/canvas|getContext|requestAnimationFrame|mixBlendMode/.test(warp), "แสงตอบถูก: ขยับด้วย transform/opacity ให้การ์ดจอทำ ไม่วาด canvas ทุกเฟรม (เดิมกระตุก)");
+    ok(/addEventListener\('scroll', \(\) => \{\s*if \(on && !pend\) pend = requestAnimationFrame\(\(\) => \{ pend = 0; if \(on\) raf \? show\(\) :/.test(html), "ไฟ LED หน้าแรก: เลื่อนจอแล้ววาดไม่เกินเฟรมละครั้ง และขยับแค่รอยตัดตัวหนังสือ (ไม่คำนวณไฟใหม่ทั้งจอ)");
   } else ok(false, "หน้าเว็บฝึก links/practice/index.html ยังไม่มี");
 
   console.log(failed ? `\n❌ ไม่ผ่าน ${failed} ข้อ` : "\n✅ ผ่านทั้งหมด");

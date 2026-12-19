@@ -960,7 +960,12 @@ const LED = (() => {
     if (on && !document.hidden && !RM()) raf = requestAnimationFrame(loop);
   }
   addEventListener('resize', () => { TXT = null; if (on) size(); });
-  addEventListener('scroll', () => { if (on) draw(performance.now()); }, {passive:true});
+  // scrolling (as on /vocab500): at most once a frame, only move the cut-outs along with the text; the lights
+  // themselves are redrawn 12 times a second by loop. With reduced motion there is no loop, so redraw them here.
+  let pend = 0;
+  addEventListener('scroll', () => {
+    if (on && !pend) pend = requestAnimationFrame(() => { pend = 0; if (on) raf ? show() : draw(performance.now()); });
+  }, {passive:true});
   document.addEventListener('visibilitychange', go);
   const re = () => { if (on && isDark() !== dk) { sprites(); draw(performance.now()); } };
   if (darkQ.addEventListener) darkQ.addEventListener('change', re);
