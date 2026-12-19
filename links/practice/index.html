@@ -128,7 +128,8 @@ h2{font-size:18px;margin:0 0 12px}
 .out .eb{margin:0}
 .out .code{font:600 30px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--ink);user-select:all}
 .out p{margin:0 auto 8px;color:var(--muted);max-width:34ch}
-@media(max-width:560px){.hero{margin-bottom:40px}.hcard{column-gap:12px;padding:20px 18px;margin-bottom:16px}.hero .ring{width:100px;height:100px;align-self:start;margin-top:20px}.ring b{font-size:34px}.ring small{font-size:12px;margin-top:4px}.hero h1{font-size:46px;margin-bottom:14px}.cta .btn.main{flex:1 1 100%}.top{margin-bottom:28px}}
+@media(max-width:560px){.hero{margin-bottom:40px}.hcard{column-gap:12px;padding:20px 18px;margin-bottom:16px}.hero .ring{width:100px;height:100px;align-self:start;margin-top:20px}.ring b{font-size:34px}.ring small{font-size:12px;margin-top:4px}.hero h1{font-size:46px;margin-bottom:14px}.cta{gap:8px 14px}.cta .btn.main{padding:0 20px}.cta .btn.stg{padding:0 12px 0 18px;gap:10px}.top{margin-bottom:28px}}
+@media(max-width:359px){.cta{gap:8px 10px}.cta .btn.main{padding:0 14px}.cta .btn.stg{padding:0 8px 0 12px;gap:8px}.cta .link{font-size:14px}}
 /* review */
 .sub{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .sub h1{font-size:24px}.sub p{margin:0;color:var(--muted);font-size:14px}
@@ -555,9 +556,10 @@ function firstOpen(){
 }
 function homeView(){
   const st = stats(ITEMS), nx = firstOpen(), wr = st.wrong;
-  const cont = !st.done ? `<button class="btn main" data-act="cont">เริ่มทำข้อแรก</button>`
-    : nx ? `<button class="btn main" data-act="cont">ทำต่อ · บทที่ ${nx.ch} ข้อ ${CH.find(c => c.n === nx.ch).items[nx.i].num}</button>`
-    : `<button class="btn main" disabled>ทำครบ ${st.total} ข้อแล้ว</button>`;
+  /* short labels so the buttons fit one row on a phone; the chapter and item stay in the aria-label */
+  const cont = !st.done ? `<button class="btn main" data-act="cont" aria-label="เริ่มทำข้อแรก">เริ่มทำ</button>`
+    : nx ? `<button class="btn main" data-act="cont" aria-label="ทำต่อ บทที่ ${nx.ch} ข้อ ${CH.find(c => c.n === nx.ch).items[nx.i].num}">ทำต่อ</button>`
+    : `<button class="btn main" disabled aria-label="ทำครบ ${st.total} ข้อแล้ว">ทำครบแล้ว</button>`;
   const meta = st.done ? `ถูก <b>${st.ok}</b> · ผิด <b>${wr}</b> · แม่นยำ <b>${Math.round(st.ok / st.done * 100)}%</b>` : `${CH.length} บท · ${st.total} ข้อ · มีเฉลยภาษาไทยทุกข้อ`;
   const rows = CH.map(ch => {
     const s = stats(ch.items);
@@ -569,7 +571,7 @@ function homeView(){
     `<li><div class="chr off" role="group" aria-label="บทที่ ${n} ${esc(chName(n))} ยังไม่ได้ซื้อ"><span class="no">${String(n).padStart(2, '0')}</span><span><b>${esc(chName(n))}</b><small>บทที่ ${n}${CH_COUNT[n] ? ` · ${CH_COUNT[n]} ข้อ` : ''}</small></span><span></span>${IC.lock}</div></li>`).join('');
   return `<div class="wrap"><header class="top"><div class="bw"><button class="brand" data-act="pal" aria-label="เปลี่ยนสีหลัก" aria-expanded="${ui.pal ? 'true' : 'false'}">BearWithYou<span>.</span></button>${ui.pal ? palette() : ''}</div>${countdown()}<button class="chip" data-act="acct" aria-label="ID ${esc(S.code)} · ออกจากระบบ">ID ${esc(S.code)}</button></header>
     <section class="hero"><div class="card hcard"><div class="ht"><p class="eb">โจทย์ศัพท์เสริมก่อนสอบ A-Level</p><h1>Vocab <em>500</em></h1><p class="meta">${meta}</p></div>${ring(st.done, st.total)}</div>
-      <div class="cta">${cont}<button class="btn main stg" role="switch" aria-checked="${stemOn()}" data-act="stem"><span>แสดงโจทย์</span><i class="tgl" aria-hidden="true"></i></button>${wr ? `<button class="link" data-act="review">ทบทวนข้อที่ผิด ${wr} ข้อ</button>` : ''}</div></section>
+      <div class="cta">${cont}<button class="btn main stg" role="switch" aria-checked="${stemOn()}" data-act="stem"><span>แสดงโจทย์</span><i class="tgl" aria-hidden="true"></i></button>${wr ? `<button class="link" data-act="review" aria-label="ทบทวนข้อที่ผิด ${wr} ข้อ">ทบทวน</button>` : ''}</div></section>
     <div class="sec"><h3>เลือกบท</h3><span>${st.done ? `ทำแล้ว ${st.done} ข้อ` : ''}</span></div><ul class="chl">${rows}</ul></div>${tabbar()}`;
 }
 
