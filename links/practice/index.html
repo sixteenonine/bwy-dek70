@@ -1043,12 +1043,74 @@ function move(d){
   if (j >= q.list.length) { goView(q.mode === 'rv' ? 'review' : 'home'); return; }
   q.i = j; ui.sel = null; ui.arm = false; render(); scrollTo(0, 0);
 }
+/* Checking an answer re-renders the page and almost everything moves: the task line goes, the Thai sentence comes in
+   under the passage, every choice grows a line for its meaning, and the page re-centres (the passage can rise ~150px).
+   Instead of jumping, each part glides from where it was to where it is now, all on one curve: the moves are `translate`
+   (GPU), the choices grow back from their old height, and what is new fades in once the parts have made room.
+   Layout positions are linear in the choices' heights, so measuring the page once with the old heights gives each part
+   the one translate that, on the same curve as the growth, carries it exactly from its old place to its new one. */
+const GLIDE = 380, GEASE = 'cubic-bezier(.2,.8,.2,1)', GLIDES = new WeakMap();
+const GSEL = '.inner>.eyebrow,.inner>.passage,.inner>.conv,.inner>.solo,.inner .opts>.opt,.inner>.qact';
+const gkey = e => e.classList.contains('opt') ? 'o' + e.dataset.pick : ['eyebrow', 'passage', 'conv', 'solo', 'qact'].find(c => e.classList.contains(c));
+function glideRender(){
+  if (RM() || !Element.prototype.animate || !CSS.supports('translate', '0 1px')) { render(); return; }
+  const old = new Map();
+  // layout size, not the on-screen box: a choice picked a moment ago may still be in its small pop (scale)
+  app.querySelectorAll(GSEL).forEach(e => {
+    const b = e.getBoundingClientRect(), h = e.offsetHeight || b.height, s = b.height / h || 1, l = e.querySelector('.opt>.lbl');
+    old.set(gkey(e), {r: {top: b.top + (b.height - h) / 2, height: h}, w: l && {top: b.top + (b.height - h) / 2 + (l.getBoundingClientRect().top - b.top) / s}});
+  });
+  // parts that leave (the task line, a hint) fade out where they were
+  const ghosts = [...app.querySelectorAll('.inner>.task,.inner>.perk-hint')].filter(e => e.getClientRects().length).map(e => {
+    const r = e.getBoundingClientRect(), g = e.cloneNode(true);
+    g.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;margin:0;pointer-events:none;z-index:1`;
+    return g;
+  });
+  render();
+  const qv = app.querySelector('.qv'), now = [...app.querySelectorAll(GSEL)], fin = now.map(e => e.getBoundingClientRect());
+  const opts = now.filter(e => e.classList.contains('opt'));
+  opts.forEach(e => { const o = old.get(gkey(e)); if (o) e.style.height = o.r.height + 'px'; });
+  const start = now.map(e => e.getBoundingClientRect()), lblStart = opts.map(e => e.querySelector('.lbl').getBoundingClientRect());
+  opts.forEach(e => { e.style.height = ''; });
+  const T = {duration: GLIDE, easing: GEASE};
+  now.forEach((e, j) => {
+    const o = old.get(gkey(e)); if (!o) return;
+    // dy: the translate on top of layout (which itself moves as the choices grow); vy: old place to new place on screen
+    const dy = o.r.top - start[j].top, vy = o.r.top - fin[j].top, h0 = o.r.height, h1 = fin[j].height;
+    const grow = e.classList.contains('opt') && Math.abs(h1 - h0) > .5;
+    if (Math.abs(dy) < .5 && Math.abs(vy) < .5 && !grow) return;
+    const a = e.animate([{translate: `0 ${dy}px`}, {translate: '0 0'}], T);
+    GLIDES.set(e, {a, dy, vy, h0, h1, top: fin[j].top, grow});
+    if (!grow) return;
+    e.animate([{height: h0 + 'px'}, {height: h1 + 'px'}], T);
+    // the word keeps its place inside the growing box instead of jumping to the box's new middle
+    const lbl = e.querySelector('.lbl'), k = opts.indexOf(e);
+    if (lbl && o.w) { const d = (o.w.top - o.r.top) - (lblStart[k].top - start[j].top); if (Math.abs(d) > .5) lbl.animate([{translate: `0 ${d}px`}, {translate: '0 0'}], T); }
+  });
+  // new parts ride with the part above them and fade in once there is room
+  const FADE = {duration: 260, delay: 150, easing: 'ease-out', fill: 'backwards'};
+  let ride = 0;
+  [...app.querySelectorAll('.inner>*,.inner .opts>.opt')].forEach(e => {
+    const g = GLIDES.get(e); if (g) { ride = g.dy; return; }
+    if (!e.matches('.tr,details.note,details.ctx')) return;
+    if (ride) e.animate([{translate: `0 ${ride}px`}, {translate: '0 0'}], T);
+    e.animate([{opacity: 0}, {opacity: 1}], FADE);
+  });
+  const th = app.querySelector('.inner>.solo>span'); if (th) th.animate([{opacity: 0}, {opacity: 1}], FADE);
+  // the leaving task line goes up with the line above it while it fades
+  const eb = now.findIndex(e => e.classList.contains('eyebrow')), ev = eb < 0 ? 0 : fin[eb].top - old.get('eyebrow').r.top;
+  ghosts.forEach(g => {
+    (qv || document.body).appendChild(g);
+    g.animate([{translate: '0 0'}, {translate: `0 ${ev}px`}], T);
+    g.animate([{opacity: 1}, {opacity: 0}], {duration: 140, fill: 'forwards'}).onfinish = () => g.remove();
+  });
+}
 function check(){
   if (ui.sel === null) return;
   const it = curItem(), ok = ui.sel === it.key - 1;
   if (ui.q.mode === 'rv') ui.q.sa[it.id] = ui.sel;
   S.ans[it.id] = ui.sel; changed();
-  ui.flash = it.id; ui.sel = null; render();
+  ui.flash = it.id; ui.sel = null; glideRender();
   if (RM()) return;
   document.querySelectorAll('.opt.wrong,.opt.right').forEach((el, k) => { el.classList.add('justfade'); setTimeout(() => hitFx(el, el.classList.contains('right') ? '#34C759' : '#FF3B30', {r:16}), k * 90); });
   if (ok) {
@@ -1060,14 +1122,23 @@ function check(){
 }
 function hitFx(el, color, o = {}){
   if (!el || RM()) return;
-  const k = o.scale || 1, rad = o.r || 16, r = el.getBoundingClientRect(), w = el.offsetWidth * k, hh = el.offsetHeight * k;
-  const cx = r.left + r.width / 2, cy = r.top + r.height / 2, d = document.createElement('div');
+  const k = o.scale || 1, rad = o.r || 16, r = el.getBoundingClientRect(), w = el.offsetWidth * k;
+  // while the answer glides into place (glideRender), the ring rides along with its button on the same animation clock
+  let A = el; while (A && A !== app && !(GLIDES.get(A) && GLIDES.get(A).a.playState === 'running')) A = A.parentElement;
+  const g = A && A !== app ? GLIDES.get(A) : null, grow = g && A === el && g.grow;
+  const top = g ? r.top - A.getBoundingClientRect().top + g.top : r.top, hh = (grow ? g.h1 : el.offsetHeight) * k;
+  const cx = r.left + r.width / 2, cy = top + (grow ? g.h1 : r.height) / 2, d = document.createElement('div');
   d.className = 'hitfx';
   d.style.cssText = `left:${cx - w / 2}px;top:${cy - hh / 2}px;width:${w}px;height:${hh}px;--hc:${color};--r:${rad}px`;
   /* the glow stays on the ring itself and the ring grows by inset, so the glow keeps its width and the corners stay round
      as it spreads (a GPU-only version grown by scale was tried on 12-19 and rejected by the owner: it stretched the glow) */
   d.innerHTML = [[0, 12, 2, .95], [70, 24, 1.5, .7], [140, 38, 1, .45]].map(([dl, s, bw, op]) => `<i style="--dl:${dl}ms;--s:${s}px;--bw:${bw}px;--op:${op}"></i>`).join('') + '<b></b>';
   document.body.appendChild(d); setTimeout(() => d.remove(), 900);
+  if (g) {
+    const f = d.animate(grow ? [{translate: `0 ${g.vy}px`, height: g.h0 * k + 'px'}, {translate: '0 0', height: hh + 'px'}]
+      : [{translate: `0 ${g.vy}px`}, {translate: '0 0'}], {duration: GLIDE, easing: GEASE});
+    f.currentTime = g.a.currentTime;   // same clock as the button (both still pending in the first frame start together)
+  }
 }
 function optFlash(el){
   const f = document.createElement('span'); f.className = 'optflash'; el.appendChild(f);
