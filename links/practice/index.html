@@ -97,8 +97,24 @@ button.brand{padding:10px 0;min-height:44px;text-align:left}
 .hero h1 em{font-style:italic;color:var(--acc)}
 .meta{margin:0;font-size:15px;color:var(--muted)}
 .meta b{font-weight:500;color:var(--text)}
-.cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
-.cta .btn.main{padding:0 26px}
+/* home buttons: soft raised pills, white with a crisp under-edge and a soft drop shadow;
+   "ทำต่อ" (.go) is filled with the theme colour and glows in it */
+.cta{--pill:#FFFFFF;--pill-sh:0 1px 2px rgba(15,15,20,.06),0 2px 0 rgba(15,15,20,.07),0 12px 24px -12px rgba(15,15,20,.35);--pill-sh-down:0 1px 1px rgba(15,15,20,.08),0 4px 10px -6px rgba(15,15,20,.3);display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cta{--pill:#1E1E22;--pill-sh:inset 0 1px 0 rgba(255,255,255,.07),0 2px 0 rgba(0,0,0,.4),0 14px 26px -12px rgba(0,0,0,.8);--pill-sh-down:inset 0 1px 0 rgba(255,255,255,.07),0 1px 0 rgba(0,0,0,.4),0 6px 12px -6px rgba(0,0,0,.7)}}
+:root[data-theme=dark] .cta{--pill:#1E1E22;--pill-sh:inset 0 1px 0 rgba(255,255,255,.07),0 2px 0 rgba(0,0,0,.4),0 14px 26px -12px rgba(0,0,0,.8);--pill-sh-down:inset 0 1px 0 rgba(255,255,255,.07),0 1px 0 rgba(0,0,0,.4),0 6px 12px -6px rgba(0,0,0,.7)}
+.cta .btn{height:52px;padding:0 24px;border:0;border-radius:22px;background:var(--pill);color:var(--ink);box-shadow:var(--pill-sh);transition:transform .12s ease-out,box-shadow .15s,background .15s}
+.cta .btn:hover:not(:disabled){background:var(--pill)}
+.cta .btn:active:not(:disabled){transform:translateY(1px);box-shadow:var(--pill-sh-down)}
+.cta .btn.go{background:var(--acc);color:#fff;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 4px -1px color-mix(in srgb,var(--acc) 50%,transparent),0 14px 26px -10px color-mix(in srgb,var(--acc) 75%,transparent)}
+.cta .btn.go:hover:not(:disabled){background:var(--acc)}
+.cta .btn.go:active:not(:disabled){box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px color-mix(in srgb,var(--acc) 50%,transparent),0 6px 14px -8px color-mix(in srgb,var(--acc) 75%,transparent)}
+.cta .btn.go:disabled{opacity:.5;box-shadow:none}
+/* "แสดงโจทย์" switch on the home page: a white pill with the switch set in at its right end */
+.cta .btn.stg{justify-content:space-between;gap:12px;padding:0 8px 0 22px}
+.stg .tgl{position:relative;flex:none;width:48px;height:30px;border-radius:15px;background:color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:inset 0 1px 2px rgba(0,0,0,.14);transition:background .25s}
+.stg .tgl::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.15);transition:transform .25s cubic-bezier(.3,1.3,.5,1)}
+.stg[aria-checked=true] .tgl{background:var(--acc)}
+.stg[aria-checked=true] .tgl::after{transform:translateX(18px)}
 .link{min-height:44px;font-size:15px;color:var(--text);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:5px}
 .link:hover{text-decoration-color:var(--acc)}
 .ring{position:relative;width:180px;height:180px}
@@ -128,8 +144,8 @@ h2{font-size:18px;margin:0 0 12px}
 .out .eb{margin:0}
 .out .code{font:600 30px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--ink);user-select:all}
 .out p{margin:0 auto 8px;color:var(--muted);max-width:34ch}
-@media(max-width:560px){.hero{margin-bottom:40px}.hcard{column-gap:12px;padding:20px 18px;margin-bottom:16px}.hero .ring{width:100px;height:100px;align-self:start;margin-top:20px}.ring b{font-size:34px}.ring small{font-size:12px;margin-top:4px}.hero h1{font-size:46px;margin-bottom:14px}.cta{gap:8px 14px}.cta .btn.main{padding:0 20px}.cta .btn.stg{padding:0 12px 0 18px;gap:10px}.top{margin-bottom:28px}}
-@media(max-width:359px){.cta{gap:8px 10px}.cta .btn.main{padding:0 14px}.cta .btn.stg{padding:0 8px 0 12px;gap:8px}.cta .link{font-size:14px}}
+@media(max-width:560px){.hero{margin-bottom:40px}.hcard{column-gap:12px;padding:20px 18px;margin-bottom:16px}.hero .ring{width:100px;height:100px;align-self:start;margin-top:20px}.ring b{font-size:34px}.ring small{font-size:12px;margin-top:4px}.hero h1{font-size:46px;margin-bottom:14px}.cta{gap:8px}.cta .btn{flex:1 1 auto;height:50px;padding:0 16px;border-radius:20px}.cta .btn.stg{padding:0 6px 0 16px;gap:10px}.top{margin-bottom:28px}}
+@media(max-width:359px){.cta{gap:6px}.cta .btn{padding:0 12px;font-size:14px}.cta .btn.stg{padding:0 5px 0 12px;gap:8px}.stg .tgl{width:40px;height:24px}.stg .tgl::after{width:18px;height:18px}.stg[aria-checked=true] .tgl::after{transform:translateX(16px)}}
 /* review */
 .sub{display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .sub h1{font-size:24px}.sub p{margin:0;color:var(--muted);font-size:14px}
@@ -138,12 +154,6 @@ h2{font-size:18px;margin:0 0 12px}
 .row b{display:block;font-size:17px}.row small{font-size:13px;color:var(--muted)}
 .row .a{font-size:13px;text-align:right;line-height:1.4}.row .a s{color:var(--no);text-decoration:none}.row .a em{font-style:normal;color:var(--ok)}
 .empty{padding:32px 20px;text-align:center;color:var(--muted)}
-/* "แสดงโจทย์" switch on the home page, the same button as "ทำต่อ" with a switch inside */
-.stg{justify-content:space-between;gap:16px}
-.stg .tgl{position:relative;flex:none;width:44px;height:26px;border-radius:13px;background:color-mix(in srgb,var(--pri-ink) 22%,transparent);transition:background .25s}
-.stg .tgl::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3),0 2px 6px rgba(0,0,0,.12);transition:transform .25s cubic-bezier(.3,1.3,.5,1)}
-.stg[aria-checked=true] .tgl{background:var(--acc)}
-.stg[aria-checked=true] .tgl::after{transform:translateX(18px)}
 /* an item with the sentence off: the bold word alone, or the answer's Thai meaning */
 .solo{text-align:center;margin:0 0 var(--gap-block)}
 .solo b{display:block;font:600 clamp(36px,10vw,52px)/1.1 Literata,"Times New Roman",serif;color:var(--ink);letter-spacing:-.01em;overflow-wrap:anywhere}
@@ -557,9 +567,9 @@ function firstOpen(){
 function homeView(){
   const st = stats(ITEMS), nx = firstOpen(), wr = st.wrong;
   /* short labels so the buttons fit one row on a phone; the chapter and item stay in the aria-label */
-  const cont = !st.done ? `<button class="btn main" data-act="cont" aria-label="เริ่มทำข้อแรก">เริ่มทำ</button>`
-    : nx ? `<button class="btn main" data-act="cont" aria-label="ทำต่อ บทที่ ${nx.ch} ข้อ ${CH.find(c => c.n === nx.ch).items[nx.i].num}">ทำต่อ</button>`
-    : `<button class="btn main" disabled aria-label="ทำครบ ${st.total} ข้อแล้ว">ทำครบแล้ว</button>`;
+  const cont = !st.done ? `<button class="btn go" data-act="cont" aria-label="เริ่มทำข้อแรก">เริ่มทำ</button>`
+    : nx ? `<button class="btn go" data-act="cont" aria-label="ทำต่อ บทที่ ${nx.ch} ข้อ ${CH.find(c => c.n === nx.ch).items[nx.i].num}">ทำต่อ</button>`
+    : `<button class="btn go" disabled aria-label="ทำครบ ${st.total} ข้อแล้ว">ทำครบแล้ว</button>`;
   const meta = st.done ? `ถูก <b>${st.ok}</b> · ผิด <b>${wr}</b> · แม่นยำ <b>${Math.round(st.ok / st.done * 100)}%</b>` : `${CH.length} บท · ${st.total} ข้อ · มีเฉลยภาษาไทยทุกข้อ`;
   const rows = CH.map(ch => {
     const s = stats(ch.items);
@@ -571,7 +581,7 @@ function homeView(){
     `<li><div class="chr off" role="group" aria-label="บทที่ ${n} ${esc(chName(n))} ยังไม่ได้ซื้อ"><span class="no">${String(n).padStart(2, '0')}</span><span><b>${esc(chName(n))}</b><small>บทที่ ${n}${CH_COUNT[n] ? ` · ${CH_COUNT[n]} ข้อ` : ''}</small></span><span></span>${IC.lock}</div></li>`).join('');
   return `<div class="wrap"><header class="top"><div class="bw"><button class="brand" data-act="pal" aria-label="เปลี่ยนสีหลัก" aria-expanded="${ui.pal ? 'true' : 'false'}">BearWithYou<span>.</span></button>${ui.pal ? palette() : ''}</div>${countdown()}<button class="chip" data-act="acct" aria-label="ID ${esc(S.code)} · ออกจากระบบ">ID ${esc(S.code)}</button></header>
     <section class="hero"><div class="card hcard"><div class="ht"><p class="eb">โจทย์ศัพท์เสริมก่อนสอบ A-Level</p><h1>Vocab <em>500</em></h1><p class="meta">${meta}</p></div>${ring(st.done, st.total)}</div>
-      <div class="cta">${cont}<button class="btn main stg" role="switch" aria-checked="${stemOn()}" data-act="stem"><span>แสดงโจทย์</span><i class="tgl" aria-hidden="true"></i></button>${wr ? `<button class="link" data-act="review" aria-label="ทบทวนข้อที่ผิด ${wr} ข้อ">ทบทวน</button>` : ''}</div></section>
+      <div class="cta">${cont}<button class="btn stg" role="switch" aria-checked="${stemOn()}" data-act="stem"><span>แสดงโจทย์</span><i class="tgl" aria-hidden="true"></i></button>${wr ? `<button class="btn" data-act="review" aria-label="ทบทวนข้อที่ผิด ${wr} ข้อ">ทบทวน</button>` : ''}</div></section>
     <div class="sec"><h3>เลือกบท</h3><span>${st.done ? `ทำแล้ว ${st.done} ข้อ` : ''}</span></div><ul class="chl">${rows}</ul></div>${tabbar()}`;
 }
 
