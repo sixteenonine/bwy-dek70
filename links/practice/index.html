@@ -357,7 +357,8 @@ header.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;pa
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 @keyframes tick{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 .hitfx{position:fixed;z-index:30;pointer-events:none;border-radius:var(--r,16px)}
-.hitfx i{position:absolute;inset:0;border-radius:inherit;border:var(--bw) solid var(--hc);box-shadow:0 0 10px var(--hc),0 0 24px var(--hc);opacity:0;animation:hitRing .7s cubic-bezier(.15,.7,.3,1) var(--dl) forwards}
+.hitfx i{position:absolute;inset:0;border-radius:inherit;border:var(--bw) solid var(--hc);opacity:0;animation:hitRing .7s cubic-bezier(.15,.7,.3,1) var(--dl) forwards}
+.hitfx span{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 10px var(--hc),0 0 24px var(--hc);opacity:0}
 .hitfx b{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px var(--hc),0 0 18px var(--hc),0 0 40px color-mix(in srgb,var(--hc) 60%,transparent),inset 0 0 14px color-mix(in srgb,var(--hc) 50%,transparent);animation:hitFlash .5s ease-out forwards}
 @keyframes hitRing{0%{opacity:var(--op);inset:0;border-radius:var(--r,16px)}100%{opacity:0;inset:calc(var(--s) * -1);border-radius:calc(var(--r,16px) + var(--s))}}
 @keyframes hitFlash{0%{opacity:1}100%{opacity:0}}
@@ -867,19 +868,39 @@ const LED = (() => {
     }
     return out.filter(e => !out.some(o => o !== e && o.contains(e)));
   }
-  function cut(){
-    if (!root) return;
-    if (!TXT) TXT = texts();
-    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = ctx.shadowColor = '#000'; ctx.shadowBlur = SOFT * dpr;
+  /* the soft cut-outs behind the text are drawn once into MC (blurred boxes in page coordinates; 1x is enough, they are
+     blurred anyway) and stamped out of the lights with one drawImage a frame. MC is drawn again only when the text has
+     moved on the page (new view, slide-in, fonts, resize), never just because the page scrolled. */
+  const MC = document.createElement('canvas'), mc = MC.getContext('2d');
+  let MK = null;
+  function where(){
+    if (!TXT.length) return '';
+    const a = TXT[0].getBoundingClientRect(), b = TXT[TXT.length - 1].getBoundingClientRect(), y = scrollY;
+    return [a.left, a.top + y, a.width, b.left, b.top + y, b.width, document.documentElement.scrollHeight, W].map(Math.round).join();
+  }
+  function mask(sig){
+    const R = [], y0 = scrollY;
     TXT.forEach(e => {
       rg.selectNodeContents(e);
-      [...rg.getClientRects()].forEach(r => {
-        if (!r.width || r.bottom < -PAD - SOFT || r.top > H + PAD + SOFT) return;
-        ctx.fillRect(r.left - PAD, r.top - PAD, r.width + PAD * 2, r.height + PAD * 2);
-      });
+      [...rg.getClientRects()].forEach(r => { if (r.width) R.push([r.left - PAD, r.top + y0 - PAD, r.width + PAD * 2, r.height + PAD * 2]); });
     });
-    ctx.globalCompositeOperation = 'source-over'; ctx.shadowBlur = 0;
+    if (!R.length) return {sig, c: null};
+    const M = SOFT * 2, x = Math.floor(Math.min(...R.map(r => r[0]))) - M, y = Math.floor(Math.min(...R.map(r => r[1]))) - M;
+    MC.width = Math.ceil(Math.max(...R.map(r => r[0] + r[2]))) + M - x;
+    MC.height = Math.ceil(Math.max(...R.map(r => r[1] + r[3]))) + M - y;
+    mc.fillStyle = mc.shadowColor = '#000'; mc.shadowBlur = SOFT;
+    R.forEach(r => mc.fillRect(r[0] - x, r[1] - y, r[2], r[3]));
+    return {sig, c: MC, x, y};
+  }
+  function cut(){
+    if (!root) return;
+    if (!TXT) { TXT = texts(); MK = null; }
+    const sig = where();
+    if (!MK || MK.sig !== sig) MK = mask(sig);
+    if (!MK.c) return;
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out';
+    ctx.drawImage(MK.c, MK.x, MK.y - scrollY);
+    ctx.globalCompositeOperation = 'source-over';
   }
   function hash(x, y, z){
     let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1440662683);
@@ -1024,8 +1045,16 @@ function hitFx(el, color, o = {}){
   const cx = r.left + r.width / 2, cy = r.top + r.height / 2, d = document.createElement('div');
   d.className = 'hitfx';
   d.style.cssText = `left:${cx - w / 2}px;top:${cy - hh / 2}px;width:${w}px;height:${hh}px;--hc:${color};--r:${rad}px`;
-  d.innerHTML = [[0, 12, 2, .95], [70, 24, 1.5, .7], [140, 38, 1, .45]].map(([dl, s, bw, op]) => `<i style="--dl:${dl}ms;--s:${s}px;--bw:${bw}px;--op:${op}"></i>`).join('') + '<b></b>';
+  if (!w || !hh) return;
+  const RINGS = [[0, 12, 2, .95], [70, 24, 1.5, .7], [140, 38, 1, .45]];
+  d.innerHTML = RINGS.map(([dl, s, bw, op]) => `<i style="--dl:${dl}ms;--s:${s}px;--bw:${bw}px;--op:${op}"></i><span></span>`).join('') + '<b></b>';
   document.body.appendChild(d); setTimeout(() => d.remove(), 900);
+  // the soft glow of each ring grows by scale alone, so the GPU does it; only the thin line is redrawn as it grows
+  d.querySelectorAll('span').forEach((g, j) => {
+    const [dl, s, , op] = RINGS[j];
+    g.animate([{opacity: op, transform: 'none'}, {opacity: 0, transform: `scale(${(w + 2 * s) / w},${(hh + 2 * s) / hh})`}],
+      {duration: 700, delay: dl, easing: 'cubic-bezier(.15,.7,.3,1)', fill: 'forwards'});
+  });
 }
 function optFlash(el){
   const f = document.createElement('span'); f.className = 'optflash'; el.appendChild(f);

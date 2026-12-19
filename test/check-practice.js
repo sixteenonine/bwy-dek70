@@ -146,6 +146,10 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     const warp = (html.match(/function warp\(\)\{[\s\S]*?\n\}/) || [""])[0];
     ok(/s\.animate\(U\.map/.test(warp) && !/canvas|getContext|requestAnimationFrame|mixBlendMode/.test(warp), "แสงตอบถูก: ขยับด้วย transform/opacity ให้การ์ดจอทำ ไม่วาด canvas ทุกเฟรม (เดิมกระตุก)");
     ok(/addEventListener\('scroll', \(\) => \{\s*if \(on && !pend\) pend = requestAnimationFrame\(\(\) => \{ pend = 0; if \(on\) raf \? show\(\) :/.test(html), "ไฟ LED หน้าแรก: เลื่อนจอแล้ววาดไม่เกินเฟรมละครั้ง และขยับแค่รอยตัดตัวหนังสือ (ไม่คำนวณไฟใหม่ทั้งจอ)");
+    const cutFn = (html.match(/function cut\(\)\{[\s\S]*?\n  \}/) || [""])[0];
+    ok(/ctx\.drawImage\(MK\.c, MK\.x, MK\.y - scrollY\)/.test(cutFn) && !/shadowBlur|fillRect/.test(cutFn), "ไฟ LED หน้าแรก: ขอบฟุ้งรอบตัวหนังสือวาดครั้งเดียวแล้วใช้ซ้ำ (ไม่ทำเงาเบลอใหม่ทุกเฟรม)");
+    const ring = (html.match(/\.hitfx i\{[^}]*\}/) || [""])[0];
+    ok(ring && !/box-shadow/.test(ring) && /\.hitfx span\{[^}]*box-shadow/.test(html) && /g\.animate\(\[\{opacity: op, transform: 'none'\}/.test(html), "วงแสงรอบปุ่ม: แสงฟุ้งขยายด้วย scale ให้การ์ดจอทำ เส้นวงที่วาดใหม่ทุกเฟรมไม่มีเงาเบลอ");
   } else ok(false, "หน้าเว็บฝึก links/practice/index.html ยังไม่มี");
 
   console.log(failed ? `\n❌ ไม่ผ่าน ${failed} ข้อ` : "\n✅ ผ่านทั้งหมด");
