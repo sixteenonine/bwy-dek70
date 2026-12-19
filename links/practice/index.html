@@ -96,8 +96,11 @@ button.brand{padding:10px 0;min-height:44px;text-align:left}
 .hero h1{font:400 clamp(52px,11vw,84px)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:0 0 18px}
 .hero h1 em{font-style:italic;color:var(--acc)}
 .meta{margin:0;font-size:15px;color:var(--muted)}
-/* the score line: each part in its own span (a phone may lay them out as columns), joined by a dot */
-.meta span+span::before{content:"·";margin:0 .45em}
+/* correct and wrong as columns: the number big, its name small under it, a hairline between */
+.hero .meta:has(span){display:inline-grid;grid-auto-flow:column;grid-auto-columns:120px;margin-top:14px}
+.hero .meta span{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;font-size:12px;color:var(--muted)}
+.hero .meta span+span{border-left:1px solid var(--line)}
+.hero .meta b{font:600 21px/1.2 Prompt,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .meta b{font-weight:500;color:var(--text)}
 /* home buttons: soft raised pills, white with a crisp under-edge and a soft drop shadow;
    "ทำต่อ" (.go) is filled with the theme colour and glows in it */
@@ -164,11 +167,7 @@ h2{font-size:18px;margin:0 0 12px}
 .hero .ring b{font-size:42px}.ring small{font-size:12px;margin-top:4px}
 .hero h1{font-size:44px;margin-bottom:10px}
 .hero .eb{margin-bottom:6px}
-.hero .meta:has(span){display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin-top:16px}
-.hero .meta span{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;font-size:12px;color:var(--muted)}
-.hero .meta span+span{border-left:1px solid var(--line)}
-.hero .meta span+span::before{content:none}
-.hero .meta b{font:600 21px/1.2 Prompt,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.hero .meta:has(span){display:grid;grid-auto-columns:1fr;margin-top:16px}
 .cta{display:grid;grid-template-columns:1fr 1fr;gap:0}
 .cta .btn.go{order:0;grid-column:1/-1;min-width:0;height:54px;font-size:17px;margin:0 0 10px}
 .cta .btn.q{height:48px;justify-content:center;border-top:1px solid var(--line)}
@@ -1083,7 +1082,7 @@ document.addEventListener('click', e => {
     case 'acct': navigate(() => goView('out')); break;
     case 'review': navigate(() => goView('review')); break;
     case 'rvall': navigate(() => startReview()); break;
-    case 'stem': S.stem = !stemOn(); save(); b.setAttribute('aria-checked', stemOn()); hitFx(b, ACC(), {r:14}); break;
+    case 'stem': S.stem = !stemOn(); save(); b.setAttribute('aria-checked', stemOn()); break;
     case 'cont': { hitFx(b, ACC(), {r:14}); const nx = firstOpen(); navigate(() => { if (nx) startChapter(nx.ch, nx.i); else startChapter(CH[0].n, 0); }); break; }
     case 'logout': push(true); S.code = ''; save(); ui.err = ''; navigate(() => goView('code'), true); break;
     case 'exit': navigate(() => goView(ui.q.mode === 'rv' ? 'review' : 'home'), true); break;
