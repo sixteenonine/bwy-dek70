@@ -111,7 +111,7 @@ button.brand{padding:10px 0;min-height:44px;text-align:left}
 .cta .btn.go:hover:not(:disabled){background:var(--acc)}
 .cta .btn.go:active:not(:disabled){box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px color-mix(in srgb,var(--acc) 50%,transparent),0 6px 14px -8px color-mix(in srgb,var(--acc) 75%,transparent)}
 .cta .btn.go:disabled{opacity:.5;box-shadow:none}
-.cta .btn.go{order:3;margin-left:auto}
+.cta .btn.go{order:3;margin-left:auto;min-width:240px}
 /* "แสดงโจทย์" and "ทบทวน" (.q) are plain text, no pill: the one raised button is "ทำต่อ" at the right end */
 .cta .btn.q{height:44px;padding:0 4px;background:none;box-shadow:none;border-radius:0;color:var(--text)}
 .cta .btn.q:hover:not(:disabled){background:none;color:var(--ink)}
@@ -170,7 +170,7 @@ h2{font-size:18px;margin:0 0 12px}
 .hero .meta span+span::before{content:none}
 .hero .meta b{font:600 21px/1.2 Prompt,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .cta{display:grid;grid-template-columns:1fr 1fr;gap:0}
-.cta .btn.go{order:0;grid-column:1/-1;height:54px;font-size:17px;margin:0 0 10px}
+.cta .btn.go{order:0;grid-column:1/-1;min-width:0;height:54px;font-size:17px;margin:0 0 10px}
 .cta .btn.q{height:48px;justify-content:center;border-top:1px solid var(--line)}
 .cta .btn.q + .btn.q{margin-left:0;border-left:1px solid var(--line)}
 .cta .btn.stg:last-child{grid-column:1/-1}
