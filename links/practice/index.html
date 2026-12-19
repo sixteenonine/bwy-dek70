@@ -58,7 +58,7 @@ h1,h2{margin:0;line-height:1.2}
 .brand span{color:var(--acc);transition:color .3s}
 .bw{position:relative}
 button.brand{padding:10px 0;min-height:44px;text-align:left}
-.pal{position:absolute;top:calc(100% + 2px);left:-10px;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:var(--card);box-shadow:var(--sh-raise),0 0 0 1px var(--line);animation:palIn .22s cubic-bezier(.2,.9,.3,1.2)}
+.pal{position:absolute;top:calc(100% + 2px);right:-6px;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:var(--card);box-shadow:var(--sh-raise),0 0 0 1px var(--line);animation:palIn .22s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes palIn{from{opacity:0;transform:translateY(-4px) scale(.96)}to{opacity:1;transform:none}}
 .pal button{width:26px;height:26px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .15s,box-shadow .15s}
 .pal button.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--sw)}
@@ -77,10 +77,13 @@ button.brand{padding:10px 0;min-height:44px;text-align:left}
 .pal button.tg.on{background:var(--acc);box-shadow:none}
 .pal button.tg.on::after{transform:translateX(18px)}
 .pal button.tg:active{transform:none}
-/* the account button in the top bar: a gear (the ID and log-out are on the page it opens) */
-.chip{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;border-radius:50%;color:var(--muted);transition:color .15s,transform .4s ease}
+/* top bar, right: a brush that opens the colour picker, and a gear for the account page (the ID and log-out) */
+.topr{display:flex;align-items:center;gap:2px;margin-right:-10px}
+.chip{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--muted);transition:color .15s,transform .4s ease}
 .chip svg{width:22px;height:22px;stroke-width:1.8}
-.chip:hover{transform:rotate(45deg)}
+.chip .tip{fill:var(--acc);stroke:var(--acc);transition:fill .3s,stroke .3s}
+.chip[data-act=acct]:hover{transform:rotate(45deg)}
+.chip[data-act=pal]:hover,.chip[data-act=pal][aria-expanded=true]{transform:rotate(-14deg);color:var(--ink)}
 .chip:hover{color:var(--ink)}
 /* header card (frosted glass, the LED lights show through blurred): eyebrow, title, score line and the ring; the buttons sit under it */
 .hero{margin-bottom:56px}
@@ -407,6 +410,7 @@ const IC = {
   chev:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
   bulb:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>',
   close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  brush:'<svg viewBox="0 0 24 24"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path class="tip" d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>',
   gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
 };
 
@@ -626,7 +630,7 @@ function homeView(){
   }).join('') + Object.keys(CH_NAME).map(Number).filter(n => !CH.some(c => c.n === n)).map(n =>
     /* chapters not bought: shown under the bought ones, faded with a lock, not tappable */
     `<li><div class="chr off" role="group" aria-label="บทที่ ${n} ${esc(chName(n))} ยังไม่ได้ซื้อ"><span class="no">${String(n).padStart(2, '0')}</span><span><b>${esc(chName(n))}</b><small>บทที่ ${n}${CH_COUNT[n] ? ` · ${CH_COUNT[n]} ข้อ` : ''}</small></span><span></span>${IC.lock}</div></li>`).join('');
-  return `<div class="wrap"><header class="top"><div class="bw"><button class="brand" data-act="pal" aria-label="เปลี่ยนสีหลัก" aria-expanded="${ui.pal ? 'true' : 'false'}">BearWithYou<span>.</span></button>${ui.pal ? palette() : ''}</div><button class="chip" data-act="acct" aria-label="ตั้งค่า · ID ${esc(S.code)} · ออกจากระบบ" title="ตั้งค่า">${IC.gear}</button></header>
+  return `<div class="wrap"><header class="top"><span class="brand">BearWithYou<span>.</span></span><div class="topr"><div class="bw"><button class="chip" data-act="pal" aria-label="เปลี่ยนสีหลัก" title="เปลี่ยนสี" aria-expanded="${ui.pal ? 'true' : 'false'}">${IC.brush}</button>${ui.pal ? palette() : ''}</div><button class="chip" data-act="acct" aria-label="ตั้งค่า · ID ${esc(S.code)} · ออกจากระบบ" title="ตั้งค่า">${IC.gear}</button></div></header>
     <section class="hero"><div class="card hcard"><div class="ht"><p class="eb">โจทย์ศัพท์เสริมก่อนสอบ A-Level</p><h1>Vocab <em>500</em></h1><p class="meta">${meta}</p></div>${examRing()}</div>
       <div class="cta">${cont}<button class="btn q stg" role="switch" aria-checked="${stemOn()}" data-act="stem"><span>แสดงโจทย์</span><i class="tgl" aria-hidden="true"></i></button>${wr ? `<button class="btn rvb" data-act="review" aria-label="ทบทวนข้อที่ผิด ${wr} ข้อ">ทบทวน</button>` : ''}</div></section>
     <div class="sec"><h3>เลือกบท</h3><span>${st.done ? `ทำแล้ว ${st.done} ข้อ` : ''}</span></div><ul class="chl">${rows}</ul></div>${tabbar()}`;
