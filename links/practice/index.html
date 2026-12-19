@@ -559,7 +559,7 @@ function homeView(){
     `<li><div class="chr off" role="group" aria-label="บทที่ ${n} ${esc(chName(n))} ยังไม่ได้ซื้อ"><span class="no">${String(n).padStart(2, '0')}</span><span><b>${esc(chName(n))}</b><small>บทที่ ${n}${CH_COUNT[n] ? ` · ${CH_COUNT[n]} ข้อ` : ''}</small></span><span></span>${IC.lock}</div></li>`).join('');
   return `<div class="wrap"><header class="top"><div class="bw"><button class="brand" data-act="pal" aria-label="เปลี่ยนสีหลัก" aria-expanded="${ui.pal ? 'true' : 'false'}">BearWithYou<span>.</span></button>${ui.pal ? palette() : ''}</div>${countdown()}<button class="chip" data-act="acct" aria-label="ID ${esc(S.code)} · ออกจากระบบ">ID ${esc(S.code)}</button></header>
     <section class="hero"><div class="ht"><p class="eb">โจทย์ศัพท์เสริมก่อนสอบ A-Level</p><h1>Vocab <em>500</em></h1><p class="meta">${meta}</p></div>
-      <div class="cta">${cont}${drWords(ITEMS).length ? `<button class="link" data-act="drill">ทบทวนคำศัพท์</button>` : ''}${wr ? `<button class="link" data-act="review">ทบทวนข้อที่ผิด ${wr} ข้อ</button>` : ''}</div>${ring(st.done, st.total)}</section>
+      <div class="cta">${cont}${drWords(ITEMS).length ? `<button class="btn main" data-act="drill">ทบทวนคำศัพท์</button>` : ''}${wr ? `<button class="link" data-act="review">ทบทวนข้อที่ผิด ${wr} ข้อ</button>` : ''}</div>${ring(st.done, st.total)}</section>
     <div class="sec"><h3>เลือกบท</h3><span>${st.done ? `ทำแล้ว ${st.done} ข้อ` : ''}</span></div><ul class="chl">${rows}</ul></div>${tabbar()}`;
 }
 
