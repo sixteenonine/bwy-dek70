@@ -143,7 +143,7 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     ok(/const bare = bareOf\(it\)/.test(html) && /const body = bare \? solo\(it, answered\)/.test(html), "สวิตช์แสดงโจทย์: ปิดแล้วทุกข้อไม่มีประโยคโจทย์ (เหลือคำศัพท์ หรือความหมายของคำตอบ)");
     ok(/canHint = !bare &&/.test(html), "สวิตช์แสดงโจทย์: ปิดโจทย์แล้วไม่มีปุ่มใบ้ความหมาย (คำใบ้คือคำตอบ)");
     ok(/data: \{ans: S\.ans, hint: S\.hint\}/.test(html), "สวิตช์แสดงโจทย์: เก็บในเครื่องเท่านั้น ส่งขึ้นเซิร์ฟเวอร์แค่คำตอบกับคำใบ้");
-    const warp = (html.match(/function warp\(\)\{[\s\S]*?\n\}/) || [""])[0];
+    const warp = (html.match(/function warpPrep\(\)\{[\s\S]*?\nfunction warp\(\)\{[\s\S]*?\n\}/) || [""])[0];
     ok(/s\.animate\(U\.map/.test(warp) && !/canvas|getContext|requestAnimationFrame|mixBlendMode/.test(warp), "แสงตอบถูก: ขยับด้วย transform/opacity ให้การ์ดจอทำ ไม่วาด canvas ทุกเฟรม (เดิมกระตุก)");
     ok(/addEventListener\('scroll', \(\) => \{\s*if \(on && !pend\) pend = requestAnimationFrame\(\(\) => \{ pend = 0; if \(on\) raf \? show\(\) :/.test(html), "ไฟ LED หน้าแรก: เลื่อนจอแล้ววาดไม่เกินเฟรมละครั้ง และขยับแค่รอยตัดตัวหนังสือ (ไม่คำนวณไฟใหม่ทั้งจอ)");
     const cutFn = (html.match(/function cut\(\)\{[\s\S]*?\n  \}/) || [""])[0];
@@ -154,7 +154,13 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     const glideProps = new Set([...glide.matchAll(/animate\(\[\{(\w+):/g)].map(m => m[1]));
     ok(/ui\.flash = it\.id; ui\.sel = null; glideRender\(\);/.test(html) && /translate: `0 \$\{dy\}px`/.test(glide) && /if \(RM\(\)[^\n]*\{ render\(\); return; \}/.test(glide) && glideProps.size >= 3 && [...glideProps].every(p => ["translate", "height", "opacity"].includes(p)),
       "ตอบแล้วไปหน้าเฉลย: ทุกส่วนเลื่อนจากที่เดิมไปที่ใหม่ (translate) ไม่กระโดด และคนที่ปิดแอนิเมชันในเครื่องยังเห็นแบบเดิม");
-    ok(/GLIDES\.get\(A\)/.test(html) && /f\.currentTime = g\.a\.currentTime/.test(html), "ตอบแล้วไปหน้าเฉลย: วงแสงรอบปุ่มเลื่อนตามปุ่มไปด้วย ไม่ค้างอยู่ที่เดิม");
+    ok(/GLIDES\.get\(A\)/.test(html) && /gsync\(d\.animate\(\[\{translate: `0 \$\{g\.dy\}px`\}/.test(html), "ตอบแล้วไปหน้าเฉลย: วงแสงรอบปุ่มเลื่อนตามปุ่มไปด้วย (นาฬิกาเดียวกับปุ่ม) ไม่ค้างอยู่ที่เดิม");
+    // the moves stay on the GPU: layout is final at once, a growing choice keeps its slot with margins (nothing is pushed per frame)
+    ok(/marginBlock: \(h1 - h0\) \/ 2 \+ 'px'/.test(glide) && !/style\.height =/.test(glide) && (glide.match(/getBoundingClientRect/g) || []).length <= 5,
+      "ตอบแล้วไปหน้าเฉลย: ทุกส่วนเลื่อนบนการ์ดจอ ตัวเลือกที่สูงขึ้นขยายรอบกลางตัวเองไม่ดันส่วนอื่น (เครื่องช้าแวบหนึ่งก็ไม่กระตุก)");
+    const warpFn = (html.match(/function warpPrep\(\)\{[\s\S]*?\nfunction warp\(\)\{[\s\S]*?\n\}/) || [""])[0];
+    ok(/f\.pause\(\); an\.push\(f\)/.test(warpFn) && /idle\(step\)/.test(warpFn) && /p\.an\.forEach\(f => f\.play\(\)\)/.test(warpFn) && /\n  warpPrep\(\);/.test(html.match(/function pick\(i\)\{[\s\S]*?\n\}/)[0]),
+      "แสงวิ่งตอนตอบถูก: เตรียมไว้ก่อนตอนเลือกคำตอบ (ทีละนิดตอนเครื่องว่าง) ตอนกดตรวจแค่กดเล่น ไม่หน่วงจังหวะที่หน้าเริ่มเลื่อน");
     const fontFiles = [...new Set([...html.matchAll(/url\(\/fonts\/([\w.-]+)\)/g)].map(m => m[1]))];
     ok(!/fonts\.googleapis|fonts\.gstatic|https?:\/\/[^"')\s]*\.woff2/.test(html) && fontFiles.length >= 13 && fontFiles.every(f => fs.existsSync(path.join(root, "links", "fonts", f))), "ฟอนต์หน้าเว็บฝึก: โหลดจาก /fonts ของเว็บเอง (ไม่ไป Google) และมีไฟล์ครบทุกตัวที่หน้าเรียก");
     ok(["OFL.txt", "OFL-anuphan.txt", "OFL-instrument-serif.txt", "OFL-literata.txt"].every(f => fs.existsSync(path.join(root, "links", "fonts", f))), "ฟอนต์หน้าเว็บฝึก: มีไฟล์สัญญาอนุญาต (SIL OFL) ของทั้ง 4 ฟอนต์อยู่ด้วย");

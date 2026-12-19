@@ -1045,20 +1045,25 @@ function move(d){
 }
 /* Checking an answer re-renders the page and almost everything moves: the task line goes, the Thai sentence comes in
    under the passage, every choice grows a line for its meaning, and the page re-centres (the passage can rise ~150px).
-   Instead of jumping, each part glides from where it was to where it is now, all on one curve: the moves are `translate`
-   (GPU), the choices grow back from their old height, and what is new fades in once the parts have made room.
-   Layout positions are linear in the choices' heights, so measuring the page once with the old heights gives each part
-   the one translate that, on the same curve as the growth, carries it exactly from its old place to its new one. */
+   Instead of jumping, each part glides from where it was to where it is now, all on one curve, and what is new fades in
+   once the parts have made room.
+   The page takes its new layout at once and every move is a `translate`, which the GPU plays on its own, so the glide
+   stays smooth even when the phone's main thread is busy for a moment. The one thing that has to be laid out frame by
+   frame is a choice's box growing back from its old height; margins keep its slot at the new height, so it grows around
+   its own middle and pushes nothing else, and a busy frame can at most hold its size for a moment, never move a part. */
 const GLIDE = 380, GEASE = 'cubic-bezier(.2,.8,.2,1)', GLIDES = new WeakMap();
 const GSEL = '.inner>.eyebrow,.inner>.passage,.inner>.conv,.inner>.solo,.inner .opts>.opt,.inner>.qact';
 const gkey = e => e.classList.contains('opt') ? 'o' + e.dataset.pick : ['eyebrow', 'passage', 'conv', 'solo', 'qact'].find(c => e.classList.contains(c));
+// put an animation made later on the clock of one already gliding (made in the same task, they start together anyway)
+const gsync = (f, a) => { if (a.startTime !== null) f.startTime = a.startTime; return f; };
 function glideRender(){
   if (RM() || !Element.prototype.animate || !CSS.supports('translate', '0 1px')) { render(); return; }
   const old = new Map();
   // layout size, not the on-screen box: a choice picked a moment ago may still be in its small pop (scale)
   app.querySelectorAll(GSEL).forEach(e => {
     const b = e.getBoundingClientRect(), h = e.offsetHeight || b.height, s = b.height / h || 1, l = e.querySelector('.opt>.lbl');
-    old.set(gkey(e), {r: {top: b.top + (b.height - h) / 2, height: h}, w: l && {top: b.top + (b.height - h) / 2 + (l.getBoundingClientRect().top - b.top) / s}});
+    const top = b.top + (b.height - h) / 2;
+    old.set(gkey(e), {top, h, w: l ? top + (l.getBoundingClientRect().top - b.top) / s : null});
   });
   // parts that leave (the task line, a hint) fade out where they were
   const ghosts = [...app.querySelectorAll('.inner>.task,.inner>.perk-hint')].filter(e => e.getClientRects().length).map(e => {
@@ -1067,38 +1072,37 @@ function glideRender(){
     return g;
   });
   render();
+  // one layout, read once: where everything ends up
   const qv = app.querySelector('.qv'), now = [...app.querySelectorAll(GSEL)], fin = now.map(e => e.getBoundingClientRect());
-  const opts = now.filter(e => e.classList.contains('opt'));
-  opts.forEach(e => { const o = old.get(gkey(e)); if (o) e.style.height = o.r.height + 'px'; });
-  const start = now.map(e => e.getBoundingClientRect()), lblStart = opts.map(e => e.querySelector('.lbl').getBoundingClientRect());
-  opts.forEach(e => { e.style.height = ''; });
+  const lbls = now.map(e => e.classList.contains('opt') && e.querySelector('.lbl')), lblTop = lbls.map(l => l && l.getBoundingClientRect().top);
   const T = {duration: GLIDE, easing: GEASE};
   now.forEach((e, j) => {
     const o = old.get(gkey(e)); if (!o) return;
-    // dy: the translate on top of layout (which itself moves as the choices grow); vy: old place to new place on screen
-    const dy = o.r.top - start[j].top, vy = o.r.top - fin[j].top, h0 = o.r.height, h1 = fin[j].height;
-    const grow = e.classList.contains('opt') && Math.abs(h1 - h0) > .5;
-    if (Math.abs(dy) < .5 && Math.abs(vy) < .5 && !grow) return;
+    const h0 = o.h, h1 = fin[j].height, grow = !!lbls[j] && Math.abs(h1 - h0) > .5;
+    // a growing choice is placed by its middle (it grows around it); everything else by its top
+    const dy = grow ? (o.top + h0 / 2) - (fin[j].top + h1 / 2) : o.top - fin[j].top;
+    if (Math.abs(dy) < .5 && !grow) return;
     const a = e.animate([{translate: `0 ${dy}px`}, {translate: '0 0'}], T);
-    GLIDES.set(e, {a, dy, vy, h0, h1, top: fin[j].top, grow});
+    GLIDES.set(e, {a, dy, ty: o.top - fin[j].top, h0, h1, top: fin[j].top, grow});
     if (!grow) return;
-    e.animate([{height: h0 + 'px'}, {height: h1 + 'px'}], T);
-    // the word keeps its place inside the growing box instead of jumping to the box's new middle
-    const lbl = e.querySelector('.lbl'), k = opts.indexOf(e);
-    if (lbl && o.w) { const d = (o.w.top - o.r.top) - (lblStart[k].top - start[j].top); if (Math.abs(d) > .5) lbl.animate([{translate: `0 ${d}px`}, {translate: '0 0'}], T); }
+    e.animate([{height: h0 + 'px', marginBlock: (h1 - h0) / 2 + 'px'}, {height: h1 + 'px', marginBlock: '0px'}], T);
+    // the word sits in the middle of the box, so in layout it does not move as the box grows: only the step from its old
+    // place to its new one glides, on the GPU like the rest (the meaning under it shows as the box opens)
+    const d = o.w === null ? 0 : (o.w - (o.top + h0 / 2)) - (lblTop[j] - (fin[j].top + h1 / 2));
+    if (Math.abs(d) > .5) lbls[j].animate([{translate: `0 ${d}px`}, {translate: '0 0'}], T);
   });
   // new parts ride with the part above them and fade in once there is room
   const FADE = {duration: 260, delay: 150, easing: 'ease-out', fill: 'backwards'};
   let ride = 0;
   [...app.querySelectorAll('.inner>*,.inner .opts>.opt')].forEach(e => {
-    const g = GLIDES.get(e); if (g) { ride = g.dy; return; }
+    const g = GLIDES.get(e); if (g) { ride = g.ty; return; }
     if (!e.matches('.tr,details.note,details.ctx')) return;
     if (ride) e.animate([{translate: `0 ${ride}px`}, {translate: '0 0'}], T);
     e.animate([{opacity: 0}, {opacity: 1}], FADE);
   });
   const th = app.querySelector('.inner>.solo>span'); if (th) th.animate([{opacity: 0}, {opacity: 1}], FADE);
   // the leaving task line goes up with the line above it while it fades
-  const eb = now.findIndex(e => e.classList.contains('eyebrow')), ev = eb < 0 ? 0 : fin[eb].top - old.get('eyebrow').r.top;
+  const eb = now.findIndex(e => e.classList.contains('eyebrow')), ev = eb < 0 ? 0 : fin[eb].top - old.get('eyebrow').top;
   ghosts.forEach(g => {
     (qv || document.body).appendChild(g);
     g.animate([{translate: '0 0'}, {translate: `0 ${ev}px`}], T);
@@ -1136,9 +1140,11 @@ function hitFx(el, color, o = {}){
   d.innerHTML = [[0, 12, 2, .95], [70, 24, 1.5, .7], [140, 38, 1, .45]].map(([dl, s, bw, op]) => `<i style="--dl:${dl}ms;--s:${s}px;--bw:${bw}px;--op:${op}"></i>`).join('') + '<b></b>';
   document.body.appendChild(d); setTimeout(() => d.remove(), 900);
   if (g) {
-    const f = d.animate(grow ? [{translate: `0 ${g.vy}px`, height: g.h0 * k + 'px'}, {translate: '0 0', height: hh + 'px'}]
-      : [{translate: `0 ${g.vy}px`}, {translate: '0 0'}], {duration: GLIDE, easing: GEASE});
-    f.currentTime = g.a.currentTime;   // same clock as the button (both still pending in the first frame start together)
+    // the ring is laid out where its button ends up: it moves on the GPU with the button, and around a choice that is
+    // still growing it grows the same way (around its middle)
+    const T = {duration: GLIDE, easing: GEASE};
+    gsync(d.animate([{translate: `0 ${g.dy}px`}, {translate: '0 0'}], T), g.a);
+    if (grow) gsync(d.animate([{height: g.h0 * k + 'px', marginTop: (g.h1 - g.h0) * k / 2 + 'px'}, {height: hh + 'px', marginTop: '0px'}], T), g.a);
   }
 }
 function optFlash(el){
@@ -1149,11 +1155,20 @@ function optFlash(el){
 /* correct answer: streaks of light shoot out from the middle of the screen across the whole page, in shades of the
    theme colour (plus white in dark mode). Specks near the middle first, then they speed up and stretch as they fly out.
    Each streak is one small element moved only by transform and opacity, so the browser plays the whole burst on the
-   GPU: nothing is drawn frame by frame, and it stays smooth while the page redraws the answer at the same moment. */
-function warp(){
+   GPU: nothing is drawn frame by frame, and it stays smooth while the page redraws the answer at the same moment.
+   Making the streaks and their paths takes the browser ~20 ms (a phone several times that), which used to land on the
+   very moment of the answer, just as the page starts to glide. So the next burst is made ahead: a few streaks at a time
+   in idle moments after a choice is picked, kept hidden and paused. A right answer then only presses play (~1 ms). */
+let WP = null;
+const idle = window.requestIdleCallback ? f => requestIdleCallback(f, {timeout: 50})
+  : f => setTimeout(() => f({timeRemaining: () => 0}), 20);
+function warpPrep(){
   const W = innerWidth, H = innerHeight;
   const t = document.documentElement.getAttribute('data-theme');
   const dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  const key = [W, H, dark, ACC()].join();
+  if (WP && WP.key === key && WP.box.isConnected) return WP;
+  if (WP) WP.box.remove();
   const R = Math.hypot(W, H) / 2, m = Math.min(W, H), L = dark ? [58, 72, 94] : [50, 52, 60];
   const hx = ACC().replace('#', ''), [cr, cg, cb] = [0, 2, 4].map(i => parseInt(hx.slice(i, i + 2), 16) / 255);
   const mx = Math.max(cr, cg, cb), d = mx - Math.min(cr, cg, cb) || 1;
@@ -1163,8 +1178,8 @@ function warp(){
   const U = [0, .2, .4, .6, .8, 1], EZ = U.slice(0, 5).map((u, i) => { const c = u / (u + U[i + 1]); return `cubic-bezier(.333,${2 * c / 3},.667,${(2 * c + 1) / 3})`; });
   const grad = (h, sa, al) => `linear-gradient(90deg,hsla(${h},${sa}%,${L[0]}%,0),hsla(${h},${sa}%,${L[0]}%,${al}) 60%,` +
     `hsla(${h + 6},${sa}%,${L[1]}%,${al}) 92%,hsla(${h + 10},${sa}%,${L[2]}%,${al * .6}))`;
-  const box = document.createElement('div'); box.className = 'warp'; document.body.appendChild(box);
-  for (let j = W < 600 ? 100 : 140; j--;) {
+  const box = document.createElement('div'); box.className = 'warp'; box.style.visibility = 'hidden'; document.body.appendChild(box);
+  const an = [], make = () => {
     const a = Math.random() * 360, r0 = m * (.03 + Math.random() * .3), k = (.35 + Math.random() * 1.1) * R * 1.5;
     const w = (.35 + Math.random() * 1.1) * 1.85, h = HUE[Math.random() * HUE.length | 0], dh = Math.random() < .5 ? 12 : -12;
     const sa = dark && Math.random() < .2 ? 20 : 100, len = u => 2 + (r0 + k * u * u) * (.06 + .4 * u), LM = len(1);
@@ -1176,10 +1191,26 @@ function warp(){
     // flies out at r0 + k·u², speeding up; dim specks near the middle, bright long streaks out at the edges
     const tf = u => `rotate(${a}deg) translateX(${r0 + k * u * u}px) scale(${len(u) / LM},${(.35 + 1.5 * u) / 1.85})`;
     const op = u => Math.min(1, u * 5) * (1 - u ** 4) * Math.min(1, .2 + (r0 + k * u * u) / R);
-    s.animate(U.map((u, i) => ({offset: u, transform: tf(u), opacity: op(u), easing: i < 5 ? EZ[i] : 'linear'})),
+    const f = s.animate(U.map((u, i) => ({offset: u, transform: tf(u), opacity: op(u), easing: i < 5 ? EZ[i] : 'linear'})),
       {duration: T - 70, delay: Math.random() * 70, fill: 'both'});
-  }
-  setTimeout(() => box.remove(), T + 60);
+    f.pause(); an.push(f);
+  };
+  const p = WP = {key, box, an, n: W < 600 ? 100 : 140, make, T};
+  // the idle time there is, and at least 4 ms a turn, so it also finishes soon on a phone that is never quite idle
+  const step = dl => {
+    if (WP !== p) return;
+    const t0 = performance.now();
+    while (an.length < p.n && (dl.timeRemaining() > 3 || performance.now() - t0 < 4)) make();
+    if (an.length < p.n) idle(step);
+  };
+  idle(step);
+  return p;
+}
+function warp(){
+  const p = warpPrep(); WP = null;
+  while (p.an.length < p.n) p.make();   // whatever idle time has not made yet
+  p.box.style.visibility = ''; p.an.forEach(f => f.play());
+  setTimeout(() => p.box.remove(), p.T + 60);
 }
 /* press feel on every button */
 let pressedEl = null;
@@ -1202,6 +1233,7 @@ function pick(i){
   if (el) { el.classList.add('justsel'); hitFx(el, ACC(), {r:16}); }
   const sb = document.querySelector('[data-act=check]');
   if (sb) { sb.classList.add('ready-pop'); setTimeout(() => { if (sb.isConnected) hitFx(sb, ACC(), {r:14}); }, 110); }
+  warpPrep();   // the burst for a right answer, made in idle moments while the learner decides
 }
 function useHint(){
   const it = curItem();
