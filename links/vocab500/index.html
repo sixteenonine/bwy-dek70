@@ -459,8 +459,9 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 @keyframes hitRing{0%{opacity:var(--op);inset:0;border-radius:var(--r,16px)}100%{opacity:0;inset:calc(var(--s) * -1);border-radius:calc(var(--r,16px) + var(--s))}}
 @keyframes hitFlash{0%{opacity:1}100%{opacity:0}}
 /* ตอบถูก: แสงวิ่งออกจากกลางจอไปทั่วหน้า สีโทนส้ม (โหมดมืดมีขาวปน) แบบ /practice warp · เส้นแสงแต่ละเส้นขยับแค่ transform/opacity
-   GPU เล่นเองทั้งชุด ไม่ทำให้หน้ากว้างขึ้น · แสงวาบขาวบนปุ่มที่ถูก (practice optFlash) */
-.warp{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden;contain:strict}
+   GPU เล่นเองทั้งชุด ไม่ทำให้หน้ากว้างขึ้น · แสงวาบขาวบนปุ่มที่ถูก (practice optFlash)
+   เครื่องที่มี Worker + OffscreenCanvas: .warp เป็น canvas แผ่นเดียวที่ Worker วาดเส้นชุดเดียวกัน (ดู warpCore ในสคริปต์) · .warp i ใช้กับเครื่องที่ไม่มี */
+.warp{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;overflow:hidden;contain:strict}
 .warp i{position:absolute;left:50%;top:50%;border-radius:9px}
 .optflash{position:absolute;inset:0;z-index:2;border-radius:inherit;background:#fff;pointer-events:none;box-shadow:0 0 18px rgba(255,255,255,.9)}
 /* ---------- หน้าสรุปคะแนน แนวหน้าประกาศผลสอบ (เจ้าของส่งรูปหน้าผลสอบมาเป็นแบบ 6 ธ.ค. 69) ----------
@@ -1300,15 +1301,137 @@ idioms 100</span></p></aside>
   // เส้นแสงแต่ละเส้นเป็น element เล็กๆ ขยับด้วย transform/opacity อย่างเดียว GPU เล่นเองทั้งชุด ไม่มีอะไรวาดทีละเฟรม
   // การสร้างเส้นแสงกับทางวิ่งกินเวลา ~20 ms (มือถือนานกว่านั้นหลายเท่า) ถ้าทำตอนกดตรวจจะชนจังหวะที่หน้าเริ่มเลื่อนไปหน้าเฉลยแล้วกระตุก
   // เลยทำล่วงหน้า: หลังแตะตัวเลือก ทยอยสร้างทีละไม่กี่เส้นตอนเครื่องว่าง ซ่อนและหยุดไว้ · ตอบถูกแล้วแค่กดเล่น (~1 ms)
-  var WP = null, idle = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 50 }); }
+  // วัด 20 ธ.ค. 69 (เครื่องจำลองมือถือช้า): เส้นแสง 100 element แม้การ์ดจอเล่นเอง ทุกเฟรมที่หน้ามีอย่างอื่นขยับ (หน้าเลื่อนไปหน้าเฉลย วงแสง) เครื่องยังต้องคำนวณสไตล์ทุกเส้นใหม่
+  // ~50 ms ต่อเฟรม = ตัวที่ทำให้ช่วงนั้นกระตุกที่สุด (ปิดแสงวิ่งแล้วเวลาเฟรมที่หายไปลดลง ~40%) และการ์ดจอต้องคำนวณทางวิ่ง 100 เส้นทุกเฟรมด้วย
+  // เลยวาดเส้นชุดเดิม (สุ่มแบบเดิม ทางวิ่ง ความเร็ว ความจาง สี ทุกค่าเดิม) ลง canvas แผ่นเดียวใน Worker (อีกเธรด) ดู warpCore() · หน้าไม่ต้องทำอะไรระหว่างแสงวิ่ง และแสงไม่สะดุดตอนหน้ายุ่ง
+  // เครื่องที่ไม่มี Worker / OffscreenCanvas (iOS ต่ำกว่า 16.4 ฯลฯ) หรือเปิด Worker ไม่ได้ ใช้แบบ element ด้านล่างเหมือนเดิม
+  var WP = null, WK = null, idle = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 50 }); }
     : function (f) { setTimeout(function () { f({ timeRemaining: function () { return 0; } }); }, 20); };
+  // ตัววาดใน Worker: โค้ดทั้งฟังก์ชันนี้ถูกส่งไปรันใน Worker (ใช้ของข้างนอกไม่ได้) · รับ { c: OffscreenCanvas } · { size, lines, L, R, T } · { play }
+  // แต่ละเส้นวาดครั้งเดียวที่ขนาดเต็มและความละเอียดจอ (เหมือนการ์ดจอวาด element ไว้ครั้งเดียว) เรียงเก็บในภาพรวมภาพเดียว
+  // แต่ละเฟรมแค่วางภาพเส้นนั้นด้วย transform + ความจางของเวลานั้น (คีย์เฟรม 6 จุด + cubic-bezier ช่วงละตัวแบบเดียวกับ animation เดิม) = วิธีที่การ์ดจอเล่น element เดิม ภาพเลยเหมือนเดิม
+  function warpCore(G) {
+    var cv, cx, at, P = 2, Z = 1, W = 0, H = 0, ln = [], T = 520, D = 450, t0 = -1, run = false, pend = null;
+    var U = [0, .2, .4, .6, .8, 1], EZ = U.slice(0, 5).map(function (u, i) { var c = u / (u + U[i + 1]); return bez(.333, 2 * c / 3, .667, (2 * c + 1) / 3); });
+    var raf = G.requestAnimationFrame ? function (f) { G.requestAnimationFrame(f); } : function (f) { setTimeout(function () { f(performance.now()); }, 16); };
+    // cubic-bezier แบบเบราว์เซอร์: หา t จาก x (นิวตัน ถ้าไม่ลู่เข้าก็แบ่งครึ่ง) แล้วคืน y
+    function bez(x1, y1, x2, y2) {
+      var c1 = 3 * x1, bx = 3 * (x2 - x1) - c1, ax = 1 - c1 - bx, d1 = 3 * y1, by = 3 * (y2 - y1) - d1, ay = 1 - d1 - by;
+      function X(t) { return ((ax * t + bx) * t + c1) * t; }
+      return function (x) {
+        var t = x, i, d, s, lo = 0, hi = 1;
+        for (i = 0; i < 8; i++) { d = X(t) - x; if (Math.abs(d) < 1e-7) break; s = (3 * ax * t + 2 * bx) * t + c1; if (Math.abs(s) < 1e-6) { i = 8; break; } t -= d / s; }
+        if (i === 8) { t = x; while (hi - lo > 1e-7) { if (X(t) < x) lo = t; else hi = t; t = (lo + hi) / 2; } }
+        return ((ay * t + by) * t + d1) * t;
+      };
+    }
+    function rgb(h, s, l) { // hsl → [r, g, b] แบบ CSS
+      h = ((h % 360) + 360) % 360 / 360; s /= 100; l /= 100;
+      var q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+      return [h + 1 / 3, h, h - 1 / 3].map(function (t) { t = t < 0 ? t + 1 : t > 1 ? t - 1 : t; return 255 * (t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p); });
+    }
+    // ไล่สีเดียวกับ grad() ของแบบ element · ช่วงท้ายที่สีกับความใสเปลี่ยนพร้อมกัน เติมจุดสีย่อยให้ผสมแบบ CSS (premultiplied) ไม่ใช่แบบ canvas
+    function grad(x, len, h, sa, al, L) {
+      var g = x.createLinearGradient(0, 0, len, 0), A = rgb(h + 6, sa, L[1]), B = rgb(h + 10, sa, L[2]), j, f, a;
+      g.addColorStop(0, "hsla(" + h + "," + sa + "%," + L[0] + "%,0)");
+      g.addColorStop(.6, "hsla(" + h + "," + sa + "%," + L[0] + "%," + al + ")");
+      g.addColorStop(.92, "hsla(" + (h + 6) + "," + sa + "%," + L[1] + "%," + al + ")");
+      for (j = 1; j <= 8; j++) {
+        f = j / 8; a = al * (1 - .4 * f);
+        g.addColorStop(Math.min(1, .92 + .08 * f), "rgba(" + [0, 1, 2].map(function (i) { return (A[i] * (1 - f) + B[i] * .6 * f) * al / a; }).join(",") + "," + a + ")");
+      }
+      return g;
+    }
+    function clear() { cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1; cx.clearRect(0, 0, cv.width, cv.height); }
+    function build(d) {
+      var L = d.L, R = d.R, x = 0, y = 0, rh = 0, AW = 1024, ax;
+      T = d.T; D = T - 70;
+      ln = d.lines.map(function (p) { // p = [มุม, r0, k, w, hue, dh, sa, หน่วง] ค่าเดียวกับแบบ element
+        var r0 = p[1], k = p[2], LM = 2 + (r0 + k) * .46, A = p[0] * Math.PI / 180;
+        var l = { c: Math.cos(A), s: Math.sin(A), w: p[3], LM: LM, h: p[4], dh: p[5], sa: p[6], dl: p[7], sw: Math.ceil(LM * Z) + 2 * P, sh: Math.ceil(1.8 * p[3] * Z) + 2 * P,
+          kf: U.map(function (u) { var r = r0 + k * u * u; return [r, (2 + r * (.06 + .4 * u)) / LM, (.35 + 1.5 * u) / 1.85, Math.min(1, u * 5) * (1 - Math.pow(u, 4)) * Math.min(1, .2 + r / R)]; }) };
+        AW = Math.max(AW, l.sw);
+        return l;
+      });
+      ln.forEach(function (l) { if (x + l.sw > AW) { x = 0; y += rh; rh = 0; } l.ox = x; l.oy = y; x += l.sw; rh = Math.max(rh, l.sh); });
+      at = new OffscreenCanvas(AW, y + rh); ax = at.getContext("2d");
+      // กล่อง LM × 1.8w มุมมน 9px (CSS ย่อมุมเมื่อกล่องเตี้ยกว่า 18px) · ชั้นล่าง 98.5% × 44.4% ชิดล่าง · ชั้นบน 100% × 55.6% · วาดที่ความละเอียดจอ (Z)
+      ln.forEach(function (l) {
+        var bw = l.LM * Z, bh = 1.8 * l.w * Z, r = Math.min(9 * Z, bw / 2, bh / 2), y1 = bh * .556;
+        ax.setTransform(1, 0, 0, 1, l.ox + P, l.oy + P); ax.save();
+        ax.beginPath(); ax.moveTo(r, 0); ax.arcTo(bw, 0, bw, bh, r); ax.arcTo(bw, bh, 0, bh, r); ax.arcTo(0, bh, 0, 0, r); ax.arcTo(0, 0, bw, 0, r); ax.closePath(); ax.clip();
+        ax.fillStyle = grad(ax, bw * .985, l.h + l.dh, l.sa, .75, L); ax.fillRect(0, y1, bw * .985, bh - y1);
+        ax.fillStyle = grad(ax, bw, l.h, l.sa, 1, L); ax.fillRect(0, 0, bw, y1);
+        ax.restore();
+      });
+      clear();
+    }
+    // เวลา t (ms นับจากเฟรมแรก): หัวเส้นอยู่กลางจอ หมุนตามมุม เลื่อนออก r แล้วยืด/หด (เหมือน rotate() translateX() scale() เดิม)
+    function draw(t) {
+      var fx = cv.width / W, fy = cv.height / H, i, l, q, j, e, A, B, o, r, sx, sy;
+      clear();
+      for (i = 0; i < ln.length; i++) {
+        l = ln[i]; q = t - l.dl;
+        if (q <= 0 || q >= D) continue; // ก่อนเริ่ม/หลังจบ ความจาง 0 อยู่แล้ว
+        q /= D; j = Math.min(4, Math.floor(q * 5)); e = EZ[j](q * 5 - j); A = l.kf[j]; B = l.kf[j + 1];
+        o = A[3] + (B[3] - A[3]) * e; if (o <= 0) continue;
+        r = A[0] + (B[0] - A[0]) * e; sx = A[1] + (B[1] - A[1]) * e; sy = A[2] + (B[2] - A[2]) * e;
+        cx.globalAlpha = Math.min(1, o);
+        cx.setTransform(fx * l.c * sx, fy * l.s * sx, -fx * l.s * sy, fy * l.c * sy, fx * (W / 2 + l.c * r), fy * (H / 2 + l.s * r));
+        cx.drawImage(at, l.ox, l.oy, l.sw, l.sh, -l.LM - P / Z, -l.w / 2 - P / Z, l.sw / Z, l.sh / Z);
+      }
+    }
+    function frame(now) {
+      if (!run) return;
+      if (t0 < 0) t0 = now;
+      if (now - t0 >= T) { run = false; clear(); G.postMessage({ end: 1 }); if (pend) { var d = pend; pend = null; msg(d); } return; }
+      draw(now - t0); raf(frame);
+    }
+    function msg(d) {
+      if (d.c) { cv = d.c; cx = cv.getContext("2d"); }
+      if ((d.size || d.lines) && run) { pend = d; return; } // ชุดเส้นของข้อใหม่มาระหว่างแสงวิ่งอยู่ = ทำหลังจบ
+      if (d.size) { W = d.size[0]; H = d.size[1]; Z = d.size[2]; cv.width = Math.max(1, Math.round(W * Z)); cv.height = Math.max(1, Math.round(H * Z)); }
+      if (d.lines) build(d);
+      if (d.play) { if (!at) G.postMessage({ end: 1 }); else { t0 = -1; if (!run) { run = true; raf(frame); } } }
+    }
+    G.onmessage = function (e) { msg(e.data); };
+  }
+  // เปิด Worker ครั้งแรกที่ต้องใช้ · canvas เต็มจอ (CSS .warp) โผล่ตั้งแต่แตะตัวเลือก (ใสอยู่) จนแสงวิ่งจบ ให้เฟรมจาก Worker ขึ้นจอได้เองไม่ต้องรอหน้า · คืน false = ใช้แบบ element
+  function wkStart() {
+    if (WK !== null) return WK;
+    WK = false;
+    var C = window.HTMLCanvasElement && HTMLCanvasElement.prototype, w, c, o, k;
+    if (!window.Worker || !window.Blob || !window.URL || !window.OffscreenCanvas || !C || !C.transferControlToOffscreen) return WK;
+    try {
+      w = new Worker(URL.createObjectURL(new Blob(["(" + warpCore + ")(self)"], { type: "text/javascript" })));
+      c = el("canvas", "warp"); c.setAttribute("aria-hidden", "true"); c.style.visibility = "hidden"; document.body.appendChild(c);
+      o = c.transferControlToOffscreen(); w.postMessage({ c: o }, [o]);
+    } catch (e) { if (w) w.terminate(); if (c) c.remove(); return WK; }
+    k = WK = { c: c, w: w, show: false, run: false };
+    w.onmessage = function (e) { if (e.data && e.data.end) { k.run = false; wkVis(); } };
+    w.onerror = function () { w.terminate(); c.remove(); if (WK === k) { WK = false; if (WP && WP.wk) WP = null; } };
+    return WK;
+  }
+  function wkVis() { if (WK) WK.c.style.visibility = WK.show || WK.run ? "" : "hidden"; }
   function warpPrep() {
-    if (!Element.prototype.animate) return null;
+    var K = wkStart();
+    if (!K && !Element.prototype.animate) return null;
     var W = innerWidth, H = innerHeight, dark = matchMedia("(prefers-color-scheme: dark)").matches, key = [W, H, dark].join();
-    if (WP && WP.key === key && WP.box.isConnected) return WP;
-    if (WP) WP.box.remove();
+    if (WP && WP.key === key && (WP.wk ? !!WK : WP.box.isConnected)) return WP;
+    if (WP && WP.box) WP.box.remove();
     var R = Math.hypot(W, H) / 2, m = Math.min(W, H), L = dark ? [58, 72, 94] : [50, 52, 60];
     var HUE = [-14, -6, 0, 0, 10, 22].map(function (x) { return 19.6 + x; }), T = 520; // 19.6 = hue ของส้ม #FE5300
+    if (K) { // สุ่มลำดับเดียวกับ make() ด้านล่าง แล้วส่งให้ Worker วาด
+      var ls = [], n = W < 600 ? 100 : 140, j, a, r0, k, w, h, dh, sa;
+      for (j = 0; j < n; j++) {
+        a = Math.random() * 360; r0 = m * (.03 + Math.random() * .3); k = (.35 + Math.random() * 1.1) * R * 1.5;
+        w = (.35 + Math.random() * 1.1) * 1.85; h = HUE[Math.random() * HUE.length | 0]; dh = Math.random() < .5 ? 12 : -12;
+        sa = dark && Math.random() < .2 ? 20 : 100;
+        ls.push([a, r0, k, w, h, dh, sa, Math.random() * 70]);
+      }
+      K.w.postMessage({ size: [K.c.clientWidth || W, K.c.clientHeight || H, window.devicePixelRatio || 1], lines: ls, L: L, R: R, T: T });
+      return WP = { key: key, wk: true, n: n, T: T };
+    }
     // 6 คีย์เฟรม ระหว่างคู่ไหนก็ใช้ความเร่งเท่าช่วงนั้นของ u² พอดี ความเร็วเลยเพิ่มขึ้นต่อเนื่อง
     var U = [0, .2, .4, .6, .8, 1], EZ = U.slice(0, 5).map(function (u, i) { var c = u / (u + U[i + 1]); return "cubic-bezier(.333," + 2 * c / 3 + ",.667," + (2 * c + 1) / 3 + ")"; });
     function grad(h, sa, al) {
@@ -1345,10 +1468,14 @@ idioms 100</span></p></aside>
   }
   // เส้นแสงที่ทำครบแล้วโผล่ไว้ก่อนตอนเลือกตัวเลือกแล้ว (ทุกเส้นยังใส 0% มองไม่เห็น): การ์ดจอวาดเส้นแสงรอไว้ ตอนตอบถูกไม่ต้องวาดใหม่ทั้งหมดในเฟรมเดียว
   // ยังไม่เลือก / ตอบผิด / ข้อใหม่ = ซ่อน (ไม่ให้มีเลเยอร์เพิ่มอีก 100 ชั้นค้างไว้ตอนอ่านโจทย์)
-  function warpShow(on) { if (WP && WP.box.isConnected) WP.box.style.visibility = on && WP.an.length === WP.n ? "" : "hidden"; }
+  function warpShow(on) {
+    if (WK) { WK.show = on; wkVis(); }
+    if (WP && WP.box && WP.box.isConnected) WP.box.style.visibility = on && WP.an.length === WP.n ? "" : "hidden";
+  }
   function warp() {
     var p = !CALM.matches && warpPrep(); if (!p) return;
     WP = null;
+    if (p.wk) { WK.show = false; WK.run = true; wkVis(); WK.w.postMessage({ play: 1 }); return; } // ซ่อนเองเมื่อ Worker บอกว่าจบ
     // เครื่องช้าที่เวลาว่างยังทำไม่ครบ: ทำเพิ่มได้ไม่เกิน ~3 ms แล้วเล่นเท่าที่มี (วัด 20 ธ.ค. 69: ทำส่วนที่เหลือทั้งหมดตอนกด = จอค้าง 0.2–0.3 วินาทีบนมือถือช้า)
     var t0 = performance.now(); while (p.an.length < p.n && performance.now() - t0 < 3) p.make();
     p.box.style.visibility = ""; p.an.forEach(function (f) { f.play(); });
