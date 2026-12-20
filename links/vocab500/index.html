@@ -376,6 +376,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .qv .inner{padding:14px 0 0}
 .qv .eyebrow{text-align:center;color:var(--q-acc2);font-weight:600;font-size:14px;margin:0 0 4px}
 .qv .task{text-align:center;color:var(--q-ink);font-weight:400;font-size:18px;line-height:1.4;margin:0 0 var(--q-gap)}
+.qv .task .nw{white-space:nowrap} /* "คำตัวหนา" ไม่ขาดกลางคำ (หน้าเต็มจอบรรทัดยาวขึ้น ตัดเป็น "คำตัว / หนา") */
 .qv .passage{font-family:Literata,"Times New Roman",serif;color:var(--q-ink);font-size:18px;line-height:1.65;margin:0 0 var(--q-gap);overflow-wrap:anywhere}
 .qv .passage .tg{font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 .qv .answered .task{display:none}
@@ -459,8 +460,9 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 @keyframes hitRing{0%{opacity:var(--op);inset:0;border-radius:var(--r,16px)}100%{opacity:0;inset:calc(var(--s) * -1);border-radius:calc(var(--r,16px) + var(--s))}}
 @keyframes hitFlash{0%{opacity:1}100%{opacity:0}}
 /* ตอบถูก: แสงวิ่งออกจากกลางจอไปทั่วหน้า สีโทนส้ม (โหมดมืดมีขาวปน) แบบ /practice warp · เส้นแสงแต่ละเส้นขยับแค่ transform/opacity
-   GPU เล่นเองทั้งชุด ไม่ทำให้หน้ากว้างขึ้น · แสงวาบขาวบนปุ่มที่ถูก (practice optFlash) */
-.warp{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden;contain:strict}
+   GPU เล่นเองทั้งชุด ไม่ทำให้หน้ากว้างขึ้น · แสงวาบขาวบนปุ่มที่ถูก (practice optFlash)
+   เครื่องที่มี Worker + OffscreenCanvas: .warp เป็น canvas แผ่นเดียวที่ Worker วาดเส้นชุดเดียวกัน (ดู warpCore ในสคริปต์) · .warp i ใช้กับเครื่องที่ไม่มี */
+.warp{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;overflow:hidden;contain:strict}
 .warp i{position:absolute;left:50%;top:50%;border-radius:9px}
 .optflash{position:absolute;inset:0;z-index:2;border-radius:inherit;background:#fff;pointer-events:none;box-shadow:0 0 18px rgba(255,255,255,.9)}
 /* ---------- หน้าสรุปคะแนน แนวหน้าประกาศผลสอบ (เจ้าของส่งรูปหน้าผลสอบมาเป็นแบบ 6 ธ.ค. 69) ----------
@@ -548,6 +550,26 @@ main>*{max-width:540px}
 .bar{left:var(--side);padding-left:calc(var(--book) * var(--over) + var(--gap));padding-right:48px}
 .bar .in{max-width:540px;margin:0}
 }
+/* ---------- หน้าลองทำเต็มจอ (เจ้าของขอ 20 ธ.ค. 69: "ตอนกดเริ่มทำ ขึ้นมาเต็มจอเหมือนของจริง ไม่ต้องมีปกเล่ม ไม่มีพื้นหลัง") ----------
+   สคริปต์ใส่ class qfull ที่ <html> ตอนอยู่หน้าลองทำ (ดู view()) · ซ่อนปก iPad ประกาย (.stage) พื้นจุด (body::before) แถบส้ม (body::after) ไฟ LED
+   ทั้งหน้าเป็นพื้นเทาเดียวกับกล่องลองทำ (--q-bg ของ .quiz.asq) · กล่องไม่มีขอบ/มุมมน วางแบบหน้าทำโจทย์ของ /practice:
+   กว้างสุด 840 ขอบข้าง 16 (จอกว้าง 48) · เนื้อหากว้างสุด 600 อยู่กลางจอแนวตั้ง · ปุ่ม "กลับไปรายละเอียด" เหลือลูกศร ‹ มุมซ้ายบน แถวเดียวกับ "บทที่ 1 · 1/10"
+   แถบซื้อล่างจออยู่เหมือนเดิม · หน้าคะแนนเป็นการ์ดเดิมกลางจอ ใต้แถวลูกศร */
+html.qfull{background:#EEEEF0}
+@media (prefers-color-scheme:dark){html.qfull{background:#0A0A0C}}
+.qfull body::before,.qfull body::after,.qfull .leds,.qfull .stage{display:none}
+.qfull main{max-width:none;margin:0;padding:env(safe-area-inset-top,0px) 0 var(--barh,150px)}
+.qfull main>*{max-width:none}
+.qfull #quiz{position:relative;display:flow-root;max-width:840px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.qfull .back{position:absolute;z-index:2;top:12px;left:calc(max(16px,env(safe-area-inset-left,0px)) - 8px);width:40px;height:40px;margin:0;padding:0;justify-content:center;border-radius:14px;color:var(--ink);font-size:0}
+.qfull .back svg{width:22px;height:22px;margin-left:-2px}
+@media (hover:hover){.qfull .back:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}}
+.qfull .quiz.asq{display:flex;flex-direction:column;min-height:calc(100vh - var(--barh,150px));min-height:calc(100dvh - var(--barh,150px) - env(safe-area-inset-top,0px));padding:8px 0 24px;border:0;border-radius:0;background:none}
+.qfull .qv{flex:1;display:flex;flex-direction:column}
+.qfull .qv .inner{width:100%;max-width:600px;margin:auto}
+.qfull .quiz:not(.asq){max-width:540px;margin:60px auto 24px}
+@media (min-width:768px){.qfull #quiz{padding:0 48px}.qfull .back{left:40px}}
+@media (min-width:880px){.qfull .bar{left:0;padding-left:48px;padding-right:48px}.qfull .bar .in{max-width:600px;margin:0 auto}}
 </style>
 </head>
 <body>
@@ -703,6 +725,11 @@ idioms 100</span></p></aside>
   // แอนิเมชันเปิดหน้า เล่นครั้งเดียว: เอาคลาส intro ออกเมื่อจบ (กันเล่นซ้ำตอนสลับหน้า)
   setTimeout(function () { document.documentElement.classList.remove("intro"); }, 1600);
 
+  // ตอนกดตรวจคำตอบ หน้าลองทำตั้งเวลานี้ไว้ (แสงวิ่ง + เลื่อนไปหน้าเฉลย ~0.65 วินาที) แสงระยิบกับพื้นจุดไฟหยุดวาดถึงตอนนั้น ให้เครื่องว่างเล่นเอฟเฟกต์
+  // (วัด 20 ธ.ค. 69 บนเครื่องจำลองมือถือช้า: สองอย่างนี้กินเวลาเครื่องเกือบหมดแม้หน้าอยู่เฉยๆ ถ้ามาตรงจังหวะเอฟเฟกต์ เฟรมหลุด)
+  var FXHOLD = 0;
+  // หน้าลองทำเต็มจอ (view "quiz") ซ่อนพื้น LED: QFULL = true ไฟหยุดวาด · กลับหน้ารายละเอียดแล้ว view() เรียก LEDON() ให้วาดต่อ
+  var QFULL = false, LEDON = null;
   // ---------- แสงระยิบรอบเล่ม (หน้าตาดู CSS .sparks) ----------
   // เม็ดแสง 3 แบบเหมือนในคลิปที่เจ้าของส่งมา: far = จุดเล็กคม อยู่ไกล กะพริบถี่ · mid = ดาวแกนขาวรัศมีส้ม · near = วงกลมเบลอสีส้ม (ใกล้ หลุดโฟกัส ลอยเร็วกว่า)
   // เกิดรอบๆ ปก (ยิ่งใกล้ขอบปกยิ่งเยอะ ตั้งที่ FALL) ลอยขึ้นช้าๆ เฉียงซ้ายนิดๆ ส่ายไปมา จางเข้า → กะพริบ → จางออก แล้วไปเกิดที่ใหม่
@@ -712,7 +739,7 @@ idioms 100</span></p></aside>
     var cv = $("#sparks"), book = $("#book"), stage = $(".stage"), pad = $(".pad");
     if (!cv || !book || !stage || !cv.getContext) return;
     var ctx = cv.getContext("2d"), still = REDUCE.matches;
-    var COUNT = { far: 18, mid: 9, near: 6 }, FALL = 55, EDGE = 24;
+    var COUNT = { far: 18, mid: 9, near: 6 }, FALL = 55, EDGE = 24, FPS = 30; // FPS: เม็ดแสงลอยช้า (ไม่เกิน ~20 px/วินาที) วาด 30 ครั้งต่อวินาทีก็ขยับไม่ถึง 1 px ต่อครั้ง ดูเหมือน 60
     function sprite(stops) {
       var c = document.createElement("canvas"), x, g; c.width = c.height = 64; x = c.getContext("2d");
       g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -773,10 +800,14 @@ idioms 100</span></p></aside>
         ctx.globalAlpha = al; ctx.drawImage(SPR[p.k], x - p.d / 2, y - p.d / 2, p.d, p.d);
       });
     }
+    // ขอเฟรมเฉพาะตอนจะวาด (FPS ครั้งต่อวินาที) · เดิมวาดทุกเฟรม (60) ทั้งหน้าเลยต้องสร้างเฟรมใหม่ทุก 16 ms: วัด 20 ธ.ค. 69 กินเวลาเครื่องราว 3 ใน 4 บนมือถือช้า
+    // raf เก็บทั้งเลข setTimeout และเลขขอเฟรม (go() ดูแค่ว่ามีรอบรออยู่ไหม)
     function loop(now) {
       raf = 0; if (!seen || document.hidden) return;
-      draw(last ? Math.min(.05, (now - last) / 1000) : 0); last = now;
-      raf = requestAnimationFrame(loop);
+      var hold = FXHOLD - performance.now();
+      if (hold <= 0) draw(last ? Math.min(.05, (now - last) / 1000) : 0);
+      last = now;
+      raf = setTimeout(function () { raf = requestAnimationFrame(loop); }, Math.max(hold, 1000 / FPS - 8));
     }
     function go() { if (!still && !raf && seen && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } }
     measure();
@@ -789,9 +820,6 @@ idioms 100</span></p></aside>
     go();
   })();
 
-  // ตอนกดตรวจคำตอบ หน้าลองทำตั้งเวลานี้ไว้ (แสงวิ่ง + เลื่อนไปหน้าเฉลย ~0.65 วินาที) พื้นจุดไฟหยุดวาดถึงตอนนั้น ให้เครื่องว่างเล่นเอฟเฟกต์
-  // (วัด 20 ธ.ค. 69: พื้นจุดไฟวาดครั้งหนึ่งกินเวลาเครื่องพอๆ กับเฟรมทั้งเฟรมบนมือถือช้า ถ้ามาตรงจังหวะเอฟเฟกต์ เฟรมหลุด)
-  var FXHOLD = 0;
   // ---------- พื้นจุดไฟ LED สีส้ม (หน้าตาดู CSS .leds) ----------
   // ทุกจุดในตาราง (ตรงกับจุดพื้นของ body::before) ดูค่าจาก noise 2 ชั้นที่เลื่อนไปตามเวลา: ค่าเกิน LV[0] = จุดสว่าง, LV[1] = วงแหวน, LV[2] = วงแหวนสว่างจัด
   // ยิ่งค่า LV ต่ำ ไฟยิ่งติดเยอะ · AL = ความสว่างรวม (โหมดมืด/สว่าง) · FPS = วาดกี่ครั้งต่อวินาที
@@ -807,6 +835,22 @@ idioms 100</span></p></aside>
     // ไฟเฟรมล่าสุดเก็บไว้ใน buf (ยังไม่เจาะ) เลื่อนหน้าแค่แปะ buf กลับแล้วเจาะใหม่ ไม่ต้องคำนวณไฟทั้งจอใหม่ (เร็วกว่าราว 70 เท่า)
     var main = $("main"), TXT = null, PAD = 7, SOFT = 12, rg = document.createRange();
     var buf = document.createElement("canvas"), bx = buf.getContext("2d");
+    // ไฟหลังการ์ดพื้นทึบ (กล่องลองทำ ~70% ของจอมือถือ) มองไม่เห็นอยู่แล้ว ไม่ต้องคำนวณ/วาด: hid() = กรอบที่ไฟทั้งดวง (S) ซ่อนหลังการ์ดแน่ๆ
+    // หดจากขอบการ์ดเท่าความมนของมุม + เผื่อเลื่อนหน้า MARG · การ์ด (หรือกล่องที่ครอบ) กำลังจาง opacity < 1 = ไม่ข้าม เพราะไฟยังโผล่ผ่าน
+    // เลื่อนหน้าเกิน MARG ก่อนรอบวาดถัดไป (จุดที่ข้ามไว้จะโผล่) = วาดรอบเดิมใหม่ทั้งจอทันที (ลายเดิม เวลาเดิม)
+    var CARDS = main ? main.getElementsByClassName("card") : [], MARG = 120, hidAt = null, lastNow = 0;
+    function hid() {
+      var out = [];
+      for (var k = 0; k < CARDS.length; k++) {
+        var c = CARDS[k], r = c.getBoundingClientRect(), cs = getComputedStyle(c), e = c;
+        if (!r.width || cs.backgroundImage !== "none" || !/^rgb\(/.test(cs.backgroundColor)) continue; // rgb( = ทึบ · rgba( = โปร่ง
+        for (; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).opacity !== "1") break;
+        if (e !== document.body) continue;
+        var m = (parseFloat(cs.borderTopLeftRadius) || 0) + S / 2;
+        out.push([r.left + m, r.top + m + MARG, r.right - m, r.bottom - m - MARG]);
+      }
+      return out;
+    }
     function bare(e) {
       for (; e && e !== document.body; e = e.parentElement) {
         var cs = getComputedStyle(e);
@@ -868,22 +912,30 @@ idioms 100</span></p></aside>
         mk(function (x) { ring(x, dk ? "#FFD2B3" : "#E04A00", 1.6, dk ? "rgba(255,128,56,1)" : "rgba(254,83,0,.5)", 9, dk ? "rgba(255,168,110,.34)" : "rgba(254,83,0,.16)"); })
       ];
     }
+    var stale = false; // ขนาดจอ/โหมดสีเปลี่ยนระหว่างหน้าลองทำเต็มจอ (canvas ถูกซ่อน กว้าง 0) = วัดใหม่ตอนกลับมา (LEDON)
     function size() {
+      if (QFULL) { stale = true; return; }
+      stale = false;
       var r = cv.getBoundingClientRect(), top = parseFloat(getComputedStyle(document.body, "::before").top) || 0;
       W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2); oy = ((top % G) + G) % G;
       cv.width = buf.width = Math.round(W * dpr); cv.height = buf.height = Math.round(H * dpr);
       sprites(); draw(performance.now());
     }
     // draw = คำนวณไฟเฟรมใหม่ลง buf (ยังไม่เจาะ) แล้ว show · show = แปะ buf ลงจอแล้วเจาะช่องตัวหนังสือ (เลื่อนหน้าใช้แค่ show)
-    function draw(now) {
+    function draw(now, full) {
       var t = still ? 4 : (now - t0) / 1000, cols = Math.ceil(W / G) + 1, rows = Math.ceil(H / G) + 1; // ลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ลายเดิมตลอด
+      var hz = full ? [] : hid(), nh = hz.length, q, cx, cy, skip;
+      lastNow = now; hidAt = nh ? scrollY : null;
       bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, buf.width, buf.height); bx.setTransform(dpr, 0, 0, dpr, 0, 0);
       for (var j = -1; j < rows; j++) for (var i = 0; i < cols; i++) {
+        cx = 6.5 + i * G; cy = oy + 6.5 + j * G; skip = false;
+        for (q = 0; q < nh && !skip; q++) skip = cx >= hz[q][0] && cx <= hz[q][2] && cy >= hz[q][1] && cy <= hz[q][3];
+        if (skip) continue;
         var X = i + t * .35, Y = j + t * .55, n = .62 * noise(X / 5.5, Y / 5.5, t * .22) + .38 * noise(X / 2.3, Y / 2.3, t * .5 + 7.3);
         if (n < LV[0]) continue;
         var k = n >= LV[2] ? 2 : n >= LV[1] ? 1 : 0;
         bx.globalAlpha = AL * Math.min(1, .3 + (n - LV[k]) / .05);
-        bx.drawImage(spr[k], 6.5 + i * G - S / 2, oy + 6.5 + j * G - S / 2, S, S);
+        bx.drawImage(spr[k], cx - S / 2, cy - S / 2, S, S);
       }
       show();
     }
@@ -894,18 +946,22 @@ idioms 100</span></p></aside>
     }
     // ขอเฟรมเฉพาะตอนจะวาด (12 ครั้งต่อวินาที): นัดด้วย setTimeout แล้วค่อยขอเฟรม · เดิมขอเฟรมทุกเฟรม (60 ครั้ง) แล้วข้ามเกือบหมด
     // หน้าเลยต้องทำเฟรมเปล่าตลอดเวลา · ช่วง FXHOLD (เอฟเฟกต์ตอนตรวจคำตอบ) ไม่วาด
+    // หน้าลองทำเต็มจอ (QFULL) ไม่เห็นพื้น: หยุดรอบวาดไปเลย (ไม่ขอเฟรมเปล่า) · LEDON() เริ่มใหม่ ถ้ายังมีรอบรออยู่ (tm/raf) ไม่เริ่มซ้อน
+    var tm = 0;
     function loop(now) {
-      raf = 0;
+      raf = 0; tm = 0;
+      if (QFULL) return;
       var hold = FXHOLD - performance.now();
       if (hold <= 0) { last = now; draw(now); }
-      setTimeout(function () { raf = requestAnimationFrame(loop); }, Math.max(hold, 1000 / FPS - 8));
+      tm = setTimeout(function () { tm = 0; raf = requestAnimationFrame(loop); }, Math.max(hold, 1000 / FPS - 8));
     }
+    LEDON = function () { if (stale) size(); else if (still) draw(lastNow, true); if (!still && !raf && !tm) raf = requestAnimationFrame(loop); };
     size();
     addEventListener("resize", function () { TXT = null; size(); });
     if (darkQ.addEventListener) darkQ.addEventListener("change", size);
     if (main && "MutationObserver" in window) new MutationObserver(function () { TXT = null; }).observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
     var pend = 0;
-    addEventListener("scroll", function () { if (!pend) pend = requestAnimationFrame(function () { pend = 0; show(); }); }, { passive: true });
+    addEventListener("scroll", function () { if (!pend && !QFULL) pend = requestAnimationFrame(function () { pend = 0; if (hidAt !== null && Math.abs(scrollY - hidAt) > MARG - G) draw(lastNow, true); else show(); }); }, { passive: true });
     if (!still) raf = requestAnimationFrame(loop);
   })();
   $$("[data-c]").forEach(function (e) { var v = CFG[e.getAttribute("data-c")]; if (v != null) e.textContent = v; });
@@ -1076,13 +1132,26 @@ idioms 100</span></p></aside>
   }
 
   // ---------- สลับหน้า รายละเอียด ↔ ลองทำ (ปุ่มย้อนกลับของมือถือพากลับมารายละเอียดได้) ----------
-  var views = { info: $("#info"), quiz: $("#quiz") }, now = "info";
+  // หน้าลองทำเต็มจอ (เจ้าของขอ 20 ธ.ค. 69 · หน้าตาดู CSS ".qfull"): class qfull ที่ <html> · สีแถบเบราว์เซอร์ (theme-color) เป็นสีพื้นหน้าลองทำ
+  // เข้าหน้าลองทำ = จำตำแหน่งเลื่อนของหน้ารายละเอียดไว้แล้วขึ้นบนสุด · กลับมา = เลื่อนกลับที่เดิม (ตรงปุ่มเริ่มทำ)
+  var views = { info: $("#info"), quiz: $("#quiz") }, now = "info", infoY = 0, TCM = $$('meta[name="theme-color"]');
+  function full(on) {
+    QFULL = on; document.documentElement.classList.toggle("qfull", on);
+    TCM.forEach(function (m) {
+      if (!m.hasAttribute("data-c")) m.setAttribute("data-c", m.content);
+      m.content = on ? (/dark/.test(m.media) ? "#0A0A0C" : "#EEEEF0") : m.getAttribute("data-c");
+    });
+    if (!on && LEDON) LEDON();
+  }
   function view(name) {
+    if (name === "quiz" && now !== "quiz") infoY = scrollY;
     Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
-    var v = views[name], r = v.getBoundingClientRect();
-    if (r.top < 0 || r.top > innerHeight * 0.5) v.scrollIntoView({ block: "start" });
+    full(name === "quiz");
+    var v = views[name];
+    if (name === "quiz") scrollTo(0, 0);
+    else if (name !== now) scrollTo(0, infoY);
     if (name !== now) { now = name; fade([v], 8); }
-    if (name === "quiz") { qfonts(); if (ans[qi] == null && $(".qv", box) && !CALM.matches) warpPrep(); }
+    if (name === "quiz") { qfonts(); if (ans[qi] == null && $(".qv", box) && !CALM.matches) { warpPrep(); qwarm(); } }
   }
   function route() { view(location.hash === "#quiz" ? "quiz" : "info"); }
   addEventListener("popstate", route);
@@ -1120,8 +1189,18 @@ idioms 100</span></p></aside>
   function show() { var r = box.getBoundingClientRect(); if (r.top < 0) box.scrollIntoView({ behavior: "smooth", block: "start" }); }
   // วาดข้อ qi ใหม่ทั้งกล่อง · flash = เพิ่งกดตรวจ (ข้อถูกเด้ง ข้อผิดสั่น) · data-q ให้ตัวช่วยในหน้าตรวจรู้ว่าอยู่ข้อไหน
   function render(flash) {
-    var q = Q[qi], a = ans[qi], done = a != null, right = q.answer, n = Q.length, last = qi === n - 1;
-    var cnt = ans.filter(function (v) { return v != null; }).length, w = cnt / n * 100, from = barW;
+    var cnt = ans.filter(function (v) { return v != null; }).length, w = cnt / Q.length * 100, from = barW;
+    box.classList.add("asq");
+    box.innerHTML = qhtml(ans[qi], flash, sel, from);
+    barW = w;
+    if (from !== w) requestAnimationFrame(function () { var i = $(".nbar i", box); if (i) { void i.offsetWidth; i.style.width = w + "%"; } });
+    // แสงวิ่งของข้อถูกเริ่มทำตอนเครื่องว่างตั้งแต่ข้อขึ้นมา (มือถือช้ามีเวลาพอทำครบก่อนตอบ) · ยังไม่ได้เปิดหน้าลองทำ = ยังไม่ทำ
+    if (ans[qi] == null && now === "quiz" && !CALM.matches) { warpPrep(); warpShow(sel !== null); qwarm(); }
+  }
+  // HTML ของข้อ qi ทั้งกล่อง · a = คำตอบที่ตรวจแล้ว (null = ยังไม่ตอบ) · s = ตัวเลือกที่แตะไว้ · from = ความกว้างแถบความคืบหน้าตอนเริ่ม (%)
+  function qhtml(a, flash, s, from) {
+    var q = Q[qi], done = a != null, right = q.answer, n = Q.length, last = qi === n - 1;
+    var cnt = ans.filter(function (v) { return v != null; }).length;
     var fm = /บทที่ (\d+) ข้อ (\d+)/.exec(q.from || ""), tw = (q.q.match(/\*\*(.+?)\*\*/) || [])[1] || "";
     var eb = fm ? esc((C.chapters && C.chapters[fm[1] - 1]) || "บทที่ " + fm[1]) + " · ข้อ " + fm[2] + " ในเล่ม" : "ข้อ " + (qi + 1);
     var opts = q.choices.map(function (o, i) {
@@ -1131,8 +1210,8 @@ idioms 100</span></p></aside>
         if (flash && i === a) c += i === right ? " pop" : " shake";
         if (i === right) mk = icon("ok", "mk"); else if (i === a) mk = icon("no", "mk");
         if (G[qi][i]) g = '<span class="g">' + esc(G[qi][i]) + "</span>";
-      } else if (sel === i) c += " sel";
-      return '<button type="button" class="' + c + '" data-pick="' + i + '"' + (done ? " disabled" : "") + ' aria-pressed="' + (sel === i) + '"><svg class="c" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"/><text x="15" y="20.2" text-anchor="middle">' + L4[i] + '</text></svg><span class="lbl"><span class="w">' + esc(o) + "</span>" + g + "</span>" + mk + "</button>";
+      } else if (s === i) c += " sel";
+      return '<button type="button" class="' + c + '" data-pick="' + i + '"' + (done ? " disabled" : "") + ' aria-pressed="' + (s === i) + '"><svg class="c" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"/><text x="15" y="20.2" text-anchor="middle">' + L4[i] + '</text></svg><span class="lbl"><span class="w">' + esc(o) + "</span>" + g + "</span>" + mk + "</button>";
     }).join("");
     var gh = G[qi][right], used = !!hint[qi];
     var hb = gh ? '<button type="button" class="perk-btn" data-act="hint"' + (used ? " disabled" : "") + ' aria-label="ตัวช่วย คำใบ้ความหมาย">' + icon("bulb") + "<span>" + (used ? "ใช้แล้ว" : "ใบ้ความหมาย") + "</span></button>" : "<span></span>";
@@ -1140,17 +1219,35 @@ idioms 100</span></p></aside>
     var prev = qi > 0 ? '<button type="button" class="ibtn ghost" data-act="prev" aria-label="ข้อก่อนหน้า" title="ข้อก่อนหน้า">' + icon("prev") + "</button>" : "";
     var foot = done
       ? '<div class="fbar"><span class="vh">' + (a === right ? "ถูกต้อง" : "ยังไม่ใช่ คำตอบคือ " + L4[right]) + '</span><div class="acts">' + prev + '<button type="button" class="ibtn main" data-act="next" aria-label="' + (last ? "ดูคะแนน" : "ข้อต่อไป") + '" title="' + (last ? "ดูคะแนน" : "ข้อต่อไป") + '">' + icon("next") + "</button></div></div>"
-      : '<div class="fbar">' + hb + '<div class="acts">' + prev + '<button type="button" class="ibtn main" data-act="check"' + (sel === null ? " disabled" : "") + ' aria-label="ตรวจคำตอบ" title="ตรวจคำตอบ">' + icon("ok") + "</button></div></div>";
+      : '<div class="fbar">' + hb + '<div class="acts">' + prev + '<button type="button" class="ibtn main" data-act="check"' + (s === null ? " disabled" : "") + ' aria-label="ตรวจคำตอบ" title="ตรวจคำตอบ">' + icon("ok") + "</button></div></div>";
     var redo = done ? '<button type="button" class="navredo" data-act="redo" aria-label="ทำข้อนี้ใหม่">' + icon("redo") + "<span>ทำใหม่</span></button>" : "";
-    box.classList.add("asq");
-    box.innerHTML = '<div class="qv" data-q="' + qi + '"><div class="nav"><div class="navc"><span class="navt">' + (CH ? "บทที่ " + CH : "ลองทำ") + " <small>· " + (qi + 1) + "/" + n + "</small></span>"
+    return '<div class="qv" data-q="' + qi + '"><div class="nav"><div class="navc"><span class="navt">' + (CH ? "บทที่ " + CH : "ลองทำ") + " <small>· " + (qi + 1) + "/" + n + "</small></span>"
       + '<span class="nbar" role="progressbar" aria-label="ทำแล้ว ' + cnt + " จาก " + n + '" aria-valuenow="' + cnt + '" aria-valuemin="0" aria-valuemax="' + n + '"><i style="width:' + from + '%"></i></span></div>' + redo + "</div>"
-      + '<div class="inner' + (done ? " answered" : "") + '"><p class="eyebrow">' + eb + '</p><p class="task">เลือกคำที่ความหมายใกล้เคียงที่สุดกับคำตัวหนา</p><p class="passage">' + marks(q.q, '<span class="tg">', "</span>") + "</p>"
+      + '<div class="inner' + (done ? " answered" : "") + '"><p class="eyebrow">' + eb + '</p><p class="task">เลือกคำที่ความหมายใกล้เคียงที่สุดกับ<span class="nw">คำตัวหนา</span></p><p class="passage">' + marks(q.q, '<span class="tg">', "</span>") + "</p>"
       + hx + (done && q.th ? '<p class="tr">' + marks(q.th, "<b>", "</b>") + "</p>" : "") + '<div class="opts" role="group" aria-label="ตัวเลือก">' + opts + '</div><div class="qact">' + foot + "</div></div></div>";
-    barW = w;
-    if (from !== w) requestAnimationFrame(function () { var i = $(".nbar i", box); if (i) { void i.offsetWidth; i.style.width = w + "%"; } });
-    // แสงวิ่งของข้อถูกเริ่มทำตอนเครื่องว่างตั้งแต่ข้อขึ้นมา (มือถือช้ามีเวลาพอทำครบก่อนตอบ) · ยังไม่ได้เปิดหน้าลองทำ = ยังไม่ทำ
-    if (!done && now === "quiz" && !CALM.matches) { warpPrep(); warpShow(sel !== null); }
+  }
+  // ---------- อุ่นหน้าเฉลยไว้ก่อน (วัด 20 ธ.ค. 69) ----------
+  // กดตรวจครั้งแรกของแต่ละข้อ เครื่องต้องจัดรูปตัวอักษร (text shaping) ของคำแปลไทยกับคำตอบที่เพิ่งโผล่ทั้งหมดในเฟรมเดียว: มือถือช้า ~130 ms ตรงจังหวะที่หน้าเริ่มเลื่อน = กระตุก
+  // ผลจัดรูปตัวอักษรเครื่องจำไว้ใช้ซ้ำได้ (กดตรวจข้อเดิมซ้ำไม่เสียเวลานี้) เลยทำล่วงหน้า: ระหว่างอ่านโจทย์ ตอนเครื่องว่าง วางหน้าเฉลยของข้อนี้แบบมองไม่เห็นไว้บนสุดของหน้า
+  // ให้เครื่องจัดวางทีละชิ้น (ไม่ค้างเครื่องนาน) แล้วลบทิ้ง · อยู่นอก #qbox (โปรแกรมอ่านหน้าจอไม่อ่าน) · class calm = ของที่ซ่อนไม่เล่น animation · กว้างเท่ากล่องจริง ตัดบรรทัดตรงกัน
+  var QW = -1;
+  function qwarm() {
+    if (QW === qi || !box.clientWidth) return;
+    var k = qi, w = el("div", "quiz asq calm"), i = 0, parts;
+    QW = k;
+    w.setAttribute("aria-hidden", "true");
+    w.style.cssText = "position:absolute;left:0;top:0;width:" + box.clientWidth + "px;margin:0;border:0;visibility:hidden;pointer-events:none;contain:layout style";
+    w.innerHTML = qhtml(Q[k].answer, false, null, 0);
+    parts = $$(".nav,.tr,.opt,.qact", w);
+    parts.forEach(function (e) { e.style.display = "none"; });
+    document.body.appendChild(w);
+    idle(function step() {
+      // เปลี่ยนข้อ / ตอบไปแล้วก่อนอุ่นเสร็จ = เลิก (ไม่แย่งเครื่องตอนเอฟเฟกต์) · กลับมาข้อนี้อีกค่อยอุ่นใหม่
+      if (qi !== k || ans[k] != null || now !== "quiz") { w.remove(); if (QW === k) QW = -1; return; }
+      if (document.fonts && document.fonts.status === "loading") { setTimeout(function () { idle(step); }, 100); return; } // รอฟอนต์โหลดเสร็จก่อน (จัดรูปด้วยฟอนต์สำรองไม่ช่วย)
+      parts[i++].style.display = ""; void w.offsetHeight;
+      if (i < parts.length) idle(step); else w.remove();
+    });
   }
   // ---------- กดตรวจแล้วเลื่อนไปหน้าเฉลยนุ่มๆ แบบ /practice glideRender (เจ้าของขอ 20 ธ.ค. 69) ----------
   // ตอนตรวจ ของเกือบทุกชิ้นย้ายที่: คำสั่งหายไป กล่องคำแปลโจทย์ขึ้นใต้โจทย์ ตัวเลือกทุกข้อสูงขึ้นมีคำแปล · แทนที่จะกระโดด ทุกชิ้นเลื่อนจากที่เดิมไปที่ใหม่
@@ -1247,15 +1344,137 @@ idioms 100</span></p></aside>
   // เส้นแสงแต่ละเส้นเป็น element เล็กๆ ขยับด้วย transform/opacity อย่างเดียว GPU เล่นเองทั้งชุด ไม่มีอะไรวาดทีละเฟรม
   // การสร้างเส้นแสงกับทางวิ่งกินเวลา ~20 ms (มือถือนานกว่านั้นหลายเท่า) ถ้าทำตอนกดตรวจจะชนจังหวะที่หน้าเริ่มเลื่อนไปหน้าเฉลยแล้วกระตุก
   // เลยทำล่วงหน้า: หลังแตะตัวเลือก ทยอยสร้างทีละไม่กี่เส้นตอนเครื่องว่าง ซ่อนและหยุดไว้ · ตอบถูกแล้วแค่กดเล่น (~1 ms)
-  var WP = null, idle = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 50 }); }
+  // วัด 20 ธ.ค. 69 (เครื่องจำลองมือถือช้า): เส้นแสง 100 element แม้การ์ดจอเล่นเอง ทุกเฟรมที่หน้ามีอย่างอื่นขยับ (หน้าเลื่อนไปหน้าเฉลย วงแสง) เครื่องยังต้องคำนวณสไตล์ทุกเส้นใหม่
+  // ~50 ms ต่อเฟรม = ตัวที่ทำให้ช่วงนั้นกระตุกที่สุด (ปิดแสงวิ่งแล้วเวลาเฟรมที่หายไปลดลง ~40%) และการ์ดจอต้องคำนวณทางวิ่ง 100 เส้นทุกเฟรมด้วย
+  // เลยวาดเส้นชุดเดิม (สุ่มแบบเดิม ทางวิ่ง ความเร็ว ความจาง สี ทุกค่าเดิม) ลง canvas แผ่นเดียวใน Worker (อีกเธรด) ดู warpCore() · หน้าไม่ต้องทำอะไรระหว่างแสงวิ่ง และแสงไม่สะดุดตอนหน้ายุ่ง
+  // เครื่องที่ไม่มี Worker / OffscreenCanvas (iOS ต่ำกว่า 16.4 ฯลฯ) หรือเปิด Worker ไม่ได้ ใช้แบบ element ด้านล่างเหมือนเดิม
+  var WP = null, WK = null, idle = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 50 }); }
     : function (f) { setTimeout(function () { f({ timeRemaining: function () { return 0; } }); }, 20); };
+  // ตัววาดใน Worker: โค้ดทั้งฟังก์ชันนี้ถูกส่งไปรันใน Worker (ใช้ของข้างนอกไม่ได้) · รับ { c: OffscreenCanvas } · { size, lines, L, R, T } · { play }
+  // แต่ละเส้นวาดครั้งเดียวที่ขนาดเต็มและความละเอียดจอ (เหมือนการ์ดจอวาด element ไว้ครั้งเดียว) เรียงเก็บในภาพรวมภาพเดียว
+  // แต่ละเฟรมแค่วางภาพเส้นนั้นด้วย transform + ความจางของเวลานั้น (คีย์เฟรม 6 จุด + cubic-bezier ช่วงละตัวแบบเดียวกับ animation เดิม) = วิธีที่การ์ดจอเล่น element เดิม ภาพเลยเหมือนเดิม
+  function warpCore(G) {
+    var cv, cx, at, P = 2, Z = 1, W = 0, H = 0, ln = [], T = 520, D = 450, t0 = -1, run = false, pend = null;
+    var U = [0, .2, .4, .6, .8, 1], EZ = U.slice(0, 5).map(function (u, i) { var c = u / (u + U[i + 1]); return bez(.333, 2 * c / 3, .667, (2 * c + 1) / 3); });
+    var raf = G.requestAnimationFrame ? function (f) { G.requestAnimationFrame(f); } : function (f) { setTimeout(function () { f(performance.now()); }, 16); };
+    // cubic-bezier แบบเบราว์เซอร์: หา t จาก x (นิวตัน ถ้าไม่ลู่เข้าก็แบ่งครึ่ง) แล้วคืน y
+    function bez(x1, y1, x2, y2) {
+      var c1 = 3 * x1, bx = 3 * (x2 - x1) - c1, ax = 1 - c1 - bx, d1 = 3 * y1, by = 3 * (y2 - y1) - d1, ay = 1 - d1 - by;
+      function X(t) { return ((ax * t + bx) * t + c1) * t; }
+      return function (x) {
+        var t = x, i, d, s, lo = 0, hi = 1;
+        for (i = 0; i < 8; i++) { d = X(t) - x; if (Math.abs(d) < 1e-7) break; s = (3 * ax * t + 2 * bx) * t + c1; if (Math.abs(s) < 1e-6) { i = 8; break; } t -= d / s; }
+        if (i === 8) { t = x; while (hi - lo > 1e-7) { if (X(t) < x) lo = t; else hi = t; t = (lo + hi) / 2; } }
+        return ((ay * t + by) * t + d1) * t;
+      };
+    }
+    function rgb(h, s, l) { // hsl → [r, g, b] แบบ CSS
+      h = ((h % 360) + 360) % 360 / 360; s /= 100; l /= 100;
+      var q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+      return [h + 1 / 3, h, h - 1 / 3].map(function (t) { t = t < 0 ? t + 1 : t > 1 ? t - 1 : t; return 255 * (t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p); });
+    }
+    // ไล่สีเดียวกับ grad() ของแบบ element · ช่วงท้ายที่สีกับความใสเปลี่ยนพร้อมกัน เติมจุดสีย่อยให้ผสมแบบ CSS (premultiplied) ไม่ใช่แบบ canvas
+    function grad(x, len, h, sa, al, L) {
+      var g = x.createLinearGradient(0, 0, len, 0), A = rgb(h + 6, sa, L[1]), B = rgb(h + 10, sa, L[2]), j, f, a;
+      g.addColorStop(0, "hsla(" + h + "," + sa + "%," + L[0] + "%,0)");
+      g.addColorStop(.6, "hsla(" + h + "," + sa + "%," + L[0] + "%," + al + ")");
+      g.addColorStop(.92, "hsla(" + (h + 6) + "," + sa + "%," + L[1] + "%," + al + ")");
+      for (j = 1; j <= 8; j++) {
+        f = j / 8; a = al * (1 - .4 * f);
+        g.addColorStop(Math.min(1, .92 + .08 * f), "rgba(" + [0, 1, 2].map(function (i) { return (A[i] * (1 - f) + B[i] * .6 * f) * al / a; }).join(",") + "," + a + ")");
+      }
+      return g;
+    }
+    function clear() { cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1; cx.clearRect(0, 0, cv.width, cv.height); }
+    function build(d) {
+      var L = d.L, R = d.R, x = 0, y = 0, rh = 0, AW = 1024, ax;
+      T = d.T; D = T - 70;
+      ln = d.lines.map(function (p) { // p = [มุม, r0, k, w, hue, dh, sa, หน่วง] ค่าเดียวกับแบบ element
+        var r0 = p[1], k = p[2], LM = 2 + (r0 + k) * .46, A = p[0] * Math.PI / 180;
+        var l = { c: Math.cos(A), s: Math.sin(A), w: p[3], LM: LM, h: p[4], dh: p[5], sa: p[6], dl: p[7], sw: Math.ceil(LM * Z) + 2 * P, sh: Math.ceil(1.8 * p[3] * Z) + 2 * P,
+          kf: U.map(function (u) { var r = r0 + k * u * u; return [r, (2 + r * (.06 + .4 * u)) / LM, (.35 + 1.5 * u) / 1.85, Math.min(1, u * 5) * (1 - Math.pow(u, 4)) * Math.min(1, .2 + r / R)]; }) };
+        AW = Math.max(AW, l.sw);
+        return l;
+      });
+      ln.forEach(function (l) { if (x + l.sw > AW) { x = 0; y += rh; rh = 0; } l.ox = x; l.oy = y; x += l.sw; rh = Math.max(rh, l.sh); });
+      at = new OffscreenCanvas(AW, y + rh); ax = at.getContext("2d");
+      // กล่อง LM × 1.8w มุมมน 9px (CSS ย่อมุมเมื่อกล่องเตี้ยกว่า 18px) · ชั้นล่าง 98.5% × 44.4% ชิดล่าง · ชั้นบน 100% × 55.6% · วาดที่ความละเอียดจอ (Z)
+      ln.forEach(function (l) {
+        var bw = l.LM * Z, bh = 1.8 * l.w * Z, r = Math.min(9 * Z, bw / 2, bh / 2), y1 = bh * .556;
+        ax.setTransform(1, 0, 0, 1, l.ox + P, l.oy + P); ax.save();
+        ax.beginPath(); ax.moveTo(r, 0); ax.arcTo(bw, 0, bw, bh, r); ax.arcTo(bw, bh, 0, bh, r); ax.arcTo(0, bh, 0, 0, r); ax.arcTo(0, 0, bw, 0, r); ax.closePath(); ax.clip();
+        ax.fillStyle = grad(ax, bw * .985, l.h + l.dh, l.sa, .75, L); ax.fillRect(0, y1, bw * .985, bh - y1);
+        ax.fillStyle = grad(ax, bw, l.h, l.sa, 1, L); ax.fillRect(0, 0, bw, y1);
+        ax.restore();
+      });
+      clear();
+    }
+    // เวลา t (ms นับจากเฟรมแรก): หัวเส้นอยู่กลางจอ หมุนตามมุม เลื่อนออก r แล้วยืด/หด (เหมือน rotate() translateX() scale() เดิม)
+    function draw(t) {
+      var fx = cv.width / W, fy = cv.height / H, i, l, q, j, e, A, B, o, r, sx, sy;
+      clear();
+      for (i = 0; i < ln.length; i++) {
+        l = ln[i]; q = t - l.dl;
+        if (q <= 0 || q >= D) continue; // ก่อนเริ่ม/หลังจบ ความจาง 0 อยู่แล้ว
+        q /= D; j = Math.min(4, Math.floor(q * 5)); e = EZ[j](q * 5 - j); A = l.kf[j]; B = l.kf[j + 1];
+        o = A[3] + (B[3] - A[3]) * e; if (o <= 0) continue;
+        r = A[0] + (B[0] - A[0]) * e; sx = A[1] + (B[1] - A[1]) * e; sy = A[2] + (B[2] - A[2]) * e;
+        cx.globalAlpha = Math.min(1, o);
+        cx.setTransform(fx * l.c * sx, fy * l.s * sx, -fx * l.s * sy, fy * l.c * sy, fx * (W / 2 + l.c * r), fy * (H / 2 + l.s * r));
+        cx.drawImage(at, l.ox, l.oy, l.sw, l.sh, -l.LM - P / Z, -l.w / 2 - P / Z, l.sw / Z, l.sh / Z);
+      }
+    }
+    function frame(now) {
+      if (!run) return;
+      if (t0 < 0) t0 = now;
+      if (now - t0 >= T) { run = false; clear(); G.postMessage({ end: 1 }); if (pend) { var d = pend; pend = null; msg(d); } return; }
+      draw(now - t0); raf(frame);
+    }
+    function msg(d) {
+      if (d.c) { cv = d.c; cx = cv.getContext("2d"); }
+      if ((d.size || d.lines) && run) { pend = d; return; } // ชุดเส้นของข้อใหม่มาระหว่างแสงวิ่งอยู่ = ทำหลังจบ
+      if (d.size) { W = d.size[0]; H = d.size[1]; Z = d.size[2]; cv.width = Math.max(1, Math.round(W * Z)); cv.height = Math.max(1, Math.round(H * Z)); }
+      if (d.lines) build(d);
+      if (d.play) { if (!at) G.postMessage({ end: 1 }); else { t0 = -1; if (!run) { run = true; raf(frame); } } }
+    }
+    G.onmessage = function (e) { msg(e.data); };
+  }
+  // เปิด Worker ครั้งแรกที่ต้องใช้ · canvas เต็มจอ (CSS .warp) โผล่ตั้งแต่แตะตัวเลือก (ใสอยู่) จนแสงวิ่งจบ ให้เฟรมจาก Worker ขึ้นจอได้เองไม่ต้องรอหน้า · คืน false = ใช้แบบ element
+  function wkStart() {
+    if (WK !== null) return WK;
+    WK = false;
+    var C = window.HTMLCanvasElement && HTMLCanvasElement.prototype, w, c, o, k;
+    if (!window.Worker || !window.Blob || !window.URL || !window.OffscreenCanvas || !C || !C.transferControlToOffscreen) return WK;
+    try {
+      w = new Worker(URL.createObjectURL(new Blob(["(" + warpCore + ")(self)"], { type: "text/javascript" })));
+      c = el("canvas", "warp"); c.setAttribute("aria-hidden", "true"); c.style.visibility = "hidden"; document.body.appendChild(c);
+      o = c.transferControlToOffscreen(); w.postMessage({ c: o }, [o]);
+    } catch (e) { if (w) w.terminate(); if (c) c.remove(); return WK; }
+    k = WK = { c: c, w: w, show: false, run: false };
+    w.onmessage = function (e) { if (e.data && e.data.end) { k.run = false; wkVis(); } };
+    w.onerror = function () { w.terminate(); c.remove(); if (WK === k) { WK = false; if (WP && WP.wk) WP = null; } };
+    return WK;
+  }
+  function wkVis() { if (WK) WK.c.style.visibility = WK.show || WK.run ? "" : "hidden"; }
   function warpPrep() {
-    if (!Element.prototype.animate) return null;
+    var K = wkStart();
+    if (!K && !Element.prototype.animate) return null;
     var W = innerWidth, H = innerHeight, dark = matchMedia("(prefers-color-scheme: dark)").matches, key = [W, H, dark].join();
-    if (WP && WP.key === key && WP.box.isConnected) return WP;
-    if (WP) WP.box.remove();
+    if (WP && WP.key === key && (WP.wk ? !!WK : WP.box.isConnected)) return WP;
+    if (WP && WP.box) WP.box.remove();
     var R = Math.hypot(W, H) / 2, m = Math.min(W, H), L = dark ? [58, 72, 94] : [50, 52, 60];
     var HUE = [-14, -6, 0, 0, 10, 22].map(function (x) { return 19.6 + x; }), T = 520; // 19.6 = hue ของส้ม #FE5300
+    if (K) { // สุ่มลำดับเดียวกับ make() ด้านล่าง แล้วส่งให้ Worker วาด
+      var ls = [], n = W < 600 ? 100 : 140, j, a, r0, k, w, h, dh, sa;
+      for (j = 0; j < n; j++) {
+        a = Math.random() * 360; r0 = m * (.03 + Math.random() * .3); k = (.35 + Math.random() * 1.1) * R * 1.5;
+        w = (.35 + Math.random() * 1.1) * 1.85; h = HUE[Math.random() * HUE.length | 0]; dh = Math.random() < .5 ? 12 : -12;
+        sa = dark && Math.random() < .2 ? 20 : 100;
+        ls.push([a, r0, k, w, h, dh, sa, Math.random() * 70]);
+      }
+      K.w.postMessage({ size: [K.c.clientWidth || W, K.c.clientHeight || H, window.devicePixelRatio || 1], lines: ls, L: L, R: R, T: T });
+      return WP = { key: key, wk: true, n: n, T: T };
+    }
     // 6 คีย์เฟรม ระหว่างคู่ไหนก็ใช้ความเร่งเท่าช่วงนั้นของ u² พอดี ความเร็วเลยเพิ่มขึ้นต่อเนื่อง
     var U = [0, .2, .4, .6, .8, 1], EZ = U.slice(0, 5).map(function (u, i) { var c = u / (u + U[i + 1]); return "cubic-bezier(.333," + 2 * c / 3 + ",.667," + (2 * c + 1) / 3 + ")"; });
     function grad(h, sa, al) {
@@ -1292,10 +1511,14 @@ idioms 100</span></p></aside>
   }
   // เส้นแสงที่ทำครบแล้วโผล่ไว้ก่อนตอนเลือกตัวเลือกแล้ว (ทุกเส้นยังใส 0% มองไม่เห็น): การ์ดจอวาดเส้นแสงรอไว้ ตอนตอบถูกไม่ต้องวาดใหม่ทั้งหมดในเฟรมเดียว
   // ยังไม่เลือก / ตอบผิด / ข้อใหม่ = ซ่อน (ไม่ให้มีเลเยอร์เพิ่มอีก 100 ชั้นค้างไว้ตอนอ่านโจทย์)
-  function warpShow(on) { if (WP && WP.box.isConnected) WP.box.style.visibility = on && WP.an.length === WP.n ? "" : "hidden"; }
+  function warpShow(on) {
+    if (WK) { WK.show = on; wkVis(); }
+    if (WP && WP.box && WP.box.isConnected) WP.box.style.visibility = on && WP.an.length === WP.n ? "" : "hidden";
+  }
   function warp() {
     var p = !CALM.matches && warpPrep(); if (!p) return;
     WP = null;
+    if (p.wk) { WK.show = false; WK.run = true; wkVis(); WK.w.postMessage({ play: 1 }); return; } // ซ่อนเองเมื่อ Worker บอกว่าจบ
     // เครื่องช้าที่เวลาว่างยังทำไม่ครบ: ทำเพิ่มได้ไม่เกิน ~3 ms แล้วเล่นเท่าที่มี (วัด 20 ธ.ค. 69: ทำส่วนที่เหลือทั้งหมดตอนกด = จอค้าง 0.2–0.3 วินาทีบนมือถือช้า)
     var t0 = performance.now(); while (p.an.length < p.n && performance.now() - t0 < 3) p.make();
     p.box.style.visibility = ""; p.an.forEach(function (f) { f.play(); });
