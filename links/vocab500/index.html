@@ -371,8 +371,26 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .qv .navt small{font-size:13px;font-weight:500;color:var(--q-muted)}
 .qv .nbar{display:block;width:min(34vw,180px);height:4px;border-radius:2px;background:var(--q-line);overflow:hidden}
 .qv .nbar i{display:block;height:100%;background:var(--q-acc);border-radius:2px;transition:width .3s}
-.qv .navredo{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:6px;height:40px;margin:0 -4px 0 0;padding:0 4px 0 8px;border:0;background:none;color:var(--q-ink);font:500 15px/1 "Prompt",sans-serif;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
-.qv .navredo svg{width:18px;height:18px}
+/* สวิตช์ "แสดงโจทย์" มุมขวาบน (เจ้าของขอ 20 ธ.ค. 69 · แบบสวิตช์หน้าแรกของ /practice .stg) · ค่าเก็บในเครื่อง (localStorage bwy-v500-stem)
+   ปิด = ไม่มีประโยค เห็นแค่คำตัวหนาตัวใหญ่ (.solo) ไม่มีปุ่มใบ้ (คำใบ้คือคำตอบ) · ตอบแล้ว คำแปลไทยของคำนั้นขึ้นใต้คำ ประโยค + คำแปลประโยครอในแผงปิด "ดูประโยคในโจทย์" ใต้ตัวเลือก
+   "ทำใหม่" ที่เคยอยู่มุมขวาบนย้ายไปซ้ายล่างหลังตอบ (ที่เดียวกับปุ่มใบ้ก่อนตอบ) เพราะมุมขวาบนของมือถือวางทั้งสองอย่างไม่พอ */
+.qv .stg{grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:8px;height:40px;margin:0 -4px 0 0;padding:0 4px;border:0;background:none;color:var(--q-ink);font:500 14px/1 "Prompt",sans-serif;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.qv .tgl{position:relative;flex:none;width:40px;height:24px;border-radius:12px;background:color-mix(in srgb,var(--q-ink) 16%,transparent);box-shadow:inset 0 1px 2px rgba(0,0,0,.14);transition:background .25s}
+.qv .tgl::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.15);transition:transform .25s cubic-bezier(.3,1.3,.5,1)}
+.qv .stg[aria-checked=true] .tgl{background:var(--q-acc)}
+.qv .stg[aria-checked=true] .tgl::after{transform:translateX(16px)}
+@media (max-width:439px){.qv .stg .sx{display:none}} /* มือถือจอแคบ: เหลือ "โจทย์" ไม่งั้นแถวบนดัน "บทที่ 1 · 1/10" เบี้ยวซ้าย */
+.qv .solo{text-align:center;margin:0 0 var(--q-gap)}
+.qv .solo b{display:block;font:600 clamp(36px,10vw,52px)/1.1 Literata,"Times New Roman",serif;color:var(--q-ink);letter-spacing:-.01em;overflow-wrap:anywhere}
+.qv .solo span{display:inline-block;margin-top:12px;font:500 16px/1.4 "Prompt",sans-serif;color:var(--q-ink);background:color-mix(in srgb,var(--q-acc) 38%,transparent);padding:2px 10px;border-radius:6px;animation:qfadein .3s ease-out}
+.qv .answered .solo{margin-bottom:20px}
+.qv details.note{margin-top:14px;border-radius:16px;background:var(--q-card);box-shadow:var(--q-raise);padding:4px 16px;animation:qfadein .3s ease-out}
+.qv details.note summary{cursor:pointer;min-height:44px;font-weight:600;color:var(--q-ink);list-style:none;display:flex;align-items:center;gap:8px}
+.qv details.note summary::-webkit-details-marker{display:none}
+.qv details.note summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--q-muted);border-bottom:2px solid var(--q-muted);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.qv details.note[open] summary::after{transform:rotate(-135deg)}
+.qv details.note .passage{font-size:16px;margin:0 0 10px}
+.qv details.note .tr{background:none;box-shadow:none;padding:0;animation:none}
 .qv .inner{padding:14px 0 0}
 .qv .eyebrow{text-align:center;color:var(--q-acc2);font-weight:600;font-size:14px;margin:0 0 4px}
 .qv .task{text-align:center;color:var(--q-ink);font-weight:400;font-size:18px;line-height:1.4;margin:0 0 var(--q-gap)}
@@ -1173,6 +1191,7 @@ idioms 100</span></p></aside>
   // คำแปลใต้ตัวเลือกแยกจาก explain: บรรทัดแรก "คำโจทย์ = ... ความหมายใกล้กับ คำตอบ = คำแปล" บรรทัดที่เหลือ "• ตัวเลือก = คำแปล"
   // ปุ่มใบ้ความหมาย = คำแปลของคำตอบ (แบบ practice) ใช้ได้ข้อละครั้ง · คะแนนนับจากคำตอบที่ค้างอยู่ตอนกดไปหน้าคะแนน
   var box = $("#qbox"), qi = 0, ans = [], hint = [], sel = null, started = false, busy = false, barW = 0;
+  var STEM = true; try { STEM = localStorage.getItem("bwy-v500-stem") !== "0"; } catch (e) {} // สวิตช์ "แสดงโจทย์" (ดู CSS .qv .stg)
   var L4 = ["A", "B", "C", "D"], ACC = "#FE5300", OK = "#3ACC04", NO = "#FF3B30";
   SVG.ok = '<path d="M5 12.5l4.5 4.5L19 7.5"/>'; SVG.no = '<path d="M7 7l10 10M17 7L7 17"/>';
   SVG.next = '<path d="M5 12h14M13 6l6 6-6 6"/>'; SVG.prev = '<path d="M19 12H5M11 6l-6 6 6 6"/>';
@@ -1202,6 +1221,8 @@ idioms 100</span></p></aside>
     var q = Q[qi], done = a != null, right = q.answer, n = Q.length, last = qi === n - 1;
     var cnt = ans.filter(function (v) { return v != null; }).length;
     var fm = /บทที่ (\d+) ข้อ (\d+)/.exec(q.from || ""), tw = (q.q.match(/\*\*(.+?)\*\*/) || [])[1] || "";
+    // ปิดสวิตช์แสดงโจทย์ = เห็นแค่คำตัวหนา (bare) · tth = คำแปลไทยของคำนั้น = ส่วนตัวหนาของคำแปลประโยค ตัด "(คำ)" ท้ายออก
+    var bare = !STEM && !!tw, tth = (/\*\*(.+?)\s*\([^()]*\)\*\*/.exec(q.th || "") || [])[1] || "";
     var eb = fm ? esc((C.chapters && C.chapters[fm[1] - 1]) || "บทที่ " + fm[1]) + " · ข้อ " + fm[2] + " ในเล่ม" : "ข้อ " + (qi + 1);
     var opts = q.choices.map(function (o, i) {
       var c = "opt", mk = "", g = "";
@@ -1213,18 +1234,22 @@ idioms 100</span></p></aside>
       } else if (s === i) c += " sel";
       return '<button type="button" class="' + c + '" data-pick="' + i + '"' + (done ? " disabled" : "") + ' aria-pressed="' + (s === i) + '"><svg class="c" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"/><text x="15" y="20.2" text-anchor="middle">' + L4[i] + '</text></svg><span class="lbl"><span class="w">' + esc(o) + "</span>" + g + "</span>" + mk + "</button>";
     }).join("");
-    var gh = G[qi][right], used = !!hint[qi];
+    var gh = bare ? "" : G[qi][right], used = !!hint[qi];
     var hb = gh ? '<button type="button" class="perk-btn" data-act="hint"' + (used ? " disabled" : "") + ' aria-label="ตัวช่วย คำใบ้ความหมาย">' + icon("bulb") + "<span>" + (used ? "ใช้แล้ว" : "ใบ้ความหมาย") + "</span></button>" : "<span></span>";
     var hx = !done && used && gh ? '<p class="perk-hint"><span>คำใบ้</span><b>' + esc(tw) + "</b> แปลว่า " + esc(gh) + "</p>" : "";
     var prev = qi > 0 ? '<button type="button" class="ibtn ghost" data-act="prev" aria-label="ข้อก่อนหน้า" title="ข้อก่อนหน้า">' + icon("prev") + "</button>" : "";
     var foot = done
-      ? '<div class="fbar"><span class="vh">' + (a === right ? "ถูกต้อง" : "ยังไม่ใช่ คำตอบคือ " + L4[right]) + '</span><div class="acts">' + prev + '<button type="button" class="ibtn main" data-act="next" aria-label="' + (last ? "ดูคะแนน" : "ข้อต่อไป") + '" title="' + (last ? "ดูคะแนน" : "ข้อต่อไป") + '">' + icon("next") + "</button></div></div>"
+      ? '<div class="fbar"><span class="vh">' + (a === right ? "ถูกต้อง" : "ยังไม่ใช่ คำตอบคือ " + L4[right]) + '</span><button type="button" class="perk-btn" data-act="redo" aria-label="ทำข้อนี้ใหม่">' + icon("redo") + '<span>ทำใหม่</span></button><div class="acts">' + prev + '<button type="button" class="ibtn main" data-act="next" aria-label="' + (last ? "ดูคะแนน" : "ข้อต่อไป") + '" title="' + (last ? "ดูคะแนน" : "ข้อต่อไป") + '">' + icon("next") + "</button></div></div>"
       : '<div class="fbar">' + hb + '<div class="acts">' + prev + '<button type="button" class="ibtn main" data-act="check"' + (s === null ? " disabled" : "") + ' aria-label="ตรวจคำตอบ" title="ตรวจคำตอบ">' + icon("ok") + "</button></div></div>";
-    var redo = done ? '<button type="button" class="navredo" data-act="redo" aria-label="ทำข้อนี้ใหม่">' + icon("redo") + "<span>ทำใหม่</span></button>" : "";
+    var stg = '<button type="button" class="stg" role="switch" aria-checked="' + STEM + '" data-act="stem" aria-label="แสดงโจทย์"><span><span class="sx">แสดง</span>โจทย์</span><i class="tgl" aria-hidden="true"></i></button>';
+    var body = bare ? '<div class="solo"><b lang="en">' + esc(tw) + "</b>" + (done && tth ? "<span>" + esc(tth) + "</span>" : "") + "</div>"
+      : '<p class="passage">' + marks(q.q, '<span class="tg">', "</span>") + "</p>" + hx + (done && q.th ? '<p class="tr">' + marks(q.th, "<b>", "</b>") + "</p>" : "");
+    var after = bare && done ? '<details class="note ctx"><summary>ดูประโยคในโจทย์</summary><p class="passage">' + marks(q.q, '<span class="tg">', "</span>") + "</p>"
+      + (q.th ? '<p class="tr">' + marks(q.th, "<b>", "</b>") + "</p>" : "") + "</details>" : "";
     return '<div class="qv" data-q="' + qi + '"><div class="nav"><div class="navc"><span class="navt">' + (CH ? "บทที่ " + CH : "ลองทำ") + " <small>· " + (qi + 1) + "/" + n + "</small></span>"
-      + '<span class="nbar" role="progressbar" aria-label="ทำแล้ว ' + cnt + " จาก " + n + '" aria-valuenow="' + cnt + '" aria-valuemin="0" aria-valuemax="' + n + '"><i style="width:' + from + '%"></i></span></div>' + redo + "</div>"
-      + '<div class="inner' + (done ? " answered" : "") + '"><p class="eyebrow">' + eb + '</p><p class="task">เลือกคำที่ความหมายใกล้เคียงที่สุดกับ<span class="nw">คำตัวหนา</span></p><p class="passage">' + marks(q.q, '<span class="tg">', "</span>") + "</p>"
-      + hx + (done && q.th ? '<p class="tr">' + marks(q.th, "<b>", "</b>") + "</p>" : "") + '<div class="opts" role="group" aria-label="ตัวเลือก">' + opts + '</div><div class="qact">' + foot + "</div></div></div>";
+      + '<span class="nbar" role="progressbar" aria-label="ทำแล้ว ' + cnt + " จาก " + n + '" aria-valuenow="' + cnt + '" aria-valuemin="0" aria-valuemax="' + n + '"><i style="width:' + from + '%"></i></span></div>' + stg + "</div>"
+      + '<div class="inner' + (done ? " answered" : "") + '"><p class="eyebrow">' + eb + '</p><p class="task">' + (bare ? "เลือกคำที่ความหมายใกล้เคียงที่สุด" : 'เลือกคำที่ความหมายใกล้เคียงที่สุดกับ<span class="nw">คำตัวหนา</span>') + "</p>" + body
+      + '<div class="opts" role="group" aria-label="ตัวเลือก">' + opts + "</div>" + after + '<div class="qact">' + foot + "</div></div></div>";
   }
   // ---------- อุ่นหน้าเฉลยไว้ก่อน (วัด 20 ธ.ค. 69) ----------
   // กดตรวจครั้งแรกของแต่ละข้อ เครื่องต้องจัดรูปตัวอักษร (text shaping) ของคำแปลไทยกับคำตอบที่เพิ่งโผล่ทั้งหมดในเฟรมเดียว: มือถือช้า ~130 ms ตรงจังหวะที่หน้าเริ่มเลื่อน = กระตุก
@@ -1238,7 +1263,7 @@ idioms 100</span></p></aside>
     w.setAttribute("aria-hidden", "true");
     w.style.cssText = "position:absolute;left:0;top:0;width:" + box.clientWidth + "px;margin:0;border:0;visibility:hidden;pointer-events:none;contain:layout style";
     w.innerHTML = qhtml(Q[k].answer, false, null, 0);
-    parts = $$(".nav,.tr,.opt,.qact", w);
+    parts = $$(".nav,.solo,.tr,.opt,.note,.qact", w);
     parts.forEach(function (e) { e.style.display = "none"; });
     document.body.appendChild(w);
     idle(function step() {
@@ -1254,8 +1279,8 @@ idioms 100</span></p></aside>
   // บนเส้นโค้งเดียวกัน ของใหม่ค่อยๆ โผล่ตอนมีที่ว่างแล้ว · หน้าจัดที่ใหม่ทันที แล้วทุกการเลื่อนเป็น translate ที่ GPU เล่นเอง (เครื่องยุ่งแป๊บนึงก็ไม่สะดุด)
   // อย่างเดียวที่ต้องคำนวณทุกเฟรมคือกล่องตัวเลือกที่สูงขึ้น · margin กันที่ไว้เท่าความสูงใหม่ กล่องเลยขยายรอบจุดกลางตัวเอง ไม่ดันชิ้นอื่น
   var GLIDE = 380, GEASE = "cubic-bezier(.2,.8,.2,1)", GLIDES = window.WeakMap ? new WeakMap() : null;
-  var GSEL = ".inner>.eyebrow,.inner>.passage,.inner .opts>.opt,.inner>.qact";
-  function gkey(e) { return e.classList.contains("opt") ? "o" + e.getAttribute("data-pick") : ["eyebrow", "passage", "qact"].filter(function (c) { return e.classList.contains(c); })[0]; }
+  var GSEL = ".inner>.eyebrow,.inner>.passage,.inner>.solo,.inner .opts>.opt,.inner>.qact";
+  function gkey(e) { return e.classList.contains("opt") ? "o" + e.getAttribute("data-pick") : ["eyebrow", "passage", "solo", "qact"].filter(function (c) { return e.classList.contains(c); })[0]; }
   // ให้ animation ที่สร้างทีหลังเดินบนนาฬิกาเดียวกับชิ้นที่กำลังเลื่อน
   function gsync(f, a) { if (a.startTime !== null) f.startTime = a.startTime; return f; }
   function glideRender() {
@@ -1296,10 +1321,11 @@ idioms 100</span></p></aside>
     var FADE = { duration: 260, delay: 150, easing: "ease-out", fill: "backwards" }, ride = 0;
     $$(".inner>*", box).forEach(function (e) {
       var g = GLIDES.get(e); if (g) { ride = g.ty; return; }
-      if (!e.classList.contains("tr")) return;
+      if (!e.classList.contains("tr") && !e.classList.contains("note")) return; // ของใหม่: กล่องคำแปลโจทย์ / แผงประโยค (ปิดสวิตช์แสดงโจทย์)
       if (ride) e.animate([{ translate: "0 " + ride + "px" }, { translate: "0 0" }], T);
       e.animate([{ opacity: 0 }, { opacity: 1 }], FADE);
     });
+    var sth = $(".inner>.solo>span", box); if (sth) sth.animate([{ opacity: 0 }, { opacity: 1 }], FADE); // คำแปลใต้คำ (ปิดสวิตช์แสดงโจทย์) โผล่ตอนมีที่ว่างแล้ว
     // คำสั่งที่หายไปเลื่อนขึ้นไปพร้อมบรรทัดเหนือมันระหว่างจาง
     var ei = -1; now.forEach(function (e, j) { if (e.classList.contains("eyebrow")) ei = j; });
     var ev = ei < 0 || !old.eyebrow ? 0 : fin[ei].top - old.eyebrow.top;
@@ -1587,6 +1613,14 @@ idioms 100</span></p></aside>
     else if (act === "next") qgo(function () { move(1); });
     else if (act === "prev") qgo(function () { move(-1); }, true);
     else if (act === "redo") { ans[qi] = null; hint[qi] = false; sel = null; render(); }
+    else if (act === "stem") {
+      // วาดข้อนี้ใหม่ทันที (คำตอบ/ตัวที่เลือกไว้คงเดิม) · สวิตช์ใหม่เริ่มที่ค่าเดิมแล้วค่อยสลับ ปุ่มกลมเลยเลื่อนให้เห็น · เนื้อหาจางเข้า
+      var kb = document.activeElement === b;
+      STEM = !STEM; try { localStorage.setItem("bwy-v500-stem", STEM ? "1" : "0"); } catch (e) {}
+      QW = -1; render();
+      var sw = $(".stg", box); if (sw) { sw.setAttribute("aria-checked", String(!STEM)); void sw.offsetWidth; sw.setAttribute("aria-checked", String(STEM)); if (kb) sw.focus({ preventScroll: true }); }
+      fade([$(".inner", box)]);
+    }
     else if (act === "hint" && ans[qi] == null && !hint[qi]) {
       hint[qi] = true; render();
       var fx = $(".perk-hint", box); if (fx && !CALM.matches) { fx.classList.add("perk-in"); glow(fx, ACC, 12); }
