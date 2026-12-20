@@ -1107,7 +1107,7 @@ idioms 100</span></p></aside>
     var v = views[name], r = v.getBoundingClientRect();
     if (r.top < 0 || r.top > innerHeight * 0.5) v.scrollIntoView({ block: "start" });
     if (name !== now) { now = name; fade([v], 8); }
-    if (name === "quiz") { qfonts(); if (ans[qi] == null && $(".qv", box) && !CALM.matches) warpPrep(); }
+    if (name === "quiz") { qfonts(); if (ans[qi] == null && $(".qv", box) && !CALM.matches) { warpPrep(); qwarm(); } }
   }
   function route() { view(location.hash === "#quiz" ? "quiz" : "info"); }
   addEventListener("popstate", route);
@@ -1145,8 +1145,18 @@ idioms 100</span></p></aside>
   function show() { var r = box.getBoundingClientRect(); if (r.top < 0) box.scrollIntoView({ behavior: "smooth", block: "start" }); }
   // วาดข้อ qi ใหม่ทั้งกล่อง · flash = เพิ่งกดตรวจ (ข้อถูกเด้ง ข้อผิดสั่น) · data-q ให้ตัวช่วยในหน้าตรวจรู้ว่าอยู่ข้อไหน
   function render(flash) {
-    var q = Q[qi], a = ans[qi], done = a != null, right = q.answer, n = Q.length, last = qi === n - 1;
-    var cnt = ans.filter(function (v) { return v != null; }).length, w = cnt / n * 100, from = barW;
+    var cnt = ans.filter(function (v) { return v != null; }).length, w = cnt / Q.length * 100, from = barW;
+    box.classList.add("asq");
+    box.innerHTML = qhtml(ans[qi], flash, sel, from);
+    barW = w;
+    if (from !== w) requestAnimationFrame(function () { var i = $(".nbar i", box); if (i) { void i.offsetWidth; i.style.width = w + "%"; } });
+    // แสงวิ่งของข้อถูกเริ่มทำตอนเครื่องว่างตั้งแต่ข้อขึ้นมา (มือถือช้ามีเวลาพอทำครบก่อนตอบ) · ยังไม่ได้เปิดหน้าลองทำ = ยังไม่ทำ
+    if (ans[qi] == null && now === "quiz" && !CALM.matches) { warpPrep(); warpShow(sel !== null); qwarm(); }
+  }
+  // HTML ของข้อ qi ทั้งกล่อง · a = คำตอบที่ตรวจแล้ว (null = ยังไม่ตอบ) · s = ตัวเลือกที่แตะไว้ · from = ความกว้างแถบความคืบหน้าตอนเริ่ม (%)
+  function qhtml(a, flash, s, from) {
+    var q = Q[qi], done = a != null, right = q.answer, n = Q.length, last = qi === n - 1;
+    var cnt = ans.filter(function (v) { return v != null; }).length;
     var fm = /บทที่ (\d+) ข้อ (\d+)/.exec(q.from || ""), tw = (q.q.match(/\*\*(.+?)\*\*/) || [])[1] || "";
     var eb = fm ? esc((C.chapters && C.chapters[fm[1] - 1]) || "บทที่ " + fm[1]) + " · ข้อ " + fm[2] + " ในเล่ม" : "ข้อ " + (qi + 1);
     var opts = q.choices.map(function (o, i) {
@@ -1156,8 +1166,8 @@ idioms 100</span></p></aside>
         if (flash && i === a) c += i === right ? " pop" : " shake";
         if (i === right) mk = icon("ok", "mk"); else if (i === a) mk = icon("no", "mk");
         if (G[qi][i]) g = '<span class="g">' + esc(G[qi][i]) + "</span>";
-      } else if (sel === i) c += " sel";
-      return '<button type="button" class="' + c + '" data-pick="' + i + '"' + (done ? " disabled" : "") + ' aria-pressed="' + (sel === i) + '"><svg class="c" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"/><text x="15" y="20.2" text-anchor="middle">' + L4[i] + '</text></svg><span class="lbl"><span class="w">' + esc(o) + "</span>" + g + "</span>" + mk + "</button>";
+      } else if (s === i) c += " sel";
+      return '<button type="button" class="' + c + '" data-pick="' + i + '"' + (done ? " disabled" : "") + ' aria-pressed="' + (s === i) + '"><svg class="c" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14"/><text x="15" y="20.2" text-anchor="middle">' + L4[i] + '</text></svg><span class="lbl"><span class="w">' + esc(o) + "</span>" + g + "</span>" + mk + "</button>";
     }).join("");
     var gh = G[qi][right], used = !!hint[qi];
     var hb = gh ? '<button type="button" class="perk-btn" data-act="hint"' + (used ? " disabled" : "") + ' aria-label="ตัวช่วย คำใบ้ความหมาย">' + icon("bulb") + "<span>" + (used ? "ใช้แล้ว" : "ใบ้ความหมาย") + "</span></button>" : "<span></span>";
@@ -1165,17 +1175,35 @@ idioms 100</span></p></aside>
     var prev = qi > 0 ? '<button type="button" class="ibtn ghost" data-act="prev" aria-label="ข้อก่อนหน้า" title="ข้อก่อนหน้า">' + icon("prev") + "</button>" : "";
     var foot = done
       ? '<div class="fbar"><span class="vh">' + (a === right ? "ถูกต้อง" : "ยังไม่ใช่ คำตอบคือ " + L4[right]) + '</span><div class="acts">' + prev + '<button type="button" class="ibtn main" data-act="next" aria-label="' + (last ? "ดูคะแนน" : "ข้อต่อไป") + '" title="' + (last ? "ดูคะแนน" : "ข้อต่อไป") + '">' + icon("next") + "</button></div></div>"
-      : '<div class="fbar">' + hb + '<div class="acts">' + prev + '<button type="button" class="ibtn main" data-act="check"' + (sel === null ? " disabled" : "") + ' aria-label="ตรวจคำตอบ" title="ตรวจคำตอบ">' + icon("ok") + "</button></div></div>";
+      : '<div class="fbar">' + hb + '<div class="acts">' + prev + '<button type="button" class="ibtn main" data-act="check"' + (s === null ? " disabled" : "") + ' aria-label="ตรวจคำตอบ" title="ตรวจคำตอบ">' + icon("ok") + "</button></div></div>";
     var redo = done ? '<button type="button" class="navredo" data-act="redo" aria-label="ทำข้อนี้ใหม่">' + icon("redo") + "<span>ทำใหม่</span></button>" : "";
-    box.classList.add("asq");
-    box.innerHTML = '<div class="qv" data-q="' + qi + '"><div class="nav"><div class="navc"><span class="navt">' + (CH ? "บทที่ " + CH : "ลองทำ") + " <small>· " + (qi + 1) + "/" + n + "</small></span>"
+    return '<div class="qv" data-q="' + qi + '"><div class="nav"><div class="navc"><span class="navt">' + (CH ? "บทที่ " + CH : "ลองทำ") + " <small>· " + (qi + 1) + "/" + n + "</small></span>"
       + '<span class="nbar" role="progressbar" aria-label="ทำแล้ว ' + cnt + " จาก " + n + '" aria-valuenow="' + cnt + '" aria-valuemin="0" aria-valuemax="' + n + '"><i style="width:' + from + '%"></i></span></div>' + redo + "</div>"
       + '<div class="inner' + (done ? " answered" : "") + '"><p class="eyebrow">' + eb + '</p><p class="task">เลือกคำที่ความหมายใกล้เคียงที่สุดกับคำตัวหนา</p><p class="passage">' + marks(q.q, '<span class="tg">', "</span>") + "</p>"
       + hx + (done && q.th ? '<p class="tr">' + marks(q.th, "<b>", "</b>") + "</p>" : "") + '<div class="opts" role="group" aria-label="ตัวเลือก">' + opts + '</div><div class="qact">' + foot + "</div></div></div>";
-    barW = w;
-    if (from !== w) requestAnimationFrame(function () { var i = $(".nbar i", box); if (i) { void i.offsetWidth; i.style.width = w + "%"; } });
-    // แสงวิ่งของข้อถูกเริ่มทำตอนเครื่องว่างตั้งแต่ข้อขึ้นมา (มือถือช้ามีเวลาพอทำครบก่อนตอบ) · ยังไม่ได้เปิดหน้าลองทำ = ยังไม่ทำ
-    if (!done && now === "quiz" && !CALM.matches) { warpPrep(); warpShow(sel !== null); }
+  }
+  // ---------- อุ่นหน้าเฉลยไว้ก่อน (วัด 20 ธ.ค. 69) ----------
+  // กดตรวจครั้งแรกของแต่ละข้อ เครื่องต้องจัดรูปตัวอักษร (text shaping) ของคำแปลไทยกับคำตอบที่เพิ่งโผล่ทั้งหมดในเฟรมเดียว: มือถือช้า ~130 ms ตรงจังหวะที่หน้าเริ่มเลื่อน = กระตุก
+  // ผลจัดรูปตัวอักษรเครื่องจำไว้ใช้ซ้ำได้ (กดตรวจข้อเดิมซ้ำไม่เสียเวลานี้) เลยทำล่วงหน้า: ระหว่างอ่านโจทย์ ตอนเครื่องว่าง วางหน้าเฉลยของข้อนี้แบบมองไม่เห็นไว้บนสุดของหน้า
+  // ให้เครื่องจัดวางทีละชิ้น (ไม่ค้างเครื่องนาน) แล้วลบทิ้ง · อยู่นอก #qbox (โปรแกรมอ่านหน้าจอไม่อ่าน) · class calm = ของที่ซ่อนไม่เล่น animation · กว้างเท่ากล่องจริง ตัดบรรทัดตรงกัน
+  var QW = -1;
+  function qwarm() {
+    if (QW === qi || !box.clientWidth) return;
+    var k = qi, w = el("div", "quiz asq calm"), i = 0, parts;
+    QW = k;
+    w.setAttribute("aria-hidden", "true");
+    w.style.cssText = "position:absolute;left:0;top:0;width:" + box.clientWidth + "px;margin:0;border:0;visibility:hidden;pointer-events:none;contain:layout style";
+    w.innerHTML = qhtml(Q[k].answer, false, null, 0);
+    parts = $$(".nav,.tr,.opt,.qact", w);
+    parts.forEach(function (e) { e.style.display = "none"; });
+    document.body.appendChild(w);
+    idle(function step() {
+      // เปลี่ยนข้อ / ตอบไปแล้วก่อนอุ่นเสร็จ = เลิก (ไม่แย่งเครื่องตอนเอฟเฟกต์) · กลับมาข้อนี้อีกค่อยอุ่นใหม่
+      if (qi !== k || ans[k] != null || now !== "quiz") { w.remove(); if (QW === k) QW = -1; return; }
+      if (document.fonts && document.fonts.status === "loading") { setTimeout(function () { idle(step); }, 100); return; } // รอฟอนต์โหลดเสร็จก่อน (จัดรูปด้วยฟอนต์สำรองไม่ช่วย)
+      parts[i++].style.display = ""; void w.offsetHeight;
+      if (i < parts.length) idle(step); else w.remove();
+    });
   }
   // ---------- กดตรวจแล้วเลื่อนไปหน้าเฉลยนุ่มๆ แบบ /practice glideRender (เจ้าของขอ 20 ธ.ค. 69) ----------
   // ตอนตรวจ ของเกือบทุกชิ้นย้ายที่: คำสั่งหายไป กล่องคำแปลโจทย์ขึ้นใต้โจทย์ ตัวเลือกทุกข้อสูงขึ้นมีคำแปล · แทนที่จะกระโดด ทุกชิ้นเลื่อนจากที่เดิมไปที่ใหม่
