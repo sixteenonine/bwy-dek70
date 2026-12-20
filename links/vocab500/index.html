@@ -789,6 +789,9 @@ idioms 100</span></p></aside>
     go();
   })();
 
+  // ตอนกดตรวจคำตอบ หน้าลองทำตั้งเวลานี้ไว้ (แสงวิ่ง + เลื่อนไปหน้าเฉลย ~0.65 วินาที) พื้นจุดไฟหยุดวาดถึงตอนนั้น ให้เครื่องว่างเล่นเอฟเฟกต์
+  // (วัด 20 ธ.ค. 69: พื้นจุดไฟวาดครั้งหนึ่งกินเวลาเครื่องพอๆ กับเฟรมทั้งเฟรมบนมือถือช้า ถ้ามาตรงจังหวะเอฟเฟกต์ เฟรมหลุด)
+  var FXHOLD = 0;
   // ---------- พื้นจุดไฟ LED สีส้ม (หน้าตาดู CSS .leds) ----------
   // ทุกจุดในตาราง (ตรงกับจุดพื้นของ body::before) ดูค่าจาก noise 2 ชั้นที่เลื่อนไปตามเวลา: ค่าเกิน LV[0] = จุดสว่าง, LV[1] = วงแหวน, LV[2] = วงแหวนสว่างจัด
   // ยิ่งค่า LV ต่ำ ไฟยิ่งติดเยอะ · AL = ความสว่างรวม (โหมดมืด/สว่าง) · FPS = วาดกี่ครั้งต่อวินาที
@@ -889,10 +892,13 @@ idioms 100</span></p></aside>
       ctx.drawImage(buf, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cut();
     }
+    // ขอเฟรมเฉพาะตอนจะวาด (12 ครั้งต่อวินาที): นัดด้วย setTimeout แล้วค่อยขอเฟรม · เดิมขอเฟรมทุกเฟรม (60 ครั้ง) แล้วข้ามเกือบหมด
+    // หน้าเลยต้องทำเฟรมเปล่าตลอดเวลา · ช่วง FXHOLD (เอฟเฟกต์ตอนตรวจคำตอบ) ไม่วาด
     function loop(now) {
-      raf = requestAnimationFrame(loop);
-      if (now - last < 1000 / FPS - 4) return;
-      last = now; draw(now);
+      raf = 0;
+      var hold = FXHOLD - performance.now();
+      if (hold <= 0) { last = now; draw(now); }
+      setTimeout(function () { raf = requestAnimationFrame(loop); }, Math.max(hold, 1000 / FPS - 8));
     }
     size();
     addEventListener("resize", function () { TXT = null; size(); });
@@ -1076,7 +1082,7 @@ idioms 100</span></p></aside>
     var v = views[name], r = v.getBoundingClientRect();
     if (r.top < 0 || r.top > innerHeight * 0.5) v.scrollIntoView({ block: "start" });
     if (name !== now) { now = name; fade([v], 8); }
-    if (name === "quiz") qfonts();
+    if (name === "quiz") { qfonts(); if (ans[qi] == null && $(".qv", box) && !CALM.matches) warpPrep(); }
   }
   function route() { view(location.hash === "#quiz" ? "quiz" : "info"); }
   addEventListener("popstate", route);
@@ -1143,6 +1149,8 @@ idioms 100</span></p></aside>
       + hx + (done && q.th ? '<p class="tr">' + marks(q.th, "<b>", "</b>") + "</p>" : "") + '<div class="opts" role="group" aria-label="ตัวเลือก">' + opts + '</div><div class="qact">' + foot + "</div></div></div>";
     barW = w;
     if (from !== w) requestAnimationFrame(function () { var i = $(".nbar i", box); if (i) { void i.offsetWidth; i.style.width = w + "%"; } });
+    // แสงวิ่งของข้อถูกเริ่มทำตอนเครื่องว่างตั้งแต่ข้อขึ้นมา (มือถือช้ามีเวลาพอทำครบก่อนตอบ) · ยังไม่ได้เปิดหน้าลองทำ = ยังไม่ทำ
+    if (!done && now === "quiz" && !CALM.matches) { warpPrep(); warpShow(sel !== null); }
   }
   // ---------- กดตรวจแล้วเลื่อนไปหน้าเฉลยนุ่มๆ แบบ /practice glideRender (เจ้าของขอ 20 ธ.ค. 69) ----------
   // ตอนตรวจ ของเกือบทุกชิ้นย้ายที่: คำสั่งหายไป กล่องคำแปลโจทย์ขึ้นใต้โจทย์ ตัวเลือกทุกข้อสูงขึ้นมีคำแปล · แทนที่จะกระโดด ทุกชิ้นเลื่อนจากที่เดิมไปที่ใหม่
@@ -1277,15 +1285,19 @@ idioms 100</span></p></aside>
       if (WP !== p) return;
       var t0 = performance.now();
       while (an.length < p.n && (dl.timeRemaining() > 3 || performance.now() - t0 < 4)) make();
-      if (an.length < p.n) idle(step);
+      if (an.length < p.n) idle(step); else warpShow(sel !== null && ans[qi] == null);
     }
     idle(step);
     return p;
   }
+  // เส้นแสงที่ทำครบแล้วโผล่ไว้ก่อนตอนเลือกตัวเลือกแล้ว (ทุกเส้นยังใส 0% มองไม่เห็น): การ์ดจอวาดเส้นแสงรอไว้ ตอนตอบถูกไม่ต้องวาดใหม่ทั้งหมดในเฟรมเดียว
+  // ยังไม่เลือก / ตอบผิด / ข้อใหม่ = ซ่อน (ไม่ให้มีเลเยอร์เพิ่มอีก 100 ชั้นค้างไว้ตอนอ่านโจทย์)
+  function warpShow(on) { if (WP && WP.box.isConnected) WP.box.style.visibility = on && WP.an.length === WP.n ? "" : "hidden"; }
   function warp() {
     var p = !CALM.matches && warpPrep(); if (!p) return;
     WP = null;
-    while (p.an.length < p.n) p.make(); // ส่วนที่เวลาว่างยังสร้างไม่ทัน
+    // เครื่องช้าที่เวลาว่างยังทำไม่ครบ: ทำเพิ่มได้ไม่เกิน ~3 ms แล้วเล่นเท่าที่มี (วัด 20 ธ.ค. 69: ทำส่วนที่เหลือทั้งหมดตอนกด = จอค้าง 0.2–0.3 วินาทีบนมือถือช้า)
+    var t0 = performance.now(); while (p.an.length < p.n && performance.now() - t0 < 3) p.make();
     p.box.style.visibility = ""; p.an.forEach(function (f) { f.play(); });
     setTimeout(function () { p.box.remove(); }, p.T + 60);
   }
@@ -1298,13 +1310,15 @@ idioms 100</span></p></aside>
     if (CALM.matches || !bs[i]) return;
     void bs[i].offsetWidth; bs[i].classList.add("justsel"); glow(bs[i], ACC, 16);
     if (ck) { ck.classList.remove("ready-pop"); void ck.offsetWidth; ck.classList.add("ready-pop"); setTimeout(function () { glow(ck, ACC, 14); }, 110); }
-    warpPrep(); // แสงวิ่งของข้อถูก ทยอยสร้างตอนเครื่องว่างระหว่างคิด
+    warpPrep(); warpShow(true); // แสงวิ่งของข้อถูก (ปกติทำเสร็จตั้งแต่ข้อขึ้นมา) โผล่ไว้ก่อนแบบใส 0%
   }
   function check() {
     if (sel === null || ans[qi] != null) return;
     if (!started) { started = true; track("start"); }
     var ok = sel === Q[qi].answer;
+    FXHOLD = performance.now() + 650;
     ans[qi] = sel; sel = null; glideRender();
+    if (!ok) warpShow(false);
     var nb = $('[data-act="next"]', box);
     if (nb) nb.focus({ preventScroll: true });
     if (!CALM.matches) {
