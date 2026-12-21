@@ -161,29 +161,33 @@
 @font-face{font-family:"Prompt";font-weight:600;font-display:swap;src:url(/fonts/prompt-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Prompt";font-weight:700;font-display:swap;src:url(/fonts/prompt-thai-700.woff2) format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
 @font-face{font-family:"Prompt";font-weight:700;font-display:swap;src:url(/fonts/prompt-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* สีหลัก: เจ้าของเปลี่ยนจากส้ม #FE5300 เป็นเขียวน้ำทะเล 21 ธ.ค. 69 (ส่งรูปหน้าแรก /practice ตอนเลือกสี "เขียวน้ำทะเล" มาเป็นแบบ)
+   ใช้ชุดเดียวกับ /practice: สว่าง --brand #0D9488 ตัวหนังสือ #0F766E · มืด --brand #2DD4BF ตัวหนังสือ #5EEAD4
+   สีไล่/เม็ดแสง/ไฟ LED ที่เคยเป็นโทนส้ม แปลงทีละสี: หมุน hue +153° (ส้ม 19.6° → 172.6°) ความสด ×0.66 ความสว่างเท่าเดิม = ไล่สว่าง-มืดเหมือนเดิมทุกจุด
+   คำว่า "ส้ม" ในหมายเหตุเก่าด้านล่าง = สีหลัก · เขียวตอบถูก (#3ACC04 ปุ่ม LINE) กับแดงตอบผิดคงเดิม · รูปผู้ทำ author.webp เปลี่ยนวงกลมเป็นสีเดียวกันแล้ว */
 /* หน้าตาแบบหน้าหนังสือ เรียบๆ: พื้นไล่สีดำ → ส้มแดงด้านบน (แผงซ้ายบนจอคอม) มีปกเล่มล้นขอบ
    สี ฟอนต์ พื้นจุด ปุ่มดำ การ์ดขอบมน ชุดเดียวกับหน้ารวมลิงก์ (links/index.html)
    สว่าง/มืดตามที่ตั้งในเครื่อง · พื้นไล่สี (เจ้าของกำหนด 4 ธ.ค. 69):
      โหมดสว่าง = ขอบดำ → ส้มแดง → หน้าเว็บสว่าง · โหมดมืด = ขอบขาว → ส้มแดง → หน้าเว็บมืด (กลับด้านกัน)
    --edge = สีขอบบนสุด (ดำ/ขาว) ใช้กับส่วนที่โผล่ตอนดึงหน้าเกินด้วย · --edge-ink = สีตัวหนังสือบนขอบ (ลิงก์ "ย้อนกลับ" ไปหน้ารวมลิงก์ BearLink) */
-:root{color-scheme:light;--paper:#FEFEFE;--dot:#F6D8C6;--card:#FFFFFF;--ink:#0B0B0C;--sub:#6B6B70;--mute:#A3A3A8;--line:#ECECEC;--chip:#F2F2F2;
+:root{color-scheme:light;--paper:#FEFEFE;--dot:#CEEEEB;--card:#FFFFFF;--ink:#0B0B0C;--sub:#6B6B70;--mute:#A3A3A8;--line:#ECECEC;--chip:#F2F2F2;
 --shadow:0 1px 2px rgba(0,0,0,.04),0 12px 28px -14px rgba(0,0,0,.18);--chip-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 14px -8px rgba(0,0,0,.18);
 --btn:linear-gradient(180deg,#3B3B3D 0%,#161617 55%,#050505 100%);--btn-ink:#FFFFFF;--btn-sub:rgba(255,255,255,.66);
 --btn-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 3px rgba(0,0,0,.18),0 10px 22px -6px rgba(0,0,0,.45);
---brand:#FE5300;
---glow:linear-gradient(180deg,#000 0%,#250800 13%,#7E2200 28%,var(--brand) 46%,#FF8C52 61%,#FFC9AA 76%,rgba(255,236,226,0) 100%);
---glow-side:linear-gradient(180deg,#000 0%,#250800 16%,#7E2200 32%,var(--brand) 52%,#FF9A66 70%,#FFD3BA 86%,#FFEDE3 100%);
---book-shadow:0 2px 4px rgba(60,14,0,.22),0 30px 50px -18px rgba(60,14,0,.55);
+--brand:#0D9488;
+--glow:linear-gradient(180deg,#000 0%,#061F19 13%,#15695A 28%,#2BD3BE 46%,#6FE2D4 61%,#B8F1EC 76%,rgba(231,250,248,0) 100%);
+--glow-side:linear-gradient(180deg,#000 0%,#061F19 16%,#15695A 32%,#2BD3BE 52%,#80E5DA 70%,#C6F3EF 86%,#E8FAF9 100%);
+--book-shadow:0 2px 4px rgba(10,50,41,.22),0 30px 50px -18px rgba(10,50,41,.55);
 --edge:#000;--edge-ink:#fff;
 --lite:linear-gradient(180deg,#FFFFFF 0%,#F3F3F5 55%,#DFDFE3 100%);--lite-line:#D6D6DB;--lite-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.08),0 8px 18px -10px rgba(0,0,0,.3);
 --dark:linear-gradient(180deg,#3B3B3D 0%,#1C1C1E 55%,#0B0B0C 100%);--dark-line:transparent;--dark-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 3px rgba(0,0,0,.18),0 10px 22px -8px rgba(0,0,0,.45);
 --ok:#237A02;--ok-bg:#EBFAE6;--ok-line:#A6E88E;--ok-fill:linear-gradient(180deg,#52DA1E 0%,#3ACC04 55%,#32B504 100%);--no:#B42318;--no-bg:#FDEDEB;--no-line:#F2B1A9;
 --book:min(228px,60vw,calc((100vw - 40px) / 1.6));--hang:calc(var(--book) * .44)}
 /* โหมดมืด: พื้นจุด ตัวหนังสือ การ์ด ปุ่ม แถบซื้อเป็นสีเข้ม · พื้นไล่สีกลับด้าน ขอบขาว → ส้มแดง → จางเป็นพื้นมืด */
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0F0F11;--dot:#361A0D;--card:#1B1B1E;--ink:#F4F4F6;--sub:#A3A3AA;--mute:#6E6E76;--line:#2B2B30;--chip:#26262B;
---glow:linear-gradient(180deg,#FFF 0%,#FFE4D5 10%,#FFA373 25%,var(--brand) 42%,#A83700 60%,#481705 78%,rgba(15,15,17,0) 100%);
---glow-side:linear-gradient(180deg,#FFF 0%,#FFE4D5 13%,#FFA373 30%,var(--brand) 50%,#A83700 68%,#4A1806 85%,#1D0D08 100%);
---book-shadow:0 2px 4px rgba(60,14,0,.25),0 30px 50px -18px rgba(0,0,0,.7);
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0F0F11;--dot:#142F2B;--brand:#2DD4BF;--card:#1B1B1E;--ink:#F4F4F6;--sub:#A3A3AA;--mute:#6E6E76;--line:#2B2B30;--chip:#26262B;
+--glow:linear-gradient(180deg,#FFF 0%,#DCF8F5 10%,#8BE7DD 25%,#2BD3BE 42%,#1D8B7E 60%,#103D35 78%,rgba(15,15,17,0) 100%);
+--glow-side:linear-gradient(180deg,#FFF 0%,#DCF8F5 13%,#8BE7DD 30%,#2BD3BE 50%,#1D8B7E 68%,#123E36 85%,#0C1916 100%);
+--book-shadow:0 2px 4px rgba(10,50,41,.25),0 30px 50px -18px rgba(0,0,0,.7);
 --edge:#FFF;--edge-ink:#0B0B0C;
 --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 12px 28px -14px rgba(0,0,0,.7);--chip-shadow:0 1px 0 rgba(255,255,255,.04) inset;
 --btn:linear-gradient(180deg,#FFFFFF 0%,#E9E9EB 60%,#D2D2D6 100%);--btn-ink:#0B0B0C;--btn-sub:rgba(11,11,12,.6);
@@ -358,11 +362,11 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
    สี: ค่าเดียวกับ practice แต่เทาเป็นเทากลาง (เทาของ practice อมน้ำเงิน หน้านี้ห้ามน้ำเงิน) · ส้ม --brand · ถูก = เขียวปุ่ม LINE #3ACC04 (เจ้าของขอ 6 ธ.ค. 69) · ผิด = แดง #FF3B30
    ฟอนต์ Literata (โจทย์ ตัวเลือก) + Prompt 500 โหลดจาก Google Fonts แบบ practice (สคริปต์ใส่ลิงก์หลังหน้าโหลดเสร็จ ไม่ถ่วงการเปิดหน้า) ---------- */
 .quiz{padding:16px}
-.quiz.asq{--q-bg:#EEEEF0;--q-card:#FFFFFF;--q-card2:#F4F4F6;--q-line:#E2E2E6;--q-ink:#0B0B0C;--q-text:#3D3D44;--q-muted:#7D7D85;--q-pri:#2B2B2B;--q-pri-ink:#FFFFFF;--q-acc:var(--brand);--q-acc2:#DB4A00;
+.quiz.asq{--q-bg:#EEEEF0;--q-card:#FFFFFF;--q-card2:#F4F4F6;--q-line:#E2E2E6;--q-ink:#0B0B0C;--q-text:#3D3D44;--q-muted:#7D7D85;--q-pri:#2B2B2B;--q-pri-ink:#FFFFFF;--q-acc:var(--brand);--q-acc2:#0F766E;
   --q-raise:inset 0 1px 0 rgba(255,255,255,.9),0 1px 1px rgba(16,16,20,.03),0 4px 10px rgba(16,16,20,.05),0 14px 28px rgba(16,16,20,.06);
   --q-raise-h:0 0 0 1px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22),0 4px 12px rgba(15,15,20,.2);--q-gap:28px;--q-ctrl:48px;--q-circle:28px;
   padding:6px 14px 18px;background:var(--q-bg);border-color:transparent;border-radius:24px;box-shadow:none;color:var(--q-text)}
-@media (prefers-color-scheme:dark){.quiz.asq{--q-bg:#0A0A0C;--q-card:#1B1B1E;--q-card2:#252529;--q-line:#2B2B30;--q-ink:#F4F4F6;--q-text:#C6C6CC;--q-muted:#8C8C94;--q-pri:#F2F2F4;--q-pri-ink:#1B1B1E;--q-acc2:#FF7A3D;
+@media (prefers-color-scheme:dark){.quiz.asq{--q-bg:#0A0A0C;--q-card:#1B1B1E;--q-card2:#252529;--q-line:#2B2B30;--q-ink:#F4F4F6;--q-text:#C6C6CC;--q-muted:#8C8C94;--q-pri:#F2F2F4;--q-pri-ink:#1B1B1E;--q-acc2:#5EEAD4;
   --q-raise:inset 0 1px 0 rgba(255,255,255,.05),0 1px 1px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.35);--q-raise-h:0 0 0 1px rgba(255,255,255,.7),0 4px 12px rgba(0,0,0,.5);border-color:var(--q-line)}}
 .qv{font-family:"Prompt",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
 .qv .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:48px}
@@ -488,9 +492,9 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
    แถบหัวสีดำแบบปุ่มดำ (โหมดมืดเป็นขาว) ช่องซ้าย "บทที่ 1" สีส้ม ขวาชื่อบท + "เหลือ 490 ข้อให้ฝึกก่อนสอบจริง" → "ผลการทำข้อสอบ" + คำตัดสินตัวใหญ่ + ข้อความใต้คำตัดสิน
    → การ์ดคะแนน (มุมสามเหลี่ยม · ชื่อวิชา · คะแนนที่ได้ / คะแนนเต็ม ทศนิยม 3 ตำแหน่ง เลขวิ่งจาก 0.000) → ส่วนขาย (ดู .rs-offer)
    ไม่ใช้โลโก้/ชื่อของ ทปอ. หรือ myTCAS · ไม่มีเวลาหลอก ไม่มีหัวใจ "ตัดสินใจได้ 3 ครั้ง" (ไม่มีความหมายกับหน้านี้) */
-.res{--rs-acc:#C24100;--rs-num-bg:#FFF1E9;
+.res{--rs-acc:#0F766E;--rs-num-bg:#F0FDFA;
   margin:-16px;border-radius:21px;overflow:hidden;background:var(--card);text-align:center}
-@media (prefers-color-scheme:dark){.res{--rs-acc:#FF8A4C;--rs-num-bg:rgba(254,83,0,.14)}}
+@media (prefers-color-scheme:dark){.res{--rs-acc:#5EEAD4;--rs-num-bg:rgba(45,212,191,.14)}}
 .rs-band{display:flex;align-items:stretch;margin:0;background:var(--btn);color:var(--btn-ink);text-align:left}
 .rs-band .no{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:10px 4px;background:var(--brand);color:#0B0B0C;font-weight:700;line-height:1.15}
 .rs-band .no small{font-size:.84rem;font-weight:700}.rs-band .no b{font-size:1.9rem;font-weight:700}
@@ -765,9 +769,9 @@ idioms 100</span></p></aside>
       x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c;
     }
     var SPR = {
-      far: sprite([[0, "rgba(255,255,255,1)"], [.3, "rgba(255,244,234,.95)"], [.55, "rgba(255,186,130,.38)"], [1, "rgba(255,120,40,0)"]]),
-      mid: sprite([[0, "rgba(255,255,255,1)"], [.14, "rgba(255,255,255,1)"], [.26, "rgba(255,232,210,.88)"], [.45, "rgba(255,160,90,.4)"], [.72, "rgba(254,104,24,.12)"], [1, "rgba(254,83,0,0)"]]),
-      near: sprite([[0, "rgba(255,140,70,.55)"], [.7, "rgba(255,128,58,.48)"], [.86, "rgba(255,175,120,.6)"], [1, "rgba(254,90,10,0)"]])
+      far: sprite([[0, "rgba(255,255,255,1)"], [.3, "rgba(238,251,251,.95)"], [.55, "rgba(151,234,234,.38)"], [1, "rgba(77,218,207,0)"]]),
+      mid: sprite([[0, "rgba(255,255,255,1)"], [.14, "rgba(255,255,255,1)"], [.26, "rgba(218,246,247,.88)"], [.45, "rgba(118,227,224,.4)"], [.72, "rgba(63,215,199,.12)"], [1, "rgba(43,211,190,0)"]]),
+      near: sprite([[0, "rgba(101,224,215,.55)"], [.7, "rgba(91,222,209,.48)"], [.86, "rgba(143,232,228,.6)"], [1, "rgba(51,213,193,0)"]])
     };
     var W = 0, H = 0, B = { l: 0, t: 0, r: 0, b: 0 }, dpr = 1, P = [], raf = 0, last = 0, seen = true;
     function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -925,9 +929,9 @@ idioms 100</span></p></aside>
     function sprites() {
       var dk = darkQ.matches; AL = dk ? .9 : .7;
       spr = [
-        mk(function (x) { x.shadowColor = dk ? "rgba(254,96,20,.9)" : "rgba(254,83,0,.4)"; x.shadowBlur = 4 * dpr; x.fillStyle = dk ? "#FF7A33" : "#FE6A1A"; x.beginPath(); x.arc(0, 0, 1.7, 0, 6.283); x.fill(); }),
-        mk(function (x) { ring(x, dk ? "#FF6A1A" : "#FE5300", 1.3, dk ? "rgba(254,96,20,.95)" : "rgba(254,83,0,.4)", 6, dk ? "rgba(254,100,30,.22)" : "rgba(254,83,0,.1)"); }),
-        mk(function (x) { ring(x, dk ? "#FFD2B3" : "#E04A00", 1.6, dk ? "rgba(255,128,56,1)" : "rgba(254,83,0,.5)", 9, dk ? "rgba(255,168,110,.34)" : "rgba(254,83,0,.16)"); })
+        mk(function (x) { x.shadowColor = dk ? "rgba(45,212,191,.9)" : "rgba(13,148,136,.4)"; x.shadowBlur = 4 * dpr; x.fillStyle = dk ? "#56DCCF" : "#14B8A6"; x.beginPath(); x.arc(0, 0, 1.7, 0, 6.283); x.fill(); }),
+        mk(function (x) { ring(x, dk ? "#2DD4BF" : "#0D9488", 1.3, dk ? "rgba(45,212,191,.95)" : "rgba(13,148,136,.4)", 6, dk ? "rgba(45,212,191,.22)" : "rgba(13,148,136,.1)"); }),
+        mk(function (x) { ring(x, dk ? "#CCFBF1" : "#0F766E", 1.6, dk ? "rgba(94,234,212,1)" : "rgba(13,148,136,.5)", 9, dk ? "rgba(153,246,228,.34)" : "rgba(13,148,136,.16)"); })
       ];
     }
     var stale = false; // ขนาดจอ/โหมดสีเปลี่ยนระหว่างหน้าลองทำเต็มจอ (canvas ถูกซ่อน กว้าง 0) = วัดใหม่ตอนกลับมา (LEDON)
@@ -1192,7 +1196,8 @@ idioms 100</span></p></aside>
   // ปุ่มใบ้ความหมาย = คำแปลของคำตอบ (แบบ practice) ใช้ได้ข้อละครั้ง · คะแนนนับจากคำตอบที่ค้างอยู่ตอนกดไปหน้าคะแนน
   var box = $("#qbox"), qi = 0, ans = [], hint = [], sel = null, started = false, busy = false, barW = 0;
   var STEM = true; try { STEM = localStorage.getItem("bwy-v500-stem") !== "0"; } catch (e) {} // สวิตช์ "แสดงโจทย์" (ดู CSS .qv .stg)
-  var L4 = ["A", "B", "C", "D"], ACC = "#FE5300", OK = "#3ACC04", NO = "#FF3B30";
+  var L4 = ["A", "B", "C", "D"], DKQ = matchMedia("(prefers-color-scheme: dark)"), OK = "#3ACC04", NO = "#FF3B30";
+  function ACC() { return DKQ.matches ? "#2DD4BF" : "#0D9488"; } // = --brand ของโหมดนั้น
   SVG.ok = '<path d="M5 12.5l4.5 4.5L19 7.5"/>'; SVG.no = '<path d="M7 7l10 10M17 7L7 17"/>';
   SVG.next = '<path d="M5 12h14M13 6l6 6-6 6"/>'; SVG.prev = '<path d="M19 12H5M11 6l-6 6 6 6"/>';
   SVG.redo = '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>';
@@ -1489,13 +1494,13 @@ idioms 100</span></p></aside>
     if (WP && WP.key === key && (WP.wk ? !!WK : WP.box.isConnected)) return WP;
     if (WP && WP.box) WP.box.remove();
     var R = Math.hypot(W, H) / 2, m = Math.min(W, H), L = dark ? [58, 72, 94] : [50, 52, 60];
-    var HUE = [-14, -6, 0, 0, 10, 22].map(function (x) { return 19.6 + x; }), T = 520; // 19.6 = hue ของส้ม #FE5300
+    var HUE = [-22, -14, -6, 0, 0, 4].map(function (x) { return 172.6 + x; }), T = 520; // 172.6 = hue ของ #2BD3BE · ปลายเส้นเลื่อน hue อีก +6/+10 (grad) เลยเอนไปทางเขียวมิ้นต์ ไม่ให้ปลายเป็นฟ้า/น้ำเงิน (หน้านี้ห้ามน้ำเงิน)
     if (K) { // สุ่มลำดับเดียวกับ make() ด้านล่าง แล้วส่งให้ Worker วาด
       var ls = [], n = W < 600 ? 100 : 140, j, a, r0, k, w, h, dh, sa;
       for (j = 0; j < n; j++) {
         a = Math.random() * 360; r0 = m * (.03 + Math.random() * .3); k = (.35 + Math.random() * 1.1) * R * 1.5;
         w = (.35 + Math.random() * 1.1) * 1.85; h = HUE[Math.random() * HUE.length | 0]; dh = Math.random() < .5 ? 12 : -12;
-        sa = dark && Math.random() < .2 ? 20 : 100;
+        sa = dark && Math.random() < .2 ? 20 : 66;
         ls.push([a, r0, k, w, h, dh, sa, Math.random() * 70]);
       }
       K.w.postMessage({ size: [K.c.clientWidth || W, K.c.clientHeight || H, window.devicePixelRatio || 1], lines: ls, L: L, R: R, T: T });
@@ -1511,7 +1516,7 @@ idioms 100</span></p></aside>
     function make() {
       var a = Math.random() * 360, r0 = m * (.03 + Math.random() * .3), k = (.35 + Math.random() * 1.1) * R * 1.5;
       var w = (.35 + Math.random() * 1.1) * 1.85, h = HUE[Math.random() * HUE.length | 0], dh = Math.random() < .5 ? 12 : -12;
-      var sa = dark && Math.random() < .2 ? 20 : 100, len = function (u) { return 2 + (r0 + k * u * u) * (.06 + .4 * u); }, LM = len(1);
+      var sa = dark && Math.random() < .2 ? 20 : 66, len = function (u) { return 2 + (r0 + k * u * u) * (.06 + .4 * u); }, LM = len(1);
       // วาดครั้งเดียวที่ขนาดเต็ม หัวอยู่กลางจอ: เส้นบน 1 เส้น + เส้นบางอีกเฉดใต้มัน
       var s = document.createElement("i");
       s.style.cssText = "width:" + LM + "px;height:" + w * 1.8 + "px;margin:" + (-w / 2) + "px 0 0 " + (-LM) + "px;transform-origin:100% " + w / 2 + "px;"
@@ -1557,8 +1562,8 @@ idioms 100</span></p></aside>
     bs.forEach(function (b, j) { b.classList.toggle("sel", j === i); b.classList.remove("justsel"); b.setAttribute("aria-pressed", String(j === i)); });
     if (ck) ck.disabled = false;
     if (CALM.matches || !bs[i]) return;
-    void bs[i].offsetWidth; bs[i].classList.add("justsel"); glow(bs[i], ACC, 16);
-    if (ck) { ck.classList.remove("ready-pop"); void ck.offsetWidth; ck.classList.add("ready-pop"); setTimeout(function () { glow(ck, ACC, 14); }, 110); }
+    void bs[i].offsetWidth; bs[i].classList.add("justsel"); glow(bs[i], ACC(), 16);
+    if (ck) { ck.classList.remove("ready-pop"); void ck.offsetWidth; ck.classList.add("ready-pop"); setTimeout(function () { glow(ck, ACC(), 14); }, 110); }
     warpPrep(); warpShow(true); // แสงวิ่งของข้อถูก (ปกติทำเสร็จตั้งแต่ข้อขึ้นมา) โผล่ไว้ก่อนแบบใส 0%
   }
   function check() {
@@ -1623,7 +1628,7 @@ idioms 100</span></p></aside>
     }
     else if (act === "hint" && ans[qi] == null && !hint[qi]) {
       hint[qi] = true; render();
-      var fx = $(".perk-hint", box); if (fx && !CALM.matches) { fx.classList.add("perk-in"); glow(fx, ACC, 12); }
+      var fx = $(".perk-hint", box); if (fx && !CALM.matches) { fx.classList.add("perk-in"); glow(fx, ACC(), 12); }
     }
   });
   addEventListener("keydown", function (e) {
