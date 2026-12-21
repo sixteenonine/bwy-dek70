@@ -177,7 +177,6 @@
 --brand:#0D9488;
 --S:calc(130px + env(safe-area-inset-top,0px) + var(--book) * 1.413);
 --pg:linear-gradient(180deg,#000 0,#061F19 calc(var(--S) * .13),#15695A calc(var(--S) * .28),#2BD3BE calc(var(--S) * .46),#6FE2D4 calc(var(--S) * .72),#A4EDE6 calc(var(--S) + 200px),#CDF5F0 50%,#E8FAF9 80%,#F4FCFB 100%);
---glow-side:linear-gradient(180deg,#000 0%,#061F19 16%,#15695A 32%,#2BD3BE 52%,#80E5DA 70%,#C6F3EF 86%,#E8FAF9 100%);
 --book-shadow:0 2px 4px rgba(10,50,41,.22),0 30px 50px -18px rgba(10,50,41,.55);
 --edge:#000;--edge-ink:#fff;
 --lite:linear-gradient(180deg,#FFFFFF 0%,#F3F3F5 55%,#DFDFE3 100%);--lite-line:#D6D6DB;--lite-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.08),0 8px 18px -10px rgba(0,0,0,.3);
@@ -187,7 +186,6 @@
 /* โหมดมืด: พื้นจุด ตัวหนังสือ การ์ด ปุ่ม แถบซื้อเป็นสีเข้ม · พื้นไล่สีกลับด้าน ขอบขาว → ส้มแดง → จางเป็นพื้นมืด */
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0F0F11;--brand:#2DD4BF;--card:#1B1B1E;--ink:#F4F4F6;--sub:#A3A3AA;--mute:#6E6E76;--line:#2B2B30;--chip:#26262B;
 --pg:linear-gradient(180deg,#FFF 0,#DCF8F5 calc(var(--S) * .10),#8BE7DD calc(var(--S) * .25),#2BD3BE calc(var(--S) * .42),#1D8B7E calc(var(--S) * .60),#103D35 calc(var(--S) * .86),#0E2D28 calc(var(--S) + 200px),#0D201D 50%,#0E1615 80%,#0F0F11 100%);
---glow-side:linear-gradient(180deg,#FFF 0%,#DCF8F5 13%,#8BE7DD 30%,#2BD3BE 50%,#1D8B7E 68%,#123E36 85%,#0C1916 100%);
 --book-shadow:0 2px 4px rgba(10,50,41,.25),0 30px 50px -18px rgba(0,0,0,.7);
 --edge:#FFF;--edge-ink:#0B0B0C;
 --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 12px 28px -14px rgba(0,0,0,.7);--chip-shadow:0 1px 0 rgba(255,255,255,.04) inset;
@@ -552,25 +550,31 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 @media (hover:none){.lb .pv,.lb .nx{display:none}}
 noscript p{padding:14px 16px;margin:0}
 
-/* ---------- จอคอม: แผงไล่สีอยู่ซ้าย (ดำบน → ส้มแดง → ส้มอ่อนล่าง) ปกเล่มล้นขอบมาทางขวา ----------
+/* ---------- จอคอม/iPad แนวนอน: ปกอยู่ซ้าย ข้อความขวา ----------
+   (21 ธ.ค. 69 เจ้าของขอ "ให้พื้นหลังตรงนี้ยืดมาเต็มจอ ไม่มีส่วนที่แยกจากกัน": เลิกแผงซ้ายมุมมน สีไล่หลังปกยืดเต็มจอแทน (--pg ของจอนี้)
+    สว่าง: ดำบน → เขียวน้ำทะเลกลาง → มิ้นต์อ่อนล่าง · มืด: ขาวบน → เขียวน้ำทะเล → เข้มล่าง · ตำแหน่งสีเป็น px ตามตำแหน่งข้อความ (เลื่อนไปกับหน้า)
+    ข้อความช่วงบน (ชื่อ ปุ่ม ผู้ทำ หัวข้อหน้าในเล่ม) อยู่บนส่วนดำ (มืด: ขาว) เลยใช้สีกลับด้าน: สว่าง = ตัวขาว ปุ่มดำแบบโหมดมืด · มืด = ตัวดำ ปุ่มแบบโหมดสว่าง
+    ช่วงล่าง (เป็นคน 1% ของแถม) อยู่บนส่วนอ่อน (มืด: เข้ม) ใช้สีปกติ · แถบซื้อกว้างเต็มจอ ข้อความในแถบตรงกับคอลัมน์ข้อความเหมือนเดิม)
    --side = ความกว้างแผง · --over = ปกล้นออกนอกแผงกี่ส่วน · --gap = ระยะปกถึงข้อความ
    (4 ธ.ค. 69 เจ้าของบอกว่าข้อความชิดขวาเกิน: แผงแคบลงจาก 38vw และข้อความขยับมาชิดปกขึ้น)
    (15 ธ.ค. 69 ปกล้น .3 → .4 ให้มีที่ในแผงสำหรับ iPad ที่โผล่ซ้ายปก · แผงกว้างขึ้น 30vw → 34vw เพราะเจ้าของบอกว่าจอแนวนอนทั้งหน้าหนักซ้ายไปนิด
     แผง iPad ปก ข้อความ แถบซื้อ เลยเลื่อนขวาไปด้วยกันทั้งหน้า ระยะระหว่างกันเท่าเดิม · มือถือ/จอแนวตั้งไม่เปลี่ยน) */
 @media (min-width:880px){
 :root{--book:min(300px,22vw);--side:clamp(300px,34vw,620px);--over:.4;--gap:48px;
---pg:linear-gradient(180deg,#6FE2D4 0,#A4EDE6 25%,#CDF5F0 55%,#E8FAF9 85%,#F4FCFB 100%)}
+--pg:linear-gradient(180deg,#000 0,#061F19 150px,#15695A 320px,#2BD3BE 520px,#80E5DA 700px,#C6F3EF 880px,#E8FAF9 1040px)}
 body::after{display:none}
-.stage{position:fixed;top:0;bottom:0;left:0;width:var(--side);background:var(--glow-side);border-radius:0 28px 28px 0;padding:0;display:flex;align-items:center;justify-content:flex-end}
+.stage{position:fixed;top:0;bottom:0;left:0;width:var(--side);padding:0;display:flex;align-items:center;justify-content:flex-end}
 .stage .in{max-width:none;margin:0}
 .crumb{position:absolute;top:24px;left:24px}
 .hero{margin:0;transform:translateX(calc(var(--over) * 100%))}
 main{max-width:none;margin:0 0 0 var(--side);padding:48px 48px calc(var(--barh,150px) + 28px) calc(var(--book) * var(--over) + var(--gap))}
 main>*{max-width:540px}
-.bar{left:var(--side);padding-left:calc(var(--book) * var(--over) + var(--gap));padding-right:48px}
+.bar{padding-left:calc(var(--side) + var(--book) * var(--over) + var(--gap));padding-right:48px}
+#info>.kick,#info>h1,#info>.duo,#info>.author,#info .toc>h2{--ink:#F4F4F6;color:var(--ink);--dark:linear-gradient(180deg,#3A3A40 0%,#2A2A2F 55%,#222226 100%);--dark-line:rgba(255,255,255,.1);--dark-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 22px -8px rgba(0,0,0,.6)}
 .bar .in{max-width:540px;margin:0}
 }
-@media (min-width:880px) and (prefers-color-scheme:dark){:root{--pg:linear-gradient(180deg,#103D35 0,#0E2D28 25%,#0D201D 55%,#0E1615 85%,#0F0F11 100%)}}
+@media (min-width:880px) and (prefers-color-scheme:dark){:root{--pg:linear-gradient(180deg,#FFF 0,#DCF8F5 110px,#8BE7DD 230px,#2BD3BE 340px,#1D8B7E 460px,#123E36 580px,#0C1916 800px,#0F0F11 1040px)}
+#info>.kick,#info>h1,#info>.duo,#info>.author,#info .toc>h2{--ink:#0B0B0C;color:var(--ink);--lite-line:#D6D6DB;--lite-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.08),0 8px 18px -10px rgba(0,0,0,.3);--dark:linear-gradient(180deg,#3B3B3D 0%,#1C1C1E 55%,#0B0B0C 100%);--dark-line:transparent;--dark-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 3px rgba(0,0,0,.18),0 10px 22px -8px rgba(0,0,0,.45)}}
 /* ---------- หน้าลองทำเต็มจอ (เจ้าของขอ 20 ธ.ค. 69: "ตอนกดเริ่มทำ ขึ้นมาเต็มจอเหมือนของจริง ไม่ต้องมีปกเล่ม ไม่มีพื้นหลัง") ----------
    สคริปต์ใส่ class qfull ที่ <html> ตอนอยู่หน้าลองทำ (ดู view()) · ซ่อนปก iPad ประกาย (.stage) และสีเหนือขอบบน (body::after) · พื้นไล่สีทั้งหน้า (--pg ของ <html>) ถูกแทนด้วยสีเทาด้านล่าง
    ทั้งหน้าเป็นพื้นเทาเดียวกับกล่องลองทำ (--q-bg ของ .quiz.asq) · กล่องไม่มีขอบ/มุมมน วางแบบหน้าทำโจทย์ของ /practice:
