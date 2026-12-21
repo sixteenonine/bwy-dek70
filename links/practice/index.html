@@ -30,14 +30,14 @@
 @font-face{font-family:"Prompt";font-weight:700;font-display:swap;src:url(/fonts/prompt-thai-700.woff2) format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
 @font-face{font-family:"Prompt";font-weight:700;font-display:swap;src:url(/fonts/prompt-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
-:root{--r:20px;--bg:#EEEEF0;--card:#FFFFFF;--card2:#F4F5F7;--hov:#F4F5F7;--well:#E7E7EA;--line:#E4E6EB;--line2:#C9CDD6;--track:#E4E6EB;--ink:#0F1B3D;--text:#3D4660;--muted:#7D869B;--acc:#FF3D00;--acc2:#E03500;--ok:#17955F;--oks:#E6F6EE;--no:#D63B5C;--nos:#FDEBEF;--pri:#2B2B2B;--pri-ink:#FFFFFF;--bar:rgba(238,238,240,.9);--hint:#B45309;--dots:.22;--sh-raised:0 0 0 1px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16),0 2px 6px rgba(15,15,20,.16);--sh-raised-h:0 0 0 1px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22),0 4px 12px rgba(15,15,20,.2);--sh-raise:inset 0 1px 0 rgba(255,255,255,.9),0 1px 1px rgba(16,18,24,.03),0 4px 10px rgba(16,18,24,.05),0 14px 28px rgba(16,18,24,.06);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B0E14;--card:#151C2C;--card2:#1E2739;--hov:#1E2739;--well:#1A2130;--line:#2A3448;--line2:#3A465E;--track:#2A3448;--ink:#EEF2FA;--text:#C3CBDD;--muted:#8792AB;--acc:#FF5A26;--acc2:#FF7A4D;--ok:#3FCB8E;--oks:#14322A;--no:#FF7A94;--nos:#3A1C27;--pri:#F2F4F8;--pri-ink:#151C2C;--bar:rgba(11,14,20,.88);--hint:#F5B23C;--dots:.3;--sh-raised:0 0 0 1px rgba(255,255,255,.6),0 2px 6px rgba(0,0,0,.4);--sh-raised-h:0 0 0 1px rgba(255,255,255,.7),0 4px 12px rgba(0,0,0,.5);--sh-raise:inset 0 1px 0 rgba(255,255,255,.05),0 1px 1px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.35);color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0B0E14;--card:#151C2C;--card2:#1E2739;--hov:#1E2739;--well:#1A2130;--line:#2A3448;--line2:#3A465E;--track:#2A3448;--ink:#EEF2FA;--text:#C3CBDD;--muted:#8792AB;--acc:#FF5A26;--acc2:#FF7A4D;--ok:#3FCB8E;--oks:#14322A;--no:#FF7A94;--nos:#3A1C27;--pri:#F2F4F8;--pri-ink:#151C2C;--bar:rgba(11,14,20,.88);--hint:#F5B23C;--dots:.3;--sh-raised:0 0 0 1px rgba(255,255,255,.6),0 2px 6px rgba(0,0,0,.4);--sh-raised-h:0 0 0 1px rgba(255,255,255,.7),0 4px 12px rgba(0,0,0,.5);--sh-raise:inset 0 1px 0 rgba(255,255,255,.05),0 1px 1px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.35);color-scheme:dark}
+:root{--r:20px;--bg:#EEEEF0;--card:#FFFFFF;--card2:#F4F5F7;--hov:#F4F5F7;--well:#E7E7EA;--line:#E4E6EB;--line2:#C9CDD6;--track:#E4E6EB;--ink:#0F1B3D;--text:#3D4660;--muted:#7D869B;--acc:#0D9488;--acc2:#0F766E;--ok:#17955F;--oks:#E6F6EE;--no:#D63B5C;--nos:#FDEBEF;--pri:#2B2B2B;--pri-ink:#FFFFFF;--bar:rgba(238,238,240,.9);--hint:#B45309;--dots:.22;--sh-raised:0 0 0 1px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16),0 2px 6px rgba(15,15,20,.16);--sh-raised-h:0 0 0 1px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22),0 4px 12px rgba(15,15,20,.2);--sh-raise:inset 0 1px 0 rgba(255,255,255,.9),0 1px 1px rgba(16,18,24,.03),0 4px 10px rgba(16,18,24,.05),0 14px 28px rgba(16,18,24,.06);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B0E14;--card:#151C2C;--card2:#1E2739;--hov:#1E2739;--well:#1A2130;--line:#2A3448;--line2:#3A465E;--track:#2A3448;--ink:#EEF2FA;--text:#C3CBDD;--muted:#8792AB;--acc:#2DD4BF;--acc2:#5EEAD4;--ok:#3FCB8E;--oks:#14322A;--no:#FF7A94;--nos:#3A1C27;--pri:#F2F4F8;--pri-ink:#151C2C;--bar:rgba(11,14,20,.88);--hint:#F5B23C;--dots:.3;--sh-raised:0 0 0 1px rgba(255,255,255,.6),0 2px 6px rgba(0,0,0,.4);--sh-raised-h:0 0 0 1px rgba(255,255,255,.7),0 4px 12px rgba(0,0,0,.5);--sh-raise:inset 0 1px 0 rgba(255,255,255,.05),0 1px 1px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0B0E14;--card:#151C2C;--card2:#1E2739;--hov:#1E2739;--well:#1A2130;--line:#2A3448;--line2:#3A465E;--track:#2A3448;--ink:#EEF2FA;--text:#C3CBDD;--muted:#8792AB;--acc:#2DD4BF;--acc2:#5EEAD4;--ok:#3FCB8E;--oks:#14322A;--no:#FF7A94;--nos:#3A1C27;--pri:#F2F4F8;--pri-ink:#151C2C;--bar:rgba(11,14,20,.88);--hint:#F5B23C;--dots:.3;--sh-raised:0 0 0 1px rgba(255,255,255,.6),0 2px 6px rgba(0,0,0,.4);--sh-raised-h:0 0 0 1px rgba(255,255,255,.7),0 4px 12px rgba(0,0,0,.5);--sh-raise:inset 0 1px 0 rgba(255,255,255,.05),0 1px 1px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.35);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;color:var(--ink)}
 html{background:var(--bg)}
 body{font:16px/1.6 Anuphan,"Noto Sans Thai",-apple-system,system-ui,sans-serif;overflow-x:clip;min-height:100vh;padding:env(safe-area-inset-top) 0 0}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,var(--dotc,rgba(255,96,40,.55)) 1.3px,transparent 1.9px);background-size:15px 15px;-webkit-mask-image:radial-gradient(ellipse 90% 70% at 30% 40%,transparent 45%,#000 100%);mask-image:radial-gradient(ellipse 90% 70% at 30% 40%,transparent 45%,#000 100%);opacity:var(--dots)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,var(--dotc,rgba(13,148,136,.5)) 1.3px,transparent 1.9px);background-size:15px 15px;-webkit-mask-image:radial-gradient(ellipse 90% 70% at 30% 40%,transparent 45%,#000 100%);mask-image:radial-gradient(ellipse 90% 70% at 30% 40%,transparent 45%,#000 100%);opacity:var(--dots)}
 body::before{transition:opacity .8s ease}
 body:not(.home)::before{opacity:0}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -60,7 +60,7 @@ h1,h2{margin:0;line-height:1.2}
 /* code entry */
 .gate{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
 .gate .card{width:100%;max-width:420px;padding:32px 24px;text-align:center}
-.cover{width:92px;height:124px;margin:0 auto 20px;background:#fff;color:#111;border-radius:4px;box-shadow:0 14px 40px rgba(255,90,31,.25),0 2px 6px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Georgia,"Times New Roman",serif;line-height:1.05;padding:8px}
+.cover{width:92px;height:124px;margin:0 auto 20px;background:#fff;color:#111;border-radius:4px;box-shadow:0 14px 40px color-mix(in srgb,var(--acc) 25%,transparent),0 2px 6px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Georgia,"Times New Roman",serif;line-height:1.05;padding:8px}
 .cover small{font-size:6px;color:#555;margin-bottom:6px;font-family:Anuphan,sans-serif}
 .cover b{font-size:11px;font-weight:400}.cover strong{font-size:22px;font-weight:400}
 .cover i{display:block;width:1px;height:16px;background:#999;margin:5px 0}
@@ -238,7 +238,7 @@ h2{font-size:18px;margin:0 0 12px}
 .lock h1{font-size:26px;margin-bottom:8px}
 .lock p{color:var(--muted);margin:0 auto 20px;max-width:34ch}
 .lock .btn{margin-top:12px}
-.badge{display:inline-block;font-size:13px;font-weight:600;color:var(--acc2);background:rgba(255,90,31,.12);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.badge{display:inline-block;font-size:13px;font-weight:600;color:var(--acc2);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:999px;padding:4px 12px;margin-bottom:14px}
 
 /* LED lights on home — ported from bearwithyou.pages.dev/vocab500 (links/vocab500 in bwy-dek70) */
 .leds{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .8s ease}
@@ -459,17 +459,18 @@ function examRing(){
     + `<span aria-hidden="true">${big}<em>${esc(x.short)}<svg viewBox="0 0 10 10"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span>`
     + `<select data-cd aria-label="นับถอยหลัง ${n > 0 ? `${n} วัน` : n === 0 ? 'สอบวันนี้' : 'สอบแล้ว'} ถึง ${esc(x.full)} · เลือกวันสอบ">${EXAMS.map(e => `<option value="${e.id}"${e.id === x.id ? ' selected' : ''}>${esc(e.full)}</option>`).join('')}</select></label>`;
 }
-/* accent colour (S.acc); orange is the stylesheet default */
+/* accent colour (S.acc); teal is the stylesheet default (the owner moved the site from orange to teal on 2026-12-21)
+   people who never picked a colour get teal; a saved pick (orange included) is kept */
 const ACCENTS = [
-  {id:'orange', name:'ส้ม', sw:'#FF5A26'},
+  {id:'teal', name:'เขียวน้ำทะเล', sw:'#14B8A6', L:['#0D9488', '#0F766E'], D:['#2DD4BF', '#5EEAD4'], dot:'rgba(13,148,136,.5)',
+    led:{a:[13,148,136], a2:'#14B8A6', a3:'#0F766E', b:[45,212,191], b2:'#5EEAD4', t:'#CCFBF1'}},
+  {id:'orange', name:'ส้ม', sw:'#FF5A26', L:['#FF3D00', '#E03500'], D:['#FF5A26', '#FF7A4D'], dot:'rgba(255,96,40,.55)'},
   {id:'blue', name:'น้ำเงิน', sw:'#3B7BF6', L:['#2563EB', '#1D4ED8'], D:['#5B9BFF', '#85B5FF'], dot:'rgba(59,123,246,.5)',
     led:{a:[37,99,235], a2:'#3B82F6', a3:'#1D4ED8', b:[76,141,255], b2:'#7AAAFF', t:'#D3E3FF'}},
   {id:'violet', name:'ม่วง', sw:'#8B5CF6', L:['#7C3AED', '#6D28D9'], D:['#A07CFF', '#BFA2FF'], dot:'rgba(124,58,237,.5)',
     led:{a:[124,58,237], a2:'#8B5CF6', a3:'#6D28D9', b:[155,107,255], b2:'#B794FF', t:'#E6DAFF'}},
   {id:'pink', name:'ชมพู', sw:'#EC4899', L:['#E11D74', '#BE185D'], D:['#FF5CA8', '#FF85BE'], dot:'rgba(225,29,116,.5)',
     led:{a:[225,29,116], a2:'#EC4899', a3:'#BE185D', b:[255,79,160], b2:'#FF7DB8', t:'#FFD1E6'}},
-  {id:'teal', name:'เขียวน้ำทะเล', sw:'#14B8A6', L:['#0D9488', '#0F766E'], D:['#2DD4BF', '#5EEAD4'], dot:'rgba(13,148,136,.5)',
-    led:{a:[13,148,136], a2:'#14B8A6', a3:'#0F766E', b:[45,212,191], b2:'#5EEAD4', t:'#CCFBF1'}}
 ];
 const hx2hsl = x => { const n = parseInt(x.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
   let hh = 0, s = 0; if (d) { s = d / (1 - Math.abs(2 * l - 1)); hh = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; hh *= 60; if (hh < 0) hh += 360; } return [hh, s, l]; };
@@ -487,14 +488,14 @@ function customAcc(hex){
     led:{a, a2:rgb2hx(C(lA + .08)), a3:rgb2hx(C(lA - .08)), b, b2:rgb2hx(C(dA + .08)), t:rgb2hx(C(.9, Math.min(s, .9)))}};
 }
 const accOf = () => S.acc === 'custom' && /^#[0-9a-f]{6}$/i.test(S.accHex || '') ? customAcc(S.accHex) : ACCENTS.find(a => a.id === S.acc) || ACCENTS[0];
-const ACC = () => getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#FF5A26';
+const ACC = () => getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#0D9488';
 function applyAcc(){
   const a = accOf(); let st = document.getElementById('acc-css');
   if (!st) { st = document.createElement('style'); st.id = 'acc-css'; document.head.appendChild(st); }
   st.textContent = a.L ? `:root{--acc:${a.L[0]};--acc2:${a.L[1]};--dotc:${a.dot}}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--acc:${a.D[0]};--acc2:${a.D[1]}}}:root[data-theme=dark]{--acc:${a.D[0]};--acc2:${a.D[1]}}` : '';
 }
 try { applyAcc(); } catch (e) {}
-const palette = () => { const cur = accOf(); return `<div class="pal"><div class="sw" role="group" aria-label="สีหลัก">${ACCENTS.map(a => `<button class="${a.id === cur.id ? 'on' : ''}" style="--sw:${a.sw}" data-acc="${a.id}" aria-label="สี${a.name}" aria-pressed="${a.id === cur.id}"></button>`).join('')}<i aria-hidden="true"></i><label class="cus${cur.id === 'custom' ? ' on' : ''}" data-act="cus" style="--sw:${esc(S.accHex || '#FF5A26')}" title="เลือกสีเอง"><input type="color" data-cus value="${esc(S.accHex || '#FF5A26')}" aria-label="เลือกสีเอง"></label></div><div class="row"><span>ไฟวิ่ง</span><button class="tg${S.leds !== false ? ' on' : ''}" role="switch" aria-checked="${S.leds !== false}" aria-label="ไฟวิ่ง" data-act="leds"></button></div></div>`; };
+const palette = () => { const cur = accOf(); return `<div class="pal"><div class="sw" role="group" aria-label="สีหลัก">${ACCENTS.map(a => `<button class="${a.id === cur.id ? 'on' : ''}" style="--sw:${a.sw}" data-acc="${a.id}" aria-label="สี${a.name}" aria-pressed="${a.id === cur.id}"></button>`).join('')}<i aria-hidden="true"></i><label class="cus${cur.id === 'custom' ? ' on' : ''}" data-act="cus" style="--sw:${esc(S.accHex || '#14B8A6')}" title="เลือกสีเอง"><input type="color" data-cus value="${esc(S.accHex || '#14B8A6')}" aria-label="เลือกสีเอง"></label></div><div class="row"><span>ไฟวิ่ง</span><button class="tg${S.leds !== false ? ' on' : ''}" role="switch" aria-checked="${S.leds !== false}" aria-label="ไฟวิ่ง" data-act="leds"></button></div></div>`; };
 function setAcc(){ applyAcc(); try { LED.recolor(); } catch (e) {} const id = accOf().id; document.querySelectorAll('.pal [data-acc]').forEach(x => { const o = x.dataset.acc === id; x.classList.toggle('on', o); x.setAttribute('aria-pressed', o); }); const c = document.querySelector('.pal .cus'); if (c) { c.classList.toggle('on', id === 'custom'); if (S.accHex) c.style.setProperty('--sw', S.accHex); } }
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 

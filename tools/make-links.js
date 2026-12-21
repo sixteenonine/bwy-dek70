@@ -53,15 +53,16 @@ ${R.PARTS}
 ${FX_CSS()}`;
 
 // หน้าตาแบบหน้า /vocab500 (เจ้าของขอ 6 ธ.ค. 69) สคริปต์อยู่ใน tools/links-fx.js · Links Studio ไม่มีส่วนนี้ (ดูตัวอย่างได้แค่ปุ่มกับข้อความ)
-//   จุดพื้นสีส้มจาง (--dot) · แถบสีด้านบน ดำ → ส้มแดง → จาง อยู่หลังรูปโปรไฟล์ (โหมดมืดกลับด้าน ขาว → ส้มแดง → มืด)
+//   สีหลักเขียวน้ำทะเล (เจ้าของเปลี่ยนจากส้ม 21 ธ.ค. 69 ชุดเดียวกับ /vocab500 และ /practice)
+//   จุดพื้นสีเขียวน้ำทะเลจาง (--dot) · แถบสีด้านบน ดำ → เขียวน้ำทะเล → จาง อยู่หลังรูปโปรไฟล์ (โหมดมืดกลับด้าน ขาว → เขียวน้ำทะเล → มืด)
 //     ต่อขึ้นไปเหนือขอบบนอีก 60vh เป็นสีขอบ ตอนดึงหน้าลงจนยืดจะได้ไม่เห็นช่องว่าง · สูงถึงใต้รูปราว 60px แล้วจางให้เห็นพื้นจุด
 //   ไฟ LED (canvas #leds) อยู่ใต้แถบสี · แสงรอบรูป (.sparks) อยู่หลังรูป (.me เป็นชั้นของตัวเอง z-index 0)
 //   เปิดหน้า: รูป ชื่อ ปุ่ม จางขึ้นจากข้างล่างทีละก้อน (html.intro) · กดปุ่มแล้วยุบนิดๆ · html.calm = ปิดการเคลื่อนไหว (ใช้เมื่อ FORCE_MOTION = false)
 function FX_CSS() {
   const me = [0, .06, .12, .18, .24].map((d, i) => `.intro .me>:nth-child(${i + 1}){animation-delay:${d}s}`).join("");
   const bl = Array.from({ length: 10 }, (_, i) => `.intro .blocks>:nth-child(${i + 1}){animation-delay:${(.3 + i * .05).toFixed(2)}s}`).join("");
-  return `:root{--dot:#F6D8C6;--brand:#FE5300;--edge:#000;--glow:linear-gradient(180deg,#000 0%,#250800 13%,#7E2200 28%,var(--brand) 46%,#FF8C52 61%,#FFC9AA 76%,rgba(255,236,226,0) 100%)}
-@media (prefers-color-scheme:dark){:root{--dot:#361A0D;--edge:#FFF;--glow:linear-gradient(180deg,#FFF 0%,#FFE4D5 10%,#FFA373 25%,var(--brand) 42%,#A83700 60%,#481705 78%,rgba(15,15,17,0) 100%)}}
+  return `:root{--dot:#CEEEEB;--brand:#0D9488;--edge:#000;--glow:linear-gradient(180deg,#000 0%,#061F19 13%,#15695A 28%,#2BD3BE 46%,#6FE2D4 61%,#B8F1EC 76%,rgba(231,250,248,0) 100%)}
+@media (prefers-color-scheme:dark){:root{--dot:#142F2B;--brand:#2DD4BF;--edge:#FFF;--glow:linear-gradient(180deg,#FFF 0%,#DCF8F5 10%,#8BE7DD 25%,#2BD3BE 42%,#1D8B7E 60%,#103D35 78%,rgba(15,15,17,0) 100%)}}
 html,body{overscroll-behavior-y:none}
 body::after{content:"";position:absolute;z-index:-1;top:-60vh;left:0;right:0;height:calc(60vh + 210px + env(safe-area-inset-top,0px));background:linear-gradient(var(--edge),var(--edge)) top/100% calc(60vh + 2px) no-repeat,var(--glow) bottom/100% calc(100% - 60vh) no-repeat;pointer-events:none}
 .leds{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;animation:fxin 1.8s ease-out .3s both}
