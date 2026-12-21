@@ -272,6 +272,9 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .btn small{font-weight:400;color:var(--btn-sub);font-size:.86rem}
 .btn.lite{background:var(--lite);color:#0B0B0C;border-color:var(--lite-line);box-shadow:var(--lite-shadow)}
 .btn.dark{background:var(--dark);color:#fff;border-color:var(--dark-line);box-shadow:var(--dark-shadow)}
+/* "เริ่มทำ" สีธีม (เจ้าของขอ 21 ธ.ค. 69) แบบปุ่ม "ทำต่อ" (.go) ของ /practice: พื้น --brand ตัวขาว เรืองแสงสีเดียวกัน */
+.btn.go{background:var(--brand);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 4px -1px color-mix(in srgb,var(--brand) 50%,transparent),0 14px 26px -10px color-mix(in srgb,var(--brand) 75%,transparent)}
+.btn.go:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px color-mix(in srgb,var(--brand) 50%,transparent),0 6px 14px -8px color-mix(in srgb,var(--brand) 75%,transparent)}
 /* ปุ่มเขียว "สั่งซื้อผ่าน LINE" + โลโก้ LINE (เจ้าของกำหนดสี #3ACC04 จากรูป 6 ธ.ค. 69) ใช้ทั้งแถบซื้อล่างจอและกล่องซื้อหน้าคะแนน */
 .btn.line{gap:10px;border:0;background:var(--ok-fill);color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(20,90,0,.4);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 3px rgba(0,0,0,.12),0 10px 20px -10px rgba(50,160,0,.85)}
@@ -606,7 +609,7 @@ html.qfull{background:#EEEEF0}
 <p class="kick" data-c="kicker">รวมโจทย์</p>
 <h1 data-c="title">VOCAB 500 ข้อ</h1>
 <div class="duo">
-<a class="btn lite" href="#quiz" id="try"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>เริ่มทำ</a>
+<a class="btn go" href="#quiz" id="try"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>เริ่มทำ</a>
 <a class="btn dark" href="#pages" id="peek"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>ดูตัวอย่าง</a>
 </div>
 <div class="author"><img src="/vocab500/author.webp" width="165" height="180" alt=""><p class="by" id="by">ออกแบบโดย พี่เจได <b>A-level ENG 86.25</b>
