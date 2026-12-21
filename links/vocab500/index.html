@@ -1042,7 +1042,7 @@ idioms 100</span></p></aside>
   });
 
   // ---------- กด "เริ่มทำ": วาร์ปเข้าหน้าโจทย์ 2 วินาที (เจ้าของขอ 21 ธ.ค. 69 ตามคลิปตัวอย่าง: เส้นแสงพุ่งออกจากกลางจอบนพื้นดำ "เหมือนซูมเข้าไปหน้าโจทย์ แสงใช้สีธีม") ----------
-  // canvas เต็มจอ (CSS .intro) วาดเองทุกเฟรม: จุดแสงใน 3 มิติวิ่งเข้าหาจอ เร็วขึ้นเรื่อยๆ ยิ่งเร็วเส้นยิ่งยาว ยิ่งใกล้ยิ่งสว่างและหนา · กลางจอเว้นว่าง (แบบในคลิป)
+  // canvas เต็มจอ (CSS .intro) วาดเองทุกเฟรม: จุดแสงใน 3 มิติวิ่งเข้าหาจอ เร็วพอๆ กับแสงตอนตอบถูก (เส้นละ ~0.3–0.5 วิ) และเร่งขึ้นอีก ยิ่งเร็วเส้นยิ่งยาว · เส้นบางยาว (เจ้าของขอ 21 ธ.ค. 69 "เร็วเท่าแสงตอนตอบถูก ลำแสงบางและยาว") ยิ่งใกล้ยิ่งสว่างและหนา · กลางจอเว้นว่าง (แบบในคลิป)
   // แต่ละเส้นเป็นทรงกระสวย (หัวท้ายแหลม กว้างสุดค่อนไปทางหัว แบบเส้นแสงในคลิป): แสงฟุ้งสีธีมจางๆ + ขอบสีเหลื่อมเขียว/ฟ้าน้ำทะเลสองข้าง (แบบแสงหักเหในคลิป) + แกนกลางสีอ่อน · วาดแบบ "lighter" แสงซ้อนกันสว่างขึ้น
   // เวลา: 0–0.2 วิ หน้าจางเป็นดำ · 0.25 วิ สลับไปหน้าลองทำข้างใต้ (จัดหน้าใหม่ตอนจอดำ ไม่มีใครเห็น) · 1.45 วิ เจาะวงกลางจอขยายออก หน้าโจทย์ซูมจาก 0.8 เท่าเข้ามาเต็มจอ · 2 วิ จบ เอา canvas ออก
   // เครื่องช้า (เฟรมเกิน ~26 ms ติดกัน) ลดจำนวนเส้นลงเอง · ย้อนกลับ (ปุ่มย้อนของมือถือ) ระหว่างวาร์ป = หยุดทันที (route)
@@ -1074,7 +1074,7 @@ idioms 100</span></p></aside>
       if (t >= 2000) { live = false; x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, W * Z, H * Z); G.postMessage({ end: 1 }); return; }
       if (!sw && t >= 250) { sw = true; G.postMessage({ sw: 1 }); }
       if (dt > .026 && t > 300 && S.length > 70) { if (++slow > 5) { S.length = Math.round(S.length * .75); slow = 0; } } else slow = 0;
-      var u = Math.min(1, t / 1700), v = .45 + 2.8 * u * u * u, tl = .015 + v * .085, fin = Math.min(1, t / 180);
+      var u = Math.min(1, t / 1700), v = 2 + 2.6 * u * u, tl = .04 + v * .11, fin = Math.min(1, t / 180);
       x.setTransform(Z, 0, 0, Z, 0, 0); x.globalCompositeOperation = "source-over"; x.globalAlpha = 1;
       x.fillStyle = "#000"; x.fillRect(0, 0, W, H);
       g = x.createRadialGradient(CX, CY, 0, CX, CY, F); g.addColorStop(0, "rgba(13,148,136," + (.1 + .14 * u) + ")"); g.addColorStop(1, "rgba(13,148,136,0)");
@@ -1087,13 +1087,13 @@ idioms 100</span></p></aside>
         if (hx < -80 || hx > W + 80 || hy < -80 || hy > H + 80) { spawn(s, true); continue; }
         zt = s.z + tl; tx = CX + s.x / zt * F; ty = CY + s.y / zt * F;
         dx = hx - tx; dy = hy - ty; L = Math.sqrt(dx * dx + dy * dy) || 1; nx = -dy / L; ny = dx / L;
-        k = Math.max(0, 1 - s.z / 1.25); a = Math.min(1, .15 + k * 1.1) * fin; w = s.w * (.5 + k * k * 3.2);
+        k = Math.max(0, 1 - s.z / 1.25); a = Math.min(1, .15 + k * 1.1) * fin; w = s.w * (.3 + k * k * 1.3);
         if (a <= .01) continue;
-        x.globalAlpha = a * .25; wedge(tx, ty, hx, hy, nx, ny, w * 3.2, s.g);
-        ox = nx * w * .7; oy = ny * w * .7; x.globalAlpha = a * .6;
-        wedge(tx + ox, ty + oy, hx + ox, hy + oy, nx, ny, w * .8, "hsl(150,95%,52%)");
-        wedge(tx - ox, ty - oy, hx - ox, hy - oy, nx, ny, w * .8, "hsl(186,95%,55%)");
-        x.globalAlpha = a; wedge(tx, ty, hx, hy, nx, ny, w * .7, s.c);
+        x.globalAlpha = a * .25; wedge(tx, ty, hx, hy, nx, ny, w * 2.4, s.g);
+        ox = nx * w * .55; oy = ny * w * .55; x.globalAlpha = a * .6;
+        wedge(tx + ox, ty + oy, hx + ox, hy + oy, nx, ny, w * .6, "hsl(150,95%,52%)");
+        wedge(tx - ox, ty - oy, hx - ox, hy - oy, nx, ny, w * .6, "hsl(186,95%,55%)");
+        x.globalAlpha = a; wedge(tx, ty, hx, hy, nx, ny, w * .55, s.c);
       }
       if (t >= 1450) { // เจาะวงกลางจอ (ขอบนุ่ม) เห็นหน้าโจทย์ที่ซูมเข้ามา + วงแสงสีธีมที่ขอบรู
         if (!zm) { zm = true; G.postMessage({ zm: 1 }); }
