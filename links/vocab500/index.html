@@ -1044,14 +1044,14 @@ idioms 100</span></p></aside>
   // ---------- กด "เริ่มทำ": วาร์ปเข้าหน้าโจทย์ 2 วินาที (เจ้าของขอ 21 ธ.ค. 69 ตามคลิปตัวอย่าง: เส้นแสงพุ่งออกจากกลางจอบนพื้นดำ "เหมือนซูมเข้าไปหน้าโจทย์ แสงใช้สีธีม") ----------
   // canvas เต็มจอ (CSS .intro) วาดเองทุกเฟรม: จุดแสงใน 3 มิติวิ่งเข้าหาจอ เร็วพอๆ กับแสงตอนตอบถูก (เส้นละ ~0.3–0.5 วิ) และเร่งขึ้นอีก ยิ่งเร็วเส้นยิ่งยาว · เส้นบางยาว (เจ้าของขอ 21 ธ.ค. 69 "เร็วเท่าแสงตอนตอบถูก ลำแสงบางและยาว") ยิ่งใกล้ยิ่งสว่างและหนา · กลางจอเว้นว่าง (แบบในคลิป)
   // แต่ละเส้นเป็นทรงกระสวย (หัวท้ายแหลม กว้างสุดค่อนไปทางหัว แบบเส้นแสงในคลิป): แสงฟุ้งสีธีมจางๆ + ขอบสีเหลื่อมเขียว/ฟ้าน้ำทะเลสองข้าง (แบบแสงหักเหในคลิป) + แกนกลางสีอ่อน · วาดแบบ "lighter" แสงซ้อนกันสว่างขึ้น
-  // เวลา: 0–0.2 วิ หน้าจางเป็นดำ · 0.25 วิ สลับไปหน้าลองทำข้างใต้ (จัดหน้าใหม่ตอนจอดำ ไม่มีใครเห็น) · 1.45 วิ เจาะวงกลางจอขยายออก หน้าโจทย์ซูมจาก 0.8 เท่าเข้ามาเต็มจอ · 2 วิ จบ เอา canvas ออก
+  // เวลา: 0–0.2 วิ หน้าจางเป็นดำ · 0.25 วิ สลับไปหน้าลองทำข้างใต้ (จัดหน้าใหม่ตอนจอดำ ไม่มีใครเห็น) · 1.45 วิ ทั้งจอจางออก (ไม่มีวงกลม) หน้าโจทย์ซูมจาก 0.8 เท่าเข้ามาเต็มจอ · 2 วิ จบ เอา canvas ออก
   // เครื่องช้า (เฟรมเกิน ~26 ms ติดกัน) ลดจำนวนเส้นลงเอง · ย้อนกลับ (ปุ่มย้อนของมือถือ) ระหว่างวาร์ป = หยุดทันที (route)
   // วาดใน Worker (อีกเธรด) แบบแสงวิ่งของข้อถูก: ตอนสลับหน้า (0.25 วิ) มือถือช้าจัดหน้าใหม่นานเป็นร้อย ms ถ้าวาดในหน้าเส้นจะค้างตอนนั้น ใน Worker ไม่ค้าง
   // เครื่องที่ไม่มี Worker / OffscreenCanvas ใช้ introCore ตัวเดียวกันวาดในหน้า · introCore ใช้ของข้างนอกไม่ได้ (ถูกส่งเป็นข้อความไปรันใน Worker)
-  // ข้อความ: หน้า → { c, W, H, Z } เริ่ม · { stop } หยุด | introCore → { sw } สลับหน้า · { zm } เริ่มเจาะวง · { end } จบ
+  // ข้อความ: หน้า → { c, W, H, Z } เริ่ม · { stop } หยุด | introCore → { sw } สลับหน้า · { zm } เริ่มจางออก · { end } จบ
   var INTRO = null;
   function introCore(G) {
-    var x, W, H, Z, CX, CY, F, DG, S = [], t0 = -1, last = 0, sw = false, zm = false, live = true, slow = 0;
+    var x, W, H, Z, CX, CY, F, S = [], t0 = -1, last = 0, sw = false, zm = false, live = true, slow = 0;
     var HU = [164, 168, 172, 172, 176, 180]; // 172 ≈ สีธีม #2DD4BF / #0D9488
     var raf = G.requestAnimationFrame ? function (f) { G.requestAnimationFrame(f); } : function (f) { setTimeout(function () { f(performance.now()); }, 16); };
     // จุดแสงใหม่: มุมสุ่ม ระยะจากแกนกลาง .1–1.25 (กลางจอเลยว่าง) · far = เกิดไกลสุด (แทนเส้นที่พุ่งพ้นจอ) ไม่งั้นสุ่มลึกทั่วๆ ให้จอมีเส้นตั้งแต่เฟรมแรก
@@ -1069,7 +1069,7 @@ idioms 100</span></p></aside>
     function frame(ms) {
       if (!live) return;
       if (t0 < 0) t0 = last = ms;
-      var t = ms - t0, dt = Math.min(50, ms - last) / 1000, s, k, a, w, hx, hy, zt, tx, ty, dx, dy, L, nx, ny, ox, oy, g, p, e, R, i;
+      var t = ms - t0, dt = Math.min(50, ms - last) / 1000, s, k, a, w, hx, hy, zt, tx, ty, dx, dy, L, nx, ny, ox, oy, g, p, e, i;
       last = ms;
       if (t >= 2000) { live = false; x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, W * Z, H * Z); G.postMessage({ end: 1 }); return; }
       if (!sw && t >= 250) { sw = true; G.postMessage({ sw: 1 }); }
@@ -1095,29 +1095,25 @@ idioms 100</span></p></aside>
         wedge(tx - ox, ty - oy, hx - ox, hy - oy, nx, ny, w * .6, "hsl(186,95%,55%)");
         x.globalAlpha = a; wedge(tx, ty, hx, hy, nx, ny, w * .55, s.c);
       }
-      if (t >= 1450) { // เจาะวงกลางจอ (ขอบนุ่ม) เห็นหน้าโจทย์ที่ซูมเข้ามา + วงแสงสีธีมที่ขอบรู
+      if (t >= 1450) { // จางทั้งจอ (พื้นดำ + เส้นแสง) เห็นหน้าโจทย์ที่ซูมเข้ามาข้างใต้ · เดิมเจาะวงกลางจอ เจ้าของขอไม่เอาวงกลม 21 ธ.ค. 69
         if (!zm) { zm = true; G.postMessage({ zm: 1 }); }
-        p = Math.min(1, (t - 1450) / 550); e = p * p * (3 - 2 * p); R = 8 + e * (DG + 90);
-        x.globalAlpha = 1; x.globalCompositeOperation = "destination-out";
-        g = x.createRadialGradient(CX, CY, R * .55, CX, CY, R); g.addColorStop(0, "#000"); g.addColorStop(1, "rgba(0,0,0,0)");
-        x.fillStyle = g; x.beginPath(); x.arc(CX, CY, R, 0, 6.2832); x.fill();
-        x.globalCompositeOperation = "lighter"; x.strokeStyle = "#2DD4BF";
-        x.globalAlpha = (1 - p) * .22; x.lineWidth = 10 + 30 * (1 - p); x.beginPath(); x.arc(CX, CY, R * .72, 0, 6.2832); x.stroke();
-        x.globalAlpha = (1 - p) * .7; x.lineWidth = 2.5; x.stroke();
+        p = Math.min(1, (t - 1450) / 550); e = p * p * (3 - 2 * p);
+        x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = e; x.globalCompositeOperation = "destination-out";
+        x.fillStyle = "#000"; x.fillRect(0, 0, W * Z, H * Z);
       }
       raf(frame);
     }
     G.onmessage = function (m) {
       var d = m.data, i, N;
       if (d.stop) { live = false; return; }
-      x = d.c.getContext("2d"); W = d.W; H = d.H; Z = d.Z; CX = W / 2; CY = H / 2; F = Math.max(W, H) * .5; DG = Math.sqrt(W * W + H * H) / 2;
+      x = d.c.getContext("2d"); W = d.W; H = d.H; Z = d.Z; CX = W / 2; CY = H / 2; F = Math.max(W, H) * .5;
       d.c.width = Math.round(W * Z); d.c.height = Math.round(H * Z);
       N = Math.round(Math.min(280, Math.max(140, W * H / 2200)));
       for (i = 0; i < N; i++) S.push(spawn({}, false));
       raf(frame);
     };
   }
-  // เริ่มวาร์ป: canvas พื้นดำ (CSS .intro) จางเข้า · ได้ { sw } = สลับไปหน้าลองทำข้างใต้ · { zm } = เอาพื้นดำของ CSS ออก (ให้รูโปร่ง) แล้วหน้าโจทย์ซูมจาก 0.8 เท่า · { end } = เอา canvas ออก
+  // เริ่มวาร์ป: canvas พื้นดำ (CSS .intro) จางเข้า · ได้ { sw } = สลับไปหน้าลองทำข้างใต้ · { zm } = เอาพื้นดำของ CSS ออก (ให้จางเห็นหน้าข้างใต้) แล้วหน้าโจทย์ซูมจาก 0.8 เท่า · { end } = เอา canvas ออก
   // ระหว่างวาร์ปสีแถบเบราว์เซอร์ (theme-color) เป็นดำ จบแล้ว full() คืนสีของหน้าที่อยู่ · คืน { stop } ให้ route() หยุดได้ (กดย้อนกลับระหว่างวาร์ป)
   function warpIn(go) {
     var c = el("canvas", "intro"), W = innerWidth, H = innerHeight, Z = Math.min(devicePixelRatio || 1, 1.75), C = window.HTMLCanvasElement && HTMLCanvasElement.prototype, w = null, o, G, me, live = true, done = false;
