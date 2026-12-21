@@ -216,6 +216,13 @@ body::after{content:"";position:absolute;z-index:-1;top:-60vh;left:0;right:0;hei
 .crumb{display:inline-flex;align-items:center;gap:2px;min-height:36px;padding:4px 8px 5px 2px;color:var(--edge-ink);text-decoration:none;font-weight:600;font-size:.9rem;border-radius:999px}
 .crumb svg{width:18px;height:18px}
 /* .hero = ปก + iPad ด้านหลัง (ขยับเป็นก้อนเดียวกัน) · มือถือเลื่อนทั้งก้อนไปขวาครึ่งหนึ่งของส่วนที่ iPad โผล่ ก้อนจะได้อยู่กลางจอ */
+/* หัวข้อเหนือปก "เว็บฝึก พร้อม ไฟล์ PDF" (เจ้าของขอ 21 ธ.ค. 69 ตามภาพตัวอย่าง ฟอนต์ Anantason): คำในป้ายพื้นสีธีม ตัวดำ · "พร้อม" สีขาว
+   ฟอนต์ Anantason ยังไม่มีไฟล์ในเว็บ ใช้ Prompt หนาไปก่อน (เครื่องที่ลง Anantason ไว้จะได้ Anantason) · ได้ไฟล์แล้วเพิ่ม @font-face ชื่อ "Anantason" */
+.tagline{display:flex;justify-content:center;align-items:center;gap:.4em;margin:14px 0 0;white-space:nowrap;font:700 22px/1.2 Anantason,Prompt,system-ui,sans-serif;letter-spacing:.2px}
+.tagline b{display:inline-block;padding:3px 11px 5px;border-radius:7px;background:#2DD4BF;color:#0B0B0C;font-weight:inherit}
+/* "พร้อม" สีขาวเท่านั้น ทั้งสองโหมด (เจ้าของขอ 21 ธ.ค. 69) · โหมดมืดพื้นบนสว่าง เลยมีเงาเข้มบาง ๆ ให้อ่านออก */
+.tagline{color:#fff}
+@media (prefers-color-scheme:dark){.tagline{text-shadow:0 1px 2px rgba(0,0,0,.5),0 0 12px rgba(6,40,36,.45)}.tagline b{text-shadow:none}}
 .hero{position:relative;width:var(--book);margin:18px auto calc(var(--hang) * -1);transform:translateX(calc(var(--book) * var(--peek) / 2))}
 .book{display:block;width:var(--book);margin:0;padding:0;border:0;background:#fff;cursor:zoom-in;position:relative;border-radius:3px 9px 9px 3px;overflow:hidden;box-shadow:var(--book-shadow);-webkit-tap-highlight-color:transparent}
 .book img{display:block;width:100%;height:auto}
@@ -569,6 +576,8 @@ body::after{display:none}
 .stage .in{max-width:none;margin:0}
 .crumb{position:absolute;top:24px;left:24px}
 .hero{margin:0;transform:translateX(calc(var(--over) * 100%))}
+.stage .in{display:flex;flex-direction:column;align-items:center}
+.tagline{width:var(--book);margin:0 0 36px;font-size:30px;transform:translateX(calc(var(--book) * var(--over) - var(--book) * var(--peek) / 2))}
 main{max-width:none;margin:0 0 0 var(--side);padding:48px 48px calc(var(--barh,150px) + 28px) calc(var(--book) * var(--over) + var(--gap))}
 main>*{max-width:540px}
 .bar{left:var(--side);padding-left:calc(var(--book) * var(--over) + var(--gap));padding-right:48px}
@@ -601,6 +610,7 @@ html.qfull{background:#EEEEF0}
 <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
 <div class="in">
 <a class="crumb" href="/" aria-label="ย้อนกลับไปหน้ารวมลิงก์ BearLink"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5"/></svg>ย้อนกลับ</a>
+<p class="tagline"><b>เว็บฝึก</b> พร้อม <b>ไฟล์ PDF</b></p>
 <div class="hero">
 <div class="pad"><img src="/vocab500/ipad.webp" width="720" height="1036" alt="เว็บทำโจทย์ Vocab 500 แบบออนไลน์บน iPad"></div>
 <button type="button" class="book" id="book" aria-label="ดูตัวอย่างหน้าในเล่มเต็มจอ"><img src="/vocab500/cover.webp" width="600" height="848" alt="ปก โจทย์ Vocab 500 เสริมก่อนสอบ A-Level"></button>
