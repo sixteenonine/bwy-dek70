@@ -482,8 +482,8 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 /* ตอบถูก: แสงวิ่งออกจากกลางจอไปทั่วหน้า สีโทนส้ม (โหมดมืดมีขาวปน) แบบ /practice warp · เส้นแสงแต่ละเส้นขยับแค่ transform/opacity
    GPU เล่นเองทั้งชุด ไม่ทำให้หน้ากว้างขึ้น · แสงวาบขาวบนปุ่มที่ถูก (practice optFlash)
    เครื่องที่มี Worker + OffscreenCanvas: .warp เป็น canvas แผ่นเดียวที่ Worker วาดเส้นชุดเดียวกัน (ดู warpCore ในสคริปต์) · .warp i ใช้กับเครื่องที่ไม่มี */
-/* กด "เริ่มทำ": วาร์ปเข้าหน้าโจทย์ 2 วินาที (ดูสคริปต์ warpIn) · canvas เต็มจอบนสุด จางเข้า 0.2 วิ · กันแตะ/เลื่อนระหว่างวาร์ป */
-.intro{position:fixed;inset:0;width:100%;height:100%;z-index:70;touch-action:none;background:#000;animation:introIn .2s ease-out}
+/* กด "เริ่มทำ": วาร์ปเข้าหน้าโจทย์ 1 วินาที (ดูสคริปต์ warpIn) · canvas เต็มจอบนสุด จางเข้า 0.1 วิ · กันแตะ/เลื่อนระหว่างวาร์ป */
+.intro{position:fixed;inset:0;width:100%;height:100%;z-index:70;touch-action:none;background:#000;animation:introIn .1s ease-out}
 @keyframes introIn{from{opacity:0}}
 @media print{.intro{display:none}}
 .warp{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;overflow:hidden;contain:strict}
@@ -1041,12 +1041,12 @@ idioms 100</span></p></aside>
     if (now === "quiz" || CALM.matches) goQuiz(); else INTRO = warpIn(goQuiz);
   });
 
-  // ---------- กด "เริ่มทำ": วาร์ปเข้าหน้าโจทย์ 2 วินาที (เจ้าของขอ 21 ธ.ค. 69 ตามคลิปตัวอย่าง: เส้นแสงพุ่งออกจากกลางจอบนพื้นดำ "เหมือนซูมเข้าไปหน้าโจทย์ แสงใช้สีธีม") ----------
+  // ---------- กด "เริ่มทำ": วาร์ปเข้าหน้าโจทย์ 1 วินาที (เจ้าของขอ 21 ธ.ค. 69 · เดิม 2 วิ เจ้าของว่ากว่าโจทย์จะโผล่นานเกิน ให้ลด 50% ตามคลิปตัวอย่าง: เส้นแสงพุ่งออกจากกลางจอบนพื้นดำ "เหมือนซูมเข้าไปหน้าโจทย์ แสงใช้สีธีม") ----------
   // canvas เต็มจอ (CSS .intro) วาดเองทุกเฟรม: จุดแสงใน 3 มิติวิ่งเข้าหาจอ เร็วพอๆ กับแสงตอนตอบถูก (เส้นละ ~0.3–0.5 วิ) และเร่งขึ้นอีก ยิ่งเร็วเส้นยิ่งยาว · เส้นบางยาว (เจ้าของขอ 21 ธ.ค. 69 "เร็วเท่าแสงตอนตอบถูก ลำแสงบางและยาว") ยิ่งใกล้ยิ่งสว่างและหนา · กลางจอเว้นว่าง (แบบในคลิป)
   // แต่ละเส้นเป็นทรงกระสวย (หัวท้ายแหลม กว้างสุดค่อนไปทางหัว แบบเส้นแสงในคลิป): แสงฟุ้งสีธีมจางๆ + ขอบสีเหลื่อมเขียว/ฟ้าน้ำทะเลสองข้าง (แบบแสงหักเหในคลิป) + แกนกลางสีอ่อน · วาดแบบ "lighter" แสงซ้อนกันสว่างขึ้น
-  // เวลา: 0–0.2 วิ หน้าจางเป็นดำ · 0.25 วิ สลับไปหน้าลองทำข้างใต้ (จัดหน้าใหม่ตอนจอดำ ไม่มีใครเห็น) · 1.45 วิ ทั้งจอจางออก (ไม่มีวงกลม) หน้าโจทย์ซูมจาก 0.8 เท่าเข้ามาเต็มจอ · 2 วิ จบ เอา canvas ออก
+  // เวลา: 0–0.1 วิ หน้าจางเป็นดำ · 0.125 วิ สลับไปหน้าลองทำข้างใต้ (จัดหน้าใหม่ตอนจอดำ ไม่มีใครเห็น) · 0.725 วิ ทั้งจอจางออก (ไม่มีวงกลม) หน้าโจทย์ซูมจาก 0.8 เท่าเข้ามาเต็มจอ · 1 วิ จบ เอา canvas ออก
   // เครื่องช้า (เฟรมเกิน ~26 ms ติดกัน) ลดจำนวนเส้นลงเอง · ย้อนกลับ (ปุ่มย้อนของมือถือ) ระหว่างวาร์ป = หยุดทันที (route)
-  // วาดใน Worker (อีกเธรด) แบบแสงวิ่งของข้อถูก: ตอนสลับหน้า (0.25 วิ) มือถือช้าจัดหน้าใหม่นานเป็นร้อย ms ถ้าวาดในหน้าเส้นจะค้างตอนนั้น ใน Worker ไม่ค้าง
+  // วาดใน Worker (อีกเธรด) แบบแสงวิ่งของข้อถูก: ตอนสลับหน้า (0.125 วิ) มือถือช้าจัดหน้าใหม่นานเป็นร้อย ms ถ้าวาดในหน้าเส้นจะค้างตอนนั้น ใน Worker ไม่ค้าง
   // เครื่องที่ไม่มี Worker / OffscreenCanvas ใช้ introCore ตัวเดียวกันวาดในหน้า · introCore ใช้ของข้างนอกไม่ได้ (ถูกส่งเป็นข้อความไปรันใน Worker)
   // ข้อความ: หน้า → { c, W, H, Z } เริ่ม · { stop } หยุด | introCore → { sw } สลับหน้า · { zm } เริ่มจางออก · { end } จบ
   var INTRO = null;
@@ -1071,10 +1071,10 @@ idioms 100</span></p></aside>
       if (t0 < 0) t0 = last = ms;
       var t = ms - t0, dt = Math.min(50, ms - last) / 1000, s, k, a, w, hx, hy, zt, tx, ty, dx, dy, L, nx, ny, ox, oy, g, p, e, i;
       last = ms;
-      if (t >= 2000) { live = false; x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, W * Z, H * Z); G.postMessage({ end: 1 }); return; }
-      if (!sw && t >= 250) { sw = true; G.postMessage({ sw: 1 }); }
-      if (dt > .026 && t > 300 && S.length > 70) { if (++slow > 5) { S.length = Math.round(S.length * .75); slow = 0; } } else slow = 0;
-      var u = Math.min(1, t / 1700), v = 2 + 2.6 * u * u, tl = .04 + v * .11, fin = Math.min(1, t / 180);
+      if (t >= 1000) { live = false; x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, W * Z, H * Z); G.postMessage({ end: 1 }); return; }
+      if (!sw && t >= 125) { sw = true; G.postMessage({ sw: 1 }); }
+      if (dt > .026 && t > 150 && S.length > 70) { if (++slow > 5) { S.length = Math.round(S.length * .75); slow = 0; } } else slow = 0;
+      var u = Math.min(1, t / 850), v = 2 + 2.6 * u * u, tl = .04 + v * .11, fin = Math.min(1, t / 90);
       x.setTransform(Z, 0, 0, Z, 0, 0); x.globalCompositeOperation = "source-over"; x.globalAlpha = 1;
       x.fillStyle = "#000"; x.fillRect(0, 0, W, H);
       g = x.createRadialGradient(CX, CY, 0, CX, CY, F); g.addColorStop(0, "rgba(13,148,136," + (.1 + .14 * u) + ")"); g.addColorStop(1, "rgba(13,148,136,0)");
@@ -1095,9 +1095,9 @@ idioms 100</span></p></aside>
         wedge(tx - ox, ty - oy, hx - ox, hy - oy, nx, ny, w * .6, "hsl(186,95%,55%)");
         x.globalAlpha = a; wedge(tx, ty, hx, hy, nx, ny, w * .55, s.c);
       }
-      if (t >= 1450) { // จางทั้งจอ (พื้นดำ + เส้นแสง) เห็นหน้าโจทย์ที่ซูมเข้ามาข้างใต้ · เดิมเจาะวงกลางจอ เจ้าของขอไม่เอาวงกลม 21 ธ.ค. 69
+      if (t >= 725) { // จางทั้งจอ (พื้นดำ + เส้นแสง) เห็นหน้าโจทย์ที่ซูมเข้ามาข้างใต้ · เดิมเจาะวงกลางจอ เจ้าของขอไม่เอาวงกลม 21 ธ.ค. 69
         if (!zm) { zm = true; G.postMessage({ zm: 1 }); }
-        p = Math.min(1, (t - 1450) / 550); e = p * p * (3 - 2 * p);
+        p = Math.min(1, (t - 725) / 275); e = p * p * (3 - 2 * p);
         x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = e; x.globalCompositeOperation = "destination-out";
         x.fillStyle = "#000"; x.fillRect(0, 0, W * Z, H * Z);
       }
@@ -1133,7 +1133,7 @@ idioms 100</span></p></aside>
       if (d.zm) {
         c.style.background = "none";
         var q = views.quiz, oz = "50% " + Math.round(H / 2 - q.getBoundingClientRect().top) + "px";
-        if (q.animate) q.animate([{ transformOrigin: oz, transform: "scale(.8)", opacity: .35 }, { transformOrigin: oz, transform: "none", opacity: 1 }], { duration: 560, easing: "cubic-bezier(.3,.6,.2,1)" });
+        if (q.animate) q.animate([{ transformOrigin: oz, transform: "scale(.8)", opacity: .35 }, { transformOrigin: oz, transform: "none", opacity: 1 }], { duration: 300, easing: "cubic-bezier(.3,.6,.2,1)" });
       }
       if (d.end) { if (!done) go(); stop(); }
     }
