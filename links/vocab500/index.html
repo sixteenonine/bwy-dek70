@@ -161,29 +161,33 @@
 @font-face{font-family:"Prompt";font-weight:600;font-display:swap;src:url(/fonts/prompt-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Prompt";font-weight:700;font-display:swap;src:url(/fonts/prompt-thai-700.woff2) format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
 @font-face{font-family:"Prompt";font-weight:700;font-display:swap;src:url(/fonts/prompt-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* สีหลัก: เจ้าของเปลี่ยนจากส้ม #FE5300 เป็นเขียวน้ำทะเล 21 ธ.ค. 69 (ส่งรูปหน้าแรก /practice ตอนเลือกสี "เขียวน้ำทะเล" มาเป็นแบบ)
+   ใช้ชุดเดียวกับ /practice: สว่าง --brand #0D9488 ตัวหนังสือ #0F766E · มืด --brand #2DD4BF ตัวหนังสือ #5EEAD4
+   สีไล่/เม็ดแสง/ไฟ LED ที่เคยเป็นโทนส้ม แปลงทีละสี: หมุน hue +153° (ส้ม 19.6° → 172.6°) ความสด ×0.66 ความสว่างเท่าเดิม = ไล่สว่าง-มืดเหมือนเดิมทุกจุด
+   คำว่า "ส้ม" ในหมายเหตุเก่าด้านล่าง = สีหลัก · เขียวตอบถูก (#3ACC04 ปุ่ม LINE) กับแดงตอบผิดคงเดิม · รูปผู้ทำ author.webp เปลี่ยนวงกลมเป็นสีเดียวกันแล้ว */
 /* หน้าตาแบบหน้าหนังสือ เรียบๆ: พื้นไล่สีดำ → ส้มแดงด้านบน (แผงซ้ายบนจอคอม) มีปกเล่มล้นขอบ
    สี ฟอนต์ พื้นจุด ปุ่มดำ การ์ดขอบมน ชุดเดียวกับหน้ารวมลิงก์ (links/index.html)
    สว่าง/มืดตามที่ตั้งในเครื่อง · พื้นไล่สี (เจ้าของกำหนด 4 ธ.ค. 69):
      โหมดสว่าง = ขอบดำ → ส้มแดง → หน้าเว็บสว่าง · โหมดมืด = ขอบขาว → ส้มแดง → หน้าเว็บมืด (กลับด้านกัน)
    --edge = สีขอบบนสุด (ดำ/ขาว) ใช้กับส่วนที่โผล่ตอนดึงหน้าเกินด้วย · --edge-ink = สีตัวหนังสือบนขอบ (ลิงก์ "ย้อนกลับ" ไปหน้ารวมลิงก์ BearLink) */
-:root{color-scheme:light;--paper:#FEFEFE;--dot:#F6D8C6;--card:#FFFFFF;--ink:#0B0B0C;--sub:#6B6B70;--mute:#A3A3A8;--line:#ECECEC;--chip:#F2F2F2;
+:root{color-scheme:light;--paper:#FEFEFE;--card:#FFFFFF;--ink:#0B0B0C;--sub:#6B6B70;--mute:#A3A3A8;--line:#ECECEC;--chip:#F2F2F2;
 --shadow:0 1px 2px rgba(0,0,0,.04),0 12px 28px -14px rgba(0,0,0,.18);--chip-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 14px -8px rgba(0,0,0,.18);
 --btn:linear-gradient(180deg,#3B3B3D 0%,#161617 55%,#050505 100%);--btn-ink:#FFFFFF;--btn-sub:rgba(255,255,255,.66);
 --btn-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 3px rgba(0,0,0,.18),0 10px 22px -6px rgba(0,0,0,.45);
---brand:#FE5300;
---glow:linear-gradient(180deg,#000 0%,#250800 13%,#7E2200 28%,var(--brand) 46%,#FF8C52 61%,#FFC9AA 76%,rgba(255,236,226,0) 100%);
---glow-side:linear-gradient(180deg,#000 0%,#250800 16%,#7E2200 32%,var(--brand) 52%,#FF9A66 70%,#FFD3BA 86%,#FFEDE3 100%);
---book-shadow:0 2px 4px rgba(60,14,0,.22),0 30px 50px -18px rgba(60,14,0,.55);
+--brand:#0D9488;
+--glow:linear-gradient(180deg,#000 0%,#061F19 13%,#15695A 28%,#2BD3BE 46%,#6FE2D4 61%,#B8F1EC 76%,rgba(231,250,248,0) 100%);
+--glow-side:linear-gradient(180deg,#000 0%,#061F19 16%,#15695A 32%,#2BD3BE 52%,#80E5DA 70%,#C6F3EF 86%,#E8FAF9 100%);
+--book-shadow:0 2px 4px rgba(10,50,41,.22),0 30px 50px -18px rgba(10,50,41,.55);
 --edge:#000;--edge-ink:#fff;
 --lite:linear-gradient(180deg,#FFFFFF 0%,#F3F3F5 55%,#DFDFE3 100%);--lite-line:#D6D6DB;--lite-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.08),0 8px 18px -10px rgba(0,0,0,.3);
 --dark:linear-gradient(180deg,#3B3B3D 0%,#1C1C1E 55%,#0B0B0C 100%);--dark-line:transparent;--dark-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 3px rgba(0,0,0,.18),0 10px 22px -8px rgba(0,0,0,.45);
 --ok:#237A02;--ok-bg:#EBFAE6;--ok-line:#A6E88E;--ok-fill:linear-gradient(180deg,#52DA1E 0%,#3ACC04 55%,#32B504 100%);--no:#B42318;--no-bg:#FDEDEB;--no-line:#F2B1A9;
 --book:min(228px,60vw,calc((100vw - 40px) / 1.6));--hang:calc(var(--book) * .44)}
 /* โหมดมืด: พื้นจุด ตัวหนังสือ การ์ด ปุ่ม แถบซื้อเป็นสีเข้ม · พื้นไล่สีกลับด้าน ขอบขาว → ส้มแดง → จางเป็นพื้นมืด */
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0F0F11;--dot:#361A0D;--card:#1B1B1E;--ink:#F4F4F6;--sub:#A3A3AA;--mute:#6E6E76;--line:#2B2B30;--chip:#26262B;
---glow:linear-gradient(180deg,#FFF 0%,#FFE4D5 10%,#FFA373 25%,var(--brand) 42%,#A83700 60%,#481705 78%,rgba(15,15,17,0) 100%);
---glow-side:linear-gradient(180deg,#FFF 0%,#FFE4D5 13%,#FFA373 30%,var(--brand) 50%,#A83700 68%,#4A1806 85%,#1D0D08 100%);
---book-shadow:0 2px 4px rgba(60,14,0,.25),0 30px 50px -18px rgba(0,0,0,.7);
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0F0F11;--brand:#2DD4BF;--card:#1B1B1E;--ink:#F4F4F6;--sub:#A3A3AA;--mute:#6E6E76;--line:#2B2B30;--chip:#26262B;
+--glow:linear-gradient(180deg,#FFF 0%,#DCF8F5 10%,#8BE7DD 25%,#2BD3BE 42%,#1D8B7E 60%,#103D35 78%,rgba(15,15,17,0) 100%);
+--glow-side:linear-gradient(180deg,#FFF 0%,#DCF8F5 13%,#8BE7DD 30%,#2BD3BE 50%,#1D8B7E 68%,#123E36 85%,#0C1916 100%);
+--book-shadow:0 2px 4px rgba(10,50,41,.25),0 30px 50px -18px rgba(0,0,0,.7);
 --edge:#FFF;--edge-ink:#0B0B0C;
 --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 12px 28px -14px rgba(0,0,0,.7);--chip-shadow:0 1px 0 rgba(255,255,255,.04) inset;
 --btn:linear-gradient(180deg,#FFFFFF 0%,#E9E9EB 60%,#D2D2D6 100%);--btn-ink:#0B0B0C;--btn-sub:rgba(11,11,12,.6);
@@ -196,14 +200,9 @@
 html,body{margin:0;overscroll-behavior-y:none}html{background:var(--paper);-webkit-text-size-adjust:100%}
 html,body,a,button{touch-action:manipulation}
 body{min-height:100vh;min-height:100dvh;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;font-family:"Prompt",-apple-system,BlinkMacSystemFont,"Sukhumvit Set","Thonburi","Leelawadee UI","Segoe UI",sans-serif}
-body::before{content:"";position:fixed;inset:-20vh 0;z-index:-1;pointer-events:none;background:radial-gradient(circle,var(--dot) 1.1px,transparent 1.6px) 0 0/13px 13px,var(--paper)}
-/* ---------- พื้นจุดแบบป้ายไฟ LED สีส้ม (เจ้าของส่งคลิปจุดไฟสีฟ้ามาเป็นแบบ 6 ธ.ค. 69 ขอโทนส้ม)
-   จุดพื้น (body::before ห่าง 13px สี --dot ส้มจาง เดิมเทา) + canvas #leds วางทับพอดีตาราง ติดไฟเป็นกลุ่มๆ 3 ระดับ:
-   จุดสว่าง → วงแหวนส้มเรืองแสง → วงแหวนส้มขาวสว่างจัด · กลุ่มไฟค่อยๆ เปลี่ยนรูปและเลื่อน (สคริปต์ leds · วาด 12 ครั้ง/วินาที ให้กระพริบแบบไฟ LED)
-   อยู่หลังเนื้อหาและใต้แถบสีด้านบน (เหมือนจุดพื้นเดิม) · ไม่โดนกด · ลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ภาพนิ่ง ---------- */
-.leds{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;animation:sparkin 1.8s ease-out .3s both}
-.calm .leds{animation:none}
-@media print{.leds{display:none}}
+body::before{content:"";position:fixed;inset:-20vh 0;z-index:-1;pointer-events:none;background:var(--paper)}
+/* พื้นหน้า: สีเรียบ --paper (21 ธ.ค. 69 เจ้าของให้เอาไฟ LED วิ่งกับจุดพื้นออก "เป็นสีพื้นหลังเดียวกับตอนมีไฟวิ่ง แต่ไม่ต้องเอาไฟวิ่งมา ไม่ต้องไล่สี"
+   แถบไล่สีหลังปก (มือถือ) / แผงซ้าย (จอกว้าง) คงเดิม · ไฟ LED + จุดพื้นเดิมดูใน git ถ้าจะเอากลับ) */
 button{font:inherit;color:inherit}
 .ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
@@ -273,6 +272,9 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .btn small{font-weight:400;color:var(--btn-sub);font-size:.86rem}
 .btn.lite{background:var(--lite);color:#0B0B0C;border-color:var(--lite-line);box-shadow:var(--lite-shadow)}
 .btn.dark{background:var(--dark);color:#fff;border-color:var(--dark-line);box-shadow:var(--dark-shadow)}
+/* "เริ่มทำ" สีธีม (เจ้าของขอ 21 ธ.ค. 69) แบบปุ่ม "ทำต่อ" (.go) ของ /practice: พื้น --brand ตัวขาว เรืองแสงสีเดียวกัน */
+.btn.go{background:var(--brand);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 4px -1px color-mix(in srgb,var(--brand) 50%,transparent),0 14px 26px -10px color-mix(in srgb,var(--brand) 75%,transparent)}
+.btn.go:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px color-mix(in srgb,var(--brand) 50%,transparent),0 6px 14px -8px color-mix(in srgb,var(--brand) 75%,transparent)}
 /* ปุ่มเขียว "สั่งซื้อผ่าน LINE" + โลโก้ LINE (เจ้าของกำหนดสี #3ACC04 จากรูป 6 ธ.ค. 69) ใช้ทั้งแถบซื้อล่างจอและกล่องซื้อหน้าคะแนน */
 .btn.line{gap:10px;border:0;background:var(--ok-fill);color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(20,90,0,.4);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 3px rgba(0,0,0,.12),0 10px 20px -10px rgba(50,160,0,.85)}
@@ -358,11 +360,11 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
    สี: ค่าเดียวกับ practice แต่เทาเป็นเทากลาง (เทาของ practice อมน้ำเงิน หน้านี้ห้ามน้ำเงิน) · ส้ม --brand · ถูก = เขียวปุ่ม LINE #3ACC04 (เจ้าของขอ 6 ธ.ค. 69) · ผิด = แดง #FF3B30
    ฟอนต์ Literata (โจทย์ ตัวเลือก) + Prompt 500 โหลดจาก Google Fonts แบบ practice (สคริปต์ใส่ลิงก์หลังหน้าโหลดเสร็จ ไม่ถ่วงการเปิดหน้า) ---------- */
 .quiz{padding:16px}
-.quiz.asq{--q-bg:#EEEEF0;--q-card:#FFFFFF;--q-card2:#F4F4F6;--q-line:#E2E2E6;--q-ink:#0B0B0C;--q-text:#3D3D44;--q-muted:#7D7D85;--q-pri:#2B2B2B;--q-pri-ink:#FFFFFF;--q-acc:var(--brand);--q-acc2:#DB4A00;
+.quiz.asq{--q-bg:#EEEEF0;--q-card:#FFFFFF;--q-card2:#F4F4F6;--q-line:#E2E2E6;--q-ink:#0B0B0C;--q-text:#3D3D44;--q-muted:#7D7D85;--q-pri:#2B2B2B;--q-pri-ink:#FFFFFF;--q-acc:var(--brand);--q-acc2:#0F766E;
   --q-raise:inset 0 1px 0 rgba(255,255,255,.9),0 1px 1px rgba(16,16,20,.03),0 4px 10px rgba(16,16,20,.05),0 14px 28px rgba(16,16,20,.06);
   --q-raise-h:0 0 0 1px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22),0 4px 12px rgba(15,15,20,.2);--q-gap:28px;--q-ctrl:48px;--q-circle:28px;
   padding:6px 14px 18px;background:var(--q-bg);border-color:transparent;border-radius:24px;box-shadow:none;color:var(--q-text)}
-@media (prefers-color-scheme:dark){.quiz.asq{--q-bg:#0A0A0C;--q-card:#1B1B1E;--q-card2:#252529;--q-line:#2B2B30;--q-ink:#F4F4F6;--q-text:#C6C6CC;--q-muted:#8C8C94;--q-pri:#F2F2F4;--q-pri-ink:#1B1B1E;--q-acc2:#FF7A3D;
+@media (prefers-color-scheme:dark){.quiz.asq{--q-bg:#0A0A0C;--q-card:#1B1B1E;--q-card2:#252529;--q-line:#2B2B30;--q-ink:#F4F4F6;--q-text:#C6C6CC;--q-muted:#8C8C94;--q-pri:#F2F2F4;--q-pri-ink:#1B1B1E;--q-acc2:#5EEAD4;
   --q-raise:inset 0 1px 0 rgba(255,255,255,.05),0 1px 1px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.35);--q-raise-h:0 0 0 1px rgba(255,255,255,.7),0 4px 12px rgba(0,0,0,.5);border-color:var(--q-line)}}
 .qv{font-family:"Prompt",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
 .qv .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:48px}
@@ -480,6 +482,10 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 /* ตอบถูก: แสงวิ่งออกจากกลางจอไปทั่วหน้า สีโทนส้ม (โหมดมืดมีขาวปน) แบบ /practice warp · เส้นแสงแต่ละเส้นขยับแค่ transform/opacity
    GPU เล่นเองทั้งชุด ไม่ทำให้หน้ากว้างขึ้น · แสงวาบขาวบนปุ่มที่ถูก (practice optFlash)
    เครื่องที่มี Worker + OffscreenCanvas: .warp เป็น canvas แผ่นเดียวที่ Worker วาดเส้นชุดเดียวกัน (ดู warpCore ในสคริปต์) · .warp i ใช้กับเครื่องที่ไม่มี */
+/* กด "เริ่มทำ": วาร์ปเข้าหน้าโจทย์ 0.6 วินาที (ดูสคริปต์ warpIn) · canvas เต็มจอบนสุด จางเข้า 0.08 วิ · กันแตะ/เลื่อนระหว่างวาร์ป */
+.intro{position:fixed;inset:0;width:100%;height:100%;z-index:70;touch-action:none;background:#000;animation:introIn .08s ease-out}
+@keyframes introIn{from{opacity:0}}
+@media print{.intro{display:none}}
 .warp{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;overflow:hidden;contain:strict}
 .warp i{position:absolute;left:50%;top:50%;border-radius:9px}
 .optflash{position:absolute;inset:0;z-index:2;border-radius:inherit;background:#fff;pointer-events:none;box-shadow:0 0 18px rgba(255,255,255,.9)}
@@ -488,9 +494,9 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
    แถบหัวสีดำแบบปุ่มดำ (โหมดมืดเป็นขาว) ช่องซ้าย "บทที่ 1" สีส้ม ขวาชื่อบท + "เหลือ 490 ข้อให้ฝึกก่อนสอบจริง" → "ผลการทำข้อสอบ" + คำตัดสินตัวใหญ่ + ข้อความใต้คำตัดสิน
    → การ์ดคะแนน (มุมสามเหลี่ยม · ชื่อวิชา · คะแนนที่ได้ / คะแนนเต็ม ทศนิยม 3 ตำแหน่ง เลขวิ่งจาก 0.000) → ส่วนขาย (ดู .rs-offer)
    ไม่ใช้โลโก้/ชื่อของ ทปอ. หรือ myTCAS · ไม่มีเวลาหลอก ไม่มีหัวใจ "ตัดสินใจได้ 3 ครั้ง" (ไม่มีความหมายกับหน้านี้) */
-.res{--rs-acc:#C24100;--rs-num-bg:#FFF1E9;
+.res{--rs-acc:#0F766E;--rs-num-bg:#F0FDFA;
   margin:-16px;border-radius:21px;overflow:hidden;background:var(--card);text-align:center}
-@media (prefers-color-scheme:dark){.res{--rs-acc:#FF8A4C;--rs-num-bg:rgba(254,83,0,.14)}}
+@media (prefers-color-scheme:dark){.res{--rs-acc:#5EEAD4;--rs-num-bg:rgba(45,212,191,.14)}}
 .rs-band{display:flex;align-items:stretch;margin:0;background:var(--btn);color:var(--btn-ink);text-align:left}
 .rs-band .no{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:10px 4px;background:var(--brand);color:#0B0B0C;font-weight:700;line-height:1.15}
 .rs-band .no small{font-size:.84rem;font-weight:700}.rs-band .no b{font-size:1.9rem;font-weight:700}
@@ -569,13 +575,13 @@ main>*{max-width:540px}
 .bar .in{max-width:540px;margin:0}
 }
 /* ---------- หน้าลองทำเต็มจอ (เจ้าของขอ 20 ธ.ค. 69: "ตอนกดเริ่มทำ ขึ้นมาเต็มจอเหมือนของจริง ไม่ต้องมีปกเล่ม ไม่มีพื้นหลัง") ----------
-   สคริปต์ใส่ class qfull ที่ <html> ตอนอยู่หน้าลองทำ (ดู view()) · ซ่อนปก iPad ประกาย (.stage) พื้นจุด (body::before) แถบส้ม (body::after) ไฟ LED
+   สคริปต์ใส่ class qfull ที่ <html> ตอนอยู่หน้าลองทำ (ดู view()) · ซ่อนปก iPad ประกาย (.stage) พื้น (body::before) แถบไล่สี (body::after)
    ทั้งหน้าเป็นพื้นเทาเดียวกับกล่องลองทำ (--q-bg ของ .quiz.asq) · กล่องไม่มีขอบ/มุมมน วางแบบหน้าทำโจทย์ของ /practice:
    กว้างสุด 840 ขอบข้าง 16 (จอกว้าง 48) · เนื้อหากว้างสุด 600 อยู่กลางจอแนวตั้ง · ปุ่ม "กลับไปรายละเอียด" เหลือลูกศร ‹ มุมซ้ายบน แถวเดียวกับ "บทที่ 1 · 1/10"
    แถบซื้อล่างจออยู่เหมือนเดิม · หน้าคะแนนเป็นการ์ดเดิมกลางจอ ใต้แถวลูกศร */
 html.qfull{background:#EEEEF0}
 @media (prefers-color-scheme:dark){html.qfull{background:#0A0A0C}}
-.qfull body::before,.qfull body::after,.qfull .leds,.qfull .stage{display:none}
+.qfull body::before,.qfull body::after,.qfull .stage{display:none}
 .qfull main{max-width:none;margin:0;padding:env(safe-area-inset-top,0px) 0 var(--barh,150px)}
 .qfull main>*{max-width:none}
 .qfull #quiz{position:relative;display:flow-root;max-width:840px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
@@ -591,7 +597,6 @@ html.qfull{background:#EEEEF0}
 </style>
 </head>
 <body>
-<canvas class="leds" id="leds" aria-hidden="true"></canvas>
 <header class="stage">
 <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
 <div class="in">
@@ -608,7 +613,7 @@ html.qfull{background:#EEEEF0}
 <p class="kick" data-c="kicker">รวมโจทย์</p>
 <h1 data-c="title">VOCAB 500 ข้อ</h1>
 <div class="duo">
-<a class="btn lite" href="#quiz" id="try"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>เริ่มทำ</a>
+<a class="btn go" href="#quiz" id="try"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>เริ่มทำ</a>
 <a class="btn dark" href="#pages" id="peek"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>ดูตัวอย่าง</a>
 </div>
 <div class="author"><img src="/vocab500/author.webp" width="165" height="180" alt=""><p class="by" id="by">ออกแบบโดย พี่เจได <b>A-level ENG 86.25</b>
@@ -746,8 +751,8 @@ idioms 100</span></p></aside>
   // ตอนกดตรวจคำตอบ หน้าลองทำตั้งเวลานี้ไว้ (แสงวิ่ง + เลื่อนไปหน้าเฉลย ~0.65 วินาที) แสงระยิบกับพื้นจุดไฟหยุดวาดถึงตอนนั้น ให้เครื่องว่างเล่นเอฟเฟกต์
   // (วัด 20 ธ.ค. 69 บนเครื่องจำลองมือถือช้า: สองอย่างนี้กินเวลาเครื่องเกือบหมดแม้หน้าอยู่เฉยๆ ถ้ามาตรงจังหวะเอฟเฟกต์ เฟรมหลุด)
   var FXHOLD = 0;
-  // หน้าลองทำเต็มจอ (view "quiz") ซ่อนพื้น LED: QFULL = true ไฟหยุดวาด · กลับหน้ารายละเอียดแล้ว view() เรียก LEDON() ให้วาดต่อ
-  var QFULL = false, LEDON = null;
+  // QFULL = กำลังอยู่หน้าลองทำเต็มจอ (view "quiz") · ไฟ LED ที่เคยหยุดวาดตามค่านี้เอาออกแล้ว 21 ธ.ค. 69
+  var QFULL = false;
   // ---------- แสงระยิบรอบเล่ม (หน้าตาดู CSS .sparks) ----------
   // เม็ดแสง 3 แบบเหมือนในคลิปที่เจ้าของส่งมา: far = จุดเล็กคม อยู่ไกล กะพริบถี่ · mid = ดาวแกนขาวรัศมีส้ม · near = วงกลมเบลอสีส้ม (ใกล้ หลุดโฟกัส ลอยเร็วกว่า)
   // เกิดรอบๆ ปก (ยิ่งใกล้ขอบปกยิ่งเยอะ ตั้งที่ FALL) ลอยขึ้นช้าๆ เฉียงซ้ายนิดๆ ส่ายไปมา จางเข้า → กะพริบ → จางออก แล้วไปเกิดที่ใหม่
@@ -765,9 +770,9 @@ idioms 100</span></p></aside>
       x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c;
     }
     var SPR = {
-      far: sprite([[0, "rgba(255,255,255,1)"], [.3, "rgba(255,244,234,.95)"], [.55, "rgba(255,186,130,.38)"], [1, "rgba(255,120,40,0)"]]),
-      mid: sprite([[0, "rgba(255,255,255,1)"], [.14, "rgba(255,255,255,1)"], [.26, "rgba(255,232,210,.88)"], [.45, "rgba(255,160,90,.4)"], [.72, "rgba(254,104,24,.12)"], [1, "rgba(254,83,0,0)"]]),
-      near: sprite([[0, "rgba(255,140,70,.55)"], [.7, "rgba(255,128,58,.48)"], [.86, "rgba(255,175,120,.6)"], [1, "rgba(254,90,10,0)"]])
+      far: sprite([[0, "rgba(255,255,255,1)"], [.3, "rgba(238,251,251,.95)"], [.55, "rgba(151,234,234,.38)"], [1, "rgba(77,218,207,0)"]]),
+      mid: sprite([[0, "rgba(255,255,255,1)"], [.14, "rgba(255,255,255,1)"], [.26, "rgba(218,246,247,.88)"], [.45, "rgba(118,227,224,.4)"], [.72, "rgba(63,215,199,.12)"], [1, "rgba(43,211,190,0)"]]),
+      near: sprite([[0, "rgba(101,224,215,.55)"], [.7, "rgba(91,222,209,.48)"], [.86, "rgba(143,232,228,.6)"], [1, "rgba(51,213,193,0)"]])
     };
     var W = 0, H = 0, B = { l: 0, t: 0, r: 0, b: 0 }, dpr = 1, P = [], raf = 0, last = 0, seen = true;
     function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -838,150 +843,6 @@ idioms 100</span></p></aside>
     go();
   })();
 
-  // ---------- พื้นจุดไฟ LED สีส้ม (หน้าตาดู CSS .leds) ----------
-  // ทุกจุดในตาราง (ตรงกับจุดพื้นของ body::before) ดูค่าจาก noise 2 ชั้นที่เลื่อนไปตามเวลา: ค่าเกิน LV[0] = จุดสว่าง, LV[1] = วงแหวน, LV[2] = วงแหวนสว่างจัด
-  // ยิ่งค่า LV ต่ำ ไฟยิ่งติดเยอะ · AL = ความสว่างรวม (โหมดมืด/สว่าง) · FPS = วาดกี่ครั้งต่อวินาที
-  (function () {
-    var cv = $("#leds");
-    if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext("2d"), still = REDUCE.matches, darkQ = matchMedia("(prefers-color-scheme: dark)");
-    var G = 13, FPS = 12, LV = [.62, .68, .74], S = 34; // LV: เจ้าของขอให้ไฟติดน้อยลง 6 ธ.ค. 69 (เดิม .57/.64/.71 ≈ ติด 31% ของจุด · ตอนนี้ ≈ 20%)
-    var W = 0, H = 0, dpr = 1, oy = 0, AL = 1, spr = [], t0 = performance.now(), last = 0, raf = 0;
-    // ไม่ให้ไฟติดหลังตัวหนังสือ (เจ้าของขอ 6 ธ.ค. 69): หาตัวหนังสือใน main ที่วางบนพื้นตรงๆ (ไม่อยู่ในการ์ด/ปุ่มที่มีพื้นของตัวเอง เช่น
-    // "รวมโจทย์" ชื่อเล่ม ผู้ทำ หัวข้อ ของแถม "กลับไปรายละเอียด") แล้วเจาะไฟออกตรงบรรทัดตัวหนังสือ เผื่อขอบ PAD + ขอบนุ่ม SOFT
-    // หาใหม่เมื่อหน้าเปลี่ยน (สลับหน้า ทำโจทย์) · เลื่อนหน้าแล้วเจาะใหม่ทันที ช่องที่เจาะจะได้เลื่อนตามตัวหนังสือ
-    // ไฟเฟรมล่าสุดเก็บไว้ใน buf (ยังไม่เจาะ) เลื่อนหน้าแค่แปะ buf กลับแล้วเจาะใหม่ ไม่ต้องคำนวณไฟทั้งจอใหม่ (เร็วกว่าราว 70 เท่า)
-    var main = $("main"), TXT = null, PAD = 7, SOFT = 12, rg = document.createRange();
-    var buf = document.createElement("canvas"), bx = buf.getContext("2d");
-    // ไฟหลังการ์ดพื้นทึบ (กล่องลองทำ ~70% ของจอมือถือ) มองไม่เห็นอยู่แล้ว ไม่ต้องคำนวณ/วาด: hid() = กรอบที่ไฟทั้งดวง (S) ซ่อนหลังการ์ดแน่ๆ
-    // หดจากขอบการ์ดเท่าความมนของมุม + เผื่อเลื่อนหน้า MARG · การ์ด (หรือกล่องที่ครอบ) กำลังจาง opacity < 1 = ไม่ข้าม เพราะไฟยังโผล่ผ่าน
-    // เลื่อนหน้าเกิน MARG ก่อนรอบวาดถัดไป (จุดที่ข้ามไว้จะโผล่) = วาดรอบเดิมใหม่ทั้งจอทันที (ลายเดิม เวลาเดิม)
-    var CARDS = main ? main.getElementsByClassName("card") : [], MARG = 120, hidAt = null, lastNow = 0;
-    function hid() {
-      var out = [];
-      for (var k = 0; k < CARDS.length; k++) {
-        var c = CARDS[k], r = c.getBoundingClientRect(), cs = getComputedStyle(c), e = c;
-        if (!r.width || cs.backgroundImage !== "none" || !/^rgb\(/.test(cs.backgroundColor)) continue; // rgb( = ทึบ · rgba( = โปร่ง
-        for (; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).opacity !== "1") break;
-        if (e !== document.body) continue;
-        var m = (parseFloat(cs.borderTopLeftRadius) || 0) + S / 2;
-        out.push([r.left + m, r.top + m + MARG, r.right - m, r.bottom - m - MARG]);
-      }
-      return out;
-    }
-    function bare(e) {
-      for (; e && e !== document.body; e = e.parentElement) {
-        var cs = getComputedStyle(e);
-        if (cs.backgroundImage !== "none" || !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(cs.backgroundColor)) return false;
-      }
-      return true;
-    }
-    function texts() {
-      var out = [], w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT), n, p;
-      while ((n = w.nextNode())) {
-        p = n.parentElement;
-        if (!n.textContent.trim() || out.indexOf(p) >= 0 || !p.getClientRects().length || !bare(p)) continue;
-        out.push(p);
-      }
-      return out.filter(function (e) { return !out.some(function (o) { return o !== e && o.contains(e); }); });
-    }
-    function cut() {
-      if (!main) return;
-      if (!TXT) TXT = texts();
-      ctx.globalAlpha = 1; ctx.globalCompositeOperation = "destination-out";
-      ctx.fillStyle = ctx.shadowColor = "#000"; ctx.shadowBlur = SOFT * dpr;
-      TXT.forEach(function (e) {
-        rg.selectNodeContents(e);
-        [].forEach.call(rg.getClientRects(), function (r) {
-          if (!r.width || r.bottom < -PAD - SOFT || r.top > H + PAD + SOFT) return;
-          ctx.fillRect(r.left - PAD, r.top - PAD, r.width + PAD * 2, r.height + PAD * 2);
-        });
-      });
-      ctx.globalCompositeOperation = "source-over"; ctx.shadowBlur = 0;
-    }
-    function hash(x, y, z) {
-      var h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1440662683);
-      h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
-    }
-    function noise(x, y, z) {
-      var xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), u = x - xi, v = y - yi, w = z - zi;
-      u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); w = w * w * (3 - 2 * w);
-      // ผสมค่ามุมทั้ง 8 ของกล่อง (เขียนตรงๆ ไม่สร้างฟังก์ชันย่อยทุกครั้ง: เรียกหลายพันครั้งต่อเฟรม)
-      var a0 = hash(xi, yi, zi), b0 = hash(xi + 1, yi, zi), c0 = hash(xi, yi + 1, zi), d0 = hash(xi + 1, yi + 1, zi);
-      var a1 = hash(xi, yi, zi + 1), b1 = hash(xi + 1, yi, zi + 1), c1 = hash(xi, yi + 1, zi + 1), d1 = hash(xi + 1, yi + 1, zi + 1);
-      a0 += (b0 - a0) * u; c0 += (d0 - c0) * u; a1 += (b1 - a1) * u; c1 += (d1 - c1) * u;
-      a0 += (c0 - a0) * v; a1 += (c1 - a1) * v;
-      return a0 + (a1 - a0) * w;
-    }
-    function mk(paint) {
-      var c = document.createElement("canvas"), x; c.width = c.height = Math.ceil(S * dpr); x = c.getContext("2d");
-      x.scale(dpr, dpr); x.translate(S / 2, S / 2); paint(x); return c;
-    }
-    function ring(x, col, lw, glow, blur, fill) {
-      x.shadowColor = glow; x.shadowBlur = blur * dpr;
-      x.beginPath(); x.arc(0, 0, 4.4, 0, 6.283); x.lineWidth = lw; x.strokeStyle = col; x.stroke();
-      x.shadowBlur = 0; x.fillStyle = fill; x.beginPath(); x.arc(0, 0, 3, 0, 6.283); x.fill();
-    }
-    function sprites() {
-      var dk = darkQ.matches; AL = dk ? .9 : .7;
-      spr = [
-        mk(function (x) { x.shadowColor = dk ? "rgba(254,96,20,.9)" : "rgba(254,83,0,.4)"; x.shadowBlur = 4 * dpr; x.fillStyle = dk ? "#FF7A33" : "#FE6A1A"; x.beginPath(); x.arc(0, 0, 1.7, 0, 6.283); x.fill(); }),
-        mk(function (x) { ring(x, dk ? "#FF6A1A" : "#FE5300", 1.3, dk ? "rgba(254,96,20,.95)" : "rgba(254,83,0,.4)", 6, dk ? "rgba(254,100,30,.22)" : "rgba(254,83,0,.1)"); }),
-        mk(function (x) { ring(x, dk ? "#FFD2B3" : "#E04A00", 1.6, dk ? "rgba(255,128,56,1)" : "rgba(254,83,0,.5)", 9, dk ? "rgba(255,168,110,.34)" : "rgba(254,83,0,.16)"); })
-      ];
-    }
-    var stale = false; // ขนาดจอ/โหมดสีเปลี่ยนระหว่างหน้าลองทำเต็มจอ (canvas ถูกซ่อน กว้าง 0) = วัดใหม่ตอนกลับมา (LEDON)
-    function size() {
-      if (QFULL) { stale = true; return; }
-      stale = false;
-      var r = cv.getBoundingClientRect(), top = parseFloat(getComputedStyle(document.body, "::before").top) || 0;
-      W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2); oy = ((top % G) + G) % G;
-      cv.width = buf.width = Math.round(W * dpr); cv.height = buf.height = Math.round(H * dpr);
-      sprites(); draw(performance.now());
-    }
-    // draw = คำนวณไฟเฟรมใหม่ลง buf (ยังไม่เจาะ) แล้ว show · show = แปะ buf ลงจอแล้วเจาะช่องตัวหนังสือ (เลื่อนหน้าใช้แค่ show)
-    function draw(now, full) {
-      var t = still ? 4 : (now - t0) / 1000, cols = Math.ceil(W / G) + 1, rows = Math.ceil(H / G) + 1; // ลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ลายเดิมตลอด
-      var hz = full ? [] : hid(), nh = hz.length, q, cx, cy, skip;
-      lastNow = now; hidAt = nh ? scrollY : null;
-      bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, buf.width, buf.height); bx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      for (var j = -1; j < rows; j++) for (var i = 0; i < cols; i++) {
-        cx = 6.5 + i * G; cy = oy + 6.5 + j * G; skip = false;
-        for (q = 0; q < nh && !skip; q++) skip = cx >= hz[q][0] && cx <= hz[q][2] && cy >= hz[q][1] && cy <= hz[q][3];
-        if (skip) continue;
-        var X = i + t * .35, Y = j + t * .55, n = .62 * noise(X / 5.5, Y / 5.5, t * .22) + .38 * noise(X / 2.3, Y / 2.3, t * .5 + 7.3);
-        if (n < LV[0]) continue;
-        var k = n >= LV[2] ? 2 : n >= LV[1] ? 1 : 0;
-        bx.globalAlpha = AL * Math.min(1, .3 + (n - LV[k]) / .05);
-        bx.drawImage(spr[k], cx - S / 2, cy - S / 2, S, S);
-      }
-      show();
-    }
-    function show() {
-      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.drawImage(buf, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cut();
-    }
-    // ขอเฟรมเฉพาะตอนจะวาด (12 ครั้งต่อวินาที): นัดด้วย setTimeout แล้วค่อยขอเฟรม · เดิมขอเฟรมทุกเฟรม (60 ครั้ง) แล้วข้ามเกือบหมด
-    // หน้าเลยต้องทำเฟรมเปล่าตลอดเวลา · ช่วง FXHOLD (เอฟเฟกต์ตอนตรวจคำตอบ) ไม่วาด
-    // หน้าลองทำเต็มจอ (QFULL) ไม่เห็นพื้น: หยุดรอบวาดไปเลย (ไม่ขอเฟรมเปล่า) · LEDON() เริ่มใหม่ ถ้ายังมีรอบรออยู่ (tm/raf) ไม่เริ่มซ้อน
-    var tm = 0;
-    function loop(now) {
-      raf = 0; tm = 0;
-      if (QFULL) return;
-      var hold = FXHOLD - performance.now();
-      if (hold <= 0) { last = now; draw(now); }
-      tm = setTimeout(function () { tm = 0; raf = requestAnimationFrame(loop); }, Math.max(hold, 1000 / FPS - 8));
-    }
-    LEDON = function () { if (stale) size(); else if (still) draw(lastNow, true); if (!still && !raf && !tm) raf = requestAnimationFrame(loop); };
-    size();
-    addEventListener("resize", function () { TXT = null; size(); });
-    if (darkQ.addEventListener) darkQ.addEventListener("change", size);
-    if (main && "MutationObserver" in window) new MutationObserver(function () { TXT = null; }).observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "class"] });
-    var pend = 0;
-    addEventListener("scroll", function () { if (!pend && !QFULL) pend = requestAnimationFrame(function () { pend = 0; if (hidAt !== null && Math.abs(scrollY - hidAt) > MARG - G) draw(lastNow, true); else show(); }); }, { passive: true });
-    if (!still) raf = requestAnimationFrame(loop);
-  })();
   $$("[data-c]").forEach(function (e) { var v = CFG[e.getAttribute("data-c")]; if (v != null) e.textContent = v; });
   if (!(C.was > C.price)) $("#was").hidden = true; // ไม่มีราคาเต็ม (หรือไม่ได้ลด) = ไม่แสดง "(ลดจาก ...)"
   $$("a[data-buy]").forEach(function (a) { a.href = C.buyUrl; });
@@ -1159,7 +1020,6 @@ idioms 100</span></p></aside>
       if (!m.hasAttribute("data-c")) m.setAttribute("data-c", m.content);
       m.content = on ? (/dark/.test(m.media) ? "#0A0A0C" : "#EEEEF0") : m.getAttribute("data-c");
     });
-    if (!on && LEDON) LEDON();
   }
   function view(name) {
     if (name === "quiz" && now !== "quiz") infoY = scrollY;
@@ -1171,13 +1031,126 @@ idioms 100</span></p></aside>
     if (name !== now) { now = name; fade([v], 8); }
     if (name === "quiz") { qfonts(); if (ans[qi] == null && $(".qv", box) && !CALM.matches) { warpPrep(); qwarm(); } }
   }
-  function route() { view(location.hash === "#quiz" ? "quiz" : "info"); }
+  function route() { if (INTRO) INTRO.stop(); view(location.hash === "#quiz" ? "quiz" : "info"); }
   addEventListener("popstate", route);
+  function goQuiz() { view("quiz"); var b = $(".opt", box); if (b) b.focus({ preventScroll: true }); }
   $("#try").addEventListener("click", function (e) {
     e.preventDefault();
+    if (INTRO) return;
     if (location.hash !== "#quiz") history.pushState({ v: 1 }, "", "#quiz");
-    view("quiz"); var b = $(".opt", box); if (b) b.focus({ preventScroll: true });
+    if (now === "quiz" || CALM.matches) goQuiz(); else INTRO = warpIn(goQuiz);
   });
+
+  // ---------- กด "เริ่มทำ": วาร์ปเข้าหน้าโจทย์ 0.6 วินาที (เจ้าของขอ 21 ธ.ค. 69 · เดิม 2 วิ → 1 วิ → 0.6 วิ เจ้าของว่ากว่าโจทย์จะโผล่ยังนานไป ตามคลิปตัวอย่าง: เส้นแสงพุ่งออกจากกลางจอบนพื้นดำ "เหมือนซูมเข้าไปหน้าโจทย์ แสงใช้สีธีม") ----------
+  // canvas เต็มจอ (CSS .intro) วาดเองทุกเฟรม: จุดแสงใน 3 มิติวิ่งเข้าหาจอ เร็วพอๆ กับแสงตอนตอบถูก (เส้นละ ~0.3–0.5 วิ) และเร่งขึ้นอีก ยิ่งเร็วเส้นยิ่งยาว · เส้นบางยาว (เจ้าของขอ 21 ธ.ค. 69 "เร็วเท่าแสงตอนตอบถูก ลำแสงบางและยาว") ยิ่งใกล้ยิ่งสว่างและหนา · กลางจอเว้นว่าง (แบบในคลิป)
+  // แต่ละเส้นเป็นทรงกระสวย (หัวท้ายแหลม กว้างสุดค่อนไปทางหัว แบบเส้นแสงในคลิป): แสงฟุ้งสีธีมจางๆ + ขอบสีเหลื่อมเขียว/ฟ้าน้ำทะเลสองข้าง (แบบแสงหักเหในคลิป) + แกนกลางสีอ่อน · วาดแบบ "lighter" แสงซ้อนกันสว่างขึ้น
+  // เวลา: 0–0.08 วิ หน้าจางเป็นดำ · 0.08 วิ สลับไปหน้าลองทำข้างใต้ (จัดหน้าใหม่ตอนจอดำ ไม่มีใครเห็น) · 0.38 วิ ทั้งจอจางออก (ไม่มีวงกลม) หน้าโจทย์ซูมจาก 0.8 เท่าเข้ามาเต็มจอ · 0.6 วิ จบ เอา canvas ออก
+  // เครื่องช้า (เฟรมเกิน ~26 ms ติดกัน) ลดจำนวนเส้นลงเอง · ย้อนกลับ (ปุ่มย้อนของมือถือ) ระหว่างวาร์ป = หยุดทันที (route)
+  // วาดใน Worker (อีกเธรด) แบบแสงวิ่งของข้อถูก: ตอนสลับหน้า (0.08 วิ) มือถือช้าจัดหน้าใหม่นานเป็นร้อย ms ถ้าวาดในหน้าเส้นจะค้างตอนนั้น ใน Worker ไม่ค้าง
+  // เครื่องที่ไม่มี Worker / OffscreenCanvas ใช้ introCore ตัวเดียวกันวาดในหน้า · introCore ใช้ของข้างนอกไม่ได้ (ถูกส่งเป็นข้อความไปรันใน Worker)
+  // ข้อความ: หน้า → { c, W, H, Z } เริ่ม · { stop } หยุด | introCore → { sw } สลับหน้า · { zm } เริ่มจางออก · { end } จบ
+  var INTRO = null;
+  function introCore(G) {
+    var x, W, H, Z, CX, CY, F, S = [], t0 = -1, last = 0, sw = false, zm = false, live = true, slow = 0;
+    var HU = [164, 168, 172, 172, 176, 180]; // 172 ≈ สีธีม #2DD4BF / #0D9488
+    var raf = G.requestAnimationFrame ? function (f) { G.requestAnimationFrame(f); } : function (f) { setTimeout(function () { f(performance.now()); }, 16); };
+    // จุดแสงใหม่: มุมสุ่ม ระยะจากแกนกลาง .1–1.25 (กลางจอเลยว่าง) · far = เกิดไกลสุด (แทนเส้นที่พุ่งพ้นจอ) ไม่งั้นสุ่มลึกทั่วๆ ให้จอมีเส้นตั้งแต่เฟรมแรก
+    function spawn(s, far) {
+      var a = Math.random() * 6.2832, r = .1 + Math.pow(Math.random(), .8) * 1.15, h = HU[Math.random() * HU.length | 0];
+      s.x = Math.cos(a) * r; s.y = Math.sin(a) * r; s.z = far ? 1 + Math.random() * .25 : .06 + Math.random() * 1.15;
+      s.w = .7 + Math.random() * .9; s.g = "hsl(" + h + ",85%,45%)"; s.c = "hsl(" + (h - 6) + ",75%,82%)";
+      return s;
+    }
+    // กระสวย: หาง (a) แหลม → กว้างสุด w ต่อข้างที่ 72% ของทาง → หัว (b) แหลม · n = ทิศตั้งฉากกับเส้น
+    function wedge(ax, ay, bx, by, nx, ny, w, col) {
+      var mx = ax + (bx - ax) * .72, my = ay + (by - ay) * .72;
+      x.fillStyle = col; x.beginPath(); x.moveTo(ax, ay); x.lineTo(mx + nx * w, my + ny * w); x.lineTo(bx, by); x.lineTo(mx - nx * w, my - ny * w); x.closePath(); x.fill();
+    }
+    function frame(ms) {
+      if (!live) return;
+      if (t0 < 0) t0 = last = ms;
+      var t = ms - t0, dt = Math.min(50, ms - last) / 1000, s, k, a, w, hx, hy, zt, tx, ty, dx, dy, L, nx, ny, ox, oy, g, p, e, i;
+      last = ms;
+      if (t >= 600) { live = false; x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, W * Z, H * Z); G.postMessage({ end: 1 }); return; }
+      if (!sw && t >= 80) { sw = true; G.postMessage({ sw: 1 }); }
+      if (dt > .026 && t > 100 && S.length > 70) { if (++slow > 5) { S.length = Math.round(S.length * .75); slow = 0; } } else slow = 0;
+      var u = Math.min(1, t / 500), v = 2 + 2.6 * u * u, tl = .04 + v * .11, fin = Math.min(1, t / 60);
+      x.setTransform(Z, 0, 0, Z, 0, 0); x.globalCompositeOperation = "source-over"; x.globalAlpha = 1;
+      x.fillStyle = "#000"; x.fillRect(0, 0, W, H);
+      g = x.createRadialGradient(CX, CY, 0, CX, CY, F); g.addColorStop(0, "rgba(13,148,136," + (.1 + .14 * u) + ")"); g.addColorStop(1, "rgba(13,148,136,0)");
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.globalCompositeOperation = "lighter";
+      for (i = 0; i < S.length; i++) {
+        s = S[i]; s.z -= v * dt;
+        if (s.z <= .035) { spawn(s, true); continue; }
+        hx = CX + s.x / s.z * F; hy = CY + s.y / s.z * F;
+        if (hx < -80 || hx > W + 80 || hy < -80 || hy > H + 80) { spawn(s, true); continue; }
+        zt = s.z + tl; tx = CX + s.x / zt * F; ty = CY + s.y / zt * F;
+        dx = hx - tx; dy = hy - ty; L = Math.sqrt(dx * dx + dy * dy) || 1; nx = -dy / L; ny = dx / L;
+        k = Math.max(0, 1 - s.z / 1.25); a = Math.min(1, .15 + k * 1.1) * fin; w = s.w * (.3 + k * k * 1.3);
+        if (a <= .01) continue;
+        x.globalAlpha = a * .25; wedge(tx, ty, hx, hy, nx, ny, w * 2.4, s.g);
+        ox = nx * w * .55; oy = ny * w * .55; x.globalAlpha = a * .6;
+        wedge(tx + ox, ty + oy, hx + ox, hy + oy, nx, ny, w * .6, "hsl(150,95%,52%)");
+        wedge(tx - ox, ty - oy, hx - ox, hy - oy, nx, ny, w * .6, "hsl(186,95%,55%)");
+        x.globalAlpha = a; wedge(tx, ty, hx, hy, nx, ny, w * .55, s.c);
+      }
+      if (t >= 380) { // จางทั้งจอ (พื้นดำ + เส้นแสง) เห็นหน้าโจทย์ที่ซูมเข้ามาข้างใต้ · เดิมเจาะวงกลางจอ เจ้าของขอไม่เอาวงกลม 21 ธ.ค. 69
+        if (!zm) { zm = true; G.postMessage({ zm: 1 }); }
+        p = Math.min(1, (t - 380) / 220); e = p * p * (3 - 2 * p);
+        x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = e; x.globalCompositeOperation = "destination-out";
+        x.fillStyle = "#000"; x.fillRect(0, 0, W * Z, H * Z);
+      }
+      raf(frame);
+    }
+    G.onmessage = function (m) {
+      var d = m.data, i, N;
+      if (d.stop) { live = false; return; }
+      x = d.c.getContext("2d"); W = d.W; H = d.H; Z = d.Z; CX = W / 2; CY = H / 2; F = Math.max(W, H) * .5;
+      d.c.width = Math.round(W * Z); d.c.height = Math.round(H * Z);
+      N = Math.round(Math.min(280, Math.max(140, W * H / 2200)));
+      for (i = 0; i < N; i++) S.push(spawn({}, false));
+      raf(frame);
+    };
+  }
+  // เริ่มวาร์ป: canvas พื้นดำ (CSS .intro) จางเข้า · ได้ { sw } = สลับไปหน้าลองทำข้างใต้ · { zm } = เอาพื้นดำของ CSS ออก (ให้จางเห็นหน้าข้างใต้) แล้วหน้าโจทย์ซูมจาก 0.8 เท่า · { end } = เอา canvas ออก
+  // ระหว่างวาร์ปสีแถบเบราว์เซอร์ (theme-color) เป็นดำ จบแล้ว full() คืนสีของหน้าที่อยู่ · คืน { stop } ให้ route() หยุดได้ (กดย้อนกลับระหว่างวาร์ป)
+  function warpIn(go) {
+    var c = el("canvas", "intro"), W = innerWidth, H = innerHeight, Z = Math.min(devicePixelRatio || 1, 1.75), C = window.HTMLCanvasElement && HTMLCanvasElement.prototype, w = null, o, G, me, live = true, done = false;
+    if (!c.getContext || !window.requestAnimationFrame) { go(); return null; }
+    c.setAttribute("aria-hidden", "true"); document.body.appendChild(c);
+    function black() { TCM.forEach(function (m) { if (!m.hasAttribute("data-c")) m.setAttribute("data-c", m.content); m.content = "#000"; }); } // data-c = สีเดิมที่ full() คืน
+    black();
+    function stop() {
+      if (!live) return; live = false;
+      if (w) w.postMessage({ stop: 1 }); else if (G) G.onmessage({ data: { stop: 1 } });
+      setTimeout(function () { if (w) w.terminate(); }, 100);
+      c.remove(); if (INTRO === me) INTRO = null; full(now === "quiz");
+    }
+    function got(d) {
+      if (!live) return;
+      if (d.sw) { done = true; go(); black(); }
+      if (d.zm) {
+        c.style.background = "none";
+        var q = views.quiz, oz = "50% " + Math.round(H / 2 - q.getBoundingClientRect().top) + "px";
+        if (q.animate) q.animate([{ transformOrigin: oz, transform: "scale(.8)", opacity: .35 }, { transformOrigin: oz, transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.3,.6,.2,1)" });
+      }
+      if (d.end) { if (!done) go(); stop(); }
+    }
+    me = { stop: stop };
+    if (window.Worker && window.Blob && window.URL && window.OffscreenCanvas && C && C.transferControlToOffscreen) {
+      try {
+        w = new Worker(URL.createObjectURL(new Blob(["(" + introCore + ")(self)"], { type: "text/javascript" })));
+        o = c.transferControlToOffscreen(); w.postMessage({ c: o, W: W, H: H, Z: Z }, [o]);
+        w.onmessage = function (e) { got(e.data); };
+        w.onerror = function () { w.terminate(); w = null; if (live) { live = false; c.remove(); INTRO = null; go(); full(true); } };
+        return me;
+      } catch (e) { if (w) w.terminate(); w = null; c.remove(); c = el("canvas", "intro"); c.setAttribute("aria-hidden", "true"); document.body.appendChild(c); }
+    }
+    G = { requestAnimationFrame: function (f) { requestAnimationFrame(f); }, postMessage: function (d) { got(d); } };
+    introCore(G); G.onmessage({ data: { c: c, W: W, H: H, Z: Z } });
+    return me;
+  }
   $("#back").addEventListener("click", function () {
     if (history.state && history.state.v) history.back();
     else { history.replaceState(null, "", location.pathname + location.search); view("info"); }
@@ -1192,7 +1165,8 @@ idioms 100</span></p></aside>
   // ปุ่มใบ้ความหมาย = คำแปลของคำตอบ (แบบ practice) ใช้ได้ข้อละครั้ง · คะแนนนับจากคำตอบที่ค้างอยู่ตอนกดไปหน้าคะแนน
   var box = $("#qbox"), qi = 0, ans = [], hint = [], sel = null, started = false, busy = false, barW = 0;
   var STEM = true; try { STEM = localStorage.getItem("bwy-v500-stem") !== "0"; } catch (e) {} // สวิตช์ "แสดงโจทย์" (ดู CSS .qv .stg)
-  var L4 = ["A", "B", "C", "D"], ACC = "#FE5300", OK = "#3ACC04", NO = "#FF3B30";
+  var L4 = ["A", "B", "C", "D"], DKQ = matchMedia("(prefers-color-scheme: dark)"), OK = "#3ACC04", NO = "#FF3B30";
+  function ACC() { return DKQ.matches ? "#2DD4BF" : "#0D9488"; } // = --brand ของโหมดนั้น
   SVG.ok = '<path d="M5 12.5l4.5 4.5L19 7.5"/>'; SVG.no = '<path d="M7 7l10 10M17 7L7 17"/>';
   SVG.next = '<path d="M5 12h14M13 6l6 6-6 6"/>'; SVG.prev = '<path d="M19 12H5M11 6l-6 6 6 6"/>';
   SVG.redo = '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>';
@@ -1489,13 +1463,13 @@ idioms 100</span></p></aside>
     if (WP && WP.key === key && (WP.wk ? !!WK : WP.box.isConnected)) return WP;
     if (WP && WP.box) WP.box.remove();
     var R = Math.hypot(W, H) / 2, m = Math.min(W, H), L = dark ? [58, 72, 94] : [50, 52, 60];
-    var HUE = [-14, -6, 0, 0, 10, 22].map(function (x) { return 19.6 + x; }), T = 520; // 19.6 = hue ของส้ม #FE5300
+    var HUE = [-22, -14, -6, 0, 0, 4].map(function (x) { return 172.6 + x; }), T = 520; // 172.6 = hue ของ #2BD3BE · ปลายเส้นเลื่อน hue อีก +6/+10 (grad) เลยเอนไปทางเขียวมิ้นต์ ไม่ให้ปลายเป็นฟ้า/น้ำเงิน (หน้านี้ห้ามน้ำเงิน)
     if (K) { // สุ่มลำดับเดียวกับ make() ด้านล่าง แล้วส่งให้ Worker วาด
       var ls = [], n = W < 600 ? 100 : 140, j, a, r0, k, w, h, dh, sa;
       for (j = 0; j < n; j++) {
         a = Math.random() * 360; r0 = m * (.03 + Math.random() * .3); k = (.35 + Math.random() * 1.1) * R * 1.5;
         w = (.35 + Math.random() * 1.1) * 1.85; h = HUE[Math.random() * HUE.length | 0]; dh = Math.random() < .5 ? 12 : -12;
-        sa = dark && Math.random() < .2 ? 20 : 100;
+        sa = dark && Math.random() < .2 ? 20 : 66;
         ls.push([a, r0, k, w, h, dh, sa, Math.random() * 70]);
       }
       K.w.postMessage({ size: [K.c.clientWidth || W, K.c.clientHeight || H, window.devicePixelRatio || 1], lines: ls, L: L, R: R, T: T });
@@ -1511,7 +1485,7 @@ idioms 100</span></p></aside>
     function make() {
       var a = Math.random() * 360, r0 = m * (.03 + Math.random() * .3), k = (.35 + Math.random() * 1.1) * R * 1.5;
       var w = (.35 + Math.random() * 1.1) * 1.85, h = HUE[Math.random() * HUE.length | 0], dh = Math.random() < .5 ? 12 : -12;
-      var sa = dark && Math.random() < .2 ? 20 : 100, len = function (u) { return 2 + (r0 + k * u * u) * (.06 + .4 * u); }, LM = len(1);
+      var sa = dark && Math.random() < .2 ? 20 : 66, len = function (u) { return 2 + (r0 + k * u * u) * (.06 + .4 * u); }, LM = len(1);
       // วาดครั้งเดียวที่ขนาดเต็ม หัวอยู่กลางจอ: เส้นบน 1 เส้น + เส้นบางอีกเฉดใต้มัน
       var s = document.createElement("i");
       s.style.cssText = "width:" + LM + "px;height:" + w * 1.8 + "px;margin:" + (-w / 2) + "px 0 0 " + (-LM) + "px;transform-origin:100% " + w / 2 + "px;"
@@ -1557,8 +1531,8 @@ idioms 100</span></p></aside>
     bs.forEach(function (b, j) { b.classList.toggle("sel", j === i); b.classList.remove("justsel"); b.setAttribute("aria-pressed", String(j === i)); });
     if (ck) ck.disabled = false;
     if (CALM.matches || !bs[i]) return;
-    void bs[i].offsetWidth; bs[i].classList.add("justsel"); glow(bs[i], ACC, 16);
-    if (ck) { ck.classList.remove("ready-pop"); void ck.offsetWidth; ck.classList.add("ready-pop"); setTimeout(function () { glow(ck, ACC, 14); }, 110); }
+    void bs[i].offsetWidth; bs[i].classList.add("justsel"); glow(bs[i], ACC(), 16);
+    if (ck) { ck.classList.remove("ready-pop"); void ck.offsetWidth; ck.classList.add("ready-pop"); setTimeout(function () { glow(ck, ACC(), 14); }, 110); }
     warpPrep(); warpShow(true); // แสงวิ่งของข้อถูก (ปกติทำเสร็จตั้งแต่ข้อขึ้นมา) โผล่ไว้ก่อนแบบใส 0%
   }
   function check() {
@@ -1623,7 +1597,7 @@ idioms 100</span></p></aside>
     }
     else if (act === "hint" && ans[qi] == null && !hint[qi]) {
       hint[qi] = true; render();
-      var fx = $(".perk-hint", box); if (fx && !CALM.matches) { fx.classList.add("perk-in"); glow(fx, ACC, 12); }
+      var fx = $(".perk-hint", box); if (fx && !CALM.matches) { fx.classList.add("perk-in"); glow(fx, ACC(), 12); }
     }
   });
   addEventListener("keydown", function (e) {
