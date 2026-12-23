@@ -3,16 +3,16 @@
      แก้เนื้อหาที่ก้อนข้อมูล JSON (id="data") ด้านล่างเท่านั้น (ดู RUNBOOK.md หัวข้อ "หน้าลองทำก่อนซื้อ VOCAB 500")
        config  name = ชื่อสั้น (ตอนนี้ไม่ได้ขึ้นในหน้า เทสต์ยังเช็กว่ามี), title = ชื่อตัวใหญ่, kicker = บรรทัดเล็กเหนือชื่อ,
                by = ผู้ทำ (**คำ** = ตัวหนา, \n = ขึ้นบรรทัดใหม่), chapters = ชื่อบท, bonus = ของแถม (เว้นว่าง "" = ซ่อนกล่องของแถม · บรรทัดสุดท้ายที่อยู่ในวงเล็บ = ตัวเล็กจาง), ราคา, ลิงก์ซื้อ
-               was = ราคาเต็มก่อนลด แสดง "(ลดจาก 189.-)" ในแถบซื้อ และ "(ปกติ 189.-)" ในกล่องซื้อหน้าคะแนน (ใส่ 0 = ไม่แสดง) · barName = บรรทัดบนข้างราคาในแถบซื้อ
-               offerName = บรรทัดเหนือราคาในกล่องซื้อหน้าคะแนน
+               was = ราคาเต็มก่อนลด แสดง "(ลดจาก 189.-)" ในแถบซื้อ (ใส่ 0 = ไม่แสดง) · barName = บรรทัดบนข้างราคาในแถบซื้อ
+               offerName = หน้านี้ไม่ได้ใช้แล้ว แต่ /score ใช้และเทสต์เช็กให้ตรงกัน
                lineId = ไอดี LINE OA (ร้านเดียวกับ buyUrl) ใช้ในกล่องสำรองตอนกดสั่งซื้อจากในแอป X / TikTok ซึ่งเปิด LINE ไม่ได้ (ใส่ "" = ไม่มีกล่องนี้)
-               total = จำนวนข้อทั้งเล่ม (หน้าคะแนนเขียน "เหลือ <total − ข้อที่ลองทำ> ข้อให้ฝึกก่อนสอบจริง") · more = หัวข้อเหนือแถวหน้าตัวอย่างในหน้าคะแนน
+               total = จำนวนข้อทั้งเล่ม (เทสต์เช็กกับชื่อและแถบซื้อ)
                letter = การ์ดปีใหม่ที่หมีถือ + ปุ่มของแจก (btn, url) · hat = หมีใส่หมวกซานต้า (พ้นเทศกาลเปลี่ยนเป็น false) \n = ขึ้นบรรทัดใหม่ \n\n = ขึ้นย่อหน้าใหม่ · ลบทั้งก้อน = ไม่มีหมี
                (ถ้าแก้ชื่อ/ราคา/ชื่อบท แก้ที่เขียนไว้ในหน้าให้ตรงด้วย เทสต์จะเช็กให้)
        quiz    q = โจทย์ (**คำ** = ตัวหนา), choices = ตัวเลือก 4 ข้อ ตามลำดับในเล่ม, answer = ข้อที่ถูก (0 = ข้อแรก),
                th = คำแปลโจทย์ตามเฉลยในเล่ม (**คำ (word)** = ตัวหนา), explain = คำแปลคำตัวหนาและตัวเลือกตามเฉลยในเล่ม (คงรูปแบบเดิม "คำ = ... ความหมายใกล้กับ คำตอบ = ..." + "• ตัวเลือก = ..." สคริปต์แยกเป็นคำแปลใต้ตัวเลือก),
                from = ข้อนี้อยู่ตรงไหนในเล่ม
-       results ข้อความหลังทำจบ ตามคะแนนเป็น % (min) · \n = ขึ้นบรรทัดใหม่
+       results คำสั้นๆ หน้า "ถูก 7 จาก 10 ข้อ" บนหน้าขายหลังทำจบ ตามคะแนนเป็น % (min)
        pages   รูปตัวอย่างหน้า เรียงตามลำดับที่โชว์ (ไฟล์ใน p/) w h = ขนาดรูปจริง, caption = ชื่อหน้า (อ่านออกเสียง/ชื่อรูป)
                ปกเล่มด้านบน = cover.webp (600x848) · จอ iPad หลังปก = ipad.webp (720x1036 แคปหน้าเว็บทำโจทย์ออนไลน์) · รูปชีทของแถม = bonus.webp (300x387 พื้นใส) -->
 <html lang="th" class="intro">
@@ -52,7 +52,6 @@
     "buyUrl": "https://lin.ee/6InmLVq",
     "lineId": "@406hvyuh",
     "total": 500,
-    "more": "ศัพท์และสำนวนมากกว่า 2,000 คำ",
     "letter": {
       "hat": true,
       "hello": "มีจดหมายถึงน้อง",
@@ -149,9 +148,9 @@
     }
   ],
   "results": [
-    { "min": 80, "text": "เก่งมาก!\nในเล่มยังมีอีกหลายร้อยข้อให้ท้าทายตัวเองต่อ" },
-    { "min": 50, "text": "ใกล้แล้ว!\nฝึกทำโจทย์เยอะๆ จะยิ่งเก่งขึ้น" },
-    { "min": 0, "text": "ไม่เป็นไรเลย\nคนเราพัฒนาได้ ฝึกทำโจทย์เยอะๆ" }
+    { "min": 80, "text": "เก่งมาก!" },
+    { "min": 50, "text": "ใกล้แล้ว!" },
+    { "min": 0, "text": "ไม่เป็นไรเลย" }
   ],
   "pages": [
     { "src": "p/01-ca9bb874.webp", "w": 1000, "h": 1414, "caption": "ปก" },
@@ -268,13 +267,11 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
    แสดงกว้าง 146px เท่าการ์ดบท (เจ้าของขอให้ใหญ่ขึ้น 5 ธ.ค. 69) แต่ไฟล์กว้างแค่ 220px ตั้งใจให้หน้าเฉลยอ่านไม่ออก ห้ามใช้ไฟล์ใหญ่กว่านี้ · แตะแล้วไม่เปิดอะไร */
 .pg{flex:0 0 146px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pg img{display:block;width:100%;height:auto;aspect-ratio:220/311;border-radius:4px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--chip-shadow);-webkit-user-drag:none;pointer-events:none}
-/* ของแถม: เรียงบนลงล่างตามรูปที่เจ้าของส่งมา 8 ธ.ค. 69 — "จำศัพท์ไวกว่าคู่แข่ง" (หน้ารายละเอียดย้ายไปเหนือแผงเลื่อนแล้ว เหลือในหน้าคะแนน) ตัวใหญ่หนาบรรทัดเดียว (เจ้าของเปลี่ยน 23 ธ.ค. 69 เดิม "เป็นคน 1% ที่เตรียมตัวเร็วกว่า") → รูปชีท → "แถมฟรี / ชีท idioms 100 สำนวน / (มูลค่า 59.-)" ตัวเอียงบาง
+/* ของแถม: เรียงบนลงล่างตามรูปที่เจ้าของส่งมา 8 ธ.ค. 69 — ("จำศัพท์ไวกว่าคู่แข่ง" ย้ายไปเหนือแผงเลื่อนแล้ว) รูปชีท → "แถมฟรี / ชีท idioms 100 สำนวน / (มูลค่า 59.-)" ตัวเอียงบาง
    (เดิม: "*ซื้อวันนี้ แถมฟรีชีท idioms 100" ซ้าย รูปชีทขวา) */
 .bonus{display:flex;flex-direction:column;align-items:center;gap:14px;margin:26px 4px 0;text-align:center}
 .bonus[hidden]{display:none}
 .bonus p{margin:0}
-.bonus .hk b{display:block;font-weight:700;line-height:1.2;letter-spacing:-.01em}
-.bonus .hk b{font-size:min(2.35rem,8.8vw);line-height:1.3;white-space:nowrap}
 .bonus small{display:block;margin-top:6px;font-size:.66em;color:var(--sub)}
 .bonus span{display:block;font-size:min(1.85rem,7.8vw);line-height:1.2;font-weight:400;font-style:italic;white-space:pre-line}
 .bonus img{flex:none;width:150px;height:auto}
@@ -289,7 +286,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 /* "เริ่มทำ" สีธีม (เจ้าของขอ 21 ธ.ค. 69) แบบปุ่ม "ทำต่อ" (.go) ของ /practice: พื้น --brand ตัวขาว เรืองแสงสีเดียวกัน */
 .btn.go{background:var(--brand);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 4px -1px color-mix(in srgb,var(--brand) 50%,transparent),0 14px 26px -10px color-mix(in srgb,var(--brand) 75%,transparent)}
 .btn.go:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px color-mix(in srgb,var(--brand) 50%,transparent),0 6px 14px -8px color-mix(in srgb,var(--brand) 75%,transparent)}
-/* ปุ่มเขียว "สั่งซื้อผ่าน LINE" + โลโก้ LINE (เจ้าของกำหนดสี #3ACC04 จากรูป 6 ธ.ค. 69) ใช้ทั้งแถบซื้อล่างจอและกล่องซื้อหน้าคะแนน */
+/* ปุ่มเขียว "สั่งซื้อผ่าน LINE" + โลโก้ LINE (เจ้าของกำหนดสี #3ACC04 จากรูป 6 ธ.ค. 69) ใช้ในแถบซื้อล่างจอ */
 .btn.line{gap:10px;border:0;background:var(--ok-fill);color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(20,90,0,.4);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 3px rgba(0,0,0,.12),0 10px 20px -10px rgba(50,160,0,.85)}
 .btn.line svg{width:26px;height:26px;flex:none}
@@ -504,47 +501,15 @@ html.own[style*="hidden"] body{overflow:hidden}/* ตอนจดหมาย / 
 .warp{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;overflow:hidden;contain:strict}
 .warp i{position:absolute;left:50%;top:50%;border-radius:9px}
 .optflash{position:absolute;inset:0;z-index:2;border-radius:inherit;background:#fff;pointer-events:none;box-shadow:0 0 18px rgba(255,255,255,.9)}
-/* ---------- หน้าสรุปคะแนน แนวหน้าประกาศผลสอบ (เจ้าของส่งรูปหน้าผลสอบมาเป็นแบบ 6 ธ.ค. 69) ----------
-   สีใช้แค่ ดำ ขาว ส้ม ไม่เอาน้ำเงิน/ฟ้า (เจ้าของกำหนด 6 ธ.ค. 69) · ส้มเป็นพื้น/ขอบใช้ --brand ส้มที่เป็นตัวหนังสือใช้ --rs-acc (เข้มกว่า อ่านง่ายบนพื้นขาว)
-   แถบหัวสีดำแบบปุ่มดำ (โหมดมืดเป็นขาว) ช่องซ้าย "บทที่ 1" สีส้ม ขวาชื่อบท + "เหลือ 490 ข้อให้ฝึกก่อนสอบจริง" → "ผลการทำข้อสอบ" + คำตัดสินตัวใหญ่ + ข้อความใต้คำตัดสิน
-   → การ์ดคะแนน (มุมสามเหลี่ยม · ชื่อวิชา · คะแนนที่ได้ / คะแนนเต็ม ทศนิยม 3 ตำแหน่ง เลขวิ่งจาก 0.000) → ส่วนขาย (ดู .rs-offer)
-   ไม่ใช้โลโก้/ชื่อของ ทปอ. หรือ myTCAS · ไม่มีเวลาหลอก ไม่มีหัวใจ "ตัดสินใจได้ 3 ครั้ง" (ไม่มีความหมายกับหน้านี้) */
-.res{--rs-acc:#0F766E;--rs-num-bg:#F0FDFA;
-  margin:-16px;border-radius:21px;overflow:hidden;background:var(--card);text-align:center}
-@media all{.res{--rs-acc:#5EEAD4;--rs-num-bg:rgba(45,212,191,.14)}}
-.rs-band{display:flex;align-items:stretch;margin:0;background:var(--btn);color:var(--btn-ink);text-align:left}
-.rs-band .no{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:10px 4px;background:var(--brand);color:#0B0B0C;font-weight:700;line-height:1.15}
-.rs-band .no small{font-size:.84rem;font-weight:700}.rs-band .no b{font-size:1.9rem;font-weight:700}
-.rs-band .tt{flex:1;min-width:0;margin:0;padding:13px 16px}
-.rs-band .tt b{display:block;font-size:1.28rem;font-weight:600;line-height:1.25;letter-spacing:.01em;overflow-wrap:anywhere}
-.rs-band .tt span{display:block;margin-top:3px;font-size:.92rem;opacity:.92}
-.rs-body{padding:20px 16px 16px}
-.rs-k{margin:0;font-size:1.04rem;font-weight:600}
-.rs-v{margin:4px 0 0;font-size:1.75rem;line-height:1.25;font-weight:700;text-wrap:balance}.rs-v.ok{color:var(--rs-acc)}
-.rs-msg{margin:8px auto 0;max-width:22em;font-size:1rem;color:var(--sub)}.rs-msg span{display:block;text-wrap:balance}
-/* การ์ดคะแนน: ขอบส้ม มุมซ้ายบนสามเหลี่ยมส้มมีเครื่องหมายถูกสีขาว · แถวล่าง "คะแนนที่ได้ / คะแนนเต็ม" ซ้าย ตัวเลขในช่องสีอ่อนขวา (จอแคบ คำซ้ายขึ้น 2 บรรทัดได้) */
-.rs-card{position:relative;margin:20px 0 0;border:1.5px solid var(--brand);border-radius:12px;background:var(--card);text-align:left;overflow:hidden}
-.rs-card::before{content:"";position:absolute;left:0;top:0;width:46px;height:46px;background:var(--brand);clip-path:polygon(0 0,100% 0,0 100%)}
-.rs-card .cn{position:absolute;left:5px;top:5px;width:17px;height:17px;color:#fff;stroke-width:3}
-.rs-card .sj{margin:0;padding:16px 16px 14px 48px;line-height:1.5}
-.rs-card .sj b{display:block;font-weight:600;font-size:1.04rem}.rs-card .sj span{display:block;font-size:.94rem}.rs-card .sj small{display:block;color:var(--sub);font-size:.84rem}
-.rs-card .row{display:flex;align-items:stretch;border-top:1.5px solid var(--brand)}
-.rs-card .row>span{flex:1;min-width:0;display:flex;align-items:center;padding:12px 8px 12px 16px;font-size:.94rem;line-height:1.4}
-.rs-card .num{flex:none;display:flex;align-items:baseline;justify-content:center;gap:5px;min-width:47%;margin:0;padding:13px 12px;background:var(--rs-num-bg);color:var(--rs-acc);white-space:nowrap}
-.rs-card .num b{font-size:clamp(1.55rem,7.2vw,1.9rem);line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}.rs-card .num small{font-size:.96rem;font-weight:600;opacity:.8}
-/* ส่วนขาย (เจ้าของขอ 6 ธ.ค. 69 ให้มีแถวหน้าตัวอย่างแบบหน้าแรก + รูปของแถม และให้หน้าคะแนนดูสะอาดตาขึ้น)
-   เส้นบางคั่นจากผลสอบ → หัวข้อ config.more ("ศัพท์และสำนวนมากกว่า 2,000 คำ") → แถวหน้าในเล่มเลื่อนเอง (โคลนจากหน้าแรก ใช้ autoRail ตัวเดียวกัน)
-   → ของแถม (โคลน #bonus ย่อลง) → กล่องซื้อตามรูปเจ้าของ (6 ธ.ค. 69): offerName → "99 บาท" ตัวใหญ่ + "(ปกติ 189.-)" จาง → ปุ่มเขียว "สั่งซื้อผ่าน LINE"
-   → "ดูตัวอย่างไฟล์" กับ "ทำใหม่" เป็นปุ่มเรียบไม่มีกรอบ */
-.rs-offer{margin:22px -16px 0;padding:20px 16px 0;border-top:1px solid var(--line)}
-.rs-more{margin:0 0 10px;font-size:1.02rem;font-weight:600}
-.rs-buy{margin:16px 0 0}.rs-buy .nm{margin:0;font-size:1rem}
-.rs-buy .pr{margin:0;line-height:1.2}.rs-buy .pr b{font-size:2.4rem;font-weight:700;letter-spacing:-.01em}.rs-buy .was{margin-left:8px;color:var(--sub);font-size:1.12rem}
-.rs-buy .btn.line{margin-top:8px;min-height:56px;font-size:1.2rem;border-radius:14px}
-.res .bonus{gap:10px;margin:8px 0 0}.res .bonus .hk b{font-size:min(1.75rem,7.4vw)}.res .bonus span{font-size:1.35rem}.res .bonus img{width:112px}
-.res .duo{margin-top:12px;gap:6px}
-.res .duo .btn{min-height:46px;font-size:.94rem;background:none;border-color:transparent;box-shadow:none;color:var(--sub)}
-@media (hover:hover){.res .duo .btn:hover{color:var(--ink);background:var(--chip)}}
+/* ---------- คะแนนบนหน้าขาย (เจ้าของขอ 23 ธ.ค. 69: หน้าคะแนนเดิมรก ซ้ำกับหน้าขาย "อยากลบหน้านั้นทิ้ง แล้วกลับมาบอกคะแนนที่หน้าขายแทน" · ไม่เอารายการคำที่พลาด) ----------
+   ทำข้อสุดท้ายเสร็จ → กลับหน้าขายบนสุด · #my แทนที่ชื่อเล่ม (.kick + h1 ซ่อนด้วย #info.scored) · ปุ่ม "เริ่มทำ" เป็น "ทำใหม่" · ที่เหลือเป็นหน้าขายเดิม (ดู result() · การ์ดผลสอบเดิมดูใน git ก่อน commit นี้) */
+#info.scored>.kick,#info.scored>h1{display:none}
+#my{text-align:center}#my p{margin:0 4px}
+#my .k{color:#A9B8B5;font-size:.95rem}
+#my .n{display:flex;justify-content:center;align-items:baseline;gap:6px;margin:2px 4px 4px;line-height:1.08}
+#my .n b{padding-right:.05em;font-size:5.4rem;font-weight:700;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:transparent;background:linear-gradient(180deg,#fff 20%,#5EEAD4 95%);-webkit-background-clip:text;background-clip:text}
+#my .n small{font-size:1.35rem;color:var(--sub)}
+#my .v{font-size:1.12rem}#my .v b{font-weight:700}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* ---------- ดูตัวอย่างหน้าเต็มจอ: ปัดซ้ายขวา · แถบหน้าเล็กด้านล่างบอกว่าอยู่หน้าไหน แตะเพื่อข้ามไปหน้านั้น ---------- */
@@ -594,7 +559,7 @@ main>*{max-width:540px}
    สคริปต์ใส่ class qfull ที่ <html> ตอนอยู่หน้าลองทำ (ดู view()) · ซ่อนปก iPad (.stage) พื้น (body::before) แถบไล่สี (body::after)
    ทั้งหน้าเป็นพื้นเทาเดียวกับกล่องลองทำ (--q-bg ของ .quiz.asq) · กล่องไม่มีขอบ/มุมมน วางแบบหน้าทำโจทย์ของ /practice:
    กว้างสุด 840 ขอบข้าง 16 (จอกว้าง 48) · เนื้อหากว้างสุด 600 อยู่กลางจอแนวตั้ง · ปุ่ม "กลับไปรายละเอียด" เหลือลูกศร ‹ มุมซ้ายบน แถวเดียวกับ "บทที่ 1 · 1/10"
-   แถบซื้อล่างจออยู่เหมือนเดิม · หน้าคะแนนเป็นการ์ดเดิมกลางจอ ใต้แถวลูกศร */
+   แถบซื้อล่างจออยู่เหมือนเดิม · ทำจบแล้วกลับหน้าขาย (ดู #my) */
 html.qfull{background:#EEEEF0}
 @media all{html.qfull{background:#0A0A0C}}
 .qfull body::before,.qfull body::after,.qfull .stage{display:none}
@@ -607,7 +572,6 @@ html.qfull{background:#EEEEF0}
 .qfull .quiz.asq{display:flex;flex-direction:column;min-height:calc(100vh - var(--barh,150px));min-height:calc(100svh - var(--barh,150px) - env(safe-area-inset-top,0px));padding:8px 0 24px;border:0;border-radius:0;background:none}
 .qfull .qv{flex:1;display:flex;flex-direction:column}
 .qfull .qv .inner{width:100%;max-width:600px;margin:auto}
-.qfull .quiz:not(.asq){max-width:540px;margin:60px auto 24px}
 @media (min-width:768px){.qfull #quiz{padding:0 48px}.qfull .back{left:40px}}
 @media (min-width:880px){.qfull .bar{left:0;padding-left:48px;padding-right:48px}.qfull .bar .in{max-width:600px;margin:0 auto}}
 /* ---------- หิมะตกทั้งหน้า (เจ้าของขอ 23 ธ.ค. 69: "หิมะตกตลอดเวลาทั้งเว็บ แบบไม่กินทรัพยากร") ----------
@@ -1074,7 +1038,6 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
   // (ขยับทีละเศษพิกเซลได้ และเครื่องวาดเองบนการ์ดจอ เลยลื่น ไม่สั่น ไม่กระตุก แบบเลื่อนด้วย scrollLeft ที่ขยับได้ทีละ 1 พิกเซล)
   // หยุดตอน: กดค้าง (นิ้ว/เมาส์) · ชี้เมาส์ค้างไว้ · ลากเอง (ปล่อยแล้วไหลต่อนิดหน่อย แล้วค่อยเลื่อนเองต่อ) · เลื่อนจอจนไม่เห็นแถวนั้น · แต่ละแถวหยุดแยกกัน
   // เครื่องที่ตั้งลดการเคลื่อนไหวก็เลื่อนเอง (FORCE_MOTION) · ถ้าปิด FORCE_MOTION เครื่องพวกนั้นไม่เลื่อนเอง ปัดเองได้แบบปกติ
-  // หน้าคะแนนเรียก autoRail() กับแถวหน้าในเล่มที่โคลนไปใส่ด้วย (ดู result())
   var RAIL_CALM = REDUCE.matches;
   function autoRail(rail) {
     if (RAIL_CALM) return;
@@ -1338,10 +1301,10 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
 
 
   // ---------- แบบทดสอบ: หน้าตาและการทำงานแบบเว็บทำโจทย์ของคนซื้อ /practice (quizView) เจ้าของขอ 15 ธ.ค. 69 · หน้าตาดู CSS ".qv" ----------
-  // แตะตัวเลือก = เลือก (ยังไม่ตรวจ) → ปุ่ม ✓ ตรวจ → เฉลยสี + คำแปล → ปุ่ม → ข้อต่อไป (ข้อสุดท้าย → หน้าคะแนน)
+  // แตะตัวเลือก = เลือก (ยังไม่ตรวจ) → ปุ่ม ✓ ตรวจ → เฉลยสี + คำแปล → ปุ่ม → ข้อต่อไป (ข้อสุดท้าย → กลับหน้าขายพร้อมคะแนน)
   // ย้อนข้อได้ (ปุ่ม ←) ข้อที่ตอบแล้วโชว์เฉลยเดิม · "ทำใหม่" บนแถบบน = ล้างคำตอบข้อนี้ · คีย์บอร์ด 1–4 เลือก, Enter ตรวจ/ข้อต่อไป, ←/→ ย้อน/ต่อ
   // คำแปลใต้ตัวเลือกแยกจาก explain: บรรทัดแรก "คำโจทย์ = ... ความหมายใกล้กับ คำตอบ = คำแปล" บรรทัดที่เหลือ "• ตัวเลือก = คำแปล"
-  // ปุ่มใบ้ความหมาย = คำแปลของคำตอบ (แบบ practice) ใช้ได้ข้อละครั้ง · คะแนนนับจากคำตอบที่ค้างอยู่ตอนกดไปหน้าคะแนน
+  // ปุ่มใบ้ความหมาย = คำแปลของคำตอบ (แบบ practice) ใช้ได้ข้อละครั้ง · คะแนนนับจากคำตอบที่ค้างอยู่ตอนกดจบข้อสุดท้าย
   var box = $("#qbox"), qi = 0, ans = [], hint = [], sel = null, started = false, busy = false, barW = 0;
   var STEM = true; try { STEM = localStorage.getItem("bwy-v500-stem") !== "0"; } catch (e) {} // สวิตช์ "แสดงโจทย์" (ดู CSS .qv .stg)
   var L4 = ["A", "B", "C", "D"], DKQ = { matches: true }, OK = "#3ACC04", NO = "#FF3B30";
@@ -1744,6 +1707,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     busy = true; v.classList.add(back ? "pg-out-back" : "pg-out");
     setTimeout(function () {
       busy = false; fn();
+      if (now !== "quiz") return; // จบข้อสุดท้าย = อยู่หน้าขายแล้ว
       var nv = $(".qv", box);
       if (nv) nv.classList.add(back ? "pg-in-back" : "pg-in"); else fade([].slice.call(box.children), 8);
       show();
@@ -1808,75 +1772,37 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     document.head.appendChild(l);
   }
   if (document.readyState === "complete") qfonts(); else addEventListener("load", qfonts);
-  // ---------- หน้าสรุปคะแนน แนวหน้าประกาศผลสอบ (เจ้าของส่งรูปมาเป็นแบบ 6 ธ.ค. 69 · หน้าตาดู CSS ".res") ----------
-  // คะแนนเต็ม 100 ข้อละ 100/จำนวนข้อ (10 ข้อ = ข้อละ 10) ทศนิยม 3 ตำแหน่ง
-  // คำตัดสินตัวใหญ่ = บรรทัดแรกของข้อความใน results บรรทัดที่เหลืออยู่ใต้คำตัดสิน · 80% ขึ้นไปสีส้ม
-  // (นับถอยหลังวันสมัคร/สอบ กับ "ทำเสร็จ <วันเวลา>" เจ้าของให้เอาออก 6 ธ.ค. 69 · ดูใน git ก่อน commit นี้ถ้าจะเอากลับ)
-  // ตัวเลขที่วิ่งไม่ให้โปรแกรมอ่านหน้าจออ่านซ้ำทุกครั้งที่เปลี่ยน (กล่องนี้เป็น aria-live)
+  // ---------- ทำจบ: กลับหน้าขายบนสุด บอกคะแนนตรงชื่อเล่ม (หน้าตาดู CSS "#my") ----------
+  // คะแนนเต็ม 100 ข้อละ 100/จำนวนข้อ · บรรทัดใต้คะแนน = คำสั้นๆ จาก results + ถูกกี่ข้อ · โหลดหน้าใหม่ = คะแนนหายไป กลับเป็นชื่อเล่ม
+  // ตัวเลขที่วิ่งซ่อนจากโปรแกรมอ่านหน้าจอ มีคะแนนจริงให้อ่านแทน (.vh)
   var CH = (function () { var n = 0; Q.forEach(function (q) { var m = /บทที่ (\d+)/.exec(q.from || ""), k = m ? +m[1] : -1; n = !n || n === k ? k : -1; }); return n > 0 ? n : 0; })();
   function result() {
-    var score = ans.filter(function (v, i) { return v === Q[i].answer; }).length, pct = Math.round(score / Q.length * 100), msg = D.results.filter(function (r) { return pct >= r.min; })[0];
-    var lines = (msg ? msg.text : "").split("\n"), per = 100 / Q.length, got = score * per;
+    var n = Q.length, score = ans.filter(function (v, i) { return v === Q[i].answer; }).length, pct = Math.round(score / n * 100), msg = D.results.filter(function (r) { return pct >= r.min; })[0];
     track("done:" + score, "done");
-    box.classList.remove("asq"); box.innerHTML = "";
-    var r = el("div", "res");
-    // แถบหัว: ช่องซ้าย "บทที่ 1" (โจทย์มาจากหลายบท = "ข้อ 10") · ขวา ชื่อบท + "เหลือ 490 ข้อให้ฝึกก่อนสอบจริง" (config.total − จำนวนข้อที่ลองทำ)
-    var band = el("div", "rs-band"), no = el("p", "no"), tt = el("p", "tt");
-    no.appendChild(el("small", "", CH ? "บทที่" : "ข้อ")); no.appendChild(el("b", "", String(CH || Q.length)));
-    tt.appendChild(el("b", "", (CH && C.chapters && C.chapters[CH - 1]) || C.title)); tt.appendChild(el("span", "", C.total > Q.length ? "เหลือ " + (C.total - Q.length).toLocaleString("en-US") + " ข้อให้ฝึกก่อนสอบจริง" : "ทำครบ " + Q.length + " ข้อแล้ว"));
-    band.appendChild(no); band.appendChild(tt); r.appendChild(band);
-    var body = el("div", "rs-body");
-    body.appendChild(el("p", "rs-k", "ผลการทำข้อสอบ"));
-    body.appendChild(el("p", "rs-v" + (pct >= 80 ? " ok" : ""), lines[0]));
-    // บรรทัดที่เหลือของข้อความใต้คำตัดสิน แต่ละบรรทัด (\n) เป็นก้อนของตัวเอง ให้จอแคบตัดบรรทัดแบบสมดุลได้ทีละบรรทัด
-    if (lines.length > 1) { var mp = el("p", "rs-msg"); lines.slice(1).forEach(function (t) { mp.appendChild(el("span", "", t)); }); body.appendChild(mp); }
-    // การ์ดคะแนน
-    var card = el("div", "rs-card"), sj = el("p", "sj"), row = el("div", "row"), num = el("p", "num"), nb = el("b", "", (0).toFixed(3));
-    card.insertAdjacentHTML("beforeend", icon("y", "cn"));
-    sj.appendChild(el("b", "", "ชื่อวิชา " + C.name));
-    sj.appendChild(el("span", "", "ถูก " + score + " ข้อ จาก " + Q.length + " ข้อ"));
-    card.appendChild(sj);
-    row.appendChild(el("span", "", "คะแนนที่ได้ / คะแนนเต็ม"));
-    nb.setAttribute("aria-hidden", "true"); num.appendChild(nb); num.appendChild(el("span", "vh", got.toFixed(3))); num.appendChild(el("small", "", "/ 100"));
-    row.appendChild(num); card.appendChild(row); body.appendChild(card);
-    // ส่วนขาย: หัวข้อ config.more → แถวหน้าในเล่ม → ของแถม → กล่องซื้อ (offerName / ราคา / ปุ่มเขียว LINE) → ปุ่มเรียบ
-    var offer = el("div", "rs-offer"), rail = null;
-    if (C.more) offer.appendChild(el("p", "rs-more", C.more));
-    // แถวหน้าในเล่ม: โคลนเฉพาะชุดจริงจากหน้าแรก (ไม่เอาชุดซ้ำที่สคริปต์เลื่อนเองต่อท้ายไว้ ซึ่งมี aria-hidden)
-    var src = $("#info .rail.pgs .track");
-    if (src) {
-      rail = el("div", "rail pgs"); rail.setAttribute("data-dir", "right");
-      var tr = el("ol", "track"); tr.setAttribute("aria-label", "ตัวอย่างหน้าในเล่ม");
-      $$(":scope > li:not([aria-hidden])", src).forEach(function (li) { tr.appendChild(li.cloneNode(true)); });
-      rail.appendChild(tr); offer.appendChild(rail);
-    }
-    var bo = $("#bonus"); if (bo && !bo.hidden) { var bc = bo.cloneNode(true); bc.removeAttribute("id"); var hk = el("p", "hk"); hk.appendChild(el("b", "", $("#toc-h").textContent)); bc.insertBefore(hk, bc.firstChild); $$(".rv", bc).forEach(function (e) { e.classList.remove("rv", "on"); }); offer.appendChild(bc); }
-    // กล่องซื้อ (เจ้าของส่งรูปมา 6 ธ.ค. 69): ไม่มีราคาเต็ม (was) = ไม่แสดง "(ปกติ ...)" · โลโก้ LINE โคลนจากปุ่มในแถบซื้อ
-    var bz = el("div", "rs-buy"), pr = el("p", "pr"), buy = el("a", "btn line");
-    if (C.offerName) bz.appendChild(el("p", "nm", C.offerName));
-    pr.appendChild(el("b", "", C.price + " บาท")); if (C.was > C.price) pr.appendChild(el("span", "was", "(ปกติ " + C.was + ".-)")); bz.appendChild(pr);
-    buy.href = C.buyUrl; buy.target = "_blank"; buy.rel = "noopener"; buy.setAttribute("data-buy", "quiz");
-    buy.appendChild(el("span", "", "สั่งซื้อผ่าน LINE"));
-    var lg = $("#bar .btn.line svg"); if (lg) buy.appendChild(lg.cloneNode(true));
-    bz.appendChild(buy); offer.appendChild(bz);
-    var duo = el("div", "duo");
-    var peek = el("button", "btn", "ดูตัวอย่างไฟล์"); peek.type = "button";
-    peek.addEventListener("click", function () { openLb(0); });
-    var again = el("button", "btn", "ทำใหม่"); again.type = "button";
-    again.addEventListener("click", function () { restart(); fade([].slice.call(box.children), 8); show(); });
-    duo.appendChild(peek); duo.appendChild(again); offer.appendChild(duo); body.appendChild(offer);
-    r.appendChild(body); box.appendChild(r);
-    if (rail) autoRail(rail);
-    countUp(nb, got);
+    $("#bar .btn").setAttribute("data-buy", "quiz"); // นับแยก: กดซื้อหลังทำจบ (หน้า /stats เขียนว่า "หลังทำจบ")
+    var info = views.info, my = $("#my"), t = $("#try"), num = el("p", "n"), nb = el("b", "", "0"), v = el("p", "v");
+    if (!my) { my = el("div"); my.id = "my"; info.insertBefore(my, info.firstChild); }
+    my.innerHTML = ""; info.classList.add("scored");
+    my.appendChild(el("p", "k", CH ? "ผลลองทำบทที่ " + CH : "ผลลองทำ"));
+    nb.setAttribute("aria-hidden", "true"); num.appendChild(nb); num.appendChild(el("span", "vh", "ได้ " + pct + " คะแนน")); num.appendChild(el("small", "", "/ 100")); my.appendChild(num);
+    v.appendChild(el("b", "", msg ? msg.text : "")); v.appendChild(document.createTextNode(score === n ? " ถูกครบทั้ง " + n + " ข้อ" : " ถูก " + score + " จาก " + n + " ข้อ")); my.appendChild(v);
+    [].forEach.call(t.childNodes, function (c) { if (c.nodeType === 3 && c.nodeValue.trim()) c.nodeValue = "ทำใหม่"; });
+    infoY = 0; view("info"); restart(); info.focus({ preventScroll: true });
+    // ถอยประวัติออกจาก #quiz · เบราว์เซอร์อาจเลื่อนกลับไปที่เดิมก่อนกดเริ่มทำเอง เลยพาขึ้นบนสุดซ้ำอีกที
+    if (history.state && history.state.v) {
+      addEventListener("popstate", function () { scrollTo(0, 0); requestAnimationFrame(function () { scrollTo(0, 0); }); }, { once: true });
+      history.back();
+    } else history.replaceState(null, "", location.pathname + location.search);
+    countUp(nb, pct);
   }
-  // เลขวิ่ง 0.000 → คะแนนจริง ราว 1.4 วินาที ช้าลงตอนใกล้ถึง · เครื่องที่ตั้งลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ขึ้นเลขจริงเลย
+  // เลขวิ่ง 0 → คะแนนจริง ราว 1.4 วินาที ช้าลงตอนใกล้ถึง · เครื่องที่ตั้งลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ขึ้นเลขจริงเลย
   function countUp(node, to) {
-    if (CALM.matches || !to || !window.requestAnimationFrame) { node.textContent = to.toFixed(3); return; }
+    if (CALM.matches || !to || !window.requestAnimationFrame) { node.textContent = to; return; }
     var t0 = 0, DUR = 1400;
     requestAnimationFrame(function step(t) {
       if (!t0) t0 = t;
       var p = Math.min(1, (t - t0) / DUR), e = 1 - Math.pow(1 - p, 3);
-      node.textContent = (to * e).toFixed(3);
+      node.textContent = Math.round(to * e);
       if (p < 1 && node.isConnected) requestAnimationFrame(step);
     });
   }
