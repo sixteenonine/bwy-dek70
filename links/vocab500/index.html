@@ -7,7 +7,7 @@
                offerName = บรรทัดเหนือราคาในกล่องซื้อหน้าคะแนน
                lineId = ไอดี LINE OA (ร้านเดียวกับ buyUrl) ใช้ในกล่องสำรองตอนกดสั่งซื้อจากในแอป X / TikTok ซึ่งเปิด LINE ไม่ได้ (ใส่ "" = ไม่มีกล่องนี้)
                total = จำนวนข้อทั้งเล่ม (หน้าคะแนนเขียน "เหลือ <total − ข้อที่ลองทำ> ข้อให้ฝึกก่อนสอบจริง") · more = หัวข้อเหนือแถวหน้าตัวอย่างในหน้าคะแนน
-               letter = การ์ดปีใหม่ที่หมีถือ + ปุ่มของแจก (btn, url) · hat = หมีใส่หมวกซานต้า (พ้นเทศกาลเปลี่ยนเป็น false) \n = ขึ้นบรรทัดใหม่ \n\n = ขึ้นย่อหน้าใหม่ · เปลี่ยนของแจกให้เปลี่ยน id ด้วย · ลบทั้งก้อน = ไม่มีหมี
+               letter = การ์ดปีใหม่ที่หมีถือ + ปุ่มของแจก (btn, url) · hat = หมีใส่หมวกซานต้า (พ้นเทศกาลเปลี่ยนเป็น false) \n = ขึ้นบรรทัดใหม่ \n\n = ขึ้นย่อหน้าใหม่ · ลบทั้งก้อน = ไม่มีหมี
                (ถ้าแก้ชื่อ/ราคา/ชื่อบท แก้ที่เขียนไว้ในหน้าให้ตรงด้วย เทสต์จะเช็กให้)
        quiz    q = โจทย์ (**คำ** = ตัวหนา), choices = ตัวเลือก 4 ข้อ ตามลำดับในเล่ม, answer = ข้อที่ถูก (0 = ข้อแรก),
                th = คำแปลโจทย์ตามเฉลยในเล่ม (**คำ (word)** = ตัวหนา), explain = คำแปลคำตัวหนาและตัวเลือกตามเฉลยในเล่ม (คงรูปแบบเดิม "คำ = ... ความหมายใกล้กับ คำตอบ = ..." + "• ตัวเลือก = ..." สคริปต์แยกเป็นคำแปลใต้ตัวเลือก),
@@ -54,7 +54,6 @@
     "total": 500,
     "more": "ศัพท์และสำนวนมากกว่า 2,000 คำ",
     "letter": {
-      "id": "newyear-1",
       "hat": true,
       "hello": "มีจดหมายถึงน้อง",
       "tap": "แตะซองเพื่อเปิด",
@@ -622,7 +621,7 @@ html.qfull{background:#EEEEF0}
    แล้ววางลงด้านหน้าซอง ขยายอีกนิด (สลับชั้นตอนการ์ดพ้นปากซองพอดี .89 วิ) หมีโผล่มาเกาะขอบบนการ์ด ราว 1.3 วินาที
    หน้าการ์ดวางตามรูปที่เจ้าของส่งมา 23 ธ.ค. 69: กรอบเขียวบาง ข้อความชิดซ้าย ชื่อกับปุ่มอยู่ขวาล่าง · ข้อความตัดบรรทัดตาม config ไม่ตัดเอง (nowrap)
    ตัวหนังสือเล็กแต่โปร่ง: บรรทัดยาวสุดกินราว 3 ใน 4 ของการ์ด (เจ้าของสั่ง "ลดขนาดตัวหนังสือ อย่าบีบ") จะแก้คำก็อย่าให้ยาวกว่านี้
-   ปิดแล้วหมี (.lt-dk) โผล่จากขอบจอขวา แตะเปิดใหม่ได้ ไม่มีในหน้าลองทำเต็มจอ · หมี = ตัวเดียวกับเกมกระโดดศัพท์ (letter-bear.webp ตัว, letter-arm.webp แขน) ตาปากเป็น SVG
+   หมีตัวเล็ก (.lt-dk) โผล่จากขอบจอขวา แตะแล้วจดหมายถึงเด้ง ไม่มีในหน้าลองทำเต็มจอ · หมี = ตัวเดียวกับเกมกระโดดศัพท์ (letter-bear.webp ตัว, letter-arm.webp แขน) ตาปากเป็น SVG
    เวที .lt-st คิดที่ 344x584 แล้วย่อทั้งก้อนให้พอดีจอด้วย --k · ขยับด้วย transform/opacity เท่านั้น · อยู่เหนือแถบซื้อ (20) ใต้กล่องแอด LINE (60) */
 .lt[hidden],.lt-dk[hidden]{display:none}
 .lt{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(4,20,18,.95);animation:lt-f .3s ease-out;touch-action:none}
@@ -2004,11 +2003,11 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
   })();
 
   // ---------- หมีถือจดหมายแจก mock A-Level (เจ้าของขอ 23 ธ.ค. 69) ----------
-  // ข้อความ/ลิงก์อยู่ที่ config.letter · ลบ config.letter ออก = ไม่มีหมี · เปลี่ยนของแจกให้เปลี่ยน letter.id ด้วย ทุกเครื่องจะเห็นจดหมายใหม่อีกครั้ง
-  // เด้งเองครั้งเดียวต่อเครื่อง และเฉพาะตอนอยู่หน้ารายละเอียดเฉยๆ (ไม่แทรกตอนกำลังลองทำ ดูตัวอย่าง หรือสั่งซื้อ) ไม่งั้นโชว์แค่หมีตัวเล็ก
+  // ข้อความ/ลิงก์อยู่ที่ config.letter · ลบ config.letter ออก = ไม่มีหมี
+  // ไม่เด้งเองเด็ดขาด เปิดหน้ามาเห็นแค่หมีตัวเล็ก น้องแตะหมีเองจดหมายถึงเด้ง (เจ้าของสั่ง 23 ธ.ค. 69)
   // สถิติ exam: vocab500:letter:open = แตะเปิดซอง · vocab500:letter:mock = กดปุ่มไป Google Drive
   (function letter() {
-    var M = C.letter, lt = $("#lt"), dk = $("#lt-dk"), op = $("#lt-op"), x = $("#lt-x"), KEY = "bwy-letter", back = null;
+    var M = C.letter, lt = $("#lt"), dk = $("#lt-dk"), op = $("#lt-op"), x = $("#lt-x"), back = null;
     if (!M || !M.url) return;
     var go = $(".lt-go", lt);
     if (!M.hat) $$("#lt .hat,#lt-dk .hat").forEach(function (h) { h.remove(); });
@@ -2018,13 +2017,11 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     go.href = M.url;
     // หมีโผล่ขอบขวา: มือถืออยู่ข้างปก เหนือชื่อเล่ม · จอคอมอยู่แถวผู้ทำ (ข้างชื่อเป็นปุ่ม)
     function place() {
-      var pc = innerWidth >= 880, r = $(pc ? ".author" : "#book").getBoundingClientRect(), h = parseFloat(getComputedStyle(dk).height);
-      if (r.height) dk.style.top = Math.round(r.top + scrollY + (pc ? r.height / 2 - h / 2 : r.height + 34 - h)) + "px";
+      var pc = innerWidth >= 880, e = $(pc ? ".author" : "#book"), H = e.offsetHeight, h = parseFloat(getComputedStyle(dk).height), y = 0;
+      for (; e; e = e.offsetParent) y += e.offsetTop; // ไม่ใช้ getBoundingClientRect: ตอนหน้ากำลังเลื่อนเข้าที่ (เพิ่งเปิด / เพิ่งกลับจากลองทำ) ค่าเยื้อง หมีค้างผิดที่
+      if (H) dk.style.top = Math.round(y + (pc ? H / 2 - h / 2 : H + 34 - h)) + "px";
     }
     function peek() { dk.hidden = false; place(); }
-    function seen() { try { return localStorage.getItem(KEY) === M.id; } catch (e) { return false; } }
-    function mark() { try { localStorage.setItem(KEY, M.id); } catch (e) {} }
-    function busy() { return now !== "info" || INTRO || !lb.hidden || !$("#ls").hidden; }
     function fit() { lt.style.setProperty("--k", Math.min(1.35, (innerHeight - 24) / 584, (innerWidth - 16) / 344).toFixed(3)); }
     function show() {
       fit(); dk.hidden = true; lt.classList.remove("open", "bye"); lt.hidden = false; back = document.activeElement;
@@ -2032,12 +2029,12 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     }
     function open() {
       if (lt.classList.contains("open")) return;
-      lt.classList.add("open"); mark(); track("letter:open");
+      lt.classList.add("open"); track("letter:open");
       setTimeout(function () { if (!lt.hidden) go.focus({ preventScroll: true }); }, 1350);
     }
     function close() {
       if (lt.hidden || lt.classList.contains("bye")) return;
-      mark(); lt.classList.add("bye"); document.documentElement.style.overflow = "";
+      lt.classList.add("bye"); document.documentElement.style.overflow = "";
       setTimeout(function () { lt.hidden = true; peek(); if (back && back.focus) back.focus({ preventScroll: true }); }, 200);
     }
     op.addEventListener("click", open); x.addEventListener("click", close); dk.addEventListener("click", show);
@@ -2058,7 +2055,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
       f.href = "https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,700;1,400&display=swap&text=" + encodeURIComponent(M.hi + M.to);
       document.head.appendChild(f);
       Promise.all($$("#lt img,#lt-dk img").map(function (i) { i.src = i.getAttribute("data-src"); return i.decode ? i.decode().catch(function () {}) : 0; }))
-        .then(function () { if (seen() || busy()) peek(); else show(); });
+        .then(peek);
     }, 1300);
   })();
 
