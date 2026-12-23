@@ -2017,8 +2017,9 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     go.href = M.url;
     // หมีโผล่ขอบขวา: มือถืออยู่ข้างปก เหนือชื่อเล่ม · จอคอมอยู่แถวผู้ทำ (ข้างชื่อเป็นปุ่ม)
     function place() {
-      var pc = innerWidth >= 880, r = $(pc ? ".author" : "#book").getBoundingClientRect(), h = parseFloat(getComputedStyle(dk).height);
-      if (r.height) dk.style.top = Math.round(r.top + scrollY + (pc ? r.height / 2 - h / 2 : r.height + 34 - h)) + "px";
+      var pc = innerWidth >= 880, e = $(pc ? ".author" : "#book"), H = e.offsetHeight, h = parseFloat(getComputedStyle(dk).height), y = 0;
+      for (; e; e = e.offsetParent) y += e.offsetTop; // ไม่ใช้ getBoundingClientRect: ตอนหน้ากำลังเลื่อนเข้าที่ (เพิ่งเปิด / เพิ่งกลับจากลองทำ) ค่าเยื้อง หมีค้างผิดที่
+      if (H) dk.style.top = Math.round(y + (pc ? H / 2 - h / 2 : H + 34 - h)) + "px";
     }
     function peek() { dk.hidden = false; place(); }
     function fit() { lt.style.setProperty("--k", Math.min(1.35, (innerHeight - 24) / 584, (innerWidth - 16) / 344).toFixed(3)); }
