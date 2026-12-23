@@ -269,7 +269,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
    แสดงกว้าง 146px เท่าการ์ดบท (เจ้าของขอให้ใหญ่ขึ้น 5 ธ.ค. 69) แต่ไฟล์กว้างแค่ 220px ตั้งใจให้หน้าเฉลยอ่านไม่ออก ห้ามใช้ไฟล์ใหญ่กว่านี้ · แตะแล้วไม่เปิดอะไร */
 .pg{flex:0 0 146px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pg img{display:block;width:100%;height:auto;aspect-ratio:220/311;border-radius:4px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--chip-shadow);-webkit-user-drag:none;pointer-events:none}
-/* ของแถม: เรียงบนลงล่างตามรูปที่เจ้าของส่งมา 8 ธ.ค. 69 — "จำศัพท์ไวกว่าคู่แข่ง" ตัวใหญ่หนาบรรทัดเดียว (เจ้าของเปลี่ยน 23 ธ.ค. 69 เดิม "เป็นคน 1% ที่เตรียมตัวเร็วกว่า") → รูปชีท → "แถมฟรีชีท / idioms 100" ตัวเอียงบาง
+/* ของแถม: เรียงบนลงล่างตามรูปที่เจ้าของส่งมา 8 ธ.ค. 69 — "จำศัพท์ไวกว่าคู่แข่ง" (หน้ารายละเอียดย้ายไปเหนือแผงเลื่อนแล้ว เหลือในหน้าคะแนน) ตัวใหญ่หนาบรรทัดเดียว (เจ้าของเปลี่ยน 23 ธ.ค. 69 เดิม "เป็นคน 1% ที่เตรียมตัวเร็วกว่า") → รูปชีท → "แถมฟรีชีท / idioms 100" ตัวเอียงบาง
    (เดิม: "*ซื้อวันนี้ แถมฟรีชีท idioms 100" ซ้าย รูปชีทขวา) */
 .bonus{display:flex;flex-direction:column;align-items:center;gap:14px;margin:26px 4px 0;text-align:center}
 .bonus[hidden]{display:none}
@@ -698,12 +698,12 @@ html.qfull{background:#EEEEF0}
 /* ---------- สไตล์แสงโค้ง (เจ้าของส่งรูปแบบมา 23 ธ.ค. 69 "เอาสีเขียวทะเลเหมือนเดิม" + "มี scroll animation") ----------
    พื้นดำทั้งหน้าทุกเครื่อง · .sky = แสงโค้งหลังแถบหน้าในเล่ม (.g แสงนุ่ม + เกรน · .r เส้นโค้งสว่าง) · .grid = เส้นตาราง มุมตัดเรืองแสง
    ตอนเลื่อน (สคริปต์ arc): ลำแสง .bm วิ่งลงตามเส้นตั้ง → แสงโค้งยกตัวขึ้นและสว่าง · ขยับแค่ transform/opacity ไม่กี่ชิ้น */
-:root{--paper:#060808;--card:#121716;--line:#1E2524;--rx:59vw;--ry:420px;--rim:508px;--cx:50%}
+:root{--paper:#060808;--card:#121716;--line:#1E2524;--rx:64vw;--ry:420px;--rim:570px;--cx:50%}
 body::before{z-index:-3}body::after{display:none}
 .stage{color:#fff}.crumb{color:#fff}
 .sky{position:absolute;z-index:-2;left:0;right:0;height:860px;margin-top:-400px;overflow:hidden;pointer-events:none;contain:strict}
 .sky .mv,.sky i{position:absolute;inset:0}.sky .mv{will-change:transform}
-.sky .g{background:linear-gradient(var(--paper) 0,transparent 230px,transparent 640px,var(--paper) 830px),var(--grain) 0 0/var(--grain-size),
+.sky .g{background:linear-gradient(var(--paper) 0,transparent 230px,transparent 680px,var(--paper) 850px),var(--grain) 0 0/var(--grain-size),
 radial-gradient(var(--rx) var(--ry) at var(--cx) calc(var(--rim) - var(--ry)),var(--paper) 66%,#071B18 78%,#0A4039 88%,#0D8478 96%,#22C3AF 103%,#2BD3BE 112%,#17A796 130%,#0C6D62 165%,#083B36 220%);
 background-blend-mode:normal,overlay,normal}
 .sky .r{opacity:.3;will-change:opacity;
@@ -729,7 +729,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
 .rg i{position:absolute;left:-25%;top:50%;width:150%;aspect-ratio:1;margin-top:-75%;will-change:transform}
 .rg .c{background:conic-gradient(from -78deg,rgba(13,148,136,0),#0D9488 34deg,#2DD4BF 62deg,#7FF5E2 78deg,#2DD4BF 94deg,#0D9488 122deg,rgba(13,148,136,0) 156deg);animation:run-c 5.4s linear infinite}
 .rg .w{background:conic-gradient(from -58deg,rgba(241,255,252,0),rgba(241,255,252,.55) 30deg,#fff 50deg,#fff 66deg,rgba(241,255,252,.55) 86deg,rgba(241,255,252,0) 116deg);animation:run-w 5.4s linear infinite}
-.btn.dark .rg i{animation-delay:-2.7s}
+.btn.dark .rg i{animation:none;will-change:auto} /* ดูตัวอย่าง: แสงนิ่งที่กลางขอบบน (เจ้าของขอ 23 ธ.ค. 69) */
 /* พื้น "เริ่มทำ" เขียวทะเลเข้ม: พื้นสว่างเดิม (#2DD4BF) แสงจมหมด */
 #info .btn.go{background:linear-gradient(180deg,#0F8276 0%,#0A5C53 60%,#084A43 100%);box-shadow:0 12px 26px -10px rgba(45,212,191,.6)}
 .btn.go .rg .c{background:conic-gradient(from -78deg,rgba(45,212,191,0),#2DD4BF 40deg,#A9FFF0 78deg,#2DD4BF 116deg,rgba(45,212,191,0) 156deg)}
@@ -738,7 +738,9 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
 .duo.off .rg i{animation-play-state:paused}.calm .rg i{animation:none}
 .author{width:fit-content;max-width:100%;margin:26px auto 0;gap:10px;padding:7px 18px 7px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:#0B100F}
 .author img{width:46px;height:50px;margin-top:-4px}.by{font-size:min(.86rem,3.45vw)}
-.toc{margin-top:34px}.toc h2{justify-content:center;margin-bottom:74px}
+/* เหนือแผงเลื่อน = พาดหัวตัวใหญ่ ใต้แผง = .ctx ขนาดเท่าหัวแผงเดิม (เจ้าของขอสลับ 23 ธ.ค. 69) */
+.toc{margin-top:34px}.toc h2{display:block;margin:0 0 96px;text-align:center;font-size:min(2.35rem,8.8vw);line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+.ctx{position:relative;margin:30px 0 0;text-align:center;font-size:1.06rem;font-weight:700;line-height:1.5}.ctx span{display:inline-block}
 .pg img{box-shadow:0 10px 24px -10px rgba(0,40,35,.55)}
 .bonus{margin-top:48px}
 /* โผล่ตอนเลื่อนถึง: สคริปต์ใส่ .rv ให้ แล้วใส่ .on เมื่อเข้าจอ */
@@ -788,7 +790,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
 <div class="author"><img src="/vocab500/author.webp" width="165" height="180" alt=""><p class="by" id="by">ออกแบบโดย พี่เจได <b>A-level ENG 86.25</b>
 คณะศึกษาศาสตร์ (TESOL) KKU</p></div>
 <div class="sky" aria-hidden="true"><div class="mv"><i class="g"></i><i class="r"></i></div></div>
-<section class="toc" aria-labelledby="toc-h"><h2 id="toc-h">ศัพท์กว่า 2,000 + คำ</h2>
+<section class="toc" aria-labelledby="toc-h"><h2 id="toc-h">จำศัพท์ไวกว่าคู่แข่ง</h2>
 <div class="rail pgs" data-dir="right"><ol class="track" aria-label="ตัวอย่างหน้าในเล่ม">
 <li class="pg"><img src="/vocab500/s/01-e4a6b5ca.webp" width="220" height="311" alt="หน้าเปิดบทที่ 1" loading="lazy"></li>
 <li class="pg"><img src="/vocab500/s/02-477f6935.webp" width="220" height="311" alt="โจทย์หน้าแรก บทที่ 1" loading="lazy"></li>
@@ -814,8 +816,9 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
 <li class="pg"><img src="/vocab500/s/22-f2e065d1.webp" width="220" height="311" alt="หน้าเปิดเฉลย บทที่ 8" loading="lazy"></li>
 <li class="pg"><img src="/vocab500/s/23-c2ff4b78.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 8" loading="lazy"></li>
 <li class="pg"><img src="/vocab500/s/24-f243a838.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 8" loading="lazy"></li>
-</ol></div></section>
-<aside class="bonus" id="bonus"><p class="hk"><b>จำศัพท์ไวกว่าคู่แข่ง</b></p><img src="/vocab500/bonus.webp" width="300" height="387" alt="ตัวอย่างชีท idioms ที่แถม" loading="lazy" decoding="async"><p><span data-c="bonus">แถมฟรีชีท
+</ol></div>
+<p class="ctx"><span>บริบทและสำนวนใกล้เคียง</span> <span>A-level ฉบับจริง</span></p></section>
+<aside class="bonus" id="bonus"><img src="/vocab500/bonus.webp" width="300" height="387" alt="ตัวอย่างชีท idioms ที่แถม" loading="lazy" decoding="async"><p><span data-c="bonus">แถมฟรีชีท
 idioms 100</span></p></aside>
 </section>
 
@@ -1798,7 +1801,7 @@ idioms 100</span></p></aside>
       $$(":scope > li:not([aria-hidden])", src).forEach(function (li) { tr.appendChild(li.cloneNode(true)); });
       rail.appendChild(tr); offer.appendChild(rail);
     }
-    var bo = $("#bonus"); if (bo && !bo.hidden) { var bc = bo.cloneNode(true); bc.removeAttribute("id"); $$(".rv", bc).forEach(function (e) { e.classList.remove("rv", "on"); }); offer.appendChild(bc); }
+    var bo = $("#bonus"); if (bo && !bo.hidden) { var bc = bo.cloneNode(true); bc.removeAttribute("id"); var hk = el("p", "hk"); hk.appendChild(el("b", "", $("#toc-h").textContent)); bc.insertBefore(hk, bc.firstChild); $$(".rv", bc).forEach(function (e) { e.classList.remove("rv", "on"); }); offer.appendChild(bc); }
     // กล่องซื้อ (เจ้าของส่งรูปมา 6 ธ.ค. 69): ไม่มีราคาเต็ม (was) = ไม่แสดง "(ปกติ ...)" · โลโก้ LINE โคลนจากปุ่มในแถบซื้อ
     var bz = el("div", "rs-buy"), pr = el("p", "pr"), buy = el("a", "btn line");
     if (C.offerName) bz.appendChild(el("p", "nm", C.offerName));
@@ -1988,14 +1991,14 @@ idioms 100</span></p></aside>
     function size() {
       if (now !== "info") return;
       var max = document.documentElement.scrollHeight - innerHeight;
-      end = Math.max(160, innerWidth >= 880 ? max : Math.min(max, $(".toc").getBoundingClientRect().top + scrollY + 74 - innerHeight * .46)); last = -1; soon();
+      end = Math.max(160, innerWidth >= 880 ? max : Math.min(max, $(".toc").getBoundingClientRect().top + scrollY + 130 - innerHeight * .46)); last = -1; soon();
     }
     size(); addEventListener("scroll", soon, { passive: true }); addEventListener("resize", size); setTimeout(size, 1700);
     if (window.ResizeObserver) new ResizeObserver(size).observe($("#info"));
     if (!("IntersectionObserver" in window)) return;
     new IntersectionObserver(function (e) { $("#info .duo").classList.toggle("off", !e[e.length - 1].isIntersecting); }).observe($("#info .duo")); // ปุ่มพ้นจอ = แสงรอบปุ่มหยุด
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { on(e.target); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -7% 0px" });
-    $$("#info .toc h2,#info .rail,#info .bonus>*").forEach(function (e) { e.classList.add("rv"); io.observe(e); });
+    $$("#info .toc h2,#info .rail,#info .ctx,#info .bonus>*").forEach(function (e) { e.classList.add("rv"); io.observe(e); });
   })();
 
   // ---------- หมีถือจดหมายแจก mock A-Level (เจ้าของขอ 23 ธ.ค. 69) ----------
