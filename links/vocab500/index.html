@@ -307,9 +307,15 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 /* พื้นต่อใต้แถบซื้อ ในแอป X / TikTok (เจ้าของเจอ 8 ธ.ค. 69): เบราว์เซอร์ในแอปวางแถบ bottom:0 ไว้เหนือแถบปุ่มของแอป แต่ยังวาดหน้าเว็บต่อลงไปใต้แถบปุ่ม
    เนื้อหาเลยโผล่ใต้แถบซื้อ ดูลอย · ใช้ ::after ต่อจากแถบไม่ได้ (รอบแรกลองแล้ว): Safari/WebKit ของ iOS 26 ไม่วาดของที่ fixed เลยขอบล่างลงไป
    เลยใช้ก้อนธรรมดาที่เลื่อนไปกับหน้า (.barfill) สคริปต์วางให้ชิดใต้แถบทุกครั้งที่เลื่อน · ไม่เกินท้ายหน้า เลยไม่ทำให้หน้ายาวขึ้น · มีเฉพาะในแอป X / TikTok */
-/* แถบกระตุกลอยเสี้ยววินาทีตอนเลื่อนเร็วบน iPad ในแอป Instagram (เจ้าของเจอ 23 ธ.ค. 69): หัวของแอปหด/ขยาย ความสูงจอเปลี่ยน WebKit ย้ายของที่ fixed ตามไม่ทัน (bugs.webkit.org 297779, 154399)
-   แก้จากหน้าเว็บให้หายขาดไม่ได้ ลดอาการสองทาง: ความสูงหน้าใช้ svh ไม่ใช้ dvh (ไม่จัดหน้าใหม่ทุกครั้งที่หัวแอปขยับ) · พื้นสีเดียวกันต่อใต้แถบ (::after) ตอนแถบลอยจะได้ไม่เห็นเนื้อหาข้างใต้ */
+/* แถบกระตุกใน Instagram บน iPad (เจ้าของเจอ 23 ธ.ค. 69 · วัดจากคลิปหน้าจอ): เลื่อนหน้าแล้วหัวของแอปหด/ขยาย 28px แอปเปลี่ยนความสูงหน้าเว็บทันที แต่ค่อยๆ เลื่อนตัวหน้าเว็บตามใน ~.28 วิ
+   ของที่ fixed ชิดล่างเลยกระโดด 28px แล้วไหลกลับ · แก้: ใน Instagram (html.own สคริปต์ใส่ให้) เลื่อนใน <body> แทนการเลื่อนทั้งหน้า แอปไม่เห็นการเลื่อน หัวเลยไม่ขยับ แถบก็นิ่ง
+   ที่อื่นเลื่อนแบบปกติเหมือนเดิม · ดูตัวอย่างได้ด้วย ?inapp=ig · ความสูงหน้าใช้ svh ไม่ใช้ dvh: หน้าไม่จัดใหม่ทุกครั้งที่แถบของเบราว์เซอร์ขยับ */
+/* แอปอื่นที่หัวหด/ขยายแบบเดียวกัน: พื้นสีเดียวกับแถบต่อลงไปใต้จอ แถบลอยขึ้นแวบหนึ่งก็ไม่เห็นช่องข้างใต้ */
 .bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:120px;background:inherit;pointer-events:none}
+html.own{height:100%;overflow:hidden}
+.own body{position:relative;isolation:isolate;height:100%;min-height:0;overflow:hidden auto}
+html.own[style*="hidden"] body{overflow:hidden}/* ตอนจดหมาย / ภาพเต็มจอเปิดอยู่ สคริปต์ล็อกการเลื่อนที่ <html> · โหมดนี้ต้องล็อกที่ body */
+.own .bar,.own .bar *{touch-action:none}@media (min-width:880px){.own .stage,.own .stage *{touch-action:none}}/* ปัดนิ้วจากของที่ fixed: สคริปต์เลื่อน body ให้เอง */
 .barfill{position:absolute;z-index:19;background:var(--paper)}
 .bar .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .bar .in{justify-content:flex-end}
@@ -902,6 +908,36 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
   var FORCE_MOTION = true;
   var REDUCE = FORCE_MOTION ? { matches: false } : matchMedia("(prefers-reduced-motion: reduce)");
   document.documentElement.classList.toggle("calm", REDUCE.matches);
+  // ---------- ใน Instagram (iPhone / iPad) เลื่อนใน <body> แทนทั้งหน้า ----------
+  // หัวของแอปจะได้ไม่หด/ขยายตอนเลื่อน ซึ่งทำให้แถบซื้อกระตุก (ดู html.own ใน CSS) · โค้ดที่เหลือใช้ scrollY / scrollTo / เหตุการณ์ scroll ของ window ตามปกติ
+  // ตรงนี้ต่อสายทั้งหมดไปที่ body ให้ · ต้องอยู่ก่อนโค้ดอื่นที่อ่านตำแหน่งเลื่อน · ทำเฉพาะใน Instagram ที่อื่นไม่แตะ
+  if ((/Instagram/i.test(navigator.userAgent) && !/Android/i.test(navigator.userAgent)) || /[?&]inapp=ig\b/.test(location.search)) (function () {
+    var R = document.documentElement, B = document.body;
+    function read(o, k, f) { Object.defineProperty(o, k, { configurable: true, get: f }); }
+    R.classList.add("own");
+    read(window, "scrollY", function () { return B.scrollTop; }); read(window, "pageYOffset", function () { return B.scrollTop; });
+    read(R, "scrollHeight", function () { return B.scrollHeight; });
+    window.scrollTo = function (x, y) { if (typeof x === "object") B.scrollTo(x); else B.scrollTo(x, y); };
+    window.scrollBy = function (x, y) { if (typeof x === "object") B.scrollBy(x); else B.scrollBy(x, y); };
+    B.addEventListener("scroll", function () { dispatchEvent(new Event("scroll")); }, { passive: true });
+    // ของที่ fixed (แถบซื้อ / แผงปกบนจอกว้าง) ไม่พา body เลื่อนตามนิ้วเอง เลยเลื่อนให้ แล้วไหลต่อหลังปล่อยนิ้ว (.998 ต่อ ms = ความหน่วงปกติของ iOS) · แตะเฉยๆ ยังเป็นการกดตามเดิม
+    var run = 0, y = 0, t = 0, v = 0, on = false;
+    addEventListener("touchstart", function () { cancelAnimationFrame(run); on = false; }, { passive: true, capture: true });
+    [".bar", ".stage"].forEach(function (q) {
+      var e = B.querySelector(q);
+      e.addEventListener("touchstart", function (ev) { on = ev.touches.length === 1 && getComputedStyle(e).position === "fixed"; y = ev.touches[0].clientY; t = ev.timeStamp; v = 0; }, { passive: true });
+      e.addEventListener("touchmove", function (ev) {
+        if (!on) return; var n = ev.touches[0].clientY, d = y - n;
+        B.scrollTop += d; v = v * .4 + d / Math.max(1, ev.timeStamp - t) * .6; y = n; t = ev.timeStamp;
+      }, { passive: true });
+      e.addEventListener("touchend", function (ev) {
+        if (!on) return; on = false; if (ev.timeStamp - t > 80) return;
+        var at = B.scrollTop, last = performance.now();
+        run = requestAnimationFrame(function go(now) { var dt = Math.max(0, now - last); last = now; at += v * dt; v *= Math.pow(.998, dt); B.scrollTop = at; if (Math.abs(v) > .03) run = requestAnimationFrame(go); });
+      }, { passive: true });
+      e.addEventListener("wheel", function (ev) { if (getComputedStyle(e).position === "fixed") B.scrollTop += ev.deltaY; }, { passive: true });
+    });
+  })();
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var SVG = { y: '<path d="M5 12.5 10 17.5 19 7"/>', x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>' };
   function icon(k, cls) { return '<svg class="ico ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true">' + SVG[k] + "</svg>"; }
@@ -1166,7 +1202,9 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     var v = views[name];
     if (name === "quiz") scrollTo(0, 0);
     else if (name !== now) scrollTo(0, infoY);
-    if (name !== now) { now = name; fade([v], 8); }
+    // กลับมาหน้าขาย: จางเข้าเฉพาะข้อความ ไม่รวมแสงโค้ง .sky กับเส้น .grid · ถ้าขยับทั้ง #info แสงที่ fixed (จอกว้าง) จะย้ายไปยึดกับคอลัมน์ข้อความ
+    // เห็นเป็นก้อนเขียวขอบตัดแวบหนึ่ง (เจ้าของเจอ 23 ธ.ค. 69 "พื้นหลังมันกระพริบเป็นแบบเก่า") · .rv = ของที่ยังรอโผล่ตอนเลื่อนถึง ไม่ยุ่ง
+    if (name !== now) { now = name; fade(name === "info" ? $$("#info>:not(.sky,.grid,.rv)") : [v], 8); }
     if (name === "quiz") { qfonts(); if (ans[qi] == null && $(".qv", box) && !CALM.matches) { warpPrep(); qwarm(); } }
   }
   function route() { if (INTRO) INTRO.stop(); view(location.hash === "#quiz" ? "quiz" : "info"); }
