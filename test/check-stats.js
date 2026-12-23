@@ -265,6 +265,9 @@ function examSide() {
   const dirs = fs.readdirSync(path.join(root, "links"), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name);
   const cfg = JSON.parse(fs.readFileSync(path.join(root, "links/links.json"), "utf8"));
   ok(dirs.every(d => LR.FOLDERS.includes(d) || LR.RESERVED.includes(d)) && LR.check({ ...cfg, short: [{ name: "vocab500", url: "https://a.b" }] }).errs.some(e => /ชื่อซ้ำกับหน้า/.test(e)), "links: ลิงก์ย่อ / ลิงก์แปะ bio ตั้งชื่อซ้ำกับโฟลเดอร์หน้า (เช่น vocab500) ไม่ได้");
+  // แผ่น "มันดียังไง?": ชื่อปุ่มตรงกับ config · ไม่มีข้อความที่รายงานสินค้าห้ามใช้ (ไม่มีตัวเลขรองรับ)
+  ok(C.why && html.includes(`</svg>${C.why.title}<span class="gl"`) && html.includes(`<h2 id="why-h">${C.why.title}</h2>`) && Array.isArray(C.why.points) && C.why.points.length >= 2 && C.why.points.length <= 5 && C.why.points.every(p => p.length === 2 && p.every(x => typeof x === "string" && x.trim())) && C.why.pages, "vocab500: ปุ่ม มันดียังไง? และข้อความในแผ่นครบ (config.why)");
+  ok(!/ตรงข้อสอบ|เหมือนข้อสอบจริง|ออกสอบแน่|การันตี|TGAT|C2|ยากกว่า|อธิบายครบ/.test(JSON.stringify(C.why)), "vocab500: แผ่น มันดียังไง? ไม่มีข้อความที่ห้ามใช้");
   ok(!C.letter || (/^https:\/\/drive\.google\.com\/[^\s"<>]+$/.test(C.letter.url) && ["hello", "tap", "hi", "to", "text", "from", "page", "btn"].every(k => typeof C.letter[k] === "string" && C.letter[k].trim()) && html.includes('id="lt"') && html.includes('id="lt-dk"')), "vocab500: จดหมายที่หมีถือ (config.letter) มีข้อความครบ และลิงก์เป็น Google Drive");
   ok(html.includes("#info .ctx{") && !/(^|[}\s,])\.ctx[\s{]/m.test(html.slice(0, html.indexOf("</head>")).replace(/\/\*[\s\S]*?\*\//g, "").replace(/#info \.ctx/g, "")), "vocab500: สไตล์บรรทัดใต้แผงเลื่อน (.ctx) ไม่ไปโดนกล่อง \"ดูประโยคในโจทย์\" ในหน้าลองทำ");
   ok(!D.placeholder, "vocab500: ไม่มีข้อมูลตัวอย่างค้าง (ใส่โจทย์และรูปจริงแล้ว ลบ \"placeholder\" ออก)");
