@@ -2,11 +2,12 @@
 <!-- bearwithyou.pages.dev/vocab500 = หน้าลองทำก่อนซื้อ VOCAB 500 (ไฟล์นี้แก้เองได้ ไม่ได้สร้างจาก links.json)
      แก้เนื้อหาที่ก้อนข้อมูล JSON (id="data") ด้านล่างเท่านั้น (ดู RUNBOOK.md หัวข้อ "หน้าลองทำก่อนซื้อ VOCAB 500")
        config  name = ชื่อสั้น (ตอนนี้ไม่ได้ขึ้นในหน้า เทสต์ยังเช็กว่ามี), title = ชื่อตัวใหญ่, kicker = บรรทัดเล็กเหนือชื่อ,
-               by = ผู้ทำ (**คำ** = ตัวหนา, \n = ขึ้นบรรทัดใหม่), chapters = ชื่อบท, bonus = ของแถม (เว้นว่าง "" = ซ่อนกล่องของแถม), ราคา, ลิงก์ซื้อ
+               by = ผู้ทำ (**คำ** = ตัวหนา, \n = ขึ้นบรรทัดใหม่), chapters = ชื่อบท, bonus = ของแถม (เว้นว่าง "" = ซ่อนกล่องของแถม · บรรทัดสุดท้ายที่อยู่ในวงเล็บ = ตัวเล็กจาง), ราคา, ลิงก์ซื้อ
                was = ราคาเต็มก่อนลด แสดง "(ลดจาก 189.-)" ในแถบซื้อ และ "(ปกติ 189.-)" ในกล่องซื้อหน้าคะแนน (ใส่ 0 = ไม่แสดง) · barName = บรรทัดบนข้างราคาในแถบซื้อ
                offerName = บรรทัดเหนือราคาในกล่องซื้อหน้าคะแนน
                lineId = ไอดี LINE OA (ร้านเดียวกับ buyUrl) ใช้ในกล่องสำรองตอนกดสั่งซื้อจากในแอป X / TikTok ซึ่งเปิด LINE ไม่ได้ (ใส่ "" = ไม่มีกล่องนี้)
                total = จำนวนข้อทั้งเล่ม (หน้าคะแนนเขียน "เหลือ <total − ข้อที่ลองทำ> ข้อให้ฝึกก่อนสอบจริง") · more = หัวข้อเหนือแถวหน้าตัวอย่างในหน้าคะแนน
+               letter = การ์ดปีใหม่ที่หมีถือ + ปุ่มของแจก (btn, url) · hat = หมีใส่หมวกซานต้า (พ้นเทศกาลเปลี่ยนเป็น false) \n = ขึ้นบรรทัดใหม่ \n\n = ขึ้นย่อหน้าใหม่ · เปลี่ยนของแจกให้เปลี่ยน id ด้วย · ลบทั้งก้อน = ไม่มีหมี
                (ถ้าแก้ชื่อ/ราคา/ชื่อบท แก้ที่เขียนไว้ในหน้าให้ตรงด้วย เทสต์จะเช็กให้)
        quiz    q = โจทย์ (**คำ** = ตัวหนา), choices = ตัวเลือก 4 ข้อ ตามลำดับในเล่ม, answer = ข้อที่ถูก (0 = ข้อแรก),
                th = คำแปลโจทย์ตามเฉลยในเล่ม (**คำ (word)** = ตัวหนา), explain = คำแปลคำตัวหนาและตัวเลือกตามเฉลยในเล่ม (คงรูปแบบเดิม "คำ = ... ความหมายใกล้กับ คำตอบ = ..." + "• ตัวเลือก = ..." สคริปต์แยกเป็นคำแปลใต้ตัวเลือก),
@@ -20,8 +21,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VOCAB 500 · ข้อสอบคำศัพท์ | BearWithYou</title>
 <meta name="description" content="ลองทำข้อสอบคำศัพท์ VOCAB 500 ฟรี เฉลยทันทีทีละข้อ ดูตัวอย่างหน้าในเล่ม · BearWithYou">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#060808">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://bearwithyou.pages.dev/vocab500/">
 <meta property="og:type" content="website">
@@ -44,7 +44,7 @@
     "kicker": "รวมโจทย์",
     "by": "ออกแบบโดย พี่เจได **A-level ENG 86.25**\nคณะศึกษาศาสตร์ (TESOL) KKU",
     "chapters": ["Personality & Emotions", "Society & Culture", "Business & Economy", "Travel & Hospitality", "Job & Career", "Health & Medicine", "Academic Vocab", "Idioms"],
-    "bonus": "แถมฟรีชีท\nidioms 100",
+    "bonus": "แถมฟรี\nชีท idioms 100 สำนวน\n(มูลค่า 59.-)",
     "price": 99,
     "was": 189,
     "barName": "เล่มเต็ม 500 โจทย์",
@@ -52,7 +52,20 @@
     "buyUrl": "https://lin.ee/6InmLVq",
     "lineId": "@406hvyuh",
     "total": 500,
-    "more": "ศัพท์และสำนวนมากกว่า 2,000 คำ"
+    "more": "ศัพท์และสำนวนมากกว่า 2,000 คำ",
+    "letter": {
+      "id": "newyear-1",
+      "hat": true,
+      "hello": "มีจดหมายถึงน้อง",
+      "tap": "แตะซองเพื่อเปิด",
+      "hi": "Hello",
+      "to": "Dek70!",
+      "text": "สุขสันต์วันปีใหม่งับบ\nขอให้น้องมีความสุข สมหวังกับมหาลัยในฝันน้าา\n\nกว่า 6 เดือนที่พี่ตั้งใจออกแบบ VOCAB 500 ข้อ\nขอให้ข้อสอบฉบับนี้ และเทคนิคจำศัพท์ของพี่\nช่วยให้น้องจำศัพท์ได้ไวขึ้น และเป็นส่วนหนึ่งที่ช่วยให้น้อง\nอัปคะแนนสอบได้เกินที่หวังนะครับ",
+      "from": "พี่เจได",
+      "page": "BearWithYou",
+      "btn": "รับของขวัญ",
+      "url": "https://drive.google.com/file/d/1hLZ2iv8uLKHGSQARarTJV7Y0AFLdG3nZ/view?usp=sharing"
+    }
   },
   "quiz": [
     {
@@ -175,17 +188,17 @@
 --btn:linear-gradient(180deg,#3B3B3D 0%,#161617 55%,#050505 100%);--btn-ink:#FFFFFF;--btn-sub:rgba(255,255,255,.66);
 --btn-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 3px rgba(0,0,0,.18),0 10px 22px -6px rgba(0,0,0,.45);
 --brand:#0D9488;
---glow:linear-gradient(180deg,#000 0%,#061F19 13%,#15695A 28%,#2BD3BE 46%,#6FE2D4 61%,#B8F1EC 76%,rgba(231,250,248,0) 100%);
+--glow:linear-gradient(180deg,#000 0%,#061F19 13%,#15695A 28%,#2BD3BE 46%,#6FE2D4 61%,#B8F1EC 76%,var(--paper) 100%);
 --glow-side:linear-gradient(180deg,#000 0%,#061F19 16%,#15695A 32%,#2BD3BE 52%,#80E5DA 70%,#C6F3EF 86%,#E8FAF9 100%);
 --book-shadow:0 2px 4px rgba(10,50,41,.22),0 30px 50px -18px rgba(10,50,41,.55);
---edge:#000;--edge-ink:#fff;
+--edge:#000;--edge-ink:#fff;--grain:url("/vocab500/grain.png");--grain-size:192px;
 --lite:linear-gradient(180deg,#FFFFFF 0%,#F3F3F5 55%,#DFDFE3 100%);--lite-line:#D6D6DB;--lite-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.08),0 8px 18px -10px rgba(0,0,0,.3);
 --dark:linear-gradient(180deg,#3B3B3D 0%,#1C1C1E 55%,#0B0B0C 100%);--dark-line:transparent;--dark-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 3px rgba(0,0,0,.18),0 10px 22px -8px rgba(0,0,0,.45);
 --ok:#237A02;--ok-bg:#EBFAE6;--ok-line:#A6E88E;--ok-fill:linear-gradient(180deg,#52DA1E 0%,#3ACC04 55%,#32B504 100%);--no:#B42318;--no-bg:#FDEDEB;--no-line:#F2B1A9;
 --book:min(228px,60vw,calc((100vw - 40px) / 1.6));--hang:calc(var(--book) * .44)}
 /* โหมดมืด: พื้นจุด ตัวหนังสือ การ์ด ปุ่ม แถบซื้อเป็นสีเข้ม · พื้นไล่สีกลับด้าน ขอบขาว → ส้มแดง → จางเป็นพื้นมืด */
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0F0F11;--brand:#2DD4BF;--card:#1B1B1E;--ink:#F4F4F6;--sub:#A3A3AA;--mute:#6E6E76;--line:#2B2B30;--chip:#26262B;
---glow:linear-gradient(180deg,#FFF 0%,#DCF8F5 10%,#8BE7DD 25%,#2BD3BE 42%,#1D8B7E 60%,#103D35 78%,rgba(15,15,17,0) 100%);
+@media all{:root{color-scheme:dark;--paper:#0F0F11;--brand:#2DD4BF;--card:#1B1B1E;--ink:#F4F4F6;--sub:#A3A3AA;--mute:#6E6E76;--line:#2B2B30;--chip:#26262B;
+--glow:linear-gradient(180deg,#FFF 0%,#DCF8F5 10%,#8BE7DD 25%,#2BD3BE 42%,#1D8B7E 60%,#103D35 78%,var(--paper) 100%);
 --glow-side:linear-gradient(180deg,#FFF 0%,#DCF8F5 13%,#8BE7DD 30%,#2BD3BE 50%,#1D8B7E 68%,#123E36 85%,#0C1916 100%);
 --book-shadow:0 2px 4px rgba(10,50,41,.25),0 30px 50px -18px rgba(0,0,0,.7);
 --edge:#FFF;--edge-ink:#0B0B0C;
@@ -210,19 +223,14 @@ button{font:inherit;color:inherit}
 /* ---------- พื้นไล่สีด้านบน (ดำ → ส้มแดงสีแบรนด์ → จางเป็นสีพื้นหน้า) + ปกเล่ม ----------
    แถบสีอยู่หลังทุกอย่าง สูงถึงใต้ปกเล่มนิดหน่อย แล้วค่อยๆ จางให้เห็นพื้นจุดของหน้า
    ต่อขึ้นไปเหนือขอบบนอีก 60vh เป็นสีดำ (ไม่มีใครเห็น ยกเว้นตอนดึงหน้าลงจนยืด จะได้ไม่เห็นช่องสีเทา) */
-body::after{content:"";position:absolute;z-index:-1;top:-60vh;left:0;right:0;height:calc(60vh + 130px + env(safe-area-inset-top,0px) + var(--book) * 1.413);background:linear-gradient(var(--edge),var(--edge)) top/100% calc(60vh + 2px) no-repeat,var(--glow) bottom/100% calc(100% - 60vh) no-repeat;pointer-events:none}
+/* เนื้อเกรนบนพื้นเขียว (เจ้าของขอ 23 ธ.ค. 69 "มันเรียบเกินไป"): grain.png = ลายเม็ดนิ่ง 17 KB ปูซ้ำ ผสมแบบ overlay ในพื้นเดียวกับแถบไล่สี
+   ดำสนิท/ขาวสนิทไม่มีเม็ด เม็ดชัดช่วงสีเขียวแล้วจางไปเอง · ไม่ขยับ ไม่มีสคริปต์ · เม็ดใหญ่/เล็กแก้ --grain-size (ไฟล์กว้าง 256) */
+body::after{content:"";position:absolute;z-index:-1;top:-60vh;left:0;right:0;height:calc(60vh + 130px + env(safe-area-inset-top,0px) + var(--book) * 1.413);background:linear-gradient(var(--edge),var(--edge)) top/100% calc(60vh + 2px) no-repeat,var(--grain) 0 0/var(--grain-size),var(--glow) bottom/100% calc(100% - 60vh) no-repeat;background-blend-mode:normal,overlay,normal;pointer-events:none}
 .stage{position:relative;z-index:1;color:var(--edge-ink);padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
 .stage .in{max-width:448px;margin:0 auto;display:flow-root}
 .crumb{display:inline-flex;align-items:center;gap:2px;min-height:36px;padding:4px 8px 5px 2px;color:var(--edge-ink);text-decoration:none;font-weight:600;font-size:.9rem;border-radius:999px}
 .crumb svg{width:18px;height:18px}
 /* .hero = ปก + iPad ด้านหลัง (ขยับเป็นก้อนเดียวกัน) · มือถือเลื่อนทั้งก้อนไปขวาครึ่งหนึ่งของส่วนที่ iPad โผล่ ก้อนจะได้อยู่กลางจอ */
-/* หัวข้อเหนือปก "เว็บฝึก พร้อม ไฟล์ PDF" (เจ้าของขอ 21 ธ.ค. 69 ตามภาพตัวอย่าง ฟอนต์ Anantason): คำในป้ายพื้นสีธีม ตัวดำ · "พร้อม" สีขาว
-   ฟอนต์ Anantason ยังไม่มีไฟล์ในเว็บ ใช้ Prompt หนาไปก่อน (เครื่องที่ลง Anantason ไว้จะได้ Anantason) · ได้ไฟล์แล้วเพิ่ม @font-face ชื่อ "Anantason" */
-.tagline{display:flex;justify-content:center;align-items:center;gap:.4em;margin:14px 0 0;white-space:nowrap;font:700 22px/1.2 Anantason,Prompt,system-ui,sans-serif;letter-spacing:.2px}
-.tagline b{display:inline-block;padding:3px 11px 5px;border-radius:7px;background:#2DD4BF;color:#0B0B0C;font-weight:inherit}
-/* "พร้อม" สีขาวเท่านั้น ทั้งสองโหมด (เจ้าของขอ 21 ธ.ค. 69) · โหมดมืดพื้นบนสว่าง เลยมีเงาเข้มบาง ๆ ให้อ่านออก */
-.tagline{color:#fff}
-@media (prefers-color-scheme:dark){.tagline{text-shadow:0 1px 2px rgba(0,0,0,.5),0 0 12px rgba(6,40,36,.45)}.tagline b{text-shadow:none}}
 .hero{position:relative;width:var(--book);margin:18px auto calc(var(--hang) * -1);transform:translateX(calc(var(--book) * var(--peek) / 2))}
 .book{display:block;width:var(--book);margin:0;padding:0;border:0;background:#fff;cursor:zoom-in;position:relative;border-radius:3px 9px 9px 3px;overflow:hidden;box-shadow:var(--book-shadow);-webkit-tap-highlight-color:transparent}
 .book img{display:block;width:100%;height:auto}
@@ -261,15 +269,15 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
    แสดงกว้าง 146px เท่าการ์ดบท (เจ้าของขอให้ใหญ่ขึ้น 5 ธ.ค. 69) แต่ไฟล์กว้างแค่ 220px ตั้งใจให้หน้าเฉลยอ่านไม่ออก ห้ามใช้ไฟล์ใหญ่กว่านี้ · แตะแล้วไม่เปิดอะไร */
 .pg{flex:0 0 146px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pg img{display:block;width:100%;height:auto;aspect-ratio:220/311;border-radius:4px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--chip-shadow);-webkit-user-drag:none;pointer-events:none}
-/* ของแถม: เรียงบนลงล่างตามรูปที่เจ้าของส่งมา 8 ธ.ค. 69 — "เป็นคน 1%" ตัวใหญ่หนา / "ที่เตรียมตัวเร็วกว่า" หนา → รูปชีท → "แถมฟรีชีท / idioms 100" ตัวเอียงบาง
+/* ของแถม: เรียงบนลงล่างตามรูปที่เจ้าของส่งมา 8 ธ.ค. 69 — "จำศัพท์ไวกว่าคู่แข่ง" (หน้ารายละเอียดย้ายไปเหนือแผงเลื่อนแล้ว เหลือในหน้าคะแนน) ตัวใหญ่หนาบรรทัดเดียว (เจ้าของเปลี่ยน 23 ธ.ค. 69 เดิม "เป็นคน 1% ที่เตรียมตัวเร็วกว่า") → รูปชีท → "แถมฟรี / ชีท idioms 100 สำนวน / (มูลค่า 59.-)" ตัวเอียงบาง
    (เดิม: "*ซื้อวันนี้ แถมฟรีชีท idioms 100" ซ้าย รูปชีทขวา) */
 .bonus{display:flex;flex-direction:column;align-items:center;gap:14px;margin:26px 4px 0;text-align:center}
 .bonus[hidden]{display:none}
 .bonus p{margin:0}
 .bonus .hk b{display:block;font-weight:700;line-height:1.2;letter-spacing:-.01em}
-.bonus .hk b:first-child{font-size:2.35rem;line-height:1.15}
-.bonus .hk b+b{font-size:1.6rem}
-.bonus span{display:block;font-size:1.85rem;line-height:1.2;font-weight:400;font-style:italic;white-space:pre-line}
+.bonus .hk b{font-size:min(2.35rem,8.8vw);line-height:1.3;white-space:nowrap}
+.bonus small{display:block;margin-top:6px;font-size:.66em;color:var(--sub)}
+.bonus span{display:block;font-size:min(1.85rem,7.8vw);line-height:1.2;font-weight:400;font-style:italic;white-space:pre-line}
 .bonus img{flex:none;width:150px;height:auto}
 /* ปุ่มกลับในหน้าลองทำ */
 .back{display:inline-flex;align-items:center;gap:2px;min-height:40px;margin:0 0 8px;padding:4px 10px 5px 2px;border:0;background:none;color:var(--sub);font-weight:600;font-size:.94rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -349,14 +357,6 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .intro .bar{animation:barup .8s cubic-bezier(.16,1,.3,1) .35s both}
 .calm.intro .book,.calm.intro .pad,.calm.intro .view>*,.calm.intro .bar{animation:none}
 
-/* ---------- แสงระยิบรอบเล่ม (เจ้าของส่งคลิปมาเป็นแบบ 6 ธ.ค. 69: เม็ดแสงเรืองๆ หลายระยะ ลอยช้าๆ กะพริบ · ขอโทนส้มผสมขาว ไม่เยอะ ล้อมรอบเล่ม)
-   canvas #sparks อยู่หลังปก สคริปต์ sparks วาด (จำนวน/ความเร็วตั้งในสคริปต์) · ค่อยๆ จางเข้ามาตอนเปิดหน้า · ไม่โดนกด
-   ไม่ใช้ mix-blend-mode: screen เพราะบนพื้นสว่าง (ส้มอ่อน/ขาว) แสงจะกลืนหายหมด แบบปกติยังเห็นรัศมีส้มเรืองๆ · ลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = ภาพนิ่ง ---------- */
-.sparks{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;animation:sparkin 1.8s ease-out .5s both}
-@keyframes sparkin{from{opacity:0}}
-.calm .sparks{animation:none}
-@media print{.sparks{display:none}}
-
 /* ---------- ลองทำ 10 ข้อ: หน้าตา ปุ่ม เอฟเฟกต์ ฟอนต์ เหมือนเว็บทำโจทย์ของคนซื้อ /practice (เจ้าของขอ 15 ธ.ค. 69) ----------
    ยกมาจาก /practice (ซึ่งยกมาจากแอป BearWithYou Daily) · สคริปต์ "แบบทดสอบ" สร้าง .qv ใส่ใน #qbox แล้วใส่ class asq ให้กล่องเป็นพื้นเทาแบบหน้าจอแอป
    แถบบน "บทที่ 1 · 1/10" + แถบความคืบหน้าส้ม (ขวา "ทำใหม่" หลังตอบ) → ชื่อบท · ข้อในเล่ม (ส้ม) → คำสั่ง → โจทย์ (Literata คำตัวหนาขีดเส้นใต้)
@@ -371,7 +371,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
   --q-raise:inset 0 1px 0 rgba(255,255,255,.9),0 1px 1px rgba(16,16,20,.03),0 4px 10px rgba(16,16,20,.05),0 14px 28px rgba(16,16,20,.06);
   --q-raise-h:0 0 0 1px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22),0 4px 12px rgba(15,15,20,.2);--q-gap:28px;--q-ctrl:48px;--q-circle:28px;
   padding:6px 14px 18px;background:var(--q-bg);border-color:transparent;border-radius:24px;box-shadow:none;color:var(--q-text)}
-@media (prefers-color-scheme:dark){.quiz.asq{--q-bg:#0A0A0C;--q-card:#1B1B1E;--q-card2:#252529;--q-line:#2B2B30;--q-ink:#F4F4F6;--q-text:#C6C6CC;--q-muted:#8C8C94;--q-pri:#F2F2F4;--q-pri-ink:#1B1B1E;--q-acc2:#5EEAD4;
+@media all{.quiz.asq{--q-bg:#0A0A0C;--q-card:#1B1B1E;--q-card2:#252529;--q-line:#2B2B30;--q-ink:#F4F4F6;--q-text:#C6C6CC;--q-muted:#8C8C94;--q-pri:#F2F2F4;--q-pri-ink:#1B1B1E;--q-acc2:#5EEAD4;
   --q-raise:inset 0 1px 0 rgba(255,255,255,.05),0 1px 1px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.35);--q-raise-h:0 0 0 1px rgba(255,255,255,.7),0 4px 12px rgba(0,0,0,.5);border-color:var(--q-line)}}
 .qv{font-family:"Prompt",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
 .qv .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:48px}
@@ -503,7 +503,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
    ไม่ใช้โลโก้/ชื่อของ ทปอ. หรือ myTCAS · ไม่มีเวลาหลอก ไม่มีหัวใจ "ตัดสินใจได้ 3 ครั้ง" (ไม่มีความหมายกับหน้านี้) */
 .res{--rs-acc:#0F766E;--rs-num-bg:#F0FDFA;
   margin:-16px;border-radius:21px;overflow:hidden;background:var(--card);text-align:center}
-@media (prefers-color-scheme:dark){.res{--rs-acc:#5EEAD4;--rs-num-bg:rgba(45,212,191,.14)}}
+@media all{.res{--rs-acc:#5EEAD4;--rs-num-bg:rgba(45,212,191,.14)}}
 .rs-band{display:flex;align-items:stretch;margin:0;background:var(--btn);color:var(--btn-ink);text-align:left}
 .rs-band .no{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:10px 4px;background:var(--brand);color:#0B0B0C;font-weight:700;line-height:1.15}
 .rs-band .no small{font-size:.84rem;font-weight:700}.rs-band .no b{font-size:1.9rem;font-weight:700}
@@ -533,7 +533,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .rs-buy{margin:16px 0 0}.rs-buy .nm{margin:0;font-size:1rem}
 .rs-buy .pr{margin:0;line-height:1.2}.rs-buy .pr b{font-size:2.4rem;font-weight:700;letter-spacing:-.01em}.rs-buy .was{margin-left:8px;color:var(--sub);font-size:1.12rem}
 .rs-buy .btn.line{margin-top:8px;min-height:56px;font-size:1.2rem;border-radius:14px}
-.res .bonus{gap:10px;margin:8px 0 0}.res .bonus .hk b:first-child{font-size:1.75rem}.res .bonus .hk b+b{font-size:1.2rem}.res .bonus span{font-size:1.35rem}.res .bonus img{width:112px}
+.res .bonus{gap:10px;margin:8px 0 0}.res .bonus .hk b{font-size:min(1.75rem,7.4vw)}.res .bonus span{font-size:1.35rem}.res .bonus img{width:112px}
 .res .duo{margin-top:12px;gap:6px}
 .res .duo .btn{min-height:46px;font-size:.94rem;background:none;border-color:transparent;box-shadow:none;color:var(--sub)}
 @media (hover:hover){.res .duo .btn:hover{color:var(--ink);background:var(--chip)}}
@@ -572,24 +572,22 @@ noscript p{padding:14px 16px;margin:0}
 @media (min-width:880px){
 :root{--book:min(300px,22vw);--side:clamp(300px,34vw,620px);--over:.4;--gap:48px}
 body::after{display:none}
-.stage{position:fixed;top:0;bottom:0;left:0;width:var(--side);background:var(--glow-side);border-radius:0 28px 28px 0;padding:0;display:flex;align-items:center;justify-content:flex-end}
+.stage{position:fixed;top:0;bottom:0;left:0;width:var(--side);background:var(--grain) 0 0/var(--grain-size),var(--glow-side);background-blend-mode:overlay,normal;border-radius:0 28px 28px 0;padding:0;display:flex;align-items:center;justify-content:flex-end}
 .stage .in{max-width:none;margin:0}
 .crumb{position:absolute;top:24px;left:24px}
 .hero{margin:0;transform:translateX(calc(var(--over) * 100%))}
-.stage .in{display:flex;flex-direction:column;align-items:center}
-.tagline{width:var(--book);margin:0 0 36px;font-size:30px;transform:translateX(calc(var(--book) * var(--over) - var(--book) * var(--peek) / 2))}
 main{max-width:none;margin:0 0 0 var(--side);padding:48px 48px calc(var(--barh,150px) + 28px) calc(var(--book) * var(--over) + var(--gap))}
 main>*{max-width:540px}
 .bar{left:var(--side);padding-left:calc(var(--book) * var(--over) + var(--gap));padding-right:48px}
 .bar .in{max-width:540px;margin:0}
 }
 /* ---------- หน้าลองทำเต็มจอ (เจ้าของขอ 20 ธ.ค. 69: "ตอนกดเริ่มทำ ขึ้นมาเต็มจอเหมือนของจริง ไม่ต้องมีปกเล่ม ไม่มีพื้นหลัง") ----------
-   สคริปต์ใส่ class qfull ที่ <html> ตอนอยู่หน้าลองทำ (ดู view()) · ซ่อนปก iPad ประกาย (.stage) พื้น (body::before) แถบไล่สี (body::after)
+   สคริปต์ใส่ class qfull ที่ <html> ตอนอยู่หน้าลองทำ (ดู view()) · ซ่อนปก iPad (.stage) พื้น (body::before) แถบไล่สี (body::after)
    ทั้งหน้าเป็นพื้นเทาเดียวกับกล่องลองทำ (--q-bg ของ .quiz.asq) · กล่องไม่มีขอบ/มุมมน วางแบบหน้าทำโจทย์ของ /practice:
    กว้างสุด 840 ขอบข้าง 16 (จอกว้าง 48) · เนื้อหากว้างสุด 600 อยู่กลางจอแนวตั้ง · ปุ่ม "กลับไปรายละเอียด" เหลือลูกศร ‹ มุมซ้ายบน แถวเดียวกับ "บทที่ 1 · 1/10"
    แถบซื้อล่างจออยู่เหมือนเดิม · หน้าคะแนนเป็นการ์ดเดิมกลางจอ ใต้แถวลูกศร */
 html.qfull{background:#EEEEF0}
-@media (prefers-color-scheme:dark){html.qfull{background:#0A0A0C}}
+@media all{html.qfull{background:#0A0A0C}}
 .qfull body::before,.qfull body::after,.qfull .stage{display:none}
 .qfull main{max-width:none;margin:0;padding:env(safe-area-inset-top,0px) 0 var(--barh,150px)}
 .qfull main>*{max-width:none}
@@ -603,14 +601,175 @@ html.qfull{background:#EEEEF0}
 .qfull .quiz:not(.asq){max-width:540px;margin:60px auto 24px}
 @media (min-width:768px){.qfull #quiz{padding:0 48px}.qfull .back{left:40px}}
 @media (min-width:880px){.qfull .bar{left:0;padding-left:48px;padding-right:48px}.qfull .bar .in{max-width:600px;margin:0 auto}}
-</style>
+/* ---------- หิมะตกทั้งหน้า (เจ้าของขอ 23 ธ.ค. 69: "หิมะตกตลอดเวลาทั้งเว็บ แบบไม่กินทรัพยากร") ----------
+   สคริปต์ snow สร้างหิมะครั้งเดียวตอนเปิดหน้า แล้วไม่ทำงานอีกเลย · การตกและแกว่งเป็น CSS transform ล้วน การ์ดจอเลื่อนให้เอง ไม่มีการวาดใหม่ทุกเฟรม
+   <i> = กลุ่มหิมะ 120x120 ที่ขยับ มี <b> 4 เม็ดข้างใน (ขยับทีละกลุ่ม ไม่ใช่ทีละเม็ด: ช่วงที่เห็นปก แสงรอบเล่มวาดอยู่ ยิ่งมีชิ้นที่ขยับมาก ทุกเฟรมยิ่งเปลือง)
+   เม็ดเล็ก 2–5px (เจ้าของขอ "ก้อนเล็กกว่านี้อีกเยอะๆ") + ผลึก 6 แฉก 6–10px · โหมดสว่างสีเขียวเทาอ่อน (พื้นขาวก็ยังเห็น) โหมดมืดสีขาว
+   หน้ารายละเอียด/คะแนน: ตกหน้าเนื้อหา ใต้แถบซื้อ · ตอนทำโจทย์: ตกหลังตัวหนังสือ จะได้ไม่บังโจทย์ · กดทะลุได้เสมอ · ปิดหิมะ: SNOW = false ในสคริปต์ */
+.snow{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:18;overflow:hidden;pointer-events:none;contain:strict}
+.snow div{position:absolute;inset:0;animation:snowsway 6s ease-in-out infinite alternate}
+.snow div:nth-child(2){animation-duration:7.7s;animation-delay:-3s}
+.snow i{position:absolute;top:-145px;width:120px;height:120px;margin-left:-60px;will-change:transform;animation:snowfall 14s linear infinite}
+.snow b{position:absolute;border-radius:50%;background:#B4DBD5}
+.snow .fx{border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cdefs%3E%3Cpath id='a' d='M12 12V2.5M9.6 4.2 12 6.6l2.4-2.4M10 8l2 2 2-2'/%3E%3Cg id='b'%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' transform='rotate(60 12 12)'/%3E%3Cuse href='%23a' transform='rotate(120 12 12)'/%3E%3Cuse href='%23a' transform='rotate(180 12 12)'/%3E%3Cuse href='%23a' transform='rotate(240 12 12)'/%3E%3Cuse href='%23a' transform='rotate(300 12 12)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b' stroke='%23A3D2CB' stroke-width='1.9'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+@media all{.snow b{background-color:#F1F9F8}.snow .fx{background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cdefs%3E%3Cpath id='a' d='M12 12V2.5M9.6 4.2 12 6.6l2.4-2.4M10 8l2 2 2-2'/%3E%3Cg id='b'%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' transform='rotate(60 12 12)'/%3E%3Cuse href='%23a' transform='rotate(120 12 12)'/%3E%3Cuse href='%23a' transform='rotate(180 12 12)'/%3E%3Cuse href='%23a' transform='rotate(240 12 12)'/%3E%3Cuse href='%23a' transform='rotate(300 12 12)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b' stroke='%23E3F3F1' stroke-width='1.9'/%3E%3C/svg%3E")}}
+@media (max-width:879px){.snow .w{display:none}}
+.qfull:has(.quiz.asq) .snow{z-index:-1}
+@keyframes snowfall{from{transform:translate3d(0,0,0) rotate(-25deg)}to{transform:translate3d(0,calc(100vh + 170px),0) rotate(25deg)}}
+@keyframes snowsway{from{transform:translate3d(-14px,0,0)}to{transform:translate3d(14px,0,0)}}
+/* ---------- หมีถือจดหมายแจก mock (เจ้าของขอ 23 ธ.ค. 69) ----------
+   เปิดหน้าครั้งแรกของเครื่อง: หมีกอดซองเด้งขึ้นมา → แตะ (.open) → ตราหลุด ฝาซองเปิด การ์ดแนวนอนเลื่อนขึ้นพ้นซอง
+   แล้ววางลงด้านหน้าซอง ขยายอีกนิด (สลับชั้นตอนการ์ดพ้นปากซองพอดี .89 วิ) หมีโผล่มาเกาะขอบบนการ์ด ราว 1.3 วินาที
+   หน้าการ์ดวางตามรูปที่เจ้าของส่งมา 23 ธ.ค. 69: กรอบเขียวบาง ข้อความชิดซ้าย ชื่อกับปุ่มอยู่ขวาล่าง · ข้อความตัดบรรทัดตาม config ไม่ตัดเอง (nowrap)
+   ตัวหนังสือเล็กแต่โปร่ง: บรรทัดยาวสุดกินราว 3 ใน 4 ของการ์ด (เจ้าของสั่ง "ลดขนาดตัวหนังสือ อย่าบีบ") จะแก้คำก็อย่าให้ยาวกว่านี้
+   ปิดแล้วหมี (.lt-dk) โผล่จากขอบจอขวา แตะเปิดใหม่ได้ ไม่มีในหน้าลองทำเต็มจอ · หมี = ตัวเดียวกับเกมกระโดดศัพท์ (letter-bear.webp ตัว, letter-arm.webp แขน) ตาปากเป็น SVG
+   เวที .lt-st คิดที่ 344x584 แล้วย่อทั้งก้อนให้พอดีจอด้วย --k · ขยับด้วย transform/opacity เท่านั้น · อยู่เหนือแถบซื้อ (20) ใต้กล่องแอด LINE (60) */
+.lt[hidden],.lt-dk[hidden]{display:none}
+.lt{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(4,20,18,.95);animation:lt-f .3s ease-out;touch-action:none}
+.lt::before{content:"";position:absolute;left:50%;top:50%;width:760px;height:760px;margin:-380px;background:radial-gradient(circle,rgba(45,212,191,.34),rgba(45,212,191,0) 66%)}
+.lt.bye{opacity:0;transition:opacity .2s}
+.lt-st{position:relative;flex:none;width:344px;height:584px;transform:scale(var(--k,1))}
+.lt-st>*{position:absolute;margin:0}
+.lt-hi{left:0;right:0;top:34px;text-align:center;font-size:27px;font-weight:700;line-height:1.3;color:#fff;animation:lt-u .6s cubic-bezier(.3,1.35,.45,1) .1s both}
+.lt-tp{left:0;right:0;top:476px;text-align:center;font-size:17px;font-weight:600;color:#A6F2E8;animation:lt-u .6s cubic-bezier(.3,1.35,.45,1) .3s both}
+.lt-hi,.lt-tp{transition:opacity .15s}
+.lt-b{left:54px;top:126px;width:236px;height:319px;transform-origin:50% 95.6%;transition:transform .5s cubic-bezier(.25,1.3,.4,1) .74s;animation:lt-u .7s cubic-bezier(.3,1.35,.45,1) both}
+.lt-w{position:absolute;inset:0;transform-origin:50% 95%;animation:lt-br 2.6s ease-in-out infinite alternate}
+.lt-w img,.lt-w svg{position:absolute;left:0;top:0;width:100%;height:100%}
+/* หมวกซานต้า: รูปแยก วางตามพิกัดเดียวกับตัวหมี */
+.lt-w .hat,.lt-dk .hat{left:7.5%;top:-16.3%;width:90%;height:46.67%}
+.lt-ar{pointer-events:none}
+.lt-w .al,.lt-w .ar{left:-3.5px;top:144px;width:59px;height:118px;transform-origin:50% 10%;transform:rotate(-31deg)}
+.lt-w .ar{left:180.5px;transform:rotate(31deg)}
+.lt-f2{opacity:0}.lt .lt-f1{animation:lt-bl 3.4s linear infinite;transform-origin:50% 33.7%}
+.lt-ev{left:0;top:330px;width:344px;height:210px;transform:translate3d(0,-78px,0) scale(.47);transition:transform .4s cubic-bezier(.3,1.35,.45,1) .04s;animation:lt-e .7s cubic-bezier(.3,1.35,.45,1) both}
+.lt-wg{position:absolute;inset:0;perspective:900px;animation:lt-wg 2.8s ease-in-out .9s infinite}
+.lt-wg>*{position:absolute;left:0;top:0;width:100%}
+.bk,.ft{height:210px}.ft{z-index:3}
+.lt-fl{height:138px;z-index:4;transform-origin:50% 0;transition:transform .32s cubic-bezier(.45,.05,.4,1) .16s,z-index 0s .32s}
+.lt-fl svg{display:block;width:100%;height:138px}.lt-fl .fo{fill:#2FC9B8;stroke:#14897D;stroke-opacity:.35;stroke-width:1.5;transition:opacity 0s .32s}.lt-fl .fi{fill:#0E7A70}
+.lt-wg .sl{z-index:5;left:143px;top:90px;width:58px;height:58px;transition:transform .2s cubic-bezier(.5,-1.2,.8,.6),opacity .2s}
+.lt-wg .lt-cl{z-index:2;left:10px;top:auto;bottom:5px;width:324px;height:460px;clip-path:inset(-60px -40px 0);pointer-events:none;transition:z-index 0s .89s}
+.lt-pp{position:absolute;left:0;right:0;bottom:111px;height:236px;padding:22px 25px 0 28px;border-radius:7px;background:#fff;box-shadow:0 10px 26px -10px rgba(0,30,26,.55);color:#0B0B0C;text-align:left;white-space:nowrap;transform-origin:50% 100%;transform:translate3d(0,152px,0)}
+.lt-pp::before{content:"";position:absolute;inset:7px;border:1.5px solid #2DD4BF;border-radius:4px;pointer-events:none}
+.lt-pp h2{margin:0;font:400 12.5px/17px "Libre Baskerville",Literata,Baskerville,Georgia,serif;color:#0B0B0C;text-align:left}.lt-pp h2 b{font-weight:700}
+.lt-pp p{margin:0;font-size:10.6px;line-height:15.5px;letter-spacing:.012em;color:#0B0B0C}.lt-pp .tx p{margin-top:10px}.lt-pp .fr,.lt-pp .pg{text-align:right}.lt-pp .fr{margin-top:2px}.lt-pp .pg{font-style:italic}
+.lt-go{position:relative;display:flex;align-items:center;justify-content:center;width:102px;height:30px;margin:5px 0 0 auto;border-radius:9px;background:linear-gradient(180deg,#14A89A,#0D9488 55%,#0B7F75);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 12px -7px rgba(13,148,136,.8);color:#fff;font-size:12.5px;font-weight:700;text-decoration:none}.lt-go::after{content:"";position:absolute;inset:-8px -12px}
+.lt-go:active{transform:scale(.97)}
+.lt-op{left:0;top:110px;width:344px;height:400px;border:0;border-radius:24px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lt-op:focus-visible{outline:3px solid #7FE6DA}
+.lt-x{position:absolute;z-index:2;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:46px;height:46px;padding:12px;border:0;border-radius:50%;background:rgba(255,255,255,.16);cursor:pointer}
+.lt-x svg{display:block;width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.lt-bt{left:172px;top:330px;pointer-events:none}.lt-bt i{position:absolute;width:11px;height:8px;margin:-4px;border-radius:2px;opacity:0}
+.lt-bt i:nth-child(1){--x:-117px;--y:-31px;--r:0deg;background:#2DD4BF;border-radius:50%;width:8px}.lt-bt i:nth-child(2){--x:-160px;--y:-82px;--r:97deg;background:#FFFFFF}.lt-bt i:nth-child(3){--x:-131px;--y:-106px;--r:194deg;background:#C9946A}.lt-bt i:nth-child(4){--x:-101px;--y:-119px;--r:291deg;background:#99F0E4;border-radius:50%;width:8px}.lt-bt i:nth-child(5){--x:-72px;--y:-123px;--r:28deg;background:#2DD4BF}.lt-bt i:nth-child(6){--x:-77px;--y:-197px;--r:125deg;background:#FFFFFF}.lt-bt i:nth-child(7){--x:-42px;--y:-190px;--r:222deg;background:#C9946A;border-radius:50%;width:8px}.lt-bt i:nth-child(8){--x:-13px;--y:-176px;--r:319deg;background:#99F0E4}.lt-bt i:nth-child(9){--x:11px;--y:-154px;--r:56deg;background:#2DD4BF}.lt-bt i:nth-child(10){--x:48px;--y:-213px;--r:153deg;background:#FFFFFF;border-radius:50%;width:8px}.lt-bt i:nth-child(11){--x:70px;--y:-180px;--r:250deg;background:#C9946A}.lt-bt i:nth-child(12){--x:85px;--y:-144px;--r:347deg;background:#99F0E4}.lt-bt i:nth-child(13){--x:92px;--y:-108px;--r:84deg;background:#2DD4BF;border-radius:50%;width:8px}.lt-bt i:nth-child(14){--x:150px;--y:-121px;--r:181deg;background:#FFFFFF}.lt-bt i:nth-child(15){--x:150px;--y:-77px;--r:278deg;background:#C9946A}.lt-bt i:nth-child(16){--x:142px;--y:-38px;--r:15deg;background:#99F0E4;border-radius:50%;width:8px}
+/* เปิดแล้ว */
+.lt.open .lt-hi,.lt.open .lt-tp{opacity:0;animation:none}
+.lt.open .lt-op{display:none}
+.lt.open .sl{transform:scale(0) rotate(-40deg);opacity:0}
+.lt.open .lt-ev{transform:none;animation:none}.lt.open .lt-wg{animation:none}
+.lt.open .lt-fl{transform:rotateX(180deg);z-index:1}.lt.open .lt-fl .fo{opacity:0}
+.lt.open .lt-pp{transform:scale(1.05);animation:lt-pp .86s .42s both}.lt.open .lt-cl{z-index:6;pointer-events:auto}
+.lt.open .lt-b{transform:translate3d(0,-151px,0) scale(.66);animation:none}
+.lt.open .al{transform:translate3d(14px,-20px,0) scale(.82,.33);animation:lt-al 1.3s both}.lt.open .ar{transform:translate3d(-14px,-20px,0) scale(.82,.33);animation:lt-ar 1.3s both}
+.lt.open .lt-f1{opacity:0;animation:none}.lt.open .lt-f2{opacity:1}
+.lt.open .lt-bt i{animation:lt-bi 1.1s cubic-bezier(.15,.7,.4,1) .55s both}
+/* หมีหลังปิดจดหมาย: เอียงตัวโผล่จากขอบจอขวา (เจ้าของเลือก 23 ธ.ค. 69 "แบบ 3 แต่ขอตัวใหญ่กว่านี้") · มือถือ = ข้างชื่อเล่ม จอคอม = แถวผู้ทำ
+   สคริปต์ letter ตั้ง top ให้ (place) · เลื่อนไปกับหน้า ไม่ลอยค้างบังเนื้อหา · ปุ่มเป็นกล่องตัดขอบ กดได้เฉพาะตัวหมี (.pk) · ขนาด --s ความเอียง rotate */
+.lt-dk{--s:1.7;position:absolute;z-index:5;right:0;top:0;width:calc(68px * var(--s));height:calc(108px * var(--s));padding:0;border:0;background:none;overflow:hidden;pointer-events:none}
+.lt-dk .pk{position:absolute;right:-28px;top:50%;width:72px;height:80px;margin-top:-36px;rotate:-34deg;scale:var(--s);pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:lt-pk .7s cubic-bezier(.3,1.35,.45,1) .15s both}
+.lt-dk .bd{position:absolute;left:6px;top:0;width:60px;height:81px}.lt-dk img,.lt-dk .bd svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.lt-dk .me2{position:absolute;left:3px;top:38px;width:46px;height:31px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28));animation:lt-wg 3.6s ease-in-out 1s 3}
+.lt-dk .pk::before{content:"";position:absolute;inset:-14px -6px -6px}.lt-dk:active .bd,.lt-dk:active .me2{transform:scale(.95)}.lt-dk:focus-visible{outline:3px solid #0D9488;outline-offset:-3px;border-radius:14px}
+.qfull .lt-dk{display:none}
+@media (max-width:380px){.lt-dk{--s:1.55}}@media (max-width:365px){.lt-dk{--s:1.32}}@media (min-width:600px){.lt-dk{--s:2}}
+@media (min-width:880px){.lt-dk{--s:1.5}}@media (min-width:1200px){.lt-dk{--s:2.1}}
+@keyframes lt-pp{0%{transform:translate3d(0,152px,0);animation-timing-function:cubic-bezier(.3,.1,.3,1)}55%{transform:translate3d(0,-88px,0);animation-timing-function:cubic-bezier(.45,0,.3,1.25)}100%{transform:scale(1.05)}}
+@keyframes lt-al{0%{transform:rotate(-31deg);opacity:1}20%{transform:rotate(-4deg);opacity:1}30%{transform:none;opacity:0}76%{transform:translate3d(14px,-40px,0) scale(.82,.33);opacity:0}100%{transform:translate3d(14px,-20px,0) scale(.82,.33);opacity:1}}
+@keyframes lt-ar{0%{transform:rotate(31deg);opacity:1}20%{transform:rotate(4deg);opacity:1}30%{transform:none;opacity:0}76%{transform:translate3d(-14px,-40px,0) scale(.82,.33);opacity:0}100%{transform:translate3d(-14px,-20px,0) scale(.82,.33);opacity:1}}
+@keyframes lt-pk{from{translate:110px 20px}}
+@keyframes lt-f{from{opacity:0}}
+@keyframes lt-u{from{opacity:0;translate:0 70px}to{opacity:1;translate:0 0}}
+@keyframes lt-e{from{opacity:0;translate:0 70px}to{opacity:1;translate:0 0}}
+@keyframes lt-br{from{transform:scaleY(1)}to{transform:scaleY(1.014)}}
+@keyframes lt-bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes lt-wg{0%,72%,100%{transform:rotate(0)}76%,88%{transform:rotate(-3.5deg)}82%,94%{transform:rotate(3.5deg)}}
+@keyframes lt-bi{0%{opacity:0;transform:none}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate3d(var(--x),calc(var(--y) + 60px),0) rotate(var(--r))}}
+.calm .lt *,.calm .lt-dk,.calm .lt-dk *{animation:none!important;transition:none!important}
+@media print{.lt,.lt-dk{display:none}}
+/* ---------- สไตล์แสงโค้ง (เจ้าของส่งรูปแบบมา 23 ธ.ค. 69 "เอาสีเขียวทะเลเหมือนเดิม" + "มี scroll animation") ----------
+   พื้นดำทั้งหน้าทุกเครื่อง · .sky = แสงโค้งหลังแถบหน้าในเล่ม (.g แสงนุ่ม + เกรน · .r เส้นโค้งสว่าง) · .grid = เส้นตาราง มุมตัดเรืองแสง
+   ตอนเลื่อน (สคริปต์ arc): ลำแสง .bm วิ่งลงตามเส้นตั้ง → แสงโค้งยกตัวขึ้นและสว่าง · ขยับแค่ transform/opacity ไม่กี่ชิ้น */
+:root{--paper:#060808;--card:#121716;--line:#1E2524;--rx:64vw;--ry:420px;--rim:570px;--cx:50%}
+body::before{z-index:-3}body::after{display:none}
+.stage{color:#fff}.crumb{color:#fff}
+.sky{position:absolute;z-index:-2;left:0;right:0;height:860px;margin-top:-400px;overflow:hidden;pointer-events:none;contain:strict}
+.sky .mv,.sky i{position:absolute;inset:0}.sky .mv{will-change:transform}
+.sky .g{background:linear-gradient(var(--paper) 0,transparent 230px,transparent 680px,var(--paper) 850px),var(--grain) 0 0/var(--grain-size),
+radial-gradient(var(--rx) var(--ry) at var(--cx) calc(var(--rim) - var(--ry)),var(--paper) 66%,#071B18 78%,#0A4039 88%,#0D8478 96%,#22C3AF 103%,#2BD3BE 112%,#17A796 130%,#0C6D62 165%,#083B36 220%);
+background-blend-mode:normal,overlay,normal}
+.sky .r{opacity:.3;will-change:opacity;
+background:radial-gradient(var(--rx) var(--ry) at var(--cx) calc(var(--rim) - var(--ry)),rgba(45,212,191,0) 86%,rgba(45,212,191,.55) 94%,rgba(148,243,225,.95) 98%,#F1FFFC 100.5%,#F1FFFC 103%,rgba(148,243,225,.95) 106%,rgba(45,212,191,.5) 113%,rgba(45,212,191,0) 126%)}
+.grid{position:absolute;z-index:-1;left:0;right:0;height:760px;margin-top:-416px;overflow:hidden;pointer-events:none;contain:strict;--l:6.6%;--r:93.4%}
+.grid .h,.grid .v{position:absolute;border:0 solid rgba(255,255,255,.07)}
+.grid .h{left:0;right:0;top:427px;height:6px;border-width:1px 0}
+.grid .v{top:0;height:100%;width:6px;margin-left:-3px;border-width:0 1px;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 60%,transparent)}
+.grid .x{position:absolute;width:240px;height:240px;margin:-120px;top:430px;fill:none}
+.grid .bw{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
+.grid .bm{position:absolute;top:130px;width:2px;height:120px;margin-left:-3px;border-radius:2px;background:linear-gradient(rgba(148,243,225,0),#CFFBF1)}
+.grid .p0{left:var(--l)}.grid .p1{left:var(--r)}
+#info .kick,h1{text-align:center}
+.kick{color:#A9B8B5}
+h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
+.duo{margin-top:28px}
+.btn.dark{background:#050707;border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+/* แสงวิ่งรอบขอบปุ่ม (เจ้าของส่งคลิป "Let me glow" มา 23 ธ.ค. 69 เปลี่ยนม่วง/น้ำเงินเป็นเขียวทะเล): สองดวงวิ่งตามเข็ม .c เขียวนำ .w ขาวตาม
+   ทันกันแล้วพักที่กลางขอบบน รอบละ 5.4 วินาที · .rg = กรอบบางตัดด้วย mask ข้างในมีวงแสงหมุน (transform อย่างเดียว) · .gl = เรืองรอบเส้น */
+.duo .btn{position:relative}
+.gl{position:absolute;inset:-1px;border-radius:19px;pointer-events:none;filter:drop-shadow(0 0 3px rgba(45,212,191,.95)) drop-shadow(0 0 9px rgba(45,212,191,.55))}
+.rg{position:absolute;inset:0;border-radius:inherit;padding:2px;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.rg i{position:absolute;left:-25%;top:50%;width:150%;aspect-ratio:1;margin-top:-75%;will-change:transform}
+.rg .c{background:conic-gradient(from -78deg,rgba(13,148,136,0),#0D9488 34deg,#2DD4BF 62deg,#7FF5E2 78deg,#2DD4BF 94deg,#0D9488 122deg,rgba(13,148,136,0) 156deg);animation:run-c 5.4s linear infinite}
+.rg .w{background:conic-gradient(from -58deg,rgba(241,255,252,0),rgba(241,255,252,.55) 30deg,#fff 50deg,#fff 66deg,rgba(241,255,252,.55) 86deg,rgba(241,255,252,0) 116deg);animation:run-w 5.4s linear infinite}
+.btn.dark .rg i{animation:none;will-change:auto} /* ดูตัวอย่าง: แสงนิ่งที่กลางขอบบน (เจ้าของขอ 23 ธ.ค. 69) */
+/* พื้น "เริ่มทำ" เขียวทะเลเข้ม: พื้นสว่างเดิม (#2DD4BF) แสงจมหมด */
+#info .btn.go{background:linear-gradient(180deg,#0F8276 0%,#0A5C53 60%,#084A43 100%);box-shadow:0 12px 26px -10px rgba(45,212,191,.6)}
+.btn.go .rg .c{background:conic-gradient(from -78deg,rgba(45,212,191,0),#2DD4BF 40deg,#A9FFF0 78deg,#2DD4BF 116deg,rgba(45,212,191,0) 156deg)}
+@keyframes run-w{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.5,0,.6,.9)}40%{transform:rotate(360deg);animation-timing-function:cubic-bezier(.35,.2,.4,1)}72%,100%{transform:rotate(720deg)}}
+@keyframes run-c{0%{transform:rotate(120deg);animation-timing-function:cubic-bezier(.4,.1,.6,.9)}37%{transform:rotate(362deg);animation-timing-function:cubic-bezier(.35,.2,.4,1)}68%,86%{transform:rotate(720deg);animation-timing-function:cubic-bezier(.6,0,.8,.7)}100%{transform:rotate(840deg)}}
+.duo.off .rg i{animation-play-state:paused}.calm .rg i{animation:none}
+.author{width:fit-content;max-width:100%;margin:26px auto 0;gap:10px;padding:7px 18px 7px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:#0B100F}
+.author img{width:46px;height:50px;margin-top:-4px}.by{font-size:min(.86rem,3.45vw)}
+/* เหนือแผงเลื่อน = พาดหัวตัวใหญ่ ใต้แผง = .ctx บรรทัดเดียวทุกจอ ชิดแผง (เจ้าของขอสลับ แล้วขอขยาย + semi bold 23 ธ.ค. 69) */
+.toc{margin-top:34px}.toc h2{display:block;margin:0 0 96px;text-align:center;font-size:min(2.35rem,8.8vw);line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+.ctx{position:relative;margin:10px -12px 0;text-align:center;font-size:min(1.5rem,4.9vw);font-weight:600;line-height:1.5;white-space:nowrap}.ctx span{display:inline-block}
+.pg img{box-shadow:0 10px 24px -10px rgba(0,40,35,.55)}
+.bonus{margin-top:48px}
+/* โผล่ตอนเลื่อนถึง: สคริปต์ใส่ .rv ให้ แล้วใส่ .on เมื่อเข้าจอ */
+.rv{opacity:0;translate:0 44px;transition:opacity .7s ease-out,translate .9s cubic-bezier(.16,1,.3,1),rotate .9s cubic-bezier(.2,1.2,.3,1),scale .9s cubic-bezier(.16,1,.3,1)}
+.bonus img.rv:not(.on){rotate:-14deg;scale:.82}
+.rv.on{opacity:1;translate:0 0;rotate:0deg;scale:1}
+.intro .view>.sky,.intro .view>.grid{animation:skyin 1.5s cubic-bezier(.16,1,.3,1) .1s both}
+@keyframes skyin{from{opacity:0;translate:0 90px}}
+.calm.intro .view>.sky,.calm.intro .view>.grid{animation:none}
+@media (min-width:600px){.grid{--l:12%;--r:88%}.author img{width:55px;height:60px}.by{font-size:.95rem}}
+/* จอคอม: แสงโค้งอยู่กับจอ ไม่เลื่อนตามหน้า · จุดต่ำสุดอยู่ใต้คอลัมน์ข้อความ (หลังแถบซื้อ) ปลายซ้ายกวาดขึ้นหลังปก ข้อความเลยอยู่บนพื้นดำตลอด */
+@media (min-width:880px){
+:root{--col:calc(var(--side) + var(--book) * var(--over) + var(--gap));--cx:calc(var(--col) + 270px);--rx:70vw;--ry:72vh;--rim:calc(100vh - 6px)}
+.stage{background:none}
+.sky{position:fixed;inset:0;height:auto;margin:0}
+.sky .g{background:var(--grain) 0 0/var(--grain-size),radial-gradient(var(--rx) var(--ry) at var(--cx) calc(var(--rim) - var(--ry)),var(--paper) 66%,#071B18 78%,#0A4039 88%,#0D8478 96%,#22C3AF 103%,#2BD3BE 112%,#17A796 130%,#0C6D62 165%,#083B36 220%);background-blend-mode:overlay,normal;
+-webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%)}
+.sky .r{-webkit-mask-image:linear-gradient(transparent 20%,#000 62%);mask-image:linear-gradient(transparent 20%,#000 62%)}
+.sky .mv{bottom:-90px}
+.toc h2{margin-bottom:22px}
+.bar{left:0;padding-left:var(--col)}
+.grid{--l:calc(var(--col) - 26px);--r:calc(var(--col) + 566px)}
+}</style>
 </head>
 <body>
 <header class="stage">
-<canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
 <div class="in">
 <a class="crumb" href="/" aria-label="ย้อนกลับไปหน้ารวมลิงก์ BearLink"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5"/></svg>ย้อนกลับ</a>
-<p class="tagline"><b>เว็บฝึก</b> พร้อม <b>ไฟล์ PDF</b></p>
 <div class="hero">
 <div class="pad"><img src="/vocab500/ipad.webp" width="720" height="1036" alt="เว็บทำโจทย์ Vocab 500 แบบออนไลน์บน iPad"></div>
 <button type="button" class="book" id="book" aria-label="ดูตัวอย่างหน้าในเล่มเต็มจอ"><img src="/vocab500/cover.webp" width="600" height="848" alt="ปก โจทย์ Vocab 500 เสริมก่อนสอบ A-Level"></button>
@@ -622,13 +781,17 @@ html.qfull{background:#EEEEF0}
 <section class="view" id="info" tabindex="-1" aria-label="รายละเอียด">
 <p class="kick" data-c="kicker">รวมโจทย์</p>
 <h1 data-c="title">VOCAB 500 ข้อ</h1>
+<div class="grid" aria-hidden="true"><i class="h"></i><i class="v p0"></i><i class="v p1"></i>
+<svg class="x p0" viewBox="0 0 240 240"><defs><radialGradient id="xg" gradientUnits="userSpaceOnUse" cx="120" cy="120" r="120"><stop offset="0" stop-color="#F1FFFC"/><stop offset=".22" stop-color="#94F3E1"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></radialGradient></defs><path id="xp" stroke="url(#xg)" stroke-width="1.5" d="M122.6 0V115a2.4 2.4 0 0 0 2.4 2.4H240M0 122.6H115a2.4 2.4 0 0 1 2.4 2.4V240"/></svg>
+<svg class="x p1" viewBox="0 0 240 240"><use href="#xp"/></svg><div class="bw"><i class="bm p0"></i><i class="bm p1"></i></div></div>
 <div class="duo">
-<a class="btn go" href="#quiz" id="try"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>เริ่มทำ</a>
-<a class="btn dark" href="#pages" id="peek"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>ดูตัวอย่าง</a>
+<a class="btn go" href="#quiz" id="try"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>เริ่มทำ<span class="gl" aria-hidden="true"><span class="rg"><i class="c"></i><i class="w"></i></span></span></a>
+<a class="btn dark" href="#pages" id="peek"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>ดูตัวอย่าง<span class="gl" aria-hidden="true"><span class="rg"><i class="c"></i><i class="w"></i></span></span></a>
 </div>
 <div class="author"><img src="/vocab500/author.webp" width="165" height="180" alt=""><p class="by" id="by">ออกแบบโดย พี่เจได <b>A-level ENG 86.25</b>
 คณะศึกษาศาสตร์ (TESOL) KKU</p></div>
-<section class="toc" aria-labelledby="toc-h"><h2 id="toc-h">ศัพท์กว่า 2,000 + คำ</h2>
+<div class="sky" aria-hidden="true"><div class="mv"><i class="g"></i><i class="r"></i></div></div>
+<section class="toc" aria-labelledby="toc-h"><h2 id="toc-h">จำศัพท์ไวกว่าคู่แข่ง</h2>
 <div class="rail pgs" data-dir="right"><ol class="track" aria-label="ตัวอย่างหน้าในเล่ม">
 <li class="pg"><img src="/vocab500/s/01-e4a6b5ca.webp" width="220" height="311" alt="หน้าเปิดบทที่ 1" loading="lazy"></li>
 <li class="pg"><img src="/vocab500/s/02-477f6935.webp" width="220" height="311" alt="โจทย์หน้าแรก บทที่ 1" loading="lazy"></li>
@@ -654,9 +817,10 @@ html.qfull{background:#EEEEF0}
 <li class="pg"><img src="/vocab500/s/22-f2e065d1.webp" width="220" height="311" alt="หน้าเปิดเฉลย บทที่ 8" loading="lazy"></li>
 <li class="pg"><img src="/vocab500/s/23-c2ff4b78.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 8" loading="lazy"></li>
 <li class="pg"><img src="/vocab500/s/24-f243a838.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 8" loading="lazy"></li>
-</ol></div></section>
-<aside class="bonus" id="bonus"><p class="hk"><b>เป็นคน 1%</b><b>ที่เตรียมตัวเร็วกว่า</b></p><img src="/vocab500/bonus.webp" width="300" height="387" alt="ตัวอย่างชีท idioms ที่แถม" loading="lazy" decoding="async"><p><span data-c="bonus">แถมฟรีชีท
-idioms 100</span></p></aside>
+</ol></div>
+<p class="ctx"><span>บริบทและสำนวนใกล้เคียง</span> <span>A-level ฉบับจริง</span></p></section>
+<aside class="bonus" id="bonus"><img src="/vocab500/bonus.webp" width="300" height="387" alt="ตัวอย่างชีท idioms ที่แถม" loading="lazy" decoding="async"><p><span data-c="bonus">แถมฟรี
+ชีท idioms 100 สำนวน<small>(มูลค่า 59.-)</small></span></p></aside>
 </section>
 
 <section class="view" id="quiz" tabindex="-1" aria-label="ลองทำ" hidden>
@@ -693,6 +857,33 @@ idioms 100</span></p></aside>
 <button type="button" class="nx" aria-label="หน้าถัดไป"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></button>
 </div>
 
+<!-- หมีถือจดหมายแจก mock A-Level (เจ้าของขอ 23 ธ.ค. 69 "เอาหมีไว้ในเว็บ /vocab500") · ข้อความกับลิงก์อยู่ที่ config.letter สคริปต์ letter ใส่ให้ · หน้าตาดู CSS "หมีถือจดหมาย" -->
+<div class="lt" id="lt" role="dialog" aria-modal="true" aria-label="มีจดหมายถึงน้อง" hidden>
+<div class="lt-st">
+<p class="lt-hi"></p>
+<div class="lt-b"><div class="lt-w"><img data-src="/vocab500/letter-bear.webp" alt="" width="236" height="319"><img class="hat" data-src="/vocab500/letter-hat.webp" alt="" width="212" height="149"><svg class="lt-f1" viewBox="-1 -2.58 2 2.7"><g fill="#1A110D"><circle cx="-.285" cy="-1.67" r=".066"/><circle cx=".285" cy="-1.67" r=".066"/></g><g fill="#fff"><circle cx="-.307" cy="-1.694" r=".02"/><circle cx=".263" cy="-1.694" r=".02"/></g></svg><svg class="lt-f2" viewBox="-1 -2.58 2 2.7"><path d="M-.35-1.65q.065-.09.13 0M.22-1.65q.065-.09.13 0" fill="none" stroke="#1A110D" stroke-width=".042" stroke-linecap="round"/><g fill="#FF808C" opacity=".38"><ellipse cx="-.45" cy="-1.5" rx=".085" ry=".05"/><ellipse cx=".45" cy="-1.5" rx=".085" ry=".05"/></g></svg><svg viewBox="-1 -2.58 2 2.7"><path d="M0-1.64v.055M-.056-1.528 0-1.585l.056.057" fill="none" stroke="#1A110D" stroke-width=".026" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="lt-ev"><div class="lt-wg">
+<svg class="bk" viewBox="0 0 288 176" aria-hidden="true"><rect width="288" height="176" rx="14" fill="#0A5F57"/></svg>
+<div class="lt-fl" aria-hidden="true"><svg viewBox="0 0 288 116"><path class="fi" d="M14 0h260q9 0 3 7L156 109q-12 9-24 0L11 7Q5 0 14 0z"/><path class="fo" d="M14 0h260q9 0 3 7L156 109q-12 9-24 0L11 7Q5 0 14 0z"/></svg></div>
+<div class="lt-cl"><div class="lt-pp">
+<h2><b></b> <i></i></h2>
+<div class="tx"></div>
+<p class="fr"></p>
+<p class="pg"></p>
+<a class="lt-go" target="_blank" rel="noopener"></a>
+</div></div>
+<svg class="ft" viewBox="0 0 288 176" aria-hidden="true"><path d="M0 14Q0 4 9 10L128 96q16 11 32 0L279 10q9-6 9 4v148q0 14-14 14H14q-14 0-14-14z" fill="#22B5A5"/><path d="M5 170 124 97M283 170 164 97" stroke="#14897D" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/><path d="M2 12Q2 7 9 12L128 98q16 11 32 0L279 12q7-5 7 0" fill="none" stroke="#7FE6DA" stroke-opacity=".7" stroke-width="2"/></svg>
+<svg class="sl" viewBox="-24 -24 48 48" aria-hidden="true"><circle r="21" fill="#fff"/><circle r="17" fill="none" stroke="#CDEDE9" stroke-width="1.5"/><g fill="#0D9488"><ellipse cx="0" cy="4.2" rx="6" ry="4.8"/><circle cx="-7.2" cy="-1.6" r="2.5"/><circle cx="-2.7" cy="-5.4" r="2.7"/><circle cx="2.7" cy="-5.4" r="2.7"/><circle cx="7.2" cy="-1.6" r="2.5"/></g></svg>
+</div></div>
+<div class="lt-b lt-ar" aria-hidden="true"><div class="lt-w"><img class="al" data-src="/vocab500/letter-arm.webp" alt="" width="59" height="118"><img class="ar" data-src="/vocab500/letter-arm.webp" alt="" width="59" height="118"></div></div>
+<button type="button" class="lt-op" id="lt-op" aria-label="เปิดจดหมาย"></button>
+<p class="lt-tp" aria-hidden="true"></p>
+<div class="lt-bt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<button type="button" class="lt-x" id="lt-x" aria-label="ปิดจดหมาย"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<button type="button" class="lt-dk" id="lt-dk" aria-label="เปิดจดหมายจากพี่เจได" hidden><span class="pk"><span class="bd"><img data-src="/vocab500/letter-bear.webp" alt="" width="60" height="81"><img class="hat" data-src="/vocab500/letter-hat.webp" alt="" width="54" height="38"><svg class="lt-f1" viewBox="-1 -2.58 2 2.7"><g fill="#1A110D"><circle cx="-.285" cy="-1.67" r=".066"/><circle cx=".285" cy="-1.67" r=".066"/></g><g fill="#fff"><circle cx="-.307" cy="-1.694" r=".02"/><circle cx=".263" cy="-1.694" r=".02"/></g></svg><svg class="lt-f2" viewBox="-1 -2.58 2 2.7"><path d="M-.35-1.65q.065-.09.13 0M.22-1.65q.065-.09.13 0" fill="none" stroke="#1A110D" stroke-width=".042" stroke-linecap="round"/><g fill="#FF808C" opacity=".38"><ellipse cx="-.45" cy="-1.5" rx=".085" ry=".05"/><ellipse cx=".45" cy="-1.5" rx=".085" ry=".05"/></g></svg><svg viewBox="-1 -2.58 2 2.7"><path d="M0-1.64v.055M-.056-1.528 0-1.585l.056.057" fill="none" stroke="#1A110D" stroke-width=".026" stroke-linecap="round" stroke-linejoin="round"/></svg></span><svg class="me2" viewBox="0 0 44 30"><rect x="1" y="1" width="42" height="28" rx="4" fill="#2BC4B3"/><path d="M2 3 20 17q2 1.6 4 0L42 3" fill="none" stroke="#0B6E65" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="17.5" r="5" fill="#fff"/><circle cx="22" cy="17.5" r="2" fill="#0D9488"/></svg></span></button>
+
 <script>
 (function () {
   "use strict";
@@ -728,6 +919,29 @@ idioms 100</span></p></aside>
   ["pointerdown", "touchstart", "scroll", "keydown"].forEach(function (n) { addEventListener(n, function () { track(); }, { once: true, passive: true }); });
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-buy]"); if (a) track("buy:" + a.getAttribute("data-buy"), "buy"); });
 
+  // ---------- หิมะตกทั้งหน้า (เจ้าของขอ 23 ธ.ค. 69) ----------
+  // สร้างครั้งเดียวแล้วจบ ไม่มีลูปวาด ไม่ฟังการเลื่อนจอ การขยับอยู่ใน CSS ".snow" ทั้งหมด · สลับแท็บเบราว์เซอร์หยุดให้เอง
+  // หมดหน้าหนาวแล้วอยากเอาออก: SNOW = false · N = จำนวนกลุ่มบนจอคอม, PHONE = บนมือถือ (กลุ่มละ 4 เม็ด กลุ่มที่เกินซ่อนด้วย class w)
+  // d = ระยะใกล้ (0 ไกล เล็ก ช้า จาง → 1 ใกล้ ใหญ่ เร็ว ชัด) · กลุ่มวางด้วยลำดับ R2 กระจายทั่วจอ ไม่กระจุก · เม็ดในกลุ่มอยู่คนละมุม
+  var SNOW = true;
+  (function snow() {
+    if (!SNOW || REDUCE.matches) return;
+    var N = 24, PHONE = 11, R = Math.random, wrap = el("div", "snow"), g = [];
+    wrap.setAttribute("aria-hidden", "true");
+    for (var k = 0; k < 2; k++) g.push(wrap.appendChild(el("div")));
+    for (var i = 0; i < N; i++) {
+      var d = (i * 0.618034 + R() * 0.2) % 1, t = 19 - 9 * d - R(), c = el("i", i >= PHONE ? "w" : "");
+      c.style.cssText = "left:" + ((0.5 + i * 0.7548776662) % 1 * 100).toFixed(1) + "%;animation-duration:" + t.toFixed(1) + "s;animation-delay:-" + ((0.5 + i * 0.569840291) % 1 * t).toFixed(1) + "s";
+      for (var j = 0; j < 4; j++) {
+        var fx = j === i % 4 && i % 4 !== 3, z = (fx ? 6 + 4 * d : 2 + 2.2 * d + 0.8 * R()).toFixed(1), f = el("b", fx ? "fx" : "");
+        f.style.cssText = "left:" + (j % 2 * 60 + R() * 48).toFixed(0) + "px;top:" + ((j >> 1) * 60 + R() * 48).toFixed(0) + "px;width:" + z + "px;height:" + z + "px;opacity:" + (0.65 + 0.35 * d).toFixed(2);
+        c.appendChild(f);
+      }
+      g[i % 2].appendChild(c);
+    }
+    document.body.appendChild(wrap);
+  })();
+
   // ---------- ข้อความจาก config ----------
   var CFG = { name: C.name, title: C.title, kicker: C.kicker, bonus: C.bonus, price: C.price, was: C.was, barName: C.barName, lineId: C.lineId };
   // แถบซื้อโชว์ตลอด: เนื้อหาเว้นที่ด้านล่างเท่าความสูงแถบ (แถบสูงขึ้นได้ตอนจอแคบ/ตัวหนังสือใหญ่)
@@ -758,102 +972,10 @@ idioms 100</span></p></aside>
   // แอนิเมชันเปิดหน้า เล่นครั้งเดียว: เอาคลาส intro ออกเมื่อจบ (กันเล่นซ้ำตอนสลับหน้า)
   setTimeout(function () { document.documentElement.classList.remove("intro"); }, 1600);
 
-  // ตอนกดตรวจคำตอบ หน้าลองทำตั้งเวลานี้ไว้ (แสงวิ่ง + เลื่อนไปหน้าเฉลย ~0.65 วินาที) แสงระยิบกับพื้นจุดไฟหยุดวาดถึงตอนนั้น ให้เครื่องว่างเล่นเอฟเฟกต์
-  // (วัด 20 ธ.ค. 69 บนเครื่องจำลองมือถือช้า: สองอย่างนี้กินเวลาเครื่องเกือบหมดแม้หน้าอยู่เฉยๆ ถ้ามาตรงจังหวะเอฟเฟกต์ เฟรมหลุด)
-  var FXHOLD = 0;
   // QFULL = กำลังอยู่หน้าลองทำเต็มจอ (view "quiz") · ไฟ LED ที่เคยหยุดวาดตามค่านี้เอาออกแล้ว 21 ธ.ค. 69
   var QFULL = false;
-  // ---------- แสงระยิบรอบเล่ม (หน้าตาดู CSS .sparks) ----------
-  // เม็ดแสง 3 แบบเหมือนในคลิปที่เจ้าของส่งมา: far = จุดเล็กคม อยู่ไกล กะพริบถี่ · mid = ดาวแกนขาวรัศมีส้ม · near = วงกลมเบลอสีส้ม (ใกล้ หลุดโฟกัส ลอยเร็วกว่า)
-  // เกิดรอบๆ ปก (ยิ่งใกล้ขอบปกยิ่งเยอะ ตั้งที่ FALL) ลอยขึ้นช้าๆ เฉียงซ้ายนิดๆ ส่ายไปมา จางเข้า → กะพริบ → จางออก แล้วไปเกิดที่ใหม่
-  // ใกล้ขอบ canvas ค่อยๆ จาง (ไม่โดนตัดเป็นเส้น) · มือถือ: กว้างเต็มจอ ลงมาเลยก้นปกนิดเดียว ไม่ทับข้อความ · จอคอม: ทั้งแผง + เลยขวาปก 40px (ไม่ถึงข้อความ)
-  // วาดเฉพาะตอนปกอยู่บนจอ · สลับแท็บแล้วหยุดเอง · ลดการเคลื่อนไหว (ถ้าปิด FORCE_MOTION) = วาดครั้งเดียวเป็นภาพนิ่ง
-  (function () {
-    var cv = $("#sparks"), book = $("#book"), stage = $(".stage"), pad = $(".pad");
-    if (!cv || !book || !stage || !cv.getContext) return;
-    var ctx = cv.getContext("2d"), still = REDUCE.matches;
-    var COUNT = { far: 18, mid: 9, near: 6 }, FALL = 55, EDGE = 24, FPS = 30; // FPS: เม็ดแสงลอยช้า (ไม่เกิน ~20 px/วินาที) วาด 30 ครั้งต่อวินาทีก็ขยับไม่ถึง 1 px ต่อครั้ง ดูเหมือน 60
-    function sprite(stops) {
-      var c = document.createElement("canvas"), x, g; c.width = c.height = 64; x = c.getContext("2d");
-      g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-      stops.forEach(function (st) { g.addColorStop(st[0], st[1]); });
-      x.fillStyle = g; x.fillRect(0, 0, 64, 64); return c;
-    }
-    var SPR = {
-      far: sprite([[0, "rgba(255,255,255,1)"], [.3, "rgba(238,251,251,.95)"], [.55, "rgba(151,234,234,.38)"], [1, "rgba(77,218,207,0)"]]),
-      mid: sprite([[0, "rgba(255,255,255,1)"], [.14, "rgba(255,255,255,1)"], [.26, "rgba(218,246,247,.88)"], [.45, "rgba(118,227,224,.4)"], [.72, "rgba(63,215,199,.12)"], [1, "rgba(43,211,190,0)"]]),
-      near: sprite([[0, "rgba(101,224,215,.55)"], [.7, "rgba(91,222,209,.48)"], [.86, "rgba(143,232,228,.6)"], [1, "rgba(51,213,193,0)"]])
-    };
-    var W = 0, H = 0, B = { l: 0, t: 0, r: 0, b: 0 }, dpr = 1, P = [], raf = 0, last = 0, seen = true;
-    function rnd(a, b) { return a + Math.random() * (b - a); }
-    function place(p) {
-      var x = 0, y = 0;
-      for (var n = 0; n < 30; n++) {
-        x = Math.random() * W; y = Math.random() * H;
-        var dx = Math.max(B.l - x, 0, x - B.r), dy = Math.max(B.t - y, 0, y - B.b), d = Math.sqrt(dx * dx + dy * dy);
-        if (d > 3 && Math.random() < Math.exp(-d / FALL)) break;
-      }
-      p.x0 = x; p.y0 = y;
-    }
-    function spawn(p, k) {
-      p.k = k;
-      p.d = k === "far" ? rnd(3, 5) : k === "mid" ? rnd(10, 16) : rnd(5, 9);             // ขนาดที่วาด (px) · เจ้าของขอเล็กจิ๋ว 6 ธ.ค. 69 (เดิม 6–10 / 30–52 / 16–34)
-      p.a = k === "far" ? rnd(.7, 1) : k === "mid" ? rnd(.85, 1) : rnd(.3, .55);        // ความสว่าง
-      p.vy = -(k === "far" ? rnd(4, 9) : k === "mid" ? rnd(6, 13) : rnd(10, 20));        // ลอยขึ้นกี่ px/วินาที
-      p.vx = rnd(-4, 1.5);                                                               // เฉียงซ้ายนิดๆ แบบในคลิป
-      p.wa = rnd(3, 10); p.wf = 6.283 / rnd(4, 9); p.wp = rnd(0, 6.283);                 // ส่ายไปมา
-      p.tf = k === "far" ? rnd(2.2, 5) : rnd(.7, 1.8); p.tp = rnd(0, 6.283);             // กะพริบ
-      p.life = rnd(5, 11); p.age = 0;
-      place(p); return p;
-    }
-    function measure() {
-      var s = stage.getBoundingClientRect(), b = book.getBoundingClientRect(), d = pad ? pad.getBoundingClientRect() : b;
-      if (!b.width) return;
-      // เลยขวาปก 40px แต่ไม่เกินขอบจอ (มือถือปกขยับไปขวาเพื่อเว้นที่ให้ iPad ถ้าเกินจอหน้าจะเลื่อนข้างได้) · เม็ดแสงเกิดรอบปก + iPad
-      W = Math.max(s.width, Math.min(b.right + 40, document.documentElement.clientWidth) - s.left); H = Math.max(s.height, b.bottom + 16 - s.top);
-      B = { l: Math.min(b.left, d.left) - s.left, t: Math.min(b.top, d.top) - s.top, r: b.right - s.left, b: b.bottom - s.top };
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cv.style.width = W + "px"; cv.style.height = H + "px";
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      // วัดใหม่ (หมุนจอ/ปกขยับ) ไม่ย้ายเม็ดที่ลอยอยู่ เม็ดที่หลุดขอบจะจางหายแล้วไปเกิดในกรอบใหม่เอง
-      if (!P.length) Object.keys(COUNT).forEach(function (k) { for (var i = 0; i < COUNT[k]; i++) { var p = spawn({}, k); p.age = still ? p.life / 2 : rnd(0, p.life); P.push(p); } });
-      draw(0);
-    }
-    function draw(dt) {
-      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalCompositeOperation = "lighter";
-      P.forEach(function (p) {
-        p.age += dt; if (p.age > p.life) spawn(p, p.k);
-        var t = p.age, x = p.x0 + p.vx * t + p.wa * Math.sin(t * p.wf + p.wp), y = p.y0 + p.vy * t;
-        var env = Math.min(1, t / 1.4, (p.life - t) / 1.8), tw = .5 + .5 * Math.sin(t * p.tf * 6.283 / 3 + p.tp);
-        tw = p.k === "far" ? .3 + .7 * tw * tw : p.k === "mid" ? .68 + .32 * tw : .85 + .15 * tw;
-        var edge = Math.max(0, Math.min(1, x / EDGE, (W - x) / EDGE, y / EDGE, (H - y) / EDGE));
-        var al = p.a * env * env * (3 - 2 * env) * tw * edge;
-        if (al <= .01) return;
-        ctx.globalAlpha = al; ctx.drawImage(SPR[p.k], x - p.d / 2, y - p.d / 2, p.d, p.d);
-      });
-    }
-    // ขอเฟรมเฉพาะตอนจะวาด (FPS ครั้งต่อวินาที) · เดิมวาดทุกเฟรม (60) ทั้งหน้าเลยต้องสร้างเฟรมใหม่ทุก 16 ms: วัด 20 ธ.ค. 69 กินเวลาเครื่องราว 3 ใน 4 บนมือถือช้า
-    // raf เก็บทั้งเลข setTimeout และเลขขอเฟรม (go() ดูแค่ว่ามีรอบรออยู่ไหม)
-    function loop(now) {
-      raf = 0; if (!seen || document.hidden) return;
-      var hold = FXHOLD - performance.now();
-      if (hold <= 0) draw(last ? Math.min(.05, (now - last) / 1000) : 0);
-      last = now;
-      raf = setTimeout(function () { raf = requestAnimationFrame(loop); }, Math.max(hold, 1000 / FPS - 8));
-    }
-    function go() { if (!still && !raf && seen && !document.hidden) { last = 0; raf = requestAnimationFrame(loop); } }
-    measure();
-    addEventListener("resize", measure);
-    if ("ResizeObserver" in window) new ResizeObserver(function () { measure(); }).observe(stage);
-    setTimeout(measure, 1700); // ปกเลื่อนขึ้นตอนเปิดหน้า (intro) จบแล้ว วัดตำแหน่งใหม่
-    if (still) return;
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; go(); }).observe(cv);
-    document.addEventListener("visibilitychange", go);
-    go();
-  })();
-
   $$("[data-c]").forEach(function (e) { var v = CFG[e.getAttribute("data-c")]; if (v != null) e.textContent = v; });
+  $$('[data-c="bonus"]').forEach(function (e) { var m = /^([\s\S]+)\n(\([^\n]*\))$/.exec(C.bonus || ""); if (m) { e.textContent = m[1]; e.appendChild(el("small", "", m[2])); } }); // "(มูลค่า ...)" ตัวเล็กจาง
   if (!(C.was > C.price)) $("#was").hidden = true; // ไม่มีราคาเต็ม (หรือไม่ได้ลด) = ไม่แสดง "(ลดจาก ...)"
   $$("a[data-buy]").forEach(function (a) { a.href = C.buyUrl; });
 
@@ -1175,7 +1297,7 @@ idioms 100</span></p></aside>
   // ปุ่มใบ้ความหมาย = คำแปลของคำตอบ (แบบ practice) ใช้ได้ข้อละครั้ง · คะแนนนับจากคำตอบที่ค้างอยู่ตอนกดไปหน้าคะแนน
   var box = $("#qbox"), qi = 0, ans = [], hint = [], sel = null, started = false, busy = false, barW = 0;
   var STEM = true; try { STEM = localStorage.getItem("bwy-v500-stem") !== "0"; } catch (e) {} // สวิตช์ "แสดงโจทย์" (ดู CSS .qv .stg)
-  var L4 = ["A", "B", "C", "D"], DKQ = matchMedia("(prefers-color-scheme: dark)"), OK = "#3ACC04", NO = "#FF3B30";
+  var L4 = ["A", "B", "C", "D"], DKQ = { matches: true }, OK = "#3ACC04", NO = "#FF3B30";
   function ACC() { return DKQ.matches ? "#2DD4BF" : "#0D9488"; } // = --brand ของโหมดนั้น
   SVG.ok = '<path d="M5 12.5l4.5 4.5L19 7.5"/>'; SVG.no = '<path d="M7 7l10 10M17 7L7 17"/>';
   SVG.next = '<path d="M5 12h14M13 6l6 6-6 6"/>'; SVG.prev = '<path d="M19 12H5M11 6l-6 6 6 6"/>';
@@ -1469,7 +1591,7 @@ idioms 100</span></p></aside>
   function warpPrep() {
     var K = wkStart();
     if (!K && !Element.prototype.animate) return null;
-    var W = innerWidth, H = innerHeight, dark = matchMedia("(prefers-color-scheme: dark)").matches, key = [W, H, dark].join();
+    var W = innerWidth, H = innerHeight, dark = true, key = [W, H, dark].join();
     if (WP && WP.key === key && (WP.wk ? !!WK : WP.box.isConnected)) return WP;
     if (WP && WP.box) WP.box.remove();
     var R = Math.hypot(W, H) / 2, m = Math.min(W, H), L = dark ? [58, 72, 94] : [50, 52, 60];
@@ -1549,7 +1671,6 @@ idioms 100</span></p></aside>
     if (sel === null || ans[qi] != null) return;
     if (!started) { started = true; track("start"); }
     var ok = sel === Q[qi].answer;
-    FXHOLD = performance.now() + 650;
     ans[qi] = sel; sel = null; glideRender();
     if (!ok) warpShow(false);
     var nb = $('[data-act="next"]', box);
@@ -1682,7 +1803,7 @@ idioms 100</span></p></aside>
       $$(":scope > li:not([aria-hidden])", src).forEach(function (li) { tr.appendChild(li.cloneNode(true)); });
       rail.appendChild(tr); offer.appendChild(rail);
     }
-    var bo = $("#bonus"); if (bo && !bo.hidden) { var bc = bo.cloneNode(true); bc.removeAttribute("id"); offer.appendChild(bc); }
+    var bo = $("#bonus"); if (bo && !bo.hidden) { var bc = bo.cloneNode(true); bc.removeAttribute("id"); var hk = el("p", "hk"); hk.appendChild(el("b", "", $("#toc-h").textContent)); bc.insertBefore(hk, bc.firstChild); $$(".rv", bc).forEach(function (e) { e.classList.remove("rv", "on"); }); offer.appendChild(bc); }
     // กล่องซื้อ (เจ้าของส่งรูปมา 6 ธ.ค. 69): ไม่มีราคาเต็ม (was) = ไม่แสดง "(ปกติ ...)" · โลโก้ LINE โคลนจากปุ่มในแถบซื้อ
     var bz = el("div", "rs-buy"), pr = el("p", "pr"), buy = el("a", "btn line");
     if (C.offerName) bz.appendChild(el("p", "nm", C.offerName));
@@ -1853,6 +1974,93 @@ idioms 100</span></p></aside>
   lb.addEventListener("click", function (e) { if (Date.now() - dragged < 350) return; if (e.target.tagName === "FIGURE") closeLb(); });
   addEventListener("keydown", function (e) { if (lb.hidden || closing) return; if (e.key === "Escape") closeLb(); else if (e.key === "ArrowRight") go(cur + 1); else if (e.key === "ArrowLeft") go(cur - 1); });
   $("#book").addEventListener("click", function () { openLb(0); });
+
+  // ---------- แสงโค้ง + เส้นตารางตามการเลื่อน (หน้าตาดู CSS "สไตล์แสงโค้ง") ----------
+  // p = เลื่อนไปแล้วกี่ส่วน (0 บนสุด → 1 แสงโค้งมาถึงกลางจอ · จอคอม = เลื่อนถึงท้ายหน้า) · คำนวณเฉพาะตอนเลื่อน ไม่มีลูปวาดค้าง
+  (function arc() {
+    var mv = $(".sky .mv"), r = $(".sky .r"), bw = $(".grid .bw"), end = 1, last = -1, pend = 0;
+    if (REDUCE.matches) { r.style.opacity = 1; return; }
+    function on(e) { if (e.classList.contains("on")) return; e.classList.add("on"); setTimeout(function () { e.classList.remove("rv", "on"); }, 1000); }
+    function draw() {
+      pend = 0; if (now !== "info") return;
+      if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) $$("#info .rv").forEach(on); // ถึงท้ายหน้าแล้ว ไม่มีอะไรค้างซ่อน
+      var p = Math.max(0, Math.min(1, scrollY / end)); if (p === last) return; last = p;
+      var b = Math.min(1, p / .7);
+      mv.style.transform = "translate3d(0," + ((1 - p) * 64).toFixed(1) + "px,0)"; r.style.opacity = (.3 + .7 * p * p * (3 - 2 * p)).toFixed(3);
+      bw.style.transform = "translate3d(0," + (b * 470).toFixed(1) + "px,0)"; bw.style.opacity = Math.min(1, b * 6, (1 - b) * 4).toFixed(3);
+    }
+    function soon() { if (!pend) pend = requestAnimationFrame(draw); }
+    function size() {
+      if (now !== "info") return;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      end = Math.max(160, innerWidth >= 880 ? max : Math.min(max, $(".toc").getBoundingClientRect().top + scrollY + 130 - innerHeight * .46)); last = -1; soon();
+    }
+    size(); addEventListener("scroll", soon, { passive: true }); addEventListener("resize", size); setTimeout(size, 1700);
+    if (window.ResizeObserver) new ResizeObserver(size).observe($("#info"));
+    if (!("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (e) { $("#info .duo").classList.toggle("off", !e[e.length - 1].isIntersecting); }).observe($("#info .duo")); // ปุ่มพ้นจอ = แสงรอบปุ่มหยุด
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { on(e.target); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -7% 0px" });
+    $$("#info .toc h2,#info .rail,#info .ctx,#info .bonus>*").forEach(function (e) { e.classList.add("rv"); io.observe(e); });
+  })();
+
+  // ---------- หมีถือจดหมายแจก mock A-Level (เจ้าของขอ 23 ธ.ค. 69) ----------
+  // ข้อความ/ลิงก์อยู่ที่ config.letter · ลบ config.letter ออก = ไม่มีหมี · เปลี่ยนของแจกให้เปลี่ยน letter.id ด้วย ทุกเครื่องจะเห็นจดหมายใหม่อีกครั้ง
+  // เด้งเองครั้งเดียวต่อเครื่อง และเฉพาะตอนอยู่หน้ารายละเอียดเฉยๆ (ไม่แทรกตอนกำลังลองทำ ดูตัวอย่าง หรือสั่งซื้อ) ไม่งั้นโชว์แค่หมีตัวเล็ก
+  // สถิติ exam: vocab500:letter:open = แตะเปิดซอง · vocab500:letter:mock = กดปุ่มไป Google Drive
+  (function letter() {
+    var M = C.letter, lt = $("#lt"), dk = $("#lt-dk"), op = $("#lt-op"), x = $("#lt-x"), KEY = "bwy-letter", back = null;
+    if (!M || !M.url) return;
+    var go = $(".lt-go", lt);
+    if (!M.hat) $$("#lt .hat,#lt-dk .hat").forEach(function (h) { h.remove(); });
+    function put(sel, t) { var e = $(sel, lt); String(t || "").split("\n").forEach(function (l, i) { if (i) e.appendChild(el("br")); e.appendChild(document.createTextNode(l)); }); }
+    put(".lt-hi", M.hello); put(".lt-tp", M.tap); put("h2 b", M.hi); put("h2 i", M.to); put(".fr", M.from); put(".pg", M.page); put(".lt-go", M.btn);
+    M.text.split("\n\n").forEach(function (t, i) { $(".tx", lt).appendChild(el("p")); put(".tx p:nth-child(" + (i + 1) + ")", t); });
+    go.href = M.url;
+    // หมีโผล่ขอบขวา: มือถืออยู่ข้างปก เหนือชื่อเล่ม · จอคอมอยู่แถวผู้ทำ (ข้างชื่อเป็นปุ่ม)
+    function place() {
+      var pc = innerWidth >= 880, r = $(pc ? ".author" : "#book").getBoundingClientRect(), h = parseFloat(getComputedStyle(dk).height);
+      if (r.height) dk.style.top = Math.round(r.top + scrollY + (pc ? r.height / 2 - h / 2 : r.height + 34 - h)) + "px";
+    }
+    function peek() { dk.hidden = false; place(); }
+    function seen() { try { return localStorage.getItem(KEY) === M.id; } catch (e) { return false; } }
+    function mark() { try { localStorage.setItem(KEY, M.id); } catch (e) {} }
+    function busy() { return now !== "info" || INTRO || !lb.hidden || !$("#ls").hidden; }
+    function fit() { lt.style.setProperty("--k", Math.min(1.35, (innerHeight - 24) / 584, (innerWidth - 16) / 344).toFixed(3)); }
+    function show() {
+      fit(); dk.hidden = true; lt.classList.remove("open", "bye"); lt.hidden = false; back = document.activeElement;
+      document.documentElement.style.overflow = "hidden"; op.focus({ preventScroll: true });
+    }
+    function open() {
+      if (lt.classList.contains("open")) return;
+      lt.classList.add("open"); mark(); track("letter:open");
+      setTimeout(function () { if (!lt.hidden) go.focus({ preventScroll: true }); }, 1350);
+    }
+    function close() {
+      if (lt.hidden || lt.classList.contains("bye")) return;
+      mark(); lt.classList.add("bye"); document.documentElement.style.overflow = "";
+      setTimeout(function () { lt.hidden = true; peek(); if (back && back.focus) back.focus({ preventScroll: true }); }, 200);
+    }
+    op.addEventListener("click", open); x.addEventListener("click", close); dk.addEventListener("click", show);
+    go.addEventListener("click", function () { track("letter:mock"); });
+    lt.addEventListener("click", function (e) { if (e.target === lt) close(); });
+    addEventListener("popstate", close);
+    addEventListener("resize", function () { if (!lt.hidden) fit(); if (!dk.hidden) place(); });
+    if (window.ResizeObserver) new ResizeObserver(function () { if (!dk.hidden) place(); }).observe($("#info"));
+    addEventListener("keydown", function (e) {
+      if (lt.hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "Tab") { var a = lt.classList.contains("open") ? go : op; e.preventDefault(); (document.activeElement === a ? x : a).focus(); } // วนโฟกัสอยู่ในจดหมาย
+    });
+    // โหลดรูปหมีหลังหน้าเปิดเสร็จ ไม่แย่งเน็ตรูปปก · รูปพร้อมก่อนค่อยโชว์ จะได้ไม่เห็นหมีโผล่ทีละชิ้น
+    // ฟอนต์หัวการ์ด (Libre Baskerville ตามรูปที่เจ้าของส่งมา) ขอจาก Google Fonts เฉพาะตัวอักษรที่ใช้ เล็กมาก
+    setTimeout(function () {
+      var f = el("link"); f.rel = "stylesheet";
+      f.href = "https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,700;1,400&display=swap&text=" + encodeURIComponent(M.hi + M.to);
+      document.head.appendChild(f);
+      Promise.all($$("#lt img,#lt-dk img").map(function (i) { i.src = i.getAttribute("data-src"); return i.decode ? i.decode().catch(function () {}) : 0; }))
+        .then(function () { if (seen() || busy()) peek(); else show(); });
+    }, 1300);
+  })();
 
   // เปิดมาพร้อม #quiz (หน้าลองทำ) หรือ #pages (ดูตัวอย่างหน้าเต็มจอ) เช่นลิงก์ที่แชร์ต่อ ให้เปิดเลย
   if (location.hash === "#quiz") view("quiz");

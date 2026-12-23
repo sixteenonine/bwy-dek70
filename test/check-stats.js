@@ -265,6 +265,7 @@ function examSide() {
   const dirs = fs.readdirSync(path.join(root, "links"), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name);
   const cfg = JSON.parse(fs.readFileSync(path.join(root, "links/links.json"), "utf8"));
   ok(dirs.every(d => LR.FOLDERS.includes(d) || LR.RESERVED.includes(d)) && LR.check({ ...cfg, short: [{ name: "vocab500", url: "https://a.b" }] }).errs.some(e => /ชื่อซ้ำกับหน้า/.test(e)), "links: ลิงก์ย่อ / ลิงก์แปะ bio ตั้งชื่อซ้ำกับโฟลเดอร์หน้า (เช่น vocab500) ไม่ได้");
+  ok(!C.letter || (/^https:\/\/drive\.google\.com\/[^\s"<>]+$/.test(C.letter.url) && /^[a-z0-9-]+$/.test(C.letter.id) && ["hello", "tap", "hi", "to", "text", "from", "page", "btn"].every(k => typeof C.letter[k] === "string" && C.letter[k].trim()) && html.includes('id="lt"') && html.includes('id="lt-dk"')), "vocab500: จดหมายที่หมีถือ (config.letter) มีข้อความครบ และลิงก์เป็น Google Drive");
   ok(!D.placeholder, "vocab500: ไม่มีข้อมูลตัวอย่างค้าง (ใส่โจทย์และรูปจริงแล้ว ลบ \"placeholder\" ออก)");
 }
 
