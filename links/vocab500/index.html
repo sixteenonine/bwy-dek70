@@ -230,13 +230,6 @@ body::after{content:"";position:absolute;z-index:-1;top:-60vh;left:0;right:0;hei
 .crumb{display:inline-flex;align-items:center;gap:2px;min-height:36px;padding:4px 8px 5px 2px;color:var(--edge-ink);text-decoration:none;font-weight:600;font-size:.9rem;border-radius:999px}
 .crumb svg{width:18px;height:18px}
 /* .hero = ปก + iPad ด้านหลัง (ขยับเป็นก้อนเดียวกัน) · มือถือเลื่อนทั้งก้อนไปขวาครึ่งหนึ่งของส่วนที่ iPad โผล่ ก้อนจะได้อยู่กลางจอ */
-/* หัวข้อเหนือปก "เว็บฝึก พร้อม ไฟล์ PDF" (เจ้าของขอ 21 ธ.ค. 69 ตามภาพตัวอย่าง ฟอนต์ Anantason): คำในป้ายพื้นสีธีม ตัวดำ · "พร้อม" สีขาว
-   ฟอนต์ Anantason ยังไม่มีไฟล์ในเว็บ ใช้ Prompt หนาไปก่อน (เครื่องที่ลง Anantason ไว้จะได้ Anantason) · ได้ไฟล์แล้วเพิ่ม @font-face ชื่อ "Anantason" */
-.tagline{display:flex;justify-content:center;align-items:center;gap:.4em;margin:14px 0 0;white-space:nowrap;font:700 22px/1.2 Anantason,Prompt,system-ui,sans-serif;letter-spacing:.2px}
-.tagline b{display:inline-block;padding:3px 11px 5px;border-radius:7px;background:#2DD4BF;color:#0B0B0C;font-weight:inherit}
-/* "พร้อม" สีขาวเท่านั้น ทั้งสองโหมด (เจ้าของขอ 21 ธ.ค. 69) · โหมดมืดพื้นบนสว่าง เลยมีเงาเข้มบาง ๆ ให้อ่านออก */
-.tagline{color:#fff}
-@media (prefers-color-scheme:dark){.tagline{text-shadow:0 1px 2px rgba(0,0,0,.5),0 0 12px rgba(6,40,36,.45)}.tagline b{text-shadow:none}}
 .hero{position:relative;width:var(--book);margin:18px auto calc(var(--hang) * -1);transform:translateX(calc(var(--book) * var(--peek) / 2))}
 .book{display:block;width:var(--book);margin:0;padding:0;border:0;background:#fff;cursor:zoom-in;position:relative;border-radius:3px 9px 9px 3px;overflow:hidden;box-shadow:var(--book-shadow);-webkit-tap-highlight-color:transparent}
 .book img{display:block;width:100%;height:auto}
@@ -275,14 +268,13 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
    แสดงกว้าง 146px เท่าการ์ดบท (เจ้าของขอให้ใหญ่ขึ้น 5 ธ.ค. 69) แต่ไฟล์กว้างแค่ 220px ตั้งใจให้หน้าเฉลยอ่านไม่ออก ห้ามใช้ไฟล์ใหญ่กว่านี้ · แตะแล้วไม่เปิดอะไร */
 .pg{flex:0 0 146px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pg img{display:block;width:100%;height:auto;aspect-ratio:220/311;border-radius:4px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--chip-shadow);-webkit-user-drag:none;pointer-events:none}
-/* ของแถม: เรียงบนลงล่างตามรูปที่เจ้าของส่งมา 8 ธ.ค. 69 — "เป็นคน 1%" ตัวใหญ่หนา / "ที่เตรียมตัวเร็วกว่า" หนา → รูปชีท → "แถมฟรีชีท / idioms 100" ตัวเอียงบาง
+/* ของแถม: เรียงบนลงล่างตามรูปที่เจ้าของส่งมา 8 ธ.ค. 69 — "จำศัพท์ไวกว่าคู่แข่ง" ตัวใหญ่หนาบรรทัดเดียว (เจ้าของเปลี่ยน 23 ธ.ค. 69 เดิม "เป็นคน 1% ที่เตรียมตัวเร็วกว่า") → รูปชีท → "แถมฟรีชีท / idioms 100" ตัวเอียงบาง
    (เดิม: "*ซื้อวันนี้ แถมฟรีชีท idioms 100" ซ้าย รูปชีทขวา) */
 .bonus{display:flex;flex-direction:column;align-items:center;gap:14px;margin:26px 4px 0;text-align:center}
 .bonus[hidden]{display:none}
 .bonus p{margin:0}
 .bonus .hk b{display:block;font-weight:700;line-height:1.2;letter-spacing:-.01em}
-.bonus .hk b:first-child{font-size:2.35rem;line-height:1.15}
-.bonus .hk b+b{font-size:1.6rem}
+.bonus .hk b{font-size:min(2.35rem,8.8vw);line-height:1.3;white-space:nowrap}
 .bonus span{display:block;font-size:1.85rem;line-height:1.2;font-weight:400;font-style:italic;white-space:pre-line}
 .bonus img{flex:none;width:150px;height:auto}
 /* ปุ่มกลับในหน้าลองทำ */
@@ -547,7 +539,7 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 .rs-buy{margin:16px 0 0}.rs-buy .nm{margin:0;font-size:1rem}
 .rs-buy .pr{margin:0;line-height:1.2}.rs-buy .pr b{font-size:2.4rem;font-weight:700;letter-spacing:-.01em}.rs-buy .was{margin-left:8px;color:var(--sub);font-size:1.12rem}
 .rs-buy .btn.line{margin-top:8px;min-height:56px;font-size:1.2rem;border-radius:14px}
-.res .bonus{gap:10px;margin:8px 0 0}.res .bonus .hk b:first-child{font-size:1.75rem}.res .bonus .hk b+b{font-size:1.2rem}.res .bonus span{font-size:1.35rem}.res .bonus img{width:112px}
+.res .bonus{gap:10px;margin:8px 0 0}.res .bonus .hk b{font-size:min(1.75rem,7.4vw)}.res .bonus span{font-size:1.35rem}.res .bonus img{width:112px}
 .res .duo{margin-top:12px;gap:6px}
 .res .duo .btn{min-height:46px;font-size:.94rem;background:none;border-color:transparent;box-shadow:none;color:var(--sub)}
 @media (hover:hover){.res .duo .btn:hover{color:var(--ink);background:var(--chip)}}
@@ -590,8 +582,6 @@ body::after{display:none}
 .stage .in{max-width:none;margin:0}
 .crumb{position:absolute;top:24px;left:24px}
 .hero{margin:0;transform:translateX(calc(var(--over) * 100%))}
-.stage .in{display:flex;flex-direction:column;align-items:center}
-.tagline{width:var(--book);margin:0 0 36px;font-size:30px;transform:translateX(calc(var(--book) * var(--over) - var(--book) * var(--peek) / 2))}
 main{max-width:none;margin:0 0 0 var(--side);padding:48px 48px calc(var(--barh,150px) + 28px) calc(var(--book) * var(--over) + var(--gap))}
 main>*{max-width:540px}
 .bar{left:var(--side);padding-left:calc(var(--book) * var(--over) + var(--gap));padding-right:48px}
@@ -638,7 +628,7 @@ html.qfull{background:#EEEEF0}
    แล้ววางลงด้านหน้าซอง ขยายอีกนิด (สลับชั้นตอนการ์ดพ้นปากซองพอดี .89 วิ) หมีโผล่มาเกาะขอบบนการ์ด ราว 1.3 วินาที
    หน้าการ์ดวางตามรูปที่เจ้าของส่งมา 23 ธ.ค. 69: กรอบเขียวบาง ข้อความชิดซ้าย ชื่อกับปุ่มอยู่ขวาล่าง · ข้อความตัดบรรทัดตาม config ไม่ตัดเอง (nowrap)
    ตัวหนังสือเล็กแต่โปร่ง: บรรทัดยาวสุดกินราว 3 ใน 4 ของการ์ด (เจ้าของสั่ง "ลดขนาดตัวหนังสือ อย่าบีบ") จะแก้คำก็อย่าให้ยาวกว่านี้
-   ปิดแล้วเหลือหมีตัวเล็ก (.lt-dk) มุมขวาบน เลื่อนไปกับหน้า ไม่มีในหน้าลองทำเต็มจอ · หมี = ตัวเดียวกับเกมกระโดดศัพท์ (letter-bear.webp ตัว, letter-arm.webp แขน) ตาปากเป็น SVG
+   ปิดแล้วหมี (.lt-dk) โผล่จากขอบจอขวา แตะเปิดใหม่ได้ ไม่มีในหน้าลองทำเต็มจอ · หมี = ตัวเดียวกับเกมกระโดดศัพท์ (letter-bear.webp ตัว, letter-arm.webp แขน) ตาปากเป็น SVG
    เวที .lt-st คิดที่ 344x584 แล้วย่อทั้งก้อนให้พอดีจอด้วย --k · ขยับด้วย transform/opacity เท่านั้น · อยู่เหนือแถบซื้อ (20) ใต้กล่องแอด LINE (60) */
 .lt[hidden],.lt-dk[hidden]{display:none}
 .lt{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;overflow:hidden;background:rgba(4,20,18,.95);animation:lt-f .3s ease-out;touch-action:none}
@@ -689,17 +679,20 @@ html.qfull{background:#EEEEF0}
 .lt.open .al{transform:translate3d(14px,-20px,0) scale(.82,.33);animation:lt-al 1.3s both}.lt.open .ar{transform:translate3d(-14px,-20px,0) scale(.82,.33);animation:lt-ar 1.3s both}
 .lt.open .lt-f1{opacity:0;animation:none}.lt.open .lt-f2{opacity:1}
 .lt.open .lt-bt i{animation:lt-bi 1.1s cubic-bezier(.15,.7,.4,1) .55s both}
-/* หมีตัวเล็กมุมขวาบน */
-.lt-dk{position:absolute;z-index:5;right:calc(6px + env(safe-area-inset-right,0px));top:calc(13px + env(safe-area-inset-top,0px));scale:.68;transform-origin:100% 0;width:72px;height:80px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:lt-u .5s cubic-bezier(.3,1.35,.45,1) both}
-.lt-dk span{position:absolute;left:6px;top:0;width:60px;height:81px}.lt-dk img,.lt-dk span svg{position:absolute;left:0;top:0;width:100%;height:100%}
-.lt-dk .me2{position:absolute;left:13px;top:42px;width:46px;height:31px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28));animation:lt-wg 3.6s ease-in-out 1s 3}
-.lt-dk:active{transform:scale(.94)}
+/* หมีหลังปิดจดหมาย: เอียงตัวโผล่จากขอบจอขวา (เจ้าของเลือก 23 ธ.ค. 69 "แบบ 3 แต่ขอตัวใหญ่กว่านี้") · มือถือ = ข้างชื่อเล่ม จอคอม = แถวผู้ทำ
+   สคริปต์ letter ตั้ง top ให้ (place) · เลื่อนไปกับหน้า ไม่ลอยค้างบังเนื้อหา · ปุ่มเป็นกล่องตัดขอบ กดได้เฉพาะตัวหมี (.pk) · ขนาด --s ความเอียง rotate */
+.lt-dk{--s:1.7;position:absolute;z-index:5;right:0;top:0;width:calc(68px * var(--s));height:calc(108px * var(--s));padding:0;border:0;background:none;overflow:hidden;pointer-events:none}
+.lt-dk .pk{position:absolute;right:-28px;top:50%;width:72px;height:80px;margin-top:-36px;rotate:-34deg;scale:var(--s);pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:lt-pk .7s cubic-bezier(.3,1.35,.45,1) .15s both}
+.lt-dk .bd{position:absolute;left:6px;top:0;width:60px;height:81px}.lt-dk img,.lt-dk .bd svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.lt-dk .me2{position:absolute;left:3px;top:38px;width:46px;height:31px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28));animation:lt-wg 3.6s ease-in-out 1s 3}
+.lt-dk:active .pk{transform:scale(.95)}.lt-dk:focus-visible{outline:3px solid #0D9488;outline-offset:-3px;border-radius:14px}
 .qfull .lt-dk{display:none}
-@media (max-width:350px){.lt-dk{scale:.62;top:12px}}
-@media (min-width:880px){.lt-dk{scale:1;right:28px;top:30px}}
+@media (max-width:380px){.lt-dk{--s:1.55}}@media (max-width:365px){.lt-dk{--s:1.32}}@media (min-width:600px){.lt-dk{--s:2}}
+@media (min-width:880px){.lt-dk{--s:1.5}}@media (min-width:1200px){.lt-dk{--s:2.1}}
 @keyframes lt-pp{0%{transform:translate3d(0,152px,0);animation-timing-function:cubic-bezier(.3,.1,.3,1)}55%{transform:translate3d(0,-88px,0);animation-timing-function:cubic-bezier(.45,0,.3,1.25)}100%{transform:scale(1.05)}}
 @keyframes lt-al{0%{transform:rotate(-31deg);opacity:1}20%{transform:rotate(-4deg);opacity:1}30%{transform:none;opacity:0}76%{transform:translate3d(14px,-40px,0) scale(.82,.33);opacity:0}100%{transform:translate3d(14px,-20px,0) scale(.82,.33);opacity:1}}
 @keyframes lt-ar{0%{transform:rotate(31deg);opacity:1}20%{transform:rotate(4deg);opacity:1}30%{transform:none;opacity:0}76%{transform:translate3d(-14px,-40px,0) scale(.82,.33);opacity:0}100%{transform:translate3d(-14px,-20px,0) scale(.82,.33);opacity:1}}
+@keyframes lt-pk{from{translate:110px 20px}}
 @keyframes lt-f{from{opacity:0}}
 @keyframes lt-u{from{opacity:0;translate:0 70px}to{opacity:1;translate:0 0}}
 @keyframes lt-e{from{opacity:0;translate:0 70px}to{opacity:1;translate:0 0}}
@@ -716,7 +709,6 @@ html.qfull{background:#EEEEF0}
 <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
 <div class="in">
 <a class="crumb" href="/" aria-label="ย้อนกลับไปหน้ารวมลิงก์ BearLink"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5.5 8.5 12 15 18.5"/></svg>ย้อนกลับ</a>
-<p class="tagline"><b>เว็บฝึก</b> พร้อม <b>ไฟล์ PDF</b></p>
 <div class="hero">
 <div class="pad"><img src="/vocab500/ipad.webp" width="720" height="1036" alt="เว็บทำโจทย์ Vocab 500 แบบออนไลน์บน iPad"></div>
 <button type="button" class="book" id="book" aria-label="ดูตัวอย่างหน้าในเล่มเต็มจอ"><img src="/vocab500/cover.webp" width="600" height="848" alt="ปก โจทย์ Vocab 500 เสริมก่อนสอบ A-Level"></button>
@@ -761,7 +753,7 @@ html.qfull{background:#EEEEF0}
 <li class="pg"><img src="/vocab500/s/23-c2ff4b78.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 8" loading="lazy"></li>
 <li class="pg"><img src="/vocab500/s/24-f243a838.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 8" loading="lazy"></li>
 </ol></div></section>
-<aside class="bonus" id="bonus"><p class="hk"><b>เป็นคน 1%</b><b>ที่เตรียมตัวเร็วกว่า</b></p><img src="/vocab500/bonus.webp" width="300" height="387" alt="ตัวอย่างชีท idioms ที่แถม" loading="lazy" decoding="async"><p><span data-c="bonus">แถมฟรีชีท
+<aside class="bonus" id="bonus"><p class="hk"><b>จำศัพท์ไวกว่าคู่แข่ง</b></p><img src="/vocab500/bonus.webp" width="300" height="387" alt="ตัวอย่างชีท idioms ที่แถม" loading="lazy" decoding="async"><p><span data-c="bonus">แถมฟรีชีท
 idioms 100</span></p></aside>
 </section>
 
@@ -824,7 +816,7 @@ idioms 100</span></p></aside>
 </div>
 <button type="button" class="lt-x" id="lt-x" aria-label="ปิดจดหมาย"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div>
-<button type="button" class="lt-dk" id="lt-dk" aria-label="เปิดจดหมายจากพี่เจได" hidden><span><img data-src="/vocab500/letter-bear.webp" alt="" width="60" height="81"><img class="hat" data-src="/vocab500/letter-hat.webp" alt="" width="54" height="38"><svg class="lt-f1" viewBox="-1 -2.58 2 2.7"><g fill="#1A110D"><circle cx="-.285" cy="-1.67" r=".066"/><circle cx=".285" cy="-1.67" r=".066"/></g><g fill="#fff"><circle cx="-.307" cy="-1.694" r=".02"/><circle cx=".263" cy="-1.694" r=".02"/></g></svg><svg class="lt-f2" viewBox="-1 -2.58 2 2.7"><path d="M-.35-1.65q.065-.09.13 0M.22-1.65q.065-.09.13 0" fill="none" stroke="#1A110D" stroke-width=".042" stroke-linecap="round"/><g fill="#FF808C" opacity=".38"><ellipse cx="-.45" cy="-1.5" rx=".085" ry=".05"/><ellipse cx=".45" cy="-1.5" rx=".085" ry=".05"/></g></svg><svg viewBox="-1 -2.58 2 2.7"><path d="M0-1.64v.055M-.056-1.528 0-1.585l.056.057" fill="none" stroke="#1A110D" stroke-width=".026" stroke-linecap="round" stroke-linejoin="round"/></svg></span><svg class="me2" viewBox="0 0 44 30"><rect x="1" y="1" width="42" height="28" rx="4" fill="#2BC4B3"/><path d="M2 3 20 17q2 1.6 4 0L42 3" fill="none" stroke="#0B6E65" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="17.5" r="5" fill="#fff"/><circle cx="22" cy="17.5" r="2" fill="#0D9488"/></svg></button>
+<button type="button" class="lt-dk" id="lt-dk" aria-label="เปิดจดหมายจากพี่เจได" hidden><span class="pk"><span class="bd"><img data-src="/vocab500/letter-bear.webp" alt="" width="60" height="81"><img class="hat" data-src="/vocab500/letter-hat.webp" alt="" width="54" height="38"><svg class="lt-f1" viewBox="-1 -2.58 2 2.7"><g fill="#1A110D"><circle cx="-.285" cy="-1.67" r=".066"/><circle cx=".285" cy="-1.67" r=".066"/></g><g fill="#fff"><circle cx="-.307" cy="-1.694" r=".02"/><circle cx=".263" cy="-1.694" r=".02"/></g></svg><svg class="lt-f2" viewBox="-1 -2.58 2 2.7"><path d="M-.35-1.65q.065-.09.13 0M.22-1.65q.065-.09.13 0" fill="none" stroke="#1A110D" stroke-width=".042" stroke-linecap="round"/><g fill="#FF808C" opacity=".38"><ellipse cx="-.45" cy="-1.5" rx=".085" ry=".05"/><ellipse cx=".45" cy="-1.5" rx=".085" ry=".05"/></g></svg><svg viewBox="-1 -2.58 2 2.7"><path d="M0-1.64v.055M-.056-1.528 0-1.585l.056.057" fill="none" stroke="#1A110D" stroke-width=".026" stroke-linecap="round" stroke-linejoin="round"/></svg></span><svg class="me2" viewBox="0 0 44 30"><rect x="1" y="1" width="42" height="28" rx="4" fill="#2BC4B3"/><path d="M2 3 20 17q2 1.6 4 0L42 3" fill="none" stroke="#0B6E65" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="17.5" r="5" fill="#fff"/><circle cx="22" cy="17.5" r="2" fill="#0D9488"/></svg></span></button>
 
 <script>
 (function () {
@@ -2023,6 +2015,12 @@ idioms 100</span></p></aside>
     put(".lt-hi", M.hello); put(".lt-tp", M.tap); put("h2 b", M.hi); put("h2 i", M.to); put(".fr", M.from); put(".pg", M.page); put(".lt-go", M.btn);
     M.text.split("\n\n").forEach(function (t, i) { $(".tx", lt).appendChild(el("p")); put(".tx p:nth-child(" + (i + 1) + ")", t); });
     go.href = M.url;
+    // หมีโผล่ขอบขวา: มือถือกึ่งกลางตัวอยู่ระดับหัวชื่อเล่ม · จอคอมอยู่แถวผู้ทำ (ข้างชื่อเป็นปุ่ม)
+    function place() {
+      var pc = innerWidth >= 880, r = $(pc ? ".author" : "#info h1").getBoundingClientRect();
+      if (r.height) dk.style.top = Math.round(r.top + scrollY + (pc ? r.height / 2 : -14) - parseFloat(getComputedStyle(dk).height) / 2) + "px";
+    }
+    function peek() { dk.hidden = false; place(); }
     function seen() { try { return localStorage.getItem(KEY) === M.id; } catch (e) { return false; } }
     function mark() { try { localStorage.setItem(KEY, M.id); } catch (e) {} }
     function busy() { return now !== "info" || INTRO || !lb.hidden || !$("#ls").hidden; }
@@ -2039,13 +2037,14 @@ idioms 100</span></p></aside>
     function close() {
       if (lt.hidden || lt.classList.contains("bye")) return;
       mark(); lt.classList.add("bye"); document.documentElement.style.overflow = "";
-      setTimeout(function () { lt.hidden = true; dk.hidden = false; if (back && back.focus) back.focus({ preventScroll: true }); }, 200);
+      setTimeout(function () { lt.hidden = true; peek(); if (back && back.focus) back.focus({ preventScroll: true }); }, 200);
     }
     op.addEventListener("click", open); x.addEventListener("click", close); dk.addEventListener("click", show);
     go.addEventListener("click", function () { track("letter:mock"); });
     lt.addEventListener("click", function (e) { if (e.target === lt) close(); });
     addEventListener("popstate", close);
-    addEventListener("resize", function () { if (!lt.hidden) fit(); });
+    addEventListener("resize", function () { if (!lt.hidden) fit(); if (!dk.hidden) place(); });
+    if (window.ResizeObserver) new ResizeObserver(function () { if (!dk.hidden) place(); }).observe($("#info"));
     addEventListener("keydown", function (e) {
       if (lt.hidden) return;
       if (e.key === "Escape") close();
@@ -2058,7 +2057,7 @@ idioms 100</span></p></aside>
       f.href = "https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,700;1,400&display=swap&text=" + encodeURIComponent(M.hi + M.to);
       document.head.appendChild(f);
       Promise.all($$("#lt img,#lt-dk img").map(function (i) { i.src = i.getAttribute("data-src"); return i.decode ? i.decode().catch(function () {}) : 0; }))
-        .then(function () { if (seen() || busy()) dk.hidden = false; else show(); });
+        .then(function () { if (seen() || busy()) peek(); else show(); });
     }, 1300);
   })();
 
