@@ -235,7 +235,7 @@ button{font:inherit;color:inherit}
 /* เนื้อเกรนบนพื้นเขียว (เจ้าของขอ 23 ธ.ค. 69 "มันเรียบเกินไป"): grain.png = ลายเม็ดนิ่ง 17 KB ปูซ้ำ ผสมแบบ overlay ในพื้นเดียวกับแถบไล่สี
    ดำสนิท/ขาวสนิทไม่มีเม็ด เม็ดชัดช่วงสีเขียวแล้วจางไปเอง · ไม่ขยับ ไม่มีสคริปต์ · เม็ดใหญ่/เล็กแก้ --grain-size (ไฟล์กว้าง 256) */
 body::after{content:"";position:absolute;z-index:-1;top:-60vh;left:0;right:0;height:calc(60vh + 130px + env(safe-area-inset-top,0px) + var(--book) * 1.413);background:linear-gradient(var(--edge),var(--edge)) top/100% calc(60vh + 2px) no-repeat,var(--grain) 0 0/var(--grain-size),var(--glow) bottom/100% calc(100% - 60vh) no-repeat;background-blend-mode:normal,overlay,normal;pointer-events:none}
-.stage{position:relative;z-index:1;color:var(--edge-ink);padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.stage{position:relative;z-index:2;color:var(--edge-ink);padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
 .stage .in{max-width:448px;margin:0 auto;display:flow-root}
 .crumb{display:inline-flex;align-items:center;gap:2px;min-height:36px;padding:4px 8px 5px 2px;color:var(--edge-ink);text-decoration:none;font-weight:600;font-size:.9rem;border-radius:999px}
 .crumb svg{width:18px;height:18px}
@@ -699,17 +699,21 @@ html.qfull{background:#EEEEF0}
 /* ---------- สไตล์แสงโค้ง (เจ้าของส่งรูปแบบมา 23 ธ.ค. 69 "เอาสีเขียวทะเลเหมือนเดิม" + "มี scroll animation") ----------
    พื้นดำทั้งหน้าทุกเครื่อง · .sky = แสงโค้งหลังแถบหน้าในเล่ม (.g แสงนุ่ม + เกรน · .r เส้นโค้งสว่าง) · .grid = เส้นตาราง มุมตัดเรืองแสง
    ตอนเลื่อน (สคริปต์ arc): ลำแสง .bm วิ่งลงตามเส้นตั้ง → แสงโค้งยกตัวขึ้นและสว่าง · ขยับแค่ transform/opacity ไม่กี่ชิ้น */
-:root{--paper:#060808;--card:#121716;--line:#1E2524;--rx:64vw;--ry:420px;--rim:546px;--cx:50%}
-body::before{z-index:-3}body::after{display:none}
+/* กติกา 2 ข้อของพื้นนี้ (เจ้าของเจอบน iPad ในแอป Instagram 23 ธ.ค. 69 "พื้นหลังหายหลังกดดูจดหมาย คะแนนหายหลังทำเสร็จ"):
+   1) ขนาดแสงใน gradient (--rx --ry --rim) ใช้ % ของกล่อง ห้ามใช้ vw / vh · จอถูกย่อชั่วคราว (สลับแอป หมุนจอ) แล้วกลับมา Safari จำ vw เก่าไว้ใน gradient แสงแคบลงจนเห็นขอบตัด
+      (--rx --ry ต้องเป็น % หรือ px ล้วน ใส่ calc ผสมกันไม่ได้ Chrome ไม่รับ แสงหายทั้งก้อน)
+   2) ชั้น: .sky 0 · .grid 1 · ปก (.stage) กับเนื้อหาทุกชิ้นใน #info 2 · ห้ามกลับไปใช้ z-index ติดลบ · ใน Instagram (html.own) กลับจากหน้าลองทำแล้ว Safari วาดข้อความไปอยู่ใต้แสง */
+:root{--paper:#060808;--card:#121716;--line:#1E2524;--rx:64%;--ry:420px;--rim:546px;--cx:50%}
+body::before{z-index:-3}.own body::before,body::after{display:none}
 .stage{color:#fff}.crumb{color:#fff}
-.sky{position:absolute;z-index:-2;left:0;right:0;height:860px;margin-top:-400px;overflow:hidden;pointer-events:none;contain:strict}
+.sky{position:absolute;z-index:0;left:0;right:0;height:860px;margin-top:-400px;overflow:hidden;pointer-events:none;contain:strict}
 .sky .mv,.sky i{position:absolute;inset:0}.sky .mv{will-change:transform}
 .sky .g{background:linear-gradient(var(--paper) 0,transparent 230px,transparent 680px,var(--paper) 850px),var(--grain) 0 0/var(--grain-size),
 radial-gradient(var(--rx) var(--ry) at var(--cx) calc(var(--rim) - var(--ry)),var(--paper) 66%,#071B18 78%,#0A4039 88%,#0D8478 96%,#22C3AF 103%,#2BD3BE 112%,#17A796 130%,#0C6D62 165%,#083B36 220%);
 background-blend-mode:normal,overlay,normal}
 .sky .r{opacity:.3;will-change:opacity;
 background:radial-gradient(var(--rx) var(--ry) at var(--cx) calc(var(--rim) - var(--ry)),rgba(45,212,191,0) 86%,rgba(45,212,191,.55) 94%,rgba(148,243,225,.95) 98%,#F1FFFC 100.5%,#F1FFFC 103%,rgba(148,243,225,.95) 106%,rgba(45,212,191,.5) 113%,rgba(45,212,191,0) 126%)}
-.grid{position:absolute;z-index:-1;left:0;right:0;height:760px;margin-top:-416px;overflow:hidden;pointer-events:none;contain:strict;--l:6.6%;--r:93.4%}
+.grid{position:absolute;z-index:1;left:0;right:0;height:760px;margin-top:-416px;overflow:hidden;pointer-events:none;contain:strict;--l:6.6%;--r:93.4%}
 .grid .h,.grid .v{position:absolute;border:0 solid rgba(255,255,255,.07)}
 .grid .h{left:0;right:0;top:427px;height:6px;border-width:1px 0}
 .grid .v{top:0;height:100%;width:6px;margin-left:-3px;border-width:0 1px;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 60%,transparent)}
@@ -717,6 +721,7 @@ background:radial-gradient(var(--rx) var(--ry) at var(--cx) calc(var(--rim) - va
 .grid .bw{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
 .grid .bm{position:absolute;top:130px;width:2px;height:120px;margin-left:-3px;border-radius:2px;background:linear-gradient(rgba(148,243,225,0),#CFFBF1)}
 .grid .p0{left:var(--l)}.grid .p1{left:var(--r)}
+#info>:not(.sky,.grid){position:relative;z-index:2}
 #info .kick,h1{text-align:center}
 .kick{color:#A9B8B5}
 h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
@@ -757,13 +762,12 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
 @media (min-width:600px){:root{--rim:526px}.grid{--l:12%;--r:88%}.author img{width:55px;height:60px}.by{font-size:.95rem}}
 /* จอคอม: แสงโค้งอยู่กับจอ ไม่เลื่อนตามหน้า · จุดต่ำสุดอยู่ใต้คอลัมน์ข้อความ (หลังแถบซื้อ) ปลายซ้ายกวาดขึ้นหลังปก ข้อความเลยอยู่บนพื้นดำตลอด */
 @media (min-width:880px) and (pointer:fine){
-:root{--col:calc(var(--side) + var(--book) * var(--over) + var(--gap));--cx:calc(var(--col) + 270px);--rx:70vw;--ry:72vh;--rim:calc(100vh - 6px)}
+:root{--col:calc(var(--side) + var(--book) * var(--over) + var(--gap));--cx:calc(var(--col) + 270px);--rx:70%;--ry:72%;--rim:calc(100% - 6px)}
 .stage{background:none}
 .sky{position:fixed;inset:0;height:auto;margin:0}
 .sky .g{background:var(--grain) 0 0/var(--grain-size),radial-gradient(var(--rx) var(--ry) at var(--cx) calc(var(--rim) - var(--ry)),var(--paper) 66%,#071B18 78%,#0A4039 88%,#0D8478 96%,#22C3AF 103%,#2BD3BE 112%,#17A796 130%,#0C6D62 165%,#083B36 220%);background-blend-mode:overlay,normal;
--webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%)}
-.sky .r{-webkit-mask-image:linear-gradient(transparent 20%,#000 62%);mask-image:linear-gradient(transparent 20%,#000 62%)}
-.sky .mv{bottom:-90px}
+-webkit-mask-image:linear-gradient(transparent,#000 calc(60% + 54px));mask-image:linear-gradient(transparent,#000 calc(60% + 54px))}
+.sky .r{-webkit-mask-image:linear-gradient(transparent calc(20% + 18px),#000 calc(62% + 56px));mask-image:linear-gradient(transparent calc(20% + 18px),#000 calc(62% + 56px))}
 .toc h2{margin-bottom:22px}
 .bar{left:0;padding-left:var(--col)}
 .grid{--l:calc(var(--col) - 26px);--r:calc(var(--col) + 566px)}
@@ -1205,7 +1209,12 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     else if (name !== now) scrollTo(0, infoY);
     // กลับมาหน้าขาย: จางเข้าเฉพาะข้อความ ไม่รวมแสงโค้ง .sky กับเส้น .grid · ถ้าขยับทั้ง #info แสงที่ fixed (จอกว้าง) จะย้ายไปยึดกับคอลัมน์ข้อความ
     // เห็นเป็นก้อนเขียวขอบตัดแวบหนึ่ง (เจ้าของเจอ 23 ธ.ค. 69 "พื้นหลังมันกระพริบเป็นแบบเก่า") · .rv = ของที่ยังรอโผล่ตอนเลื่อนถึง ไม่ยุ่ง
-    if (name !== now) { now = name; fade(name === "info" ? $$("#info>:not(.sky,.grid,.rv)") : [v], 8); }
+    // ใน Instagram (html.own) กลับมาแล้วขึ้นเลย ไม่จาง: บน iPad ข้อความที่จางเข้ามาหายไปทั้งก้อน เหลือแต่ปุ่ม (เจ้าของเจอ 23 ธ.ค. 69 "คะแนนหายหลังทำเสร็จ")
+    if (name !== now) {
+      now = name;
+      if (name !== "info") fade([v], 8);
+      else if (!document.documentElement.classList.contains("own")) fade($$("#info>:not(.sky,.grid,.rv)"), 8);
+    }
     if (name === "quiz") { qfonts(); if (ans[qi] == null && $(".qv", box) && !CALM.matches) { warpPrep(); qwarm(); } }
   }
   function route() { if (INTRO) INTRO.stop(); view(location.hash === "#quiz" ? "quiz" : "info"); }
