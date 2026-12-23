@@ -710,7 +710,7 @@ html.qfull{background:#EEEEF0}
 /* ---------- สไตล์แสงโค้ง (เจ้าของส่งรูปแบบมา 23 ธ.ค. 69 "เอาสีเขียวทะเลเหมือนเดิม" + "มี scroll animation") ----------
    พื้นดำทั้งหน้าทุกเครื่อง · .sky = แสงโค้งหลังแถบหน้าในเล่ม (.g แสงนุ่ม + เกรน · .r เส้นโค้งสว่าง) · .grid = เส้นตาราง มุมตัดเรืองแสง
    ตอนเลื่อน (สคริปต์ arc): ลำแสง .bm วิ่งลงตามเส้นตั้ง → แสงโค้งยกตัวขึ้นและสว่าง · ขยับแค่ transform/opacity ไม่กี่ชิ้น */
-:root{--paper:#060808;--card:#121716;--line:#1E2524;--rx:64vw;--ry:420px;--rim:570px;--cx:50%}
+:root{--paper:#060808;--card:#121716;--line:#1E2524;--rx:64vw;--ry:420px;--rim:546px;--cx:50%}
 body::before{z-index:-3}body::after{display:none}
 .stage{color:#fff}.crumb{color:#fff}
 .sky{position:absolute;z-index:-2;left:0;right:0;height:860px;margin-top:-400px;overflow:hidden;pointer-events:none;contain:strict}
@@ -751,7 +751,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
 .author{width:fit-content;max-width:100%;margin:26px auto 0;gap:10px;padding:7px 18px 7px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:#0B100F}
 .author img{width:46px;height:50px;margin-top:-4px}.by{font-size:min(.86rem,3.45vw)}
 /* เหนือแผงเลื่อน = พาดหัวตัวใหญ่ ใต้แผง = .ctx บรรทัดเดียวทุกจอ ชิดแผง (เจ้าของขอสลับ แล้วขอขยาย + semi bold 23 ธ.ค. 69) */
-.toc{margin-top:34px}.toc h2{display:block;margin:0 0 96px;text-align:center;font-size:min(2.35rem,8.8vw);line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+.toc{margin-top:34px}.toc h2{display:block;margin:0 0 48px;text-align:center;font-size:min(2.35rem,8.8vw);line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
 /* ต้องมี #info นำหน้า: กล่อง "ดูประโยคในโจทย์" ในหน้าลองทำใช้คลาส ctx เหมือนกัน เคยติด nowrap ไปด้วยจนประโยคล้นกล่อง (เจ้าของเจอบน iPad 23 ธ.ค. 69) */
 #info .ctx{position:relative;margin:10px -12px 0;text-align:center;font-size:min(1.5rem,4.9vw);font-weight:600;line-height:1.5;white-space:nowrap}#info .ctx span{display:inline-block}
 .pg img{box-shadow:0 10px 24px -10px rgba(0,40,35,.55)}
@@ -763,7 +763,8 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
 .intro .view>.sky,.intro .view>.grid{animation:skyin 1.5s cubic-bezier(.16,1,.3,1) .1s both}
 @keyframes skyin{from{opacity:0;translate:0 90px}}
 .calm.intro .view>.sky,.calm.intro .view>.grid{animation:none}
-@media (min-width:600px){.grid{--l:12%;--r:88%}.author img{width:55px;height:60px}.by{font-size:.95rem}}
+/* หัวข้อ → แถวหน้าในเล่มห่าง 48px (เดิม 96 เจ้าของว่าห่างเกิน 23 ธ.ค. 69) · --rim = ก้นเส้นแสง ต้องขยับตามระยะนี้ · จอกว้างยกสูงกว่าให้แตะขอบบนของแถว มือถือยกเท่ากันไม่ได้ แสงจะทับตัวหนังสือริมหัวข้อ */
+@media (min-width:600px){:root{--rim:526px}.grid{--l:12%;--r:88%}.author img{width:55px;height:60px}.by{font-size:.95rem}}
 /* จอคอม: แสงโค้งอยู่กับจอ ไม่เลื่อนตามหน้า · จุดต่ำสุดอยู่ใต้คอลัมน์ข้อความ (หลังแถบซื้อ) ปลายซ้ายกวาดขึ้นหลังปก ข้อความเลยอยู่บนพื้นดำตลอด */
 @media (min-width:880px) and (pointer:fine){
 :root{--col:calc(var(--side) + var(--book) * var(--over) + var(--gap));--cx:calc(var(--col) + 270px);--rx:70vw;--ry:72vh;--rim:calc(100vh - 6px)}
