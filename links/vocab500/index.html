@@ -2,7 +2,7 @@
 <!-- bearwithyou.pages.dev/vocab500 = หน้าลองทำก่อนซื้อ VOCAB 500 (ไฟล์นี้แก้เองได้ ไม่ได้สร้างจาก links.json)
      แก้เนื้อหาที่ก้อนข้อมูล JSON (id="data") ด้านล่างเท่านั้น (ดู RUNBOOK.md หัวข้อ "หน้าลองทำก่อนซื้อ VOCAB 500")
        config  name = ชื่อสั้น (ตอนนี้ไม่ได้ขึ้นในหน้า เทสต์ยังเช็กว่ามี), title = ชื่อตัวใหญ่, kicker = บรรทัดเล็กเหนือชื่อ,
-               by = ผู้ทำ (**คำ** = ตัวหนา, \n = ขึ้นบรรทัดใหม่), chapters = ชื่อบท, bonus = ของแถม (เว้นว่าง "" = ซ่อนกล่องของแถม), ราคา, ลิงก์ซื้อ
+               by = ผู้ทำ (**คำ** = ตัวหนา, \n = ขึ้นบรรทัดใหม่), chapters = ชื่อบท, bonus = ของแถม (เว้นว่าง "" = ซ่อนกล่องของแถม · บรรทัดสุดท้ายที่อยู่ในวงเล็บ = ตัวเล็กจาง), ราคา, ลิงก์ซื้อ
                was = ราคาเต็มก่อนลด แสดง "(ลดจาก 189.-)" ในแถบซื้อ และ "(ปกติ 189.-)" ในกล่องซื้อหน้าคะแนน (ใส่ 0 = ไม่แสดง) · barName = บรรทัดบนข้างราคาในแถบซื้อ
                offerName = บรรทัดเหนือราคาในกล่องซื้อหน้าคะแนน
                lineId = ไอดี LINE OA (ร้านเดียวกับ buyUrl) ใช้ในกล่องสำรองตอนกดสั่งซื้อจากในแอป X / TikTok ซึ่งเปิด LINE ไม่ได้ (ใส่ "" = ไม่มีกล่องนี้)
@@ -44,7 +44,7 @@
     "kicker": "รวมโจทย์",
     "by": "ออกแบบโดย พี่เจได **A-level ENG 86.25**\nคณะศึกษาศาสตร์ (TESOL) KKU",
     "chapters": ["Personality & Emotions", "Society & Culture", "Business & Economy", "Travel & Hospitality", "Job & Career", "Health & Medicine", "Academic Vocab", "Idioms"],
-    "bonus": "แถมฟรีชีท\nidioms 100",
+    "bonus": "แถมฟรี\nชีท idioms 100 สำนวน\n(มูลค่า 59.-)",
     "price": 99,
     "was": 189,
     "barName": "เล่มเต็ม 500 โจทย์",
@@ -269,14 +269,15 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
    แสดงกว้าง 146px เท่าการ์ดบท (เจ้าของขอให้ใหญ่ขึ้น 5 ธ.ค. 69) แต่ไฟล์กว้างแค่ 220px ตั้งใจให้หน้าเฉลยอ่านไม่ออก ห้ามใช้ไฟล์ใหญ่กว่านี้ · แตะแล้วไม่เปิดอะไร */
 .pg{flex:0 0 146px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pg img{display:block;width:100%;height:auto;aspect-ratio:220/311;border-radius:4px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--chip-shadow);-webkit-user-drag:none;pointer-events:none}
-/* ของแถม: เรียงบนลงล่างตามรูปที่เจ้าของส่งมา 8 ธ.ค. 69 — "จำศัพท์ไวกว่าคู่แข่ง" (หน้ารายละเอียดย้ายไปเหนือแผงเลื่อนแล้ว เหลือในหน้าคะแนน) ตัวใหญ่หนาบรรทัดเดียว (เจ้าของเปลี่ยน 23 ธ.ค. 69 เดิม "เป็นคน 1% ที่เตรียมตัวเร็วกว่า") → รูปชีท → "แถมฟรีชีท / idioms 100" ตัวเอียงบาง
+/* ของแถม: เรียงบนลงล่างตามรูปที่เจ้าของส่งมา 8 ธ.ค. 69 — "จำศัพท์ไวกว่าคู่แข่ง" (หน้ารายละเอียดย้ายไปเหนือแผงเลื่อนแล้ว เหลือในหน้าคะแนน) ตัวใหญ่หนาบรรทัดเดียว (เจ้าของเปลี่ยน 23 ธ.ค. 69 เดิม "เป็นคน 1% ที่เตรียมตัวเร็วกว่า") → รูปชีท → "แถมฟรี / ชีท idioms 100 สำนวน / (มูลค่า 59.-)" ตัวเอียงบาง
    (เดิม: "*ซื้อวันนี้ แถมฟรีชีท idioms 100" ซ้าย รูปชีทขวา) */
 .bonus{display:flex;flex-direction:column;align-items:center;gap:14px;margin:26px 4px 0;text-align:center}
 .bonus[hidden]{display:none}
 .bonus p{margin:0}
 .bonus .hk b{display:block;font-weight:700;line-height:1.2;letter-spacing:-.01em}
 .bonus .hk b{font-size:min(2.35rem,8.8vw);line-height:1.3;white-space:nowrap}
-.bonus span{display:block;font-size:1.85rem;line-height:1.2;font-weight:400;font-style:italic;white-space:pre-line}
+.bonus small{display:block;margin-top:6px;font-size:.66em;color:var(--sub)}
+.bonus span{display:block;font-size:min(1.85rem,7.8vw);line-height:1.2;font-weight:400;font-style:italic;white-space:pre-line}
 .bonus img{flex:none;width:150px;height:auto}
 /* ปุ่มกลับในหน้าลองทำ */
 .back{display:inline-flex;align-items:center;gap:2px;min-height:40px;margin:0 0 8px;padding:4px 10px 5px 2px;border:0;background:none;color:var(--sub);font-weight:600;font-size:.94rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -818,8 +819,8 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
 <li class="pg"><img src="/vocab500/s/24-f243a838.webp" width="220" height="311" alt="เฉลยแปลไทย บทที่ 8" loading="lazy"></li>
 </ol></div>
 <p class="ctx"><span>บริบทและสำนวนใกล้เคียง</span> <span>A-level ฉบับจริง</span></p></section>
-<aside class="bonus" id="bonus"><img src="/vocab500/bonus.webp" width="300" height="387" alt="ตัวอย่างชีท idioms ที่แถม" loading="lazy" decoding="async"><p><span data-c="bonus">แถมฟรีชีท
-idioms 100</span></p></aside>
+<aside class="bonus" id="bonus"><img src="/vocab500/bonus.webp" width="300" height="387" alt="ตัวอย่างชีท idioms ที่แถม" loading="lazy" decoding="async"><p><span data-c="bonus">แถมฟรี
+ชีท idioms 100 สำนวน<small>(มูลค่า 59.-)</small></span></p></aside>
 </section>
 
 <section class="view" id="quiz" tabindex="-1" aria-label="ลองทำ" hidden>
@@ -974,6 +975,7 @@ idioms 100</span></p></aside>
   // QFULL = กำลังอยู่หน้าลองทำเต็มจอ (view "quiz") · ไฟ LED ที่เคยหยุดวาดตามค่านี้เอาออกแล้ว 21 ธ.ค. 69
   var QFULL = false;
   $$("[data-c]").forEach(function (e) { var v = CFG[e.getAttribute("data-c")]; if (v != null) e.textContent = v; });
+  $$('[data-c="bonus"]').forEach(function (e) { var m = /^([\s\S]+)\n(\([^\n]*\))$/.exec(C.bonus || ""); if (m) { e.textContent = m[1]; e.appendChild(el("small", "", m[2])); } }); // "(มูลค่า ...)" ตัวเล็กจาง
   if (!(C.was > C.price)) $("#was").hidden = true; // ไม่มีราคาเต็ม (หรือไม่ได้ลด) = ไม่แสดง "(ลดจาก ...)"
   $$("a[data-buy]").forEach(function (a) { a.href = C.buyUrl; });
 
