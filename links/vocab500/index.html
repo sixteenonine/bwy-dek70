@@ -1223,6 +1223,8 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
   $("#try").addEventListener("click", function (e) {
     e.preventDefault();
     if (INTRO) return;
+    // ตำแหน่งเลื่อนหน้านี้จัดเอง (infoY) ไม่ให้เบราว์เซอร์เลื่อนกลับไปที่เดิมทีหลัง: ทำจบแล้วบางทีหน้าไม่ขึ้นบนสุด ค้างอยู่ตรงที่กด "เริ่มทำ" (เจอตอนตรวจ 23 ธ.ค. 69)
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     if (location.hash !== "#quiz") history.pushState({ v: 1 }, "", "#quiz");
     if (now === "quiz" || CALM.matches) goQuiz(); else INTRO = warpIn(goQuiz);
   });

@@ -227,6 +227,8 @@ function examSide() {
   const PT = C.points || []; // จุดเด่นมีเครื่องหมายถูก เจ้าของเอาออก 5 ธ.ค. 69 (ไม่มี points = ไม่มีรายการในหน้า)
   ok(Array.isArray(PT) && ptShown.length === PT.length && ptShown.every((v, i) => v === PT[i]), "vocab500: จุดเด่น (เครื่องหมายถูก) ที่เขียนไว้ในหน้าตรงกับ config.points (จำนวนและลำดับเดียวกัน · ไม่มี points = ไม่มีรายการ)");
   ok(/<a [^>]*data-buy="bar"/.test(html) && html.includes('id="bar"'), "vocab500: มีแถบซื้อติดล่างจอ (ปุ่ม data-buy=\"bar\")");
+  // ทำจบแล้วต้องขึ้นบนสุด: ไม่ให้เบราว์เซอร์เลื่อนกลับไปที่เดิมเองทีหลัง (เจอตอนตรวจ 23 ธ.ค. 69)
+  ok(html.indexOf('history.scrollRestoration = "manual"') > 0 && html.indexOf('history.scrollRestoration = "manual"') < html.indexOf('history.pushState({ v: 1 }'), "vocab500: เข้าหน้าลองทำแล้วปิดการเลื่อนกลับที่เดิมของเบราว์เซอร์ก่อน คะแนนจะได้ขึ้นบนสุดเสมอ");
   // พื้นหลังแสงโค้งบน iPad ในแอป Instagram (เจ้าของเจอ 23 ธ.ค. 69): vw/vh ใน gradient ค้างค่าเก่า · z-index ติดลบทำให้ข้อความไปอยู่ใต้แสง
   const light = [...html.matchAll(/--(?:rx|ry|rim):([^;}]*)/g)].map(m => m[1]);
   ok(light.length >= 6 && light.every(v => !/v[wh]/.test(v)) && [...html.matchAll(/--r[xy]:([^;}]*)/g)].every(m => !/calc/.test(m[1])), "vocab500: ขนาดแสงโค้ง (--rx --ry --rim) เป็น % หรือ px ไม่ใช้ vw/vh");
