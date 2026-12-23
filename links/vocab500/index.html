@@ -211,7 +211,7 @@
 /* เลื่อนสุดแล้วไม่ให้หน้ายืด (iPhone / iPad / Android) · เครื่องเก่าที่ยังยืดได้ ส่วนบนที่โผล่มาเป็นสีดำต่อจากแถบสี (ดู body::after) */
 html,body{margin:0;overscroll-behavior-y:none}html{background:var(--paper);-webkit-text-size-adjust:100%}
 html,body,a,button{touch-action:manipulation}
-body{min-height:100vh;min-height:100dvh;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;font-family:"Prompt",-apple-system,BlinkMacSystemFont,"Sukhumvit Set","Thonburi","Leelawadee UI","Segoe UI",sans-serif}
+body{min-height:100vh;min-height:100svh;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;font-family:"Prompt",-apple-system,BlinkMacSystemFont,"Sukhumvit Set","Thonburi","Leelawadee UI","Segoe UI",sans-serif}
 body::before{content:"";position:fixed;inset:-20vh 0;z-index:-1;pointer-events:none;background:var(--paper)}
 /* พื้นหน้า: สีเรียบ --paper (21 ธ.ค. 69 เจ้าของให้เอาไฟ LED วิ่งกับจุดพื้นออก "เป็นสีพื้นหลังเดียวกับตอนมีไฟวิ่ง แต่ไม่ต้องเอาไฟวิ่งมา ไม่ต้องไล่สี"
    แถบไล่สีหลังปก (มือถือ) / แผงซ้าย (จอกว้าง) คงเดิม · ไฟ LED + จุดพื้นเดิมดูใน git ถ้าจะเอากลับ) */
@@ -307,6 +307,9 @@ h1{margin:0 4px;font-size:2.5rem;line-height:1.12;font-weight:700;letter-spacing
 /* พื้นต่อใต้แถบซื้อ ในแอป X / TikTok (เจ้าของเจอ 8 ธ.ค. 69): เบราว์เซอร์ในแอปวางแถบ bottom:0 ไว้เหนือแถบปุ่มของแอป แต่ยังวาดหน้าเว็บต่อลงไปใต้แถบปุ่ม
    เนื้อหาเลยโผล่ใต้แถบซื้อ ดูลอย · ใช้ ::after ต่อจากแถบไม่ได้ (รอบแรกลองแล้ว): Safari/WebKit ของ iOS 26 ไม่วาดของที่ fixed เลยขอบล่างลงไป
    เลยใช้ก้อนธรรมดาที่เลื่อนไปกับหน้า (.barfill) สคริปต์วางให้ชิดใต้แถบทุกครั้งที่เลื่อน · ไม่เกินท้ายหน้า เลยไม่ทำให้หน้ายาวขึ้น · มีเฉพาะในแอป X / TikTok */
+/* แถบกระตุกลอยเสี้ยววินาทีตอนเลื่อนเร็วบน iPad ในแอป Instagram (เจ้าของเจอ 23 ธ.ค. 69): หัวของแอปหด/ขยาย ความสูงจอเปลี่ยน WebKit ย้ายของที่ fixed ตามไม่ทัน (bugs.webkit.org 297779, 154399)
+   แก้จากหน้าเว็บให้หายขาดไม่ได้ ลดอาการสองทาง: ความสูงหน้าใช้ svh ไม่ใช้ dvh (ไม่จัดหน้าใหม่ทุกครั้งที่หัวแอปขยับ) · พื้นสีเดียวกันต่อใต้แถบ (::after) ตอนแถบลอยจะได้ไม่เห็นเนื้อหาข้างใต้ */
+.bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:120px;background:inherit;pointer-events:none}
 .barfill{position:absolute;z-index:19;background:var(--paper)}
 .bar .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .bar .in{justify-content:flex-end}
@@ -594,7 +597,7 @@ html.qfull{background:#EEEEF0}
 .qfull .back{position:absolute;z-index:2;top:12px;left:calc(max(16px,env(safe-area-inset-left,0px)) - 8px);width:40px;height:40px;margin:0;padding:0;justify-content:center;border-radius:14px;color:var(--ink);font-size:0}
 .qfull .back svg{width:22px;height:22px;margin-left:-2px}
 @media (hover:hover){.qfull .back:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}}
-.qfull .quiz.asq{display:flex;flex-direction:column;min-height:calc(100vh - var(--barh,150px));min-height:calc(100dvh - var(--barh,150px) - env(safe-area-inset-top,0px));padding:8px 0 24px;border:0;border-radius:0;background:none}
+.qfull .quiz.asq{display:flex;flex-direction:column;min-height:calc(100vh - var(--barh,150px));min-height:calc(100svh - var(--barh,150px) - env(safe-area-inset-top,0px));padding:8px 0 24px;border:0;border-radius:0;background:none}
 .qfull .qv{flex:1;display:flex;flex-direction:column}
 .qfull .qv .inner{width:100%;max-width:600px;margin:auto}
 .qfull .quiz:not(.asq){max-width:540px;margin:60px auto 24px}
@@ -742,7 +745,8 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
 .author img{width:46px;height:50px;margin-top:-4px}.by{font-size:min(.86rem,3.45vw)}
 /* เหนือแผงเลื่อน = พาดหัวตัวใหญ่ ใต้แผง = .ctx บรรทัดเดียวทุกจอ ชิดแผง (เจ้าของขอสลับ แล้วขอขยาย + semi bold 23 ธ.ค. 69) */
 .toc{margin-top:34px}.toc h2{display:block;margin:0 0 96px;text-align:center;font-size:min(2.35rem,8.8vw);line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
-.ctx{position:relative;margin:10px -12px 0;text-align:center;font-size:min(1.5rem,4.9vw);font-weight:600;line-height:1.5;white-space:nowrap}.ctx span{display:inline-block}
+/* ต้องมี #info นำหน้า: กล่อง "ดูประโยคในโจทย์" ในหน้าลองทำใช้คลาส ctx เหมือนกัน เคยติด nowrap ไปด้วยจนประโยคล้นกล่อง (เจ้าของเจอบน iPad 23 ธ.ค. 69) */
+#info .ctx{position:relative;margin:10px -12px 0;text-align:center;font-size:min(1.5rem,4.9vw);font-weight:600;line-height:1.5;white-space:nowrap}#info .ctx span{display:inline-block}
 .pg img{box-shadow:0 10px 24px -10px rgba(0,40,35,.55)}
 .bonus{margin-top:48px}
 /* โผล่ตอนเลื่อนถึง: สคริปต์ใส่ .rv ให้ แล้วใส่ .on เมื่อเข้าจอ */
