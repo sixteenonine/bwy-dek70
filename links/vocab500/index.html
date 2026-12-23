@@ -603,6 +603,22 @@ html.qfull{background:#EEEEF0}
 .qfull .quiz:not(.asq){max-width:540px;margin:60px auto 24px}
 @media (min-width:768px){.qfull #quiz{padding:0 48px}.qfull .back{left:40px}}
 @media (min-width:880px){.qfull .bar{left:0;padding-left:48px;padding-right:48px}.qfull .bar .in{max-width:600px;margin:0 auto}}
+/* ---------- หิมะตกทั้งหน้า (เจ้าของขอ 23 ธ.ค. 69: "หิมะตกตลอดเวลาทั้งเว็บ แบบไม่กินทรัพยากร") ----------
+   สคริปต์ snow สร้างหิมะครั้งเดียวตอนเปิดหน้า แล้วไม่ทำงานอีกเลย · การตกและแกว่งเป็น CSS transform ล้วน การ์ดจอเลื่อนให้เอง ไม่มีการวาดใหม่ทุกเฟรม
+   <i> = กลุ่มหิมะ 120x120 ที่ขยับ มี <b> 4 เม็ดข้างใน (ขยับทีละกลุ่ม ไม่ใช่ทีละเม็ด: ช่วงที่เห็นปก แสงรอบเล่มวาดอยู่ ยิ่งมีชิ้นที่ขยับมาก ทุกเฟรมยิ่งเปลือง)
+   เม็ดเล็ก 2–5px (เจ้าของขอ "ก้อนเล็กกว่านี้อีกเยอะๆ") + ผลึก 6 แฉก 6–10px · โหมดสว่างสีเขียวเทาอ่อน (พื้นขาวก็ยังเห็น) โหมดมืดสีขาว
+   หน้ารายละเอียด/คะแนน: ตกหน้าเนื้อหา ใต้แถบซื้อ · ตอนทำโจทย์: ตกหลังตัวหนังสือ จะได้ไม่บังโจทย์ · กดทะลุได้เสมอ · ปิดหิมะ: SNOW = false ในสคริปต์ */
+.snow{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:18;overflow:hidden;pointer-events:none;contain:strict}
+.snow div{position:absolute;inset:0;animation:snowsway 6s ease-in-out infinite alternate}
+.snow div:nth-child(2){animation-duration:7.7s;animation-delay:-3s}
+.snow i{position:absolute;top:-145px;width:120px;height:120px;margin-left:-60px;will-change:transform;animation:snowfall 14s linear infinite}
+.snow b{position:absolute;border-radius:50%;background:#B4DBD5}
+.snow .fx{border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cdefs%3E%3Cpath id='a' d='M12 12V2.5M9.6 4.2 12 6.6l2.4-2.4M10 8l2 2 2-2'/%3E%3Cg id='b'%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' transform='rotate(60 12 12)'/%3E%3Cuse href='%23a' transform='rotate(120 12 12)'/%3E%3Cuse href='%23a' transform='rotate(180 12 12)'/%3E%3Cuse href='%23a' transform='rotate(240 12 12)'/%3E%3Cuse href='%23a' transform='rotate(300 12 12)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b' stroke='%23A3D2CB' stroke-width='1.9'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+@media (prefers-color-scheme:dark){.snow b{background-color:#F1F9F8}.snow .fx{background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cdefs%3E%3Cpath id='a' d='M12 12V2.5M9.6 4.2 12 6.6l2.4-2.4M10 8l2 2 2-2'/%3E%3Cg id='b'%3E%3Cuse href='%23a'/%3E%3Cuse href='%23a' transform='rotate(60 12 12)'/%3E%3Cuse href='%23a' transform='rotate(120 12 12)'/%3E%3Cuse href='%23a' transform='rotate(180 12 12)'/%3E%3Cuse href='%23a' transform='rotate(240 12 12)'/%3E%3Cuse href='%23a' transform='rotate(300 12 12)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23b' stroke='%23E3F3F1' stroke-width='1.9'/%3E%3C/svg%3E")}}
+@media (max-width:879px){.snow .w{display:none}}
+.qfull:has(.quiz.asq) .snow{z-index:-1}
+@keyframes snowfall{from{transform:translate3d(0,0,0) rotate(-25deg)}to{transform:translate3d(0,calc(100vh + 170px),0) rotate(25deg)}}
+@keyframes snowsway{from{transform:translate3d(-14px,0,0)}to{transform:translate3d(14px,0,0)}}
 </style>
 </head>
 <body>
@@ -727,6 +743,29 @@ idioms 100</span></p></aside>
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") arm(); else { clearTimeout(T); T = null; } });
   ["pointerdown", "touchstart", "scroll", "keydown"].forEach(function (n) { addEventListener(n, function () { track(); }, { once: true, passive: true }); });
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("a[data-buy]"); if (a) track("buy:" + a.getAttribute("data-buy"), "buy"); });
+
+  // ---------- หิมะตกทั้งหน้า (เจ้าของขอ 23 ธ.ค. 69) ----------
+  // สร้างครั้งเดียวแล้วจบ ไม่มีลูปวาด ไม่ฟังการเลื่อนจอ การขยับอยู่ใน CSS ".snow" ทั้งหมด · สลับแท็บเบราว์เซอร์หยุดให้เอง
+  // หมดหน้าหนาวแล้วอยากเอาออก: SNOW = false · N = จำนวนกลุ่มบนจอคอม, PHONE = บนมือถือ (กลุ่มละ 4 เม็ด กลุ่มที่เกินซ่อนด้วย class w)
+  // d = ระยะใกล้ (0 ไกล เล็ก ช้า จาง → 1 ใกล้ ใหญ่ เร็ว ชัด) · กลุ่มวางด้วยลำดับ R2 กระจายทั่วจอ ไม่กระจุก · เม็ดในกลุ่มอยู่คนละมุม
+  var SNOW = true;
+  (function snow() {
+    if (!SNOW || REDUCE.matches) return;
+    var N = 24, PHONE = 11, R = Math.random, wrap = el("div", "snow"), g = [];
+    wrap.setAttribute("aria-hidden", "true");
+    for (var k = 0; k < 2; k++) g.push(wrap.appendChild(el("div")));
+    for (var i = 0; i < N; i++) {
+      var d = (i * 0.618034 + R() * 0.2) % 1, t = 19 - 9 * d - R(), c = el("i", i >= PHONE ? "w" : "");
+      c.style.cssText = "left:" + ((0.5 + i * 0.7548776662) % 1 * 100).toFixed(1) + "%;animation-duration:" + t.toFixed(1) + "s;animation-delay:-" + ((0.5 + i * 0.569840291) % 1 * t).toFixed(1) + "s";
+      for (var j = 0; j < 4; j++) {
+        var fx = j === i % 4 && i % 4 !== 3, z = (fx ? 6 + 4 * d : 2 + 2.2 * d + 0.8 * R()).toFixed(1), f = el("b", fx ? "fx" : "");
+        f.style.cssText = "left:" + (j % 2 * 60 + R() * 48).toFixed(0) + "px;top:" + ((j >> 1) * 60 + R() * 48).toFixed(0) + "px;width:" + z + "px;height:" + z + "px;opacity:" + (0.65 + 0.35 * d).toFixed(2);
+        c.appendChild(f);
+      }
+      g[i % 2].appendChild(c);
+    }
+    document.body.appendChild(wrap);
+  })();
 
   // ---------- ข้อความจาก config ----------
   var CFG = { name: C.name, title: C.title, kicker: C.kicker, bonus: C.bonus, price: C.price, was: C.was, barName: C.barName, lineId: C.lineId };
