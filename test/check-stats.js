@@ -227,6 +227,10 @@ function examSide() {
   const PT = C.points || []; // จุดเด่นมีเครื่องหมายถูก เจ้าของเอาออก 5 ธ.ค. 69 (ไม่มี points = ไม่มีรายการในหน้า)
   ok(Array.isArray(PT) && ptShown.length === PT.length && ptShown.every((v, i) => v === PT[i]), "vocab500: จุดเด่น (เครื่องหมายถูก) ที่เขียนไว้ในหน้าตรงกับ config.points (จำนวนและลำดับเดียวกัน · ไม่มี points = ไม่มีรายการ)");
   ok(/<a [^>]*data-buy="bar"/.test(html) && html.includes('id="bar"'), "vocab500: มีแถบซื้อติดล่างจอ (ปุ่ม data-buy=\"bar\")");
+  // พื้นหลังแสงโค้งบน iPad ในแอป Instagram (เจ้าของเจอ 23 ธ.ค. 69): vw/vh ใน gradient ค้างค่าเก่า · z-index ติดลบทำให้ข้อความไปอยู่ใต้แสง
+  const light = [...html.matchAll(/--(?:rx|ry|rim):([^;}]*)/g)].map(m => m[1]);
+  ok(light.length >= 6 && light.every(v => !/v[wh]/.test(v)) && [...html.matchAll(/--r[xy]:([^;}]*)/g)].every(m => !/calc/.test(m[1])), "vocab500: ขนาดแสงโค้ง (--rx --ry --rim) เป็น % หรือ px ไม่ใช้ vw/vh");
+  ok(!/\.(?:sky|grid)\{[^}]*z-index:-/.test(html) && html.includes("#info>:not(.sky,.grid){position:relative;z-index:2}"), "vocab500: แสงโค้ง/เส้นตารางไม่ใช้ z-index ติดลบ และเนื้อหาอยู่ชั้นบนของแสง");
   ok(C.lineId === undefined || C.lineId === "" || (/^@[a-z0-9._-]+$/i.test(C.lineId) && html.includes('id="ls"') && shown("lineId").length === 1 && shown("lineId")[0] === C.lineId), "vocab500: config.lineId (ไอดี LINE OA) ตรงกับที่เขียนในกล่องสำรองตอนกดซื้อจากแอป X / TikTok");
   ok(shown("price").length && shown("price").every(v => v === String(C.price)) && shown("name").every(v => v === C.name) && shown("was").every(v => v === String(C.was)) && shown("barName").every(v => v === C.barName) && shown("count").every(v => v === String(Q.length)) && [...noScript.matchAll(/(\d+)(?:<\/[a-z]+>)?\s*บาท/g)].every(m => m[1] === String(C.price)), "vocab500: ชื่อ ราคา ราคาเต็ม ชื่อในแถบซื้อ จำนวนข้อ ที่เขียนไว้ในหน้าตรงกับ config");
   // ทำจบแล้วคะแนนขึ้นบนหน้าขาย ไม่มีหน้าคะแนนแยก (เจ้าของขอ 23 ธ.ค. 69) · offerName เหลือใช้ใน /score
