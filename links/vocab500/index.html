@@ -7,7 +7,7 @@
                offerName = บรรทัดเหนือราคาในกล่องซื้อหน้าคะแนน
                lineId = ไอดี LINE OA (ร้านเดียวกับ buyUrl) ใช้ในกล่องสำรองตอนกดสั่งซื้อจากในแอป X / TikTok ซึ่งเปิด LINE ไม่ได้ (ใส่ "" = ไม่มีกล่องนี้)
                total = จำนวนข้อทั้งเล่ม (หน้าคะแนนเขียน "เหลือ <total − ข้อที่ลองทำ> ข้อให้ฝึกก่อนสอบจริง") · more = หัวข้อเหนือแถวหน้าตัวอย่างในหน้าคะแนน
-               letter = การ์ดปีใหม่ที่หมีถือ + ปุ่มของแจก (btn, url) \n = ขึ้นบรรทัดใหม่ \n\n = ขึ้นย่อหน้าใหม่ · เปลี่ยนของแจกให้เปลี่ยน id ด้วย · ลบทั้งก้อน = ไม่มีหมี
+               letter = การ์ดปีใหม่ที่หมีถือ + ปุ่มของแจก (btn, url) · hat = หมีใส่หมวกซานต้า (พ้นเทศกาลเปลี่ยนเป็น false) \n = ขึ้นบรรทัดใหม่ \n\n = ขึ้นย่อหน้าใหม่ · เปลี่ยนของแจกให้เปลี่ยน id ด้วย · ลบทั้งก้อน = ไม่มีหมี
                (ถ้าแก้ชื่อ/ราคา/ชื่อบท แก้ที่เขียนไว้ในหน้าให้ตรงด้วย เทสต์จะเช็กให้)
        quiz    q = โจทย์ (**คำ** = ตัวหนา), choices = ตัวเลือก 4 ข้อ ตามลำดับในเล่ม, answer = ข้อที่ถูก (0 = ข้อแรก),
                th = คำแปลโจทย์ตามเฉลยในเล่ม (**คำ (word)** = ตัวหนา), explain = คำแปลคำตัวหนาและตัวเลือกตามเฉลยในเล่ม (คงรูปแบบเดิม "คำ = ... ความหมายใกล้กับ คำตอบ = ..." + "• ตัวเลือก = ..." สคริปต์แยกเป็นคำแปลใต้ตัวเลือก),
@@ -56,6 +56,7 @@
     "more": "ศัพท์และสำนวนมากกว่า 2,000 คำ",
     "letter": {
       "id": "newyear-1",
+      "hat": true,
       "hello": "มีจดหมายถึงน้อง",
       "tap": "แตะซองเพื่อเปิด",
       "hi": "Hello",
@@ -645,12 +646,14 @@ html.qfull{background:#EEEEF0}
 .lt.bye{opacity:0;transition:opacity .2s}
 .lt-st{position:relative;flex:none;width:344px;height:584px;transform:scale(var(--k,1))}
 .lt-st>*{position:absolute;margin:0}
-.lt-hi{left:0;right:0;top:64px;text-align:center;font-size:27px;font-weight:700;line-height:1.3;color:#fff;animation:lt-u .6s cubic-bezier(.3,1.35,.45,1) .1s both}
+.lt-hi{left:0;right:0;top:34px;text-align:center;font-size:27px;font-weight:700;line-height:1.3;color:#fff;animation:lt-u .6s cubic-bezier(.3,1.35,.45,1) .1s both}
 .lt-tp{left:0;right:0;top:476px;text-align:center;font-size:17px;font-weight:600;color:#A6F2E8;animation:lt-u .6s cubic-bezier(.3,1.35,.45,1) .3s both}
 .lt-hi,.lt-tp{transition:opacity .15s}
 .lt-b{left:54px;top:126px;width:236px;height:319px;transform-origin:50% 95.6%;transition:transform .5s cubic-bezier(.25,1.3,.4,1) .74s;animation:lt-u .7s cubic-bezier(.3,1.35,.45,1) both}
 .lt-w{position:absolute;inset:0;transform-origin:50% 95%;animation:lt-br 2.6s ease-in-out infinite alternate}
 .lt-w img,.lt-w svg{position:absolute;left:0;top:0;width:100%;height:100%}
+/* หมวกซานต้า: รูปแยก วางตามพิกัดเดียวกับตัวหมี */
+.lt-w .hat,.lt-dk .hat{left:7.5%;top:-16.3%;width:90%;height:46.67%}
 .lt-ar{pointer-events:none}
 .lt-w .al,.lt-w .ar{left:-3.5px;top:144px;width:59px;height:118px;transform-origin:50% 10%;transform:rotate(-31deg)}
 .lt-w .ar{left:180.5px;transform:rotate(31deg)}
@@ -687,12 +690,13 @@ html.qfull{background:#EEEEF0}
 .lt.open .lt-f1{opacity:0;animation:none}.lt.open .lt-f2{opacity:1}
 .lt.open .lt-bt i{animation:lt-bi 1.1s cubic-bezier(.15,.7,.4,1) .55s both}
 /* หมีตัวเล็กมุมขวาบน */
-.lt-dk{position:absolute;z-index:5;right:calc(6px + env(safe-area-inset-right,0px));top:calc(5px + env(safe-area-inset-top,0px));scale:.74;transform-origin:100% 0;width:72px;height:80px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:lt-u .5s cubic-bezier(.3,1.35,.45,1) both}
+.lt-dk{position:absolute;z-index:5;right:calc(6px + env(safe-area-inset-right,0px));top:calc(13px + env(safe-area-inset-top,0px));scale:.68;transform-origin:100% 0;width:72px;height:80px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:lt-u .5s cubic-bezier(.3,1.35,.45,1) both}
 .lt-dk span{position:absolute;left:6px;top:0;width:60px;height:81px}.lt-dk img,.lt-dk span svg{position:absolute;left:0;top:0;width:100%;height:100%}
 .lt-dk .me2{position:absolute;left:13px;top:42px;width:46px;height:31px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28));animation:lt-wg 3.6s ease-in-out 1s 3}
 .lt-dk:active{transform:scale(.94)}
 .qfull .lt-dk{display:none}
-@media (min-width:880px){.lt-dk{scale:1;right:28px;top:22px}}
+@media (max-width:350px){.lt-dk{scale:.62;top:12px}}
+@media (min-width:880px){.lt-dk{scale:1;right:28px;top:30px}}
 @keyframes lt-pp{0%{transform:translate3d(0,152px,0);animation-timing-function:cubic-bezier(.3,.1,.3,1)}55%{transform:translate3d(0,-88px,0);animation-timing-function:cubic-bezier(.45,0,.3,1.25)}100%{transform:scale(1.05)}}
 @keyframes lt-al{0%{transform:rotate(-31deg);opacity:1}20%{transform:rotate(-4deg);opacity:1}30%{transform:none;opacity:0}76%{transform:translate3d(14px,-40px,0) scale(.82,.33);opacity:0}100%{transform:translate3d(14px,-20px,0) scale(.82,.33);opacity:1}}
 @keyframes lt-ar{0%{transform:rotate(31deg);opacity:1}20%{transform:rotate(4deg);opacity:1}30%{transform:none;opacity:0}76%{transform:translate3d(-14px,-40px,0) scale(.82,.33);opacity:0}100%{transform:translate3d(-14px,-20px,0) scale(.82,.33);opacity:1}}
@@ -799,7 +803,7 @@ idioms 100</span></p></aside>
 <div class="lt" id="lt" role="dialog" aria-modal="true" aria-label="มีจดหมายถึงน้อง" hidden>
 <div class="lt-st">
 <p class="lt-hi"></p>
-<div class="lt-b"><div class="lt-w"><img data-src="/vocab500/letter-bear.webp" alt="" width="236" height="319"><svg class="lt-f1" viewBox="-1 -2.58 2 2.7"><g fill="#1A110D"><circle cx="-.285" cy="-1.67" r=".066"/><circle cx=".285" cy="-1.67" r=".066"/></g><g fill="#fff"><circle cx="-.307" cy="-1.694" r=".02"/><circle cx=".263" cy="-1.694" r=".02"/></g></svg><svg class="lt-f2" viewBox="-1 -2.58 2 2.7"><path d="M-.35-1.65q.065-.09.13 0M.22-1.65q.065-.09.13 0" fill="none" stroke="#1A110D" stroke-width=".042" stroke-linecap="round"/><g fill="#FF808C" opacity=".38"><ellipse cx="-.45" cy="-1.5" rx=".085" ry=".05"/><ellipse cx=".45" cy="-1.5" rx=".085" ry=".05"/></g></svg><svg viewBox="-1 -2.58 2 2.7"><path d="M0-1.64v.055M-.056-1.528 0-1.585l.056.057" fill="none" stroke="#1A110D" stroke-width=".026" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="lt-b"><div class="lt-w"><img data-src="/vocab500/letter-bear.webp" alt="" width="236" height="319"><img class="hat" data-src="/vocab500/letter-hat.webp" alt="" width="212" height="149"><svg class="lt-f1" viewBox="-1 -2.58 2 2.7"><g fill="#1A110D"><circle cx="-.285" cy="-1.67" r=".066"/><circle cx=".285" cy="-1.67" r=".066"/></g><g fill="#fff"><circle cx="-.307" cy="-1.694" r=".02"/><circle cx=".263" cy="-1.694" r=".02"/></g></svg><svg class="lt-f2" viewBox="-1 -2.58 2 2.7"><path d="M-.35-1.65q.065-.09.13 0M.22-1.65q.065-.09.13 0" fill="none" stroke="#1A110D" stroke-width=".042" stroke-linecap="round"/><g fill="#FF808C" opacity=".38"><ellipse cx="-.45" cy="-1.5" rx=".085" ry=".05"/><ellipse cx=".45" cy="-1.5" rx=".085" ry=".05"/></g></svg><svg viewBox="-1 -2.58 2 2.7"><path d="M0-1.64v.055M-.056-1.528 0-1.585l.056.057" fill="none" stroke="#1A110D" stroke-width=".026" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 <div class="lt-ev"><div class="lt-wg">
 <svg class="bk" viewBox="0 0 288 176" aria-hidden="true"><rect width="288" height="176" rx="14" fill="#0A5F57"/></svg>
 <div class="lt-fl" aria-hidden="true"><svg viewBox="0 0 288 116"><path class="fi" d="M14 0h260q9 0 3 7L156 109q-12 9-24 0L11 7Q5 0 14 0z"/><path class="fo" d="M14 0h260q9 0 3 7L156 109q-12 9-24 0L11 7Q5 0 14 0z"/></svg></div>
@@ -820,7 +824,7 @@ idioms 100</span></p></aside>
 </div>
 <button type="button" class="lt-x" id="lt-x" aria-label="ปิดจดหมาย"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div>
-<button type="button" class="lt-dk" id="lt-dk" aria-label="เปิดจดหมายจากพี่เจได" hidden><span><img data-src="/vocab500/letter-bear.webp" alt="" width="60" height="81"><svg class="lt-f1" viewBox="-1 -2.58 2 2.7"><g fill="#1A110D"><circle cx="-.285" cy="-1.67" r=".066"/><circle cx=".285" cy="-1.67" r=".066"/></g><g fill="#fff"><circle cx="-.307" cy="-1.694" r=".02"/><circle cx=".263" cy="-1.694" r=".02"/></g></svg><svg class="lt-f2" viewBox="-1 -2.58 2 2.7"><path d="M-.35-1.65q.065-.09.13 0M.22-1.65q.065-.09.13 0" fill="none" stroke="#1A110D" stroke-width=".042" stroke-linecap="round"/><g fill="#FF808C" opacity=".38"><ellipse cx="-.45" cy="-1.5" rx=".085" ry=".05"/><ellipse cx=".45" cy="-1.5" rx=".085" ry=".05"/></g></svg><svg viewBox="-1 -2.58 2 2.7"><path d="M0-1.64v.055M-.056-1.528 0-1.585l.056.057" fill="none" stroke="#1A110D" stroke-width=".026" stroke-linecap="round" stroke-linejoin="round"/></svg></span><svg class="me2" viewBox="0 0 44 30"><rect x="1" y="1" width="42" height="28" rx="4" fill="#2BC4B3"/><path d="M2 3 20 17q2 1.6 4 0L42 3" fill="none" stroke="#0B6E65" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="17.5" r="5" fill="#fff"/><circle cx="22" cy="17.5" r="2" fill="#0D9488"/></svg></button>
+<button type="button" class="lt-dk" id="lt-dk" aria-label="เปิดจดหมายจากพี่เจได" hidden><span><img data-src="/vocab500/letter-bear.webp" alt="" width="60" height="81"><img class="hat" data-src="/vocab500/letter-hat.webp" alt="" width="54" height="38"><svg class="lt-f1" viewBox="-1 -2.58 2 2.7"><g fill="#1A110D"><circle cx="-.285" cy="-1.67" r=".066"/><circle cx=".285" cy="-1.67" r=".066"/></g><g fill="#fff"><circle cx="-.307" cy="-1.694" r=".02"/><circle cx=".263" cy="-1.694" r=".02"/></g></svg><svg class="lt-f2" viewBox="-1 -2.58 2 2.7"><path d="M-.35-1.65q.065-.09.13 0M.22-1.65q.065-.09.13 0" fill="none" stroke="#1A110D" stroke-width=".042" stroke-linecap="round"/><g fill="#FF808C" opacity=".38"><ellipse cx="-.45" cy="-1.5" rx=".085" ry=".05"/><ellipse cx=".45" cy="-1.5" rx=".085" ry=".05"/></g></svg><svg viewBox="-1 -2.58 2 2.7"><path d="M0-1.64v.055M-.056-1.528 0-1.585l.056.057" fill="none" stroke="#1A110D" stroke-width=".026" stroke-linecap="round" stroke-linejoin="round"/></svg></span><svg class="me2" viewBox="0 0 44 30"><rect x="1" y="1" width="42" height="28" rx="4" fill="#2BC4B3"/><path d="M2 3 20 17q2 1.6 4 0L42 3" fill="none" stroke="#0B6E65" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="17.5" r="5" fill="#fff"/><circle cx="22" cy="17.5" r="2" fill="#0D9488"/></svg></button>
 
 <script>
 (function () {
@@ -2014,6 +2018,7 @@ idioms 100</span></p></aside>
     var M = C.letter, lt = $("#lt"), dk = $("#lt-dk"), op = $("#lt-op"), x = $("#lt-x"), KEY = "bwy-letter", back = null;
     if (!M || !M.url) return;
     var go = $(".lt-go", lt);
+    if (!M.hat) $$("#lt .hat,#lt-dk .hat").forEach(function (h) { h.remove(); });
     function put(sel, t) { var e = $(sel, lt); String(t || "").split("\n").forEach(function (l, i) { if (i) e.appendChild(el("br")); e.appendChild(document.createTextNode(l)); }); }
     put(".lt-hi", M.hello); put(".lt-tp", M.tap); put("h2 b", M.hi); put("h2 i", M.to); put(".fr", M.from); put(".pg", M.page); put(".lt-go", M.btn);
     M.text.split("\n\n").forEach(function (t, i) { $(".tx", lt).appendChild(el("p")); put(".tx p:nth-child(" + (i + 1) + ")", t); });
