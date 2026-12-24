@@ -111,8 +111,8 @@ button.brand{padding:10px 0;min-height:44px;text-align:left}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wrap{--n:#141416}}
 :root[data-theme=dark] .wrap{--n:#141416}
 .eb{margin:0 0 10px;font-size:14px;color:var(--muted)}
-:is(.hero,.rdh) h1{font:400 clamp(52px,11vw,84px)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:0 0 18px}
-:is(.hero,.rdh) h1 em{font-style:italic;color:var(--acc)}
+.hero h1{font:400 clamp(52px,11vw,84px)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:0 0 18px}
+.hero h1 em{font-style:italic;color:var(--acc)}
 .meta{margin:0;font-size:15px;color:var(--muted)}
 /* correct and wrong as columns: the number big, its name small under it, a hairline between */
 .hero .meta:has(span){display:inline-grid;grid-auto-flow:column;grid-auto-columns:120px;margin-top:14px}
@@ -258,10 +258,41 @@ h2{font-size:18px;margin:0 0 12px}
 @media(max-width:560px){.tabbar{gap:8px;padding-left:12px;padding-right:12px}.tab{gap:6px;padding:0 4px;font-size:14px}.tab svg{width:18px;height:18px}}
 @media(max-width:350px){.tab svg{display:none}}
 
-/* speed reading: the chapter list */
-.rdh{margin:0 0 40px}
-.rdh .meta{max-width:44ch}
-.rdl .chr span:nth-child(2) small{display:block!important}
+/* speed reading: the front page. One episode at a time, like the title page of a book; swipe for the next. Under it the sea's
+   horizon with a lamp for each episode: lit once it is read, and the light itself stands over the one on the page */
+body:has(.rl){display:flex;flex-direction:column;min-height:calc(100svh - env(safe-area-inset-top))}
+body:has(.rl) #app{flex:1;display:flex}
+.rl{flex:1;display:flex;flex-direction:column;max-width:none;padding:16px 0 calc(100px + env(safe-area-inset-bottom))}
+.rl .top{width:100%;max-width:760px;margin:4px auto 0;padding:0 16px}
+.rl .badge{margin:0;padding:3px 11px;background:none;border:1px solid var(--line2);font-weight:500;color:var(--muted)}
+.rl-eps{flex:1;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rl-eps::-webkit-scrollbar{display:none}
+.rl-ep{flex:none;width:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.rl-ep h2{margin:0;max-width:9em;font:400 clamp(38px,12.4vw,80px)/1.08 Literata,Anuphan,Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+/* the title lights up a word at a time, at the reader's own speed */
+.rl-ep h2 span{color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.rl-ep.on h2 span{color:var(--ink);transition:color .3s ease calc(200ms + var(--k)*var(--beat))}
+.rl-ep p{margin:20px 0 0;font-size:15px;color:var(--muted);text-wrap:balance}
+.rl-go{display:inline-flex;align-items:center;gap:10px;height:56px;margin-top:36px;padding:0 30px;border-radius:28px;background:var(--pri);color:var(--pri-ink);font-size:17px;font-weight:600;transition:transform .15s}
+.rl-go small{font-size:15px;font-weight:400;opacity:.66}
+.rl-go:active{transform:scale(.97)}
+.rl-sea{position:relative;flex:none;height:72px}
+.rl-sea::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line2)}
+.rl-sea>div{position:relative;display:flex;height:100%;max-width:440px;margin:0 auto;padding:0 12px}
+.rl-sea button{flex:1;display:grid;place-items:center}
+.rl-sea button i{width:7px;height:7px;border-radius:50%;background:var(--line2)}
+.rl-sea .lit i{background:var(--acc)}
+.rl-sea .off i{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line2)}
+.rl-sun{position:absolute;inset:0 12px;pointer-events:none}
+.rl-sun i{position:absolute;left:0;top:0;height:100%}
+.rl-sun i::before{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 16%,transparent),0 0 34px 8px color-mix(in srgb,var(--acc) 42%,transparent)}
+.rl-sun i::after{content:"";position:absolute;left:50%;top:calc(50% + 12px);width:3px;height:26px;margin-left:-1.5px;border-radius:2px;background:linear-gradient(color-mix(in srgb,var(--acc) 60%,transparent),transparent);filter:blur(1px)}
+.rl-book{flex:none;margin:0;text-align:center;font:400 15px/1.4 Literata,Georgia,serif;color:var(--muted)}
+.rl-none{margin:auto;padding:24px;text-align:center;color:var(--muted)}
+@media(min-width:768px) and (min-height:621px){.rl-ep p{margin-top:26px;font-size:18px}.rl-go{height:62px;margin-top:44px;padding:0 36px;border-radius:31px;font-size:19px}.rl-go small{font-size:17px}.rl-book{font-size:17px}}
+@media(max-height:620px){.rl{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.rl-ep{padding:12px 24px}.rl-ep h2{font-size:36px}.rl-ep p{margin-top:14px}.rl-go{height:52px;margin-top:24px}.rl-sea{height:60px}.rl-book{display:none}}
+@media(max-height:480px){.rl-ep{padding:8px 24px}.rl-ep h2{font-size:34px;max-width:none}.rl-ep p{margin-top:8px}.rl-go{height:48px;margin-top:14px}.rl-sea{height:48px}}
+@media(prefers-reduced-motion:reduce){.rl-ep.on h2 span,.rl-go{transition:none}}
 /* speed reading: the reader. While it plays only the words are on screen; a tap anywhere stops it and brings the rest back */
 .rsv{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);background:var(--bg);font-family:Prompt,Anuphan,"Noto Sans Thai",system-ui,sans-serif;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .rsv .nav{width:100%;max-width:840px;margin:0 auto}
@@ -601,7 +632,7 @@ async function loadItems(){
     if (r.status === 401) throw new CodeError('code');
     if (r.ok) me = await r.json();
   } catch (e) { if (e instanceof CodeError) throw e; }
-  if (S.owner !== S.code) { S.ans = {}; S.hint = {}; S.rev = 0; S.dirty = false; S.owner = S.code; S.rd.pos = {}; save(); }
+  if (S.owner !== S.code) { S.ans = {}; S.hint = {}; S.rev = 0; S.dirty = false; S.owner = S.code; S.rd.pos = {}; S.rd.last = 0; save(); }
   if (me) pull(me.progress, me.rev);
   let r;
   try { r = await fetch('/api/items', {headers: auth(), cache: 'no-cache'}); }
@@ -772,19 +803,50 @@ function rdUnits(n){
   return P.flatMap((q, p) => q.map((x, k) => rdUnit(`${p - P.length}.${k}`, p, x)));
 }
 const rdRest = (U, u) => U[u + 1] && U[u + 1].p === U[u].p ? 1 : 2;   // a breath after a sentence, in words: longer at the end of a paragraph
-function readView(){
-  const book = CH.map(c => story(c.n)).find(Boolean);
-  const rows = CH.map(ch => {
-    const st = story(ch.n); if (!st) return '';
-    const U = rdUnits(ch.n), n = U.reduce((a, u) => a + u.w.length, 0), at = S.rd.pos[ch.n];
-    const mins = Math.max(1, Math.round(U.reduce((a, u, k) => a + u.w.length + rdRest(U, k), 0) / S.rd.wpm));
-    const done = at === 'end' ? U.length : Math.max(0, U.findIndex(u => u.id === at));
-    return `<li><button class="chr" data-rdch="${ch.n}" aria-label="ตอนที่ ${ch.n} ${esc(st.title)} คำศัพท์บท ${esc(chName(ch.n))} ${n} คำ ประมาณ ${mins} นาที"><span class="no">${String(ch.n).padStart(2, '0')}</span><span><b>${esc(st.title)}</b><small>${esc(chName(ch.n))}<br>${n.toLocaleString('en-US')} คำ · ประมาณ ${mins} นาที</small></span>${chRing(done, U.length)}${IC.chev}</button></li>`;
-  }).join('') + offRows();
-  return `<div class="wrap"><header class="top"><div class="brand">BearWithYou<span>.</span></div></header>
-    <section class="rdh"><span class="badge">อยู่ระหว่างพัฒนา</span><p class="eb">ฝึกอ่านภาษาอังกฤษให้เร็วขึ้น</p><h1>Speed <em>Read</em></h1><p class="meta">เรื่องยาวเรื่องเดียว 8 ตอน แต่ละตอนใช้คำศัพท์จากบทนั้น ตั้งความเร็วเองได้</p></section>
-    <div class="sec"><h3>${book ? esc(book.book) : 'เลือกตอน'}</h3><span>${S.rd.wpm} คำ/นาที</span></div><ul class="chl rdl">${rows}</ul></div>${tabbar()}`;
+/* the episode the page opens on: the one opened last, or the one after it once that is finished */
+function rdNow(){
+  const own = CH.map(c => c.n).filter(story), l = S.rd.last;
+  return !own.includes(l) ? own[0] : S.rd.pos[l] === 'end' ? own.find(n => n > l) || l : l;
 }
+/* every episode of the book, with those of chapters not bought (off); a bought chapter that has no story yet is left out */
+const rdEps = () => CH.some(c => story(c.n)) ? Object.keys(CH_NAME).map(Number).map(n => ({n, st: story(n), off: !CH.some(c => c.n === n)})).filter(e => e.st || e.off) : [];
+function readView(){
+  const eps = rdEps(), own = eps.find(e => e.st);
+  const page = ({n, st}) => {
+    if (!st) return `<section class="rl-ep" aria-label="ตอนที่ ${n}"><h2><span style="--k:0">ตอนที่ ${n}</span></h2><p>มากับบท ${esc(chName(n))} ซึ่งไม่มีในชุดที่ซื้อ</p></section>`;
+    const U = rdUnits(n), at = S.rd.pos[n], from = at === 'end' ? 0 : Math.max(0, U.findIndex(u => u.id === at));
+    const mins = Math.max(1, Math.round(U.reduce((a, u, k) => k < from ? a : a + u.w.length + rdRest(U, k), 0) / S.rd.wpm));
+    const go = at === 'end' ? 'อ่านอีกครั้ง' : from ? 'อ่านต่อ' : 'เริ่มอ่าน', t = `${from ? 'อีก ' : ''}${mins} นาที`;
+    return `<section class="rl-ep" aria-label="ตอนที่ ${n}"><h2 lang="en">${st.title.split(' ').map((w, k) => `<span style="--k:${k}">${esc(w)}</span>`).join(' ')}</h2>
+      <p>ตอนที่ ${n} ใช้ศัพท์บท ${esc(chName(n))}</p><button class="rl-go" data-rdch="${n}" aria-label="${go} ตอนที่ ${n} ${t}">${go}<small>${t}</small></button></section>`;
+  };
+  const lamp = ({n, st}, k) => `<button data-rl="${k}" class="${!st ? 'off' : S.rd.pos[n] === 'end' ? 'lit' : ''}" aria-label="ตอนที่ ${n}${st ? ' ' + esc(st.title) : ' ไม่มีในชุดที่ซื้อ'}${S.rd.pos[n] === 'end' ? ' อ่านจบแล้ว' : ''}"><i></i></button>`;
+  return `<div class="wrap rl"><header class="top"><div class="brand">BearWithYou<span>.</span></div><span class="badge">อยู่ระหว่างพัฒนา</span></header>
+    ${own ? `<h1 class="sr">อ่านเร็ว ${esc(own.st.book)}</h1>
+    <div class="rl-eps" style="--beat:${Math.round(Math.min(400, Math.max(120, 60000 / S.rd.wpm)))}ms">${eps.map(page).join('')}</div>
+    <nav class="rl-sea" aria-label="เลือกตอน"><div><span class="rl-sun"><i style="width:${100 / eps.length}%"></i></span>${eps.map(lamp).join('')}</div></nav>
+    <p class="rl-book" lang="en">${esc(own.st.book)}</p>` : '<p class="rl-none">ยังไม่มีเรื่องให้อ่าน</p>'}</div>${tabbar()}`;
+}
+/* the front page's moves: the light follows the finger along the horizon, and the title lights up once its page has come to rest */
+const RL = (() => {
+  let at = 0;
+  const box = () => app.querySelector('.rl-eps');
+  function follow(){
+    const b = box(); if (!b || !b.clientWidth) return;
+    const x = b.scrollLeft / b.clientWidth, k = Math.round(x);
+    app.querySelector('.rl-sun i').style.transform = `translateX(${x * 100}%)`;
+    if (Math.abs(x - k) > .12) return;
+    at = k;
+    [...b.children].forEach((e, j) => e.classList.toggle('on', j === k));
+    app.querySelectorAll('[data-rl]').forEach((e, j) => j === k ? e.setAttribute('aria-current', 'true') : e.removeAttribute('aria-current'));
+  }
+  const to = (k, smooth) => { const b = box(); if (b && b.children[k]) b.scrollTo({left: k * b.clientWidth, behavior: smooth && !RM() ? 'smooth' : 'instant'}); };
+  addEventListener('resize', () => { if (ui.view === 'read') { to(at); follow(); } });
+  return {
+    mount(){ const b = box(); if (!b) return; at = Math.max(0, rdEps().findIndex(e => e.n === rdNow())); to(at); b.addEventListener('scroll', follow, {passive: true}); requestAnimationFrame(follow); },
+    to: k => to(k, true), step: d => to(at + d, true)
+  };
+})();
 const rdFill = (v, lo, hi) => (hi > lo ? (v - lo) / (hi - lo) * 100 : 100) + '%';
 const rdRange = (k, lo, hi, step, v, label) => `<input type="range" min="${lo}" max="${hi}" step="${step}" value="${v}" data-rd="${k}" style="--f:${rdFill(v, lo, hi)}"${label ? ` aria-label="${label}"` : ''}>`;
 function rsvpView(){
@@ -1154,6 +1216,7 @@ function render(){
   app.innerHTML = v === 'code' ? gateView() : v === 'home' ? homeView() : v === 'review' ? reviewView() : v === 'mock' ? mockView() : v === 'read' ? readView() : v === 'rsvp' ? rsvpView() : v === 'out' ? outView() : v === 'quiz' ? quizView() : '';
   sheet.innerHTML = ui.sheet && v === 'quiz' ? sheetView() : '';
   if (v === 'rsvp') RD.mount(ui.rd);
+  if (v === 'read') RL.mount();
   ui.flash = null;
   fadeIn();
   try { LED.sync(); } catch (e) {}
@@ -1580,7 +1643,8 @@ document.addEventListener('click', e => {
   if (d.act === 'pal') { ui.pal = !ui.pal; render(); return; }
   if (d.pick != null) { pick(+d.pick); return; }
   if (d.ch) { navigate(() => startChapter(+d.ch)); return; }
-  if (d.rdch) { navigate(() => { ui.rd = +d.rdch; goView('rsvp'); }); return; }
+  if (d.rdch) { navigate(() => { ui.rd = S.rd.last = +d.rdch; save(); goView('rsvp'); }); return; }
+  if (d.rl) { RL.to(+d.rl); return; }
   if (d.rdk) { rdSet(d.rdk, d.v); save(); if (d.rdk === 'mode') { rdPanel(true); const n = sheet.querySelector(`[data-rdk=mode][data-v=${d.v}]`); if (n) n.focus(); } else b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
   if (d.rv) { navigate(() => startReview(d.rv)); return; }
   if (d.jump != null) { const j = +d.jump, bk = j < ui.q.i; ui.sheet = false; ui.arm = false; sheet.innerHTML = ''; navigate(() => { ui.q.i = j; ui.sel = null; render(); scrollTo(0, 0); }, bk); return; }
@@ -1642,6 +1706,13 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Enter' && !e.target.closest('button')) { if (answered) navigate(() => move(1)); else check(); }
   else if (e.key === 'ArrowRight' && pickOf(curItem()) !== undefined) navigate(() => move(1));
   else if (e.key === 'ArrowLeft' && ui.q.i > 0) navigate(() => move(-1), true);
+});
+
+/* speed reading, front page: left and right turn to the episode before or after */
+document.addEventListener('keydown', e => {
+  if (ui.view !== 'read' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowLeft') RL.step(-1); else if (e.key === 'ArrowRight') RL.step(1); else return;
+  e.preventDefault();
 });
 
 /* speed reading: space plays and stops, left and right move by a sentence, Esc closes or goes back */

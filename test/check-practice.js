@@ -165,7 +165,8 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     const rdSrc = (html.match(/const story = n =>[\s\S]*?\n(?=function readView)/) || [""])[0];
     const rdStory = { book: "B", title: "T", recap: ["Before."], text: [["A [kind], *quiet* man.", "He left."], ["“[In the nick of time],” she said."]] };
     const rdCh = [{ n: 2, items: [{ id: "C2-1", story: rdStory, stem: "SECRET", options: ["SECRET"], key: 1 }] }, { n: 3, items: [{ id: "C3-1", story: { ...rdStory, recap: ["Skip."] } }] }, { n: 5, items: [{ id: "C5-1" }] }];
-    const rd = new Function("CH", "esc", rdSrc + "; return { rdUnits, rdRest };")(rdCh, s => s.replace(/</g, "&lt;"));
+    const rdS = { rd: { pos: {}, last: 0 } };
+    const rd = new Function("CH", "esc", "S", "CH_NAME", rdSrc + "; return { rdUnits, rdRest, rdNow, rdEps };")(rdCh, s => s.replace(/</g, "&lt;"), rdS, { 1: "A", 2: "B", 3: "C", 5: "E" });
     const rdText = n => rd.rdUnits(n).map(u => u.w.map(w => w.h).join(" "));
     ok(rdSrc && rdText(2).join("|") === "Before.|A <b>kind</b>, <i>quiet</i> man.|He left.|“<b>In</b> <b>the</b> <b>nick</b> <b>of</b> <b>time</b>,” she said." && !rdText(2).join().includes("SECRET"),
       "อ่านเร็ว: อ่านเรื่องที่แนบมากับข้อแรกของบท คำที่สอนขึ้นสีธีม ไม่ดึงโจทย์หรือเฉลยมา");
@@ -174,7 +175,10 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     ok(rd.rdUnits(2).map((u, k, U) => rd.rdRest(U, k)).join() === "2,1,2,2", "อ่านเร็ว: จบประโยคพัก 1 คำ จบย่อหน้าพัก 2 คำ");
     ok(/data-act="read"/.test(html) && /v === 'read' \? readView\(\) : v === 'rsvp' \? rsvpView\(\)/.test(html) && /min="50" max="1000"|rdRange\('wpm', 50, 1000, 10/.test(html) && ["serial", "mark", "scroll"].every(m => html.includes(`['${m}', '`)),
       "อ่านเร็ว: มีแท็บ ตัวอ่าน 3 แบบ ตั้งความเร็ว 50–1000 คำ/นาที");
-    ok(/<section class="rdh"><span class="badge">อยู่ระหว่างพัฒนา<\/span>/.test(html), "อ่านเร็ว: หัวแท็บมีป้าย อยู่ระหว่างพัฒนา");
+    ok(/<div class="wrap rl"><header class="top">.*<span class="badge">อยู่ระหว่างพัฒนา<\/span><\/header>/.test(html), "อ่านเร็ว: หัวแท็บมีป้าย อยู่ระหว่างพัฒนา");
+    ok(rd.rdEps().map(e => e.n + (e.off ? "-" : "+")).join() === "1-,2+,3+", "อ่านเร็ว: หน้าเลือกตอนมีทุกตอน ตอนของบทที่ไม่ได้ซื้ออ่านไม่ได้ บทที่ซื้อแต่ยังไม่มีเรื่องไม่โชว์");
+    const rdAt = (last, pos) => { rdS.rd = { last, pos }; return rd.rdNow(); };
+    ok([rdAt(0, {}), rdAt(3, { 3: "-1.0" }), rdAt(2, { 2: "end" }), rdAt(3, { 3: "end" }), rdAt(1, {})].join() === "2,3,3,3,2", "อ่านเร็ว: เปิดมาที่ตอนที่อ่านค้างไว้ อ่านจบแล้วเปิดตอนถัดไปที่ซื้อ");
     ok(/due \+= took\(i, b\)/.test(html) && /document\.hidden\) stop\(\)/.test(html) && /S\.owner = S\.code; S\.rd\.pos = \{\}/.test(html),
       "อ่านเร็ว: จับเวลาจากกำหนดเดิม (ความเร็วไม่เพี้ยนสะสม) สลับแอปแล้วหยุด เปลี่ยน ID แล้วเริ่มนับที่อ่านใหม่");
     const fontFiles = [...new Set([...html.matchAll(/url\(\/fonts\/([\w.-]+)\)/g)].map(m => m[1]))];
