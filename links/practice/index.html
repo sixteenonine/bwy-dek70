@@ -111,8 +111,8 @@ button.brand{padding:10px 0;min-height:44px;text-align:left}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wrap{--n:#141416}}
 :root[data-theme=dark] .wrap{--n:#141416}
 .eb{margin:0 0 10px;font-size:14px;color:var(--muted)}
-.hero h1{font:400 clamp(52px,11vw,84px)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:0 0 18px}
-.hero h1 em{font-style:italic;color:var(--acc)}
+:is(.hero,.rdh) h1{font:400 clamp(52px,11vw,84px)/.95 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:0 0 18px}
+:is(.hero,.rdh) h1 em{font-style:italic;color:var(--acc)}
 .meta{margin:0;font-size:15px;color:var(--muted)}
 /* correct and wrong as columns: the number big, its name small under it, a hairline between */
 .hero .meta:has(span){display:inline-grid;grid-auto-flow:column;grid-auto-columns:120px;margin-top:14px}
@@ -254,6 +254,71 @@ h2{font-size:18px;margin:0 0 12px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tab.on{background:color-mix(in srgb,var(--bg) 70%,#000);box-shadow:inset 0 2px 6px rgba(0,0,0,.6),inset 0 1px 2px rgba(0,0,0,.5)}}
 :root[data-theme=dark] .tab.on{background:color-mix(in srgb,var(--bg) 70%,#000);box-shadow:inset 0 2px 6px rgba(0,0,0,.6),inset 0 1px 2px rgba(0,0,0,.5)}
 .tab.on svg{color:var(--ink)}
+.tab span{white-space:nowrap}
+@media(max-width:560px){.tabbar{gap:8px;padding-left:12px;padding-right:12px}.tab{gap:6px;padding:0 4px;font-size:14px}.tab svg{width:18px;height:18px}}
+@media(max-width:350px){.tab svg{display:none}}
+
+/* speed reading: the chapter list */
+.rdh{margin:0 0 40px}
+.rdh .meta{max-width:44ch}
+.rdl .chr span:nth-child(2) small{display:block!important}
+.rdnote{margin:18px 0 0;font-size:14px;color:var(--muted)}
+/* speed reading: the reader. While it plays only the words are on screen; a tap anywhere stops it and brings the rest back */
+.rsv{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);background:var(--bg);font-family:Prompt,Anuphan,"Noto Sans Thai",system-ui,sans-serif;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.rsv .nav{width:100%;max-width:840px;margin:0 auto}
+.rsv .navc:hover{background:none}
+.rd-ui{transition:opacity .25s}
+.rsv.on .rd-ui{opacity:0;pointer-events:none}
+.rd-stage{position:relative;flex:1;min-height:0;width:100%;max-width:960px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;color:var(--ink);line-height:1.35}
+.rd-stage b{font-weight:600;color:var(--acc)}
+.rd-now div{white-space:nowrap}
+.rd-box{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+.rd-box::-webkit-scrollbar{display:none}
+.rsv.on .rd-box{overflow:hidden}
+.rd-box>i{display:block;height:50%}
+.rd-txt{position:relative;max-width:720px;margin:0 auto;line-height:1.7}
+.rd-txt p{margin:0 0 .8em}
+.rd-stage.mark span{color:color-mix(in srgb,var(--ink) 32%,transparent);transition:color .12s}
+.rd-stage.mark span b{color:color-mix(in srgb,var(--acc) 48%,transparent)}
+.rd-stage.mark span.on{color:var(--ink)}
+.rd-stage.mark span.on b{color:var(--acc)}
+.rd-end{text-align:center}
+.rd-end h2{font-size:24px;margin:0 0 6px;color:var(--ink)}
+.rd-end p{margin:0;font-size:15px;color:var(--muted)}
+.rd-ctl{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:400px;margin:0 auto;padding:12px 0 28px;cursor:default}
+.rd-sp{width:100%;text-align:center;font-size:14px;color:var(--muted)}
+.rd-sp b{font-size:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;margin:0 2px}
+/* sliders: --f is how far along the thumb is */
+input[data-rd]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;margin:0;background:none;cursor:pointer}
+input[data-rd]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--f),var(--track) var(--f))}
+input[data-rd]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--f),var(--track) var(--f))}
+input[data-rd]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(15,15,20,.06),0 1px 3px rgba(0,0,0,.28),0 3px 8px rgba(0,0,0,.16)}
+input[data-rd]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(15,15,20,.06),0 1px 3px rgba(0,0,0,.28),0 3px 8px rgba(0,0,0,.16)}
+.rd-row{display:flex;justify-content:space-between;align-items:center;width:100%}
+.rd-b{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--text)}
+.rd-b:hover{color:var(--ink)}
+.rd-b svg{width:24px;height:24px}
+.rd-b.play{width:68px;height:68px;background:var(--acc);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 4px -1px color-mix(in srgb,var(--acc) 50%,transparent),0 14px 26px -10px color-mix(in srgb,var(--acc) 75%,transparent)}
+.rd-b.play:hover{color:#fff}
+.rd-b.play svg{width:28px;height:28px}
+@media(max-height:480px){.rd-ctl{flex-direction:row;max-width:760px;gap:28px;padding:2px 0 8px}.rd-b.play{width:52px;height:52px}}
+/* speed reading: settings. No dark shade, and the reader gets the room above the panel, so every change shows as it is made */
+.sheet.rds .shade{background:none}
+.sheet.rds .panel{max-width:520px;display:grid;gap:14px;box-shadow:0 -14px 44px rgba(0,0,0,.2)}
+.sheet.rds .ph{margin:0}
+.rsv.set{bottom:var(--ph)}
+.rsv.set .rd-ctl{display:none}
+.rsv.set .rd-stage{overflow:hidden}
+@media(max-height:480px){.sheet.rds{justify-items:end}.sheet.rds .panel{max-width:50%;height:100%;max-height:none;align-content:start;border-radius:22px 0 0 22px}.rsv.set{bottom:0;right:50%}}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--well)}
+.seg button{flex:1;min-height:44px;padding:0 6px;border-radius:11px;display:grid;place-items:center;font-size:15px;color:var(--muted);transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 18%,var(--card));color:var(--acc2);font-weight:600}
+.rg{display:grid;grid-template-columns:1fr auto;font-size:14px;color:var(--text)}
+.rg b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.rg input{grid-column:1/-1}
+.rds .two{display:flex;gap:10px}.rds .two .seg:first-child{flex:3}.rds .two .seg:last-child{flex:2}
+.rds .stg{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:48px;padding:0;text-align:left;font-size:15px;color:var(--ink)}
+.rds .stg small{display:block;font-size:13px;color:var(--muted)}
 
 /* quiz — ported from BearWithYou Daily */
 .qv{width:100%;max-width:840px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:0 16px env(safe-area-inset-bottom);font-family:Prompt,Anuphan,"Noto Sans Thai",system-ui,sans-serif;color:var(--text);line-height:1.5;--gap-block:32px;--h-ctrl:48px;--h-circle:28px}
@@ -431,6 +496,13 @@ const IC = {
   chev:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
   bulb:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>',
   close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  bolt:'<svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>',
+  play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
+  sprev:'<svg viewBox="0 0 24 24"><path d="M6 5v14M19 5.5v13L9.5 12z"/></svg>',
+  snext:'<svg viewBox="0 0 24 24"><path d="M18 5v14M5 5.5v13l9.5-6.5z"/></svg>',
+  al_left:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg>',
+  al_center:'<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M5.5 18h13"/></svg>',
+  al_right:'<svg viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M7 18h13"/></svg>',
   gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
 };
 
@@ -503,6 +575,9 @@ let ITEMS = [], BY = {}, CH = [];
 const app = document.getElementById('app'), sheet = document.getElementById('sheet');
 const ui = {view:'code', q:null, sel:null, flash:null, err:'', sheet:false, arm:false};
 if (!S.hint || typeof S.hint !== 'object') S.hint = {};
+/* speed reading: the settings, and the place in each chapter (at: chapter → sentence id, or 'end'). On this device only */
+S.rd = Object.assign({wpm:300, mode:'serial', lines:1, per:1, big:48, txt:26, font:'serif', al:'center', slow:false}, S.rd);
+if (!S.rd.at || typeof S.rd.at !== 'object') S.rd.at = {};
 const L4 = ['A','B','C','D'];
 const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hinted = it => ui.q.mode === 'rv' ? !!ui.q.sh[it.id] : !!S.hint[it.id];
@@ -526,7 +601,7 @@ async function loadItems(){
     if (r.status === 401) throw new CodeError('code');
     if (r.ok) me = await r.json();
   } catch (e) { if (e instanceof CodeError) throw e; }
-  if (S.owner !== S.code) { S.ans = {}; S.hint = {}; S.rev = 0; S.dirty = false; S.owner = S.code; save(); }
+  if (S.owner !== S.code) { S.ans = {}; S.hint = {}; S.rev = 0; S.dirty = false; S.owner = S.code; S.rd.at = {}; save(); }
   if (me) pull(me.progress, me.rev);
   let r;
   try { r = await fetch('/api/items', {headers: auth(), cache: 'no-cache'}); }
@@ -617,8 +692,8 @@ function solo(it, answered){
 /* ---------- rendering pieces ---------- */
 const cover = () => `<div class="cover" aria-hidden="true"><small>by BearWithYou</small><b>โจทย์</b><b>Vocab</b><strong>500</strong><i></i><em>A-LEVEL</em></div>`;
 function tabbar(){
-  const on = ui.view === 'mock' ? 'mock' : 'v500';
-  return `<nav class="tabbar"><button class="tab${on === 'v500' ? ' on' : ''}" data-act="home">${IC.book}<span>Vocab 500</span></button><button class="tab${on === 'mock' ? ' on' : ''}" data-act="mock">${IC.lock}<span>Mock 80</span></button></nav>`;
+  const on = ui.view === 'mock' || ui.view === 'read' ? ui.view : 'v500';
+  return `<nav class="tabbar"><button class="tab${on === 'v500' ? ' on' : ''}" data-act="home">${IC.book}<span>Vocab 500</span></button><button class="tab${on === 'read' ? ' on' : ''}" data-act="read">${IC.bolt}<span>อ่านเร็ว</span></button><button class="tab${on === 'mock' ? ' on' : ''}" data-act="mock">${IC.lock}<span>Mock 80</span></button></nav>`;
 }
 
 function gateView(){
@@ -635,6 +710,12 @@ function firstOpen(){
   for (const ch of CH) { const i = ch.items.findIndex(it => !(it.id in S.ans)); if (i >= 0) return {ch:ch.n, i}; }
   return null;
 }
+/* chapters not bought: shown under the bought ones, faded with a lock, not tappable */
+const offRows = () => Object.keys(CH_NAME).map(Number).filter(n => !CH.some(c => c.n === n)).map(n =>
+  `<li><div class="chr off" role="group" aria-label="บทที่ ${n} ${esc(chName(n))} ยังไม่ได้ซื้อ"><span class="no">${String(n).padStart(2, '0')}</span><span><b>${esc(chName(n))}</b><small>บทที่ ${n}${CH_COUNT[n] ? ` · ${CH_COUNT[n]} ข้อ` : ''}</small></span><span></span>${IC.lock}</div></li>`).join('');
+/* progress of a chapter: a small ring, or a tick when it is complete */
+const chRing = (done, total) => done >= total ? `<span class="pr ok" aria-hidden="true">${IC.ok}</span>`
+  : `<span class="pr" aria-hidden="true"><svg viewBox="0 0 28 28"><circle class="t" cx="14" cy="14" r="11"/>${done ? `<circle class="f" cx="14" cy="14" r="11" pathLength="100" stroke-dasharray="${Math.max(4, Math.round(done / total * 100))} 100"/>` : ''}</svg></span>`;
 function homeView(){
   const st = stats(ITEMS), nx = firstOpen(), wr = st.wrong;
   /* short labels so the buttons fit one row on a phone; the chapter and item stay in the aria-label */
@@ -646,11 +727,8 @@ function homeView(){
     const s = stats(ch.items);
     return `<li><button class="chr${nx && nx.ch === ch.n ? ' cur' : ''}" data-ch="${ch.n}" aria-label="บทที่ ${ch.n} ${esc(chName(ch.n))} ทำแล้ว ${s.done} จาก ${s.total}">
       <span class="no">${String(ch.n).padStart(2, '0')}</span><span><b>${esc(chName(ch.n))}</b><small>บทที่ ${ch.n}</small></span>
-      ${s.done >= s.total ? `<span class="pr ok" aria-hidden="true">${IC.ok}</span>`
-        : `<span class="pr" aria-hidden="true"><svg viewBox="0 0 28 28"><circle class="t" cx="14" cy="14" r="11"/>${s.done ? `<circle class="f" cx="14" cy="14" r="11" pathLength="100" stroke-dasharray="${Math.max(4, Math.round(s.done / s.total * 100))} 100"/>` : ''}</svg></span>`}${IC.chev}<i class="ln" style="width:${s.done / s.total * 100}%"></i></button></li>`;
-  }).join('') + Object.keys(CH_NAME).map(Number).filter(n => !CH.some(c => c.n === n)).map(n =>
-    /* chapters not bought: shown under the bought ones, faded with a lock, not tappable */
-    `<li><div class="chr off" role="group" aria-label="บทที่ ${n} ${esc(chName(n))} ยังไม่ได้ซื้อ"><span class="no">${String(n).padStart(2, '0')}</span><span><b>${esc(chName(n))}</b><small>บทที่ ${n}${CH_COUNT[n] ? ` · ${CH_COUNT[n]} ข้อ` : ''}</small></span><span></span>${IC.lock}</div></li>`).join('');
+      ${chRing(s.done, s.total)}${IC.chev}<i class="ln" style="width:${s.done / s.total * 100}%"></i></button></li>`;
+  }).join('') + offRows();
   return `<div class="wrap"><header class="top"><span class="brand">BearWithYou<span>.</span></span><div class="topr"><div class="bw"><button class="chip" data-act="pal" aria-label="เปลี่ยนสีหลัก" title="เปลี่ยนสี" aria-expanded="${ui.pal ? 'true' : 'false'}"><i class="dot"></i></button>${ui.pal ? palette() : ''}</div><button class="chip" data-act="acct" aria-label="ตั้งค่า · ID ${esc(S.code)} · ออกจากระบบ" title="ตั้งค่า">${IC.gear}</button></div></header>
     <section class="hero"><div class="card hcard"><div class="ht"><p class="eb">โจทย์ศัพท์เสริมก่อนสอบ A-Level</p><h1>Vocab <em>500</em></h1><p class="meta">${meta}</p></div>${examRing()}</div>
       <div class="cta">${cont}<button class="btn q stg" role="switch" aria-checked="${stemOn()}" data-act="stem"><span>แสดงโจทย์</span><i class="tgl" aria-hidden="true"></i></button>${wr ? `<button class="btn rvb" data-act="review" aria-label="ทบทวนข้อที่ผิด ${wr} ข้อ">ทบทวน</button>` : ''}</div></section>
@@ -666,6 +744,253 @@ function reviewView(){
   }).join('');
   return `<div class="wrap rvp"><div class="sub"><button class="ib" data-act="home" aria-label="กลับหน้าหลัก">${IC.back}</button><div><h1>ข้อที่ตอบผิด</h1><p>${list.length ? `${list.length} ข้อ · กดข้อไหนก็ได้เพื่อเริ่มทำใหม่` : 'ยังไม่มีข้อที่ตอบผิด'}</p></div></div>
     ${list.length ? `<button class="btn go wide" data-act="rvall">เริ่มทบทวน ${list.length} ข้อ</button><div class="rows">${rows}</div>` : `<div class="card empty">ข้อที่ตอบผิดจะมารวมอยู่ที่นี่</div>`}</div>${tabbar()}`;
+}
+
+/* ---------- speed reading ("อ่านเร็ว" tab, brought over from the owner's admissim.com) ----------
+   Reads the sentences of a chapter one after another at a speed in words per minute, in three ways (S.rd.mode):
+   serial = a few words at a time in one spot (RSVP), mark = the whole text with one word lit, scroll = the text rolls up.
+   Only sentences that give no answer away are read: bold-word items always, a fill-in item once it is answered (its blank
+   filled in), a chapter 8 conversation once every blank in it is answered. The word being taught is in the theme colour. */
+function rdUnit(id, segs){
+  let s = ''; const lit = [];
+  segs.forEach(([t, on]) => { if (on) lit.push([s.length, s.length + t.length]); s += t; });
+  return {id, w: [...s.matchAll(/\S+/g)].map(m => {
+    const a = m.index, b = a + m[0].length, l = lit.find(([x, y]) => x < b && y > a);
+    const x = l ? Math.max(a, l[0]) : b, y = l ? Math.min(b, l[1]) : b;
+    return {t: m[0], h: esc(s.slice(a, x)) + (l ? `<b>${esc(s.slice(x, y))}</b>` : '') + esc(s.slice(y, b))};
+  })};
+}
+function rdUnits(n){
+  const ch = CH.find(c => c.n === n), out = [], seen = new Set();
+  const ans = o => [o.options[o.key - 1], true];
+  for (const it of ch ? ch.items : []) {
+    if (it.type === 'cloze_conversation') {
+      const L = it.conv && it.conv.lines; if (!Array.isArray(L)) continue;
+      const nos = L.flatMap(l => [...String(l[1]).matchAll(/\{(\d+)\}/g)].map(m => +m[1]));
+      if (seen.has(nos[0])) continue; seen.add(nos[0]);
+      if (!nos.every(b => { const o = convItem(it, b); return o && o.id in S.ans; })) continue;
+      L.forEach(([who, t], j) => out.push(rdUnit(`${it.id}.${j}`, [[who + ': ', false], ...String(t).split(/(\{\d+\})/).map(x => {
+        const m = /^\{(\d+)\}$/.exec(x); return m ? ans(convItem(it, +m[1])) : [x, false];
+      })])));
+      continue;
+    }
+    const stem = it.stem.replace(/\s+([,.;:?!])/g, '$1');
+    if (it.type === 'cloze') {
+      if (it.id in S.ans) out.push(rdUnit(it.id, stem.split(/_{3,}/).flatMap((x, j) => j ? [ans(it), [x, false]] : [[x, false]])));
+      continue;
+    }
+    const t = it.target && it.target[0], m = t && new RegExp('\\b' + reEsc(t) + '\\b', 'i').exec(stem);
+    out.push(rdUnit(it.id, m ? [[stem.slice(0, m.index), false], [m[0], true], [stem.slice(m.index + m[0].length), false]] : [[stem, false]]));
+  }
+  return out;
+}
+function readView(){
+  let miss = false;
+  const rows = CH.map(ch => {
+    const U = rdUnits(ch.n), n = U.reduce((a, u) => a + u.w.length, 0), at = S.rd.at[ch.n];
+    if (ch.items.some(it => it.type !== 'bold_target' && !(it.id in S.ans))) miss = true;
+    const no = `<span class="no">${String(ch.n).padStart(2, '0')}</span>`, name = esc(chName(ch.n));
+    if (!U.length) return `<li><div class="chr off" role="group" aria-label="บทที่ ${ch.n} ${name} ยังอ่านไม่ได้">${no}<span><b>${name}</b><small>ทำบทสนทนาในบทนี้ให้ครบก่อน แล้วจะอ่านได้</small></span><span></span>${IC.lock}</div></li>`;
+    const mins = Math.max(1, Math.round((n + U.length * RD_REST) / S.rd.wpm));
+    const done = at === 'end' ? U.length : Math.max(0, U.findIndex(u => u.id === at));
+    return `<li><button class="chr" data-rdch="${ch.n}" aria-label="อ่านบทที่ ${ch.n} ${name} ${n} คำ ประมาณ ${mins} นาที">${no}<span><b>${name}</b><small>${n.toLocaleString('en-US')} คำ · ประมาณ ${mins} นาที</small></span>${chRing(done, U.length)}${IC.chev}</button></li>`;
+  }).join('') + offRows();
+  return `<div class="wrap"><header class="top"><div class="brand">BearWithYou<span>.</span></div></header>
+    <section class="rdh"><p class="eb">ฝึกอ่านภาษาอังกฤษให้เร็วขึ้น</p><h1>Speed <em>Read</em></h1><p class="meta">อ่านประโยคจากโจทย์ Vocab 500 ต่อกันทั้งบท ตั้งความเร็วเองได้</p></section>
+    <div class="sec"><h3>เลือกบท</h3><span>${S.rd.wpm} คำ/นาที</span></div><ul class="chl rdl">${rows}</ul>
+    ${miss ? '<p class="rdnote">ข้อเติมคำที่ยังไม่ได้ทำจะยังไม่อยู่ในนี้ ทำข้อไหนแล้ว ประโยคของข้อนั้นจะเพิ่มเข้ามาเอง</p>' : ''}</div>${tabbar()}`;
+}
+const rdFill = (v, lo, hi) => (hi > lo ? (v - lo) / (hi - lo) * 100 : 100) + '%';
+const rdRange = (k, lo, hi, step, v, label) => `<input type="range" min="${lo}" max="${hi}" step="${step}" value="${v}" data-rd="${k}" style="--f:${rdFill(v, lo, hi)}"${label ? ` aria-label="${label}"` : ''}>`;
+function rsvpView(){
+  const b = (act, ic, label, c = '') => `<button class="rd-b${c}" data-act="${act}" aria-label="${label}" title="${label}">${ic}</button>`;
+  return `<div class="rsv" data-act="rd-play"><header class="nav rd-ui"><button class="navback" data-act="read" aria-label="กลับ" title="กลับ">${IC.back}</button>
+      <div class="navc"><span class="navt">บทที่ ${ui.rd} <small id="rd-n"></small></span><span class="nbar"><i id="rd-bar"></i></span></div><span></span></header>
+    <div class="rd-stage"></div>
+    <div class="rd-ctl rd-ui" data-act="rd-none"><label class="rd-sp">ความเร็ว <b data-rdv="wpm">${S.rd.wpm}</b> คำ/นาที${rdRange('wpm', 50, 1000, 10, S.rd.wpm, 'ความเร็ว คำต่อนาที')}</label>
+      <div class="rd-row">${b('rd-top', IC.redo, 'เริ่มบทใหม่')}${b('rd-prev', IC.sprev, 'ประโยคก่อนหน้า')}${b('rd-play', IC.play, 'เล่น', ' play')}${b('rd-next', IC.snext, 'ประโยคถัดไป')}${b('rd-set', IC.gear, 'ตั้งค่าการอ่าน')}</div></div></div>`;
+}
+const RD_FONT = {serif:'Literata,"Times New Roman",serif', sans:'Prompt,system-ui,sans-serif', mono:'ui-monospace,Menlo,Consolas,monospace'};
+function rdSheet(){
+  const p = S.rd, z = RD.size();
+  const seg = (k, label, o) => `<div class="seg" role="group" aria-label="${label}">${o.map(([v, t, al, st]) => `<button data-rdk="${k}" data-v="${v}" aria-pressed="${p[k] === v}"${al ? ` aria-label="${al}" title="${al}"` : ''}${st ? ` style='font-family:${st}'` : ''}>${t}</button>`).join('')}</div>`;
+  const rg = (k, label, lo, hi, v) => `<label class="rg"><span>${label}</span><b data-rdv="${k}">${v}</b>${rdRange(k, lo, hi, 1, v)}</label>`;
+  return `<div class="sheet rds"><div class="shade" data-act="rd-close"></div><div class="panel" role="dialog" aria-modal="true" aria-label="ตั้งค่าการอ่าน">
+    <div class="ph"><h2 style="margin:0">ตั้งค่าการอ่าน</h2><button class="ib" data-act="rd-close" aria-label="ปิด">${IC.close}</button></div>
+    ${seg('mode', 'วิธีอ่าน', [['serial', 'ทีละคำ'], ['mark', 'ไฮไลต์'], ['scroll', 'เลื่อนจอ']])}
+    ${p.mode === 'serial' ? rg('lines', 'จำนวนบรรทัด', 1, 5, p.lines) + rg('per', 'คำต่อบรรทัด', 1, 5, p.per) : ''}
+    ${rg('size', 'ขนาดตัวอักษร', z.lo, z.hi, z.v)}
+    <div class="two">${seg('font', 'แบบตัวอักษร', [['serif', 'Serif', '', RD_FONT.serif], ['sans', 'Sans', '', RD_FONT.sans], ['mono', 'Mono', '', RD_FONT.mono]])}${seg('al', 'จัดข้อความ', [['left', IC.al_left, 'ชิดซ้าย'], ['center', IC.al_center, 'กึ่งกลาง'], ['right', IC.al_right, 'ชิดขวา']])}</div>
+    ${p.mode === 'scroll' ? '' : `<button class="stg" role="switch" aria-checked="${!!p.slow}" data-act="rd-slow"><span>ช้าลงเมื่อเจอคำยาว<small>คำสั้นผ่านไวขึ้น ความเร็วเฉลี่ยเท่าเดิม</small></span><i class="tgl" aria-hidden="true"></i></button>`}</div></div>`;
+}
+/* the player. Its parts change in place (render() only builds the page), as a word can change 16 times a second */
+const RD_REST = 2;   // a breath at the end of a sentence, in words: the next sentence is about something else
+const RD = (() => {
+  let ch = 0, U = [], W = [], at0 = [], avg = 5, i = 0, on = false, end = false;
+  let tm = 0, due = 0, roll = null, lock = null, shown = '', spans = [], lit = null, fullH = 0, wide = 0, fit = {}, asked = {};
+  const $ = q => app.querySelector(q), cx = document.createElement('canvas').getContext('2d');
+  const stop1 = u => at0[u] + U[u].w.length;                       // where sentence u ends
+  const step = () => S.rd.mode === 'serial' ? S.rd.lines * S.rd.per : 1;
+  const next = () => Math.min(i + step(), stop1(W[i].u));          // a group never runs into the next sentence
+  /* the biggest letters that fit: 19 of 20 lines set the size for the whole chapter, so it holds still from group to
+     group, and a longer line is made smaller on its own */
+  function size(){
+    const p = S.rd, st = $('.rd-stage'), se = p.mode === 'serial', per = se ? p.per : 1;
+    const key = [ch, W.length, per, p.font, !!asked[p.font]].join();
+    if (fit.key !== key) {
+      cx.font = '600 100px ' + RD_FONT[p.font];
+      const w = U.flatMap(u => { const o = []; for (let a = 0; a < u.w.length; a += per) o.push(cx.measureText(u.w.slice(a, a + per).map(x => x.t).join(' ')).width / 100); return o; }).sort((a, b) => a - b);
+      fit = {key, em: w[Math.min(w.length - 1, Math.floor(w.length * .95))] || 1};
+    }
+    const hi = Math.max(14, Math.floor(Math.min(se ? 120 : 64, st.clientWidth / fit.em, se ? fullH / (p.lines * 1.35) : 64)));
+    return {lo: Math.min(16, hi), hi, v: Math.min(hi, se ? p.big : p.txt)};
+  }
+  function head(){
+    const n = $('#rd-n'); if (!n) return;
+    n.textContent = `· ${end ? U.length : W[i].u + 1}/${U.length}`;
+    $('#rd-bar').style.width = (end ? 1 : i / W.length) * 100 + '%';
+  }
+  const line = k => spans[k].offsetTop;
+  /* rolling text: the reading place is the middle of the box; find the first word of the line that is there */
+  function sync(){
+    const box = $('.rd-box'); if (shown !== 'scroll' || !box || end) return;
+    let a = 0, b = spans.length - 1; const y = box.scrollTop + 4;
+    while (a < b) { const m = (a + b + 1) >> 1; if (line(m) <= y) a = m; else b = m - 1; }
+    while (a > 0 && line(a - 1) === line(a)) a--;
+    i = a;
+  }
+  function show(){
+    const p = S.rd;
+    if (shown === 'serial') {
+      i = at0[W[i].u] + Math.floor((i - at0[W[i].u]) / step()) * step();
+      const b = next(), el = $('.rd-now'); let h = '';
+      for (let k = 0, a = i; k < p.lines; k++, a += p.per) h += `<div>${a < b ? W.slice(a, Math.min(b, a + p.per)).map(w => w.h).join(' ') : '&nbsp;'}</div>`;
+      el.innerHTML = h;
+      for (const d of el.children) if (d.scrollWidth > d.clientWidth + 1) d.style.zoom = d.clientWidth / d.scrollWidth;
+    } else if (shown === 'mark') {
+      if (lit) lit.classList.remove('on');
+      lit = spans[i]; lit.classList.add('on');
+      /* the lit word stays near the middle: the text takes its new place at once and the move is played on the GPU */
+      const box = $('.rd-box'), y0 = box.scrollTop, d = line(i) - y0, H = box.clientHeight;
+      if (d > H * .12 || d < -H * .3) {
+        box.scrollTop = line(i);
+        if (on && !RM()) $('.rd-txt').animate([{translate: `0 ${box.scrollTop - y0}px`}, {translate: '0 0'}], {duration: 260, easing: GEASE});
+      }
+    } else if (shown === 'scroll') $('.rd-box').scrollTop = line(i);
+    if (!on) head();
+  }
+  function layout(held){
+    const p = S.rd, st = $('.rd-stage'); if (!st) return;
+    if (held !== true) sync();
+    wide = innerWidth;
+    if (!$('.rsv').classList.contains('set')) fullH = st.clientHeight;
+    if (end) { shown = ''; st.className = 'rd-stage'; st.style.cssText = ''; st.innerHTML = `<div class="rd-end"><h2>อ่านจบบทที่ ${ch} แล้ว</h2><p>${W.length.toLocaleString('en-US')} คำ</p></div>`; head(); return; }
+    shown = p.mode; lit = null;
+    st.className = 'rd-stage ' + p.mode;
+    st.style.fontFamily = RD_FONT[p.font]; st.style.textAlign = p.al; st.style.fontSize = size().v + 'px';
+    st.innerHTML = p.mode === 'serial' ? '<div class="rd-now"></div>'
+      : `<div class="rd-box"><i></i><div class="rd-txt" lang="en">${U.map(u => `<p>${u.w.map(w => `<span>${w.h}</span>`).join(' ')}</p>`).join('')}</div><i></i></div>`;
+    spans = p.mode === 'serial' ? [] : [...st.querySelectorAll('.rd-txt span')];
+    if (p.mode === 'scroll') $('.rd-box').addEventListener('scroll', () => { if (!on && shown === 'scroll') { sync(); head(); } }, {passive: true});
+    show();
+    /* measured with a stand-in font until the real one is here: measure again once it is */
+    if (!asked[p.font] && document.fonts) { const f = p.font; document.fonts.load('600 40px ' + RD_FONT[f].split(',')[0]).catch(() => {}).then(() => { asked[f] = 1; if (ui.view === 'rsvp' && !on && S.rd.font === f) layout(); }); }
+  }
+  function took(a, b){
+    const p = S.rd, base = 60000 / p.wpm, n = b - a;
+    let t = base * n;
+    /* long words get more time and short ones less, by how a word compares with the chapter's average, so the speed stays true */
+    if (p.slow) { let c = 0; for (let k = a; k < b; k++) c += W[k].t.length; t = base * (.4 * n + .6 * c / avg); }
+    return b === stop1(W[a].u) ? t + base * RD_REST : t;
+  }
+  /* each change is timed from when the last one was due, not from when it happened, so late timers don't add up */
+  function tick(){
+    const b = next(), now = performance.now();
+    if (now - due > 200) due = now;
+    due += took(i, b);
+    tm = setTimeout(() => { if (b >= W.length) return finish(); i = b; show(); tick(); }, Math.max(0, due - now));
+  }
+  /* rolling text is one long move the GPU plays by itself, at the speed that passes this many words a minute */
+  function rollOn(){
+    const box = $('.rd-box'), tx = $('.rd-txt'), H = tx.offsetHeight, left = H - box.scrollTop, v = H / W.length * S.rd.wpm / 60000;
+    if (left < 1) return finish();
+    roll = tx.animate([{transform: 'translateY(0)'}, {transform: `translateY(${-left}px)`}], {duration: left / v, fill: 'forwards'});
+    roll.v = v; roll.onfinish = finish;
+  }
+  async function awake(){
+    try {
+      if (!on) { const l = lock; lock = null; if (l) await l.release(); return; }
+      if (lock || !navigator.wakeLock) return;
+      const l = await navigator.wakeLock.request('screen');
+      if (on && !lock) lock = l; else l.release();
+    } catch (e) {}
+  }
+  function state(){
+    const r = $('.rsv'); if (!r) return;
+    r.classList.toggle('on', on);
+    const b = $('.rd-b.play'), t = on ? 'หยุด' : end ? 'อ่านใหม่' : 'เล่น'; b.setAttribute('aria-label', t); b.title = t;
+  }
+  function keep(){ if (!W.length || (S.rd.at[ch] === 'end' && !end && i === 0)) return; S.rd.at[ch] = end ? 'end' : U[W[i].u].id; save(); }
+  function play(){
+    if (on || !W.length) return;
+    if (end) { end = false; i = 0; layout(); }
+    on = true; state(); awake();
+    if (shown === 'scroll') rollOn(); else { show(); due = performance.now(); tick(); }
+  }
+  function halt(){
+    on = false; clearTimeout(tm);
+    if (roll) { const r = roll, box = $('.rd-box'); roll = null; r.onfinish = null; const d = (r.currentTime || 0) * r.v; r.cancel(); if (box) box.scrollTop += d; }
+    state(); awake();
+  }
+  function stop(){ if (!on) return; halt(); sync(); keep(); head(); }
+  function finish(){ halt(); end = true; keep(); layout(); state(); }
+  function go(k){ stop(); sync(); const was = end; end = false; i = k; was ? layout() : show(); keep(); state(); }
+  /* turning the phone wraps the text anew, so the place is kept by its word, not by how far the text had rolled;
+     a change of height alone (the browser's bar coming or going) does not interrupt the reading */
+  addEventListener('resize', () => {
+    if (ui.view !== 'rsvp' || !W.length || (on && innerWidth === wide)) return;
+    if (on) { const k = roll ? Math.min(W.length - 1, i + Math.round((roll.currentTime || 0) * S.rd.wpm / 60000)) : i; halt(); i = k; keep(); }
+    layout(true);
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  return {
+    size, layout, stop, playing: () => on,
+    toggle: () => on ? stop() : play(),
+    /* leaving the page: keep the place */
+    leave(){ if (on) halt(); if (ch) { sync(); keep(); } ch = 0; U = []; W = []; },
+    mount(n){
+      U = rdUnits(n); ch = n; W = []; at0 = [];
+      U.forEach((u, k) => { at0.push(W.length); u.w.forEach(w => { w.u = k; W.push(w); }); });
+      avg = W.reduce((a, w) => a + w.t.length, 0) / W.length;
+      i = at0[Math.max(0, U.findIndex(u => u.id === S.rd.at[n]))]; end = false; shown = ''; layout(); state();
+    },
+    top(){ go(0); },
+    skip(d){
+      stop(); sync();
+      if (end) { if (d < 0) go(at0[U.length - 1]); return; }
+      const u = W[i].u;
+      if (d < 0) go(i > at0[u] + step() - 1 ? at0[u] : at0[Math.max(0, u - 1)]); else if (u + 1 < U.length) go(at0[u + 1]);
+    }
+  };
+})();
+/* the settings panel is changed in place too, and lifts the reader above itself */
+function rdPanel(open){
+  const r = app.querySelector('.rsv'); if (!r) return;
+  RD.stop(); r.classList.remove('set');
+  if (open) { RD.layout(); sheet.innerHTML = rdSheet(); r.style.setProperty('--ph', sheet.querySelector('.panel').offsetHeight + 'px'); r.classList.add('set'); }
+  else sheet.innerHTML = '';
+  RD.layout();
+}
+function rdSet(k, v){
+  const p = S.rd; p[k === 'size' ? (p.mode === 'serial' ? 'big' : 'txt') : k] = v;
+  document.querySelectorAll(`[data-rdv="${k}"]`).forEach(e => { e.textContent = v; });
+  document.querySelectorAll(`[data-rd="${k}"]`).forEach(e => e.style.setProperty('--f', rdFill(v, +e.min, +e.max)));
+  if (k === 'wpm') return;
+  RD.layout();
+  if (k === 'size') return;
+  /* what fits changes with the font and the words in a line */
+  const z = RD.size(), e = sheet.querySelector('[data-rd=size]'); if (!e) return;
+  e.min = z.lo; e.max = z.hi; e.value = z.v; e.style.setProperty('--f', rdFill(z.v, z.lo, z.hi)); sheet.querySelector('[data-rdv=size]').textContent = z.v;
 }
 
 function mockView(){
@@ -838,15 +1163,17 @@ function sheetView(){
 
 function render(){
   const v = ui.view;
-  app.innerHTML = v === 'code' ? gateView() : v === 'home' ? homeView() : v === 'review' ? reviewView() : v === 'mock' ? mockView() : v === 'out' ? outView() : v === 'quiz' ? quizView() : '';
+  RD.leave();
+  app.innerHTML = v === 'code' ? gateView() : v === 'home' ? homeView() : v === 'review' ? reviewView() : v === 'mock' ? mockView() : v === 'read' ? readView() : v === 'rsvp' ? rsvpView() : v === 'out' ? outView() : v === 'quiz' ? quizView() : '';
   sheet.innerHTML = ui.sheet && v === 'quiz' ? sheetView() : '';
+  if (v === 'rsvp') RD.mount(ui.rd);
   ui.flash = null;
   fadeIn();
   try { LED.sync(); } catch (e) {}
 }
 function goView(v){ ui.view = v; ui.sheet = false; ui.arm = false; render(); scrollTo(0, 0); }
 let navBusy = false, navFade = false, navDir = 'fwd';
-const pageEl = () => app.querySelector('.qv,.wrap,.gate');
+const pageEl = () => app.querySelector('.qv,.wrap,.gate,.rsv');
 function navigate(fn, back){
   if (RM() || navBusy) { fn(); return; }
   const t = pageEl(); if (!t) { fn(); return; }
@@ -1266,11 +1593,21 @@ document.addEventListener('click', e => {
   if (d.act === 'pal') { ui.pal = !ui.pal; render(); return; }
   if (d.pick != null) { pick(+d.pick); return; }
   if (d.ch) { navigate(() => startChapter(+d.ch)); return; }
+  if (d.rdch) { navigate(() => { ui.rd = +d.rdch; goView('rsvp'); }); return; }
+  if (d.rdk) { rdSet(d.rdk, d.v); save(); if (d.rdk === 'mode') { rdPanel(true); const n = sheet.querySelector(`[data-rdk=mode][data-v=${d.v}]`); if (n) n.focus(); } else b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
   if (d.rv) { navigate(() => startReview(d.rv)); return; }
   if (d.jump != null) { const j = +d.jump, bk = j < ui.q.i; ui.sheet = false; ui.arm = false; sheet.innerHTML = ''; navigate(() => { ui.q.i = j; ui.sel = null; render(); scrollTo(0, 0); }, bk); return; }
   switch (d.act) {
     case 'home': navigate(() => goView('home'), true); break;
     case 'mock': navigate(() => goView('mock')); break;
+    case 'read': RD.stop(); navigate(() => goView('read'), ui.view === 'rsvp'); break;
+    case 'rd-play': RD.toggle(); break;
+    case 'rd-top': RD.top(); break;
+    case 'rd-prev': RD.skip(-1); break;
+    case 'rd-next': RD.skip(1); break;
+    case 'rd-set': rdPanel(true); break;
+    case 'rd-close': rdPanel(false); break;
+    case 'rd-slow': S.rd.slow = !S.rd.slow; save(); b.setAttribute('aria-checked', S.rd.slow); break;
     case 'acct': navigate(() => goView('out')); break;
     case 'review': navigate(() => goView('review')); break;
     case 'rvall': navigate(() => startReview()); break;
@@ -1292,11 +1629,12 @@ document.addEventListener('click', e => {
   }
 });
 document.addEventListener('input', e => {
+  const r = e.target.closest && e.target.closest('input[data-rd]'); if (r) { rdSet(r.dataset.rd, +r.value); return; }
   const c = e.target.closest && e.target.closest('input[data-cus]'); if (!c || !/^#[0-9a-f]{6}$/i.test(c.value)) return;
   S.acc = 'custom'; S.accHex = c.value.toUpperCase(); setAcc();
 });
 document.addEventListener('change', e => {
-  if (e.target.closest && e.target.closest('input[data-cus]')) { save(); return; }
+  if (e.target.closest && e.target.closest('input[data-cus],input[data-rd]')) { save(); return; }
   const s = e.target.closest && e.target.closest('select[data-cd]'); if (!s) return;
   S.exam = s.value; save();
   const w = s.closest('.ring'); if (w) { w.outerHTML = examRing(); const ns = document.querySelector('.ring select'); if (ns) ns.focus(); }
@@ -1317,6 +1655,19 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Enter' && !e.target.closest('button')) { if (answered) navigate(() => move(1)); else check(); }
   else if (e.key === 'ArrowRight' && pickOf(curItem()) !== undefined) navigate(() => move(1));
   else if (e.key === 'ArrowLeft' && ui.q.i > 0) navigate(() => move(-1), true);
+});
+
+/* speed reading: space plays and stops, left and right move by a sentence, Esc closes or goes back */
+document.addEventListener('keydown', e => {
+  if (ui.view !== 'rsvp' || e.metaKey || e.ctrlKey || e.altKey) return;
+  const act = a => { const b = document.querySelector(`[data-act=${a}]`); if (b) b.click(); };
+  if (sheet.innerHTML) { if (e.key === 'Escape') rdPanel(false); return; }
+  if (e.key === 'Escape') { if (RD.playing()) RD.stop(); else act('read'); }
+  else if (e.key === 'Tab') RD.stop();   // the buttons are hidden while it plays
+  else if (e.target.closest('input')) return;
+  else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); RD.toggle(); }
+  else if (e.key === 'ArrowLeft') RD.skip(-1);
+  else if (e.key === 'ArrowRight') RD.skip(1);
 });
 
 /* code from the LINE link: …/practice/?openExternalBrowser=1#CODE (or ?c=CODE), then take it out of the address bar */
