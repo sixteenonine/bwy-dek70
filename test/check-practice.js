@@ -174,6 +174,7 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     ok(rd.rdUnits(2).map((u, k, U) => rd.rdRest(U, k)).join() === "2,1,2,2", "อ่านเร็ว: จบประโยคพัก 1 คำ จบย่อหน้าพัก 2 คำ");
     ok(/data-act="read"/.test(html) && /v === 'read' \? readView\(\) : v === 'rsvp' \? rsvpView\(\)/.test(html) && /min="50" max="1000"|rdRange\('wpm', 50, 1000, 10/.test(html) && ["serial", "mark", "scroll"].every(m => html.includes(`['${m}', '`)),
       "อ่านเร็ว: มีแท็บ ตัวอ่าน 3 แบบ ตั้งความเร็ว 50–1000 คำ/นาที");
+    ok(/<section class="rdh"><span class="badge">อยู่ระหว่างพัฒนา<\/span>/.test(html), "อ่านเร็ว: หัวแท็บมีป้าย อยู่ระหว่างพัฒนา");
     ok(/due \+= took\(i, b\)/.test(html) && /document\.hidden\) stop\(\)/.test(html) && /S\.owner = S\.code; S\.rd\.pos = \{\}/.test(html),
       "อ่านเร็ว: จับเวลาจากกำหนดเดิม (ความเร็วไม่เพี้ยนสะสม) สลับแอปแล้วหยุด เปลี่ยน ID แล้วเริ่มนับที่อ่านใหม่");
     const fontFiles = [...new Set([...html.matchAll(/url\(\/fonts\/([\w.-]+)\)/g)].map(m => m[1]))];

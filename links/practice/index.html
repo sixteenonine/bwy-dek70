@@ -782,7 +782,7 @@ function readView(){
     return `<li><button class="chr" data-rdch="${ch.n}" aria-label="ตอนที่ ${ch.n} ${esc(st.title)} คำศัพท์บท ${esc(chName(ch.n))} ${n} คำ ประมาณ ${mins} นาที"><span class="no">${String(ch.n).padStart(2, '0')}</span><span><b>${esc(st.title)}</b><small>${esc(chName(ch.n))}<br>${n.toLocaleString('en-US')} คำ · ประมาณ ${mins} นาที</small></span>${chRing(done, U.length)}${IC.chev}</button></li>`;
   }).join('') + offRows();
   return `<div class="wrap"><header class="top"><div class="brand">BearWithYou<span>.</span></div></header>
-    <section class="rdh"><p class="eb">ฝึกอ่านภาษาอังกฤษให้เร็วขึ้น</p><h1>Speed <em>Read</em></h1><p class="meta">เรื่องยาวเรื่องเดียว 8 ตอน แต่ละตอนใช้คำศัพท์จากบทนั้น ตั้งความเร็วเองได้</p></section>
+    <section class="rdh"><span class="badge">อยู่ระหว่างพัฒนา</span><p class="eb">ฝึกอ่านภาษาอังกฤษให้เร็วขึ้น</p><h1>Speed <em>Read</em></h1><p class="meta">เรื่องยาวเรื่องเดียว 8 ตอน แต่ละตอนใช้คำศัพท์จากบทนั้น ตั้งความเร็วเองได้</p></section>
     <div class="sec"><h3>${book ? esc(book.book) : 'เลือกตอน'}</h3><span>${S.rd.wpm} คำ/นาที</span></div><ul class="chl rdl">${rows}</ul></div>${tabbar()}`;
 }
 const rdFill = (v, lo, hi) => (hi > lo ? (v - lo) / (hi - lo) * 100 : 100) + '%';
