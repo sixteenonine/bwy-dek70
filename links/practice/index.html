@@ -273,6 +273,7 @@ body:has(.rl) #app{flex:1;display:flex}
 .rl-ep h2 span{color:color-mix(in srgb,var(--ink) 22%,transparent)}
 .rl-ep.on h2 span{color:var(--ink);transition:color .3s ease calc(200ms + var(--k)*var(--beat))}
 .rl-ep p{margin:20px 0 0;font-size:15px;color:var(--muted);text-wrap:balance}
+.rl-ep p b{font-weight:600;color:var(--acc)}
 .rl-go{display:inline-flex;align-items:center;gap:10px;height:56px;margin-top:36px;padding:0 30px;border-radius:28px;background:var(--pri);color:var(--pri-ink);font-size:17px;font-weight:600;transition:transform .15s}
 .rl-go small{font-size:15px;font-weight:400;opacity:.66}
 .rl-go:active{transform:scale(.97)}
@@ -325,6 +326,8 @@ body:has(.rl) #app{flex:1;display:flex}
 .rd-ctl{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:400px;margin:0 auto;padding:12px 0 28px;cursor:default}
 .rd-ctl .seg{width:100%}
 /* the buttons are gone while it plays, so the way to stop is written where they were. Once the reader has stopped it a few times it only shows for a moment */
+.rd-cue{margin:0;padding:4px 0 8px;text-align:center;font-size:15px;color:var(--text)}
+.rsv.set .rd-cue{display:none}
 .rd-tip{margin:0;text-align:center;font-size:15px;color:var(--muted);pointer-events:none}
 .rsv:not(.how) .rd-tip{position:absolute;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom));opacity:0}
 .rsv.on:not(.how) .rd-tip{opacity:1;transition:opacity .3s .2s}
@@ -349,7 +352,7 @@ input[data-rd]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:5
 .rd-b.play{width:68px;height:68px;border-radius:50%;background:var(--acc);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 4px -1px color-mix(in srgb,var(--acc) 50%,transparent),0 14px 26px -10px color-mix(in srgb,var(--acc) 75%,transparent)}
 .rd-b.play:hover{color:#fff}
 .rd-b.play svg{width:28px;height:28px}
-@media(max-height:480px){.rd-ctl{flex-direction:row;max-width:760px;gap:24px;padding:2px 0 8px}.rd-ctl .seg{flex:0 0 216px}.rd-b small{display:none}.rd-b.play{width:52px;height:52px}.rsv:not(.how) .rd-tip{bottom:20px}}
+@media(max-height:480px){.rd-ctl{flex-direction:row;max-width:760px;gap:24px;padding:2px 0 8px}.rd-ctl .seg{flex:0 0 216px}.rd-b small{display:none}.rd-cue{padding:0 0 4px}.rd-b.play{width:52px;height:52px}.rsv:not(.how) .rd-tip{bottom:20px}}
 /* speed reading: how to use it. The reader itself plays above, on a piece of the story, and each step changes something in it */
 .how{cursor:default}
 .how .rd-stage{cursor:pointer}
@@ -357,15 +360,13 @@ input[data-rd]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:5
 .how-skip{justify-self:end;height:44px;padding:0 6px;font-size:15px;color:var(--text)}
 .how-body{display:flex;flex-direction:column;align-items:center;width:100%;max-width:440px;margin:0 auto;padding:0 4px 28px;text-align:center}
 .how-slot{display:grid;align-items:center;width:100%;min-height:84px}
-.how-say{min-height:128px;margin-top:8px}
-.how-say h2{margin:0;font-size:25px;font-weight:600;line-height:1.35;color:var(--ink);text-wrap:balance}
+.how-say{min-height:96px;margin-top:8px}
+.how-say h2{margin:0;font-size:28px;font-weight:600;line-height:1.35;color:var(--ink);text-wrap:balance}
 .how-say p{margin:8px 0 0;font-size:16px;line-height:1.6;color:var(--text);text-wrap:balance}
-.how-say b{font-weight:600;color:var(--acc)}
-.how-say i{font-style:normal;white-space:nowrap}
 .how-body .rl-go{justify-content:center;min-width:200px;margin-top:20px}
-@media(min-width:768px) and (min-height:621px){.how-body{max-width:520px;padding-bottom:64px}.how-say{min-height:150px;margin-top:20px}.how-say h2{font-size:34px}.how-say p{margin-top:12px;font-size:19px}.how .rd-tip{font-size:16px}}
-@media(min-width:768px) and (min-height:621px) and (max-height:820px){.rl-ep{padding:12px 24px}.rl-ep h2{font-size:62px}.rl-ep p{margin-top:14px}.rl-go{height:56px;margin-top:24px}.rl-how{margin-top:4px}.rl-sea{height:52px}.how-body{padding-bottom:28px}.how-say{min-height:122px;margin-top:8px}}
-@media(max-height:620px){.how-say h2{font-size:22px}.how-say p{margin-top:4px;font-size:15px}.how-say{min-height:104px;margin-top:0}.how-body{padding-bottom:16px}.how-body .rl-go{margin-top:12px}}
+@media(min-width:768px) and (min-height:621px){.how-body{max-width:520px;padding-bottom:64px}.how-say{min-height:116px;margin-top:20px}.how-say h2{font-size:38px}.how-say p{margin-top:12px;font-size:19px}.how .rd-tip{font-size:16px}}
+@media(min-width:768px) and (min-height:621px) and (max-height:820px){.rl-ep{padding:12px 24px}.rl-ep h2{font-size:62px}.rl-ep p{margin-top:14px}.rl-go{height:56px;margin-top:24px}.rl-how{margin-top:4px}.rl-sea{height:52px}.how-body{padding-bottom:28px}.how-say{min-height:104px;margin-top:8px}}
+@media(max-height:620px){.how-say h2{font-size:24px}.how-say p{margin-top:4px;font-size:15px}.how-say{min-height:64px;margin-top:0}.how-body{padding-bottom:16px}.how-body .rl-go{margin-top:12px}}
 @media(max-height:480px){.how-body{flex-direction:row;gap:24px;max-width:760px;text-align:left}.how-say{flex:1;min-height:0;order:-1}.how-slot{width:230px;min-height:0}.how-slot:empty{display:none}.how-body .rl-go{min-width:0;margin:0;white-space:nowrap}}
 /* speed reading: settings. No dark shade, and the reader gets the room above the panel, so every change shows as it is made */
 .sheet.rds .shade{background:none}
@@ -852,7 +853,7 @@ function readView(){
     const mins = Math.max(1, Math.round(U.reduce((a, u, k) => k < from ? a : a + u.w.length + rdRest(U, k), 0) / S.rd.wpm));
     const go = at === 'end' ? 'อ่านอีกครั้ง' : from ? 'อ่านต่อ' : 'เริ่มอ่าน', t = `${from ? 'อีก ' : ''}${mins} นาที`;
     return `<section class="rl-ep" aria-label="ตอนที่ ${n}"><h2 lang="en">${st.title.split(' ').map((w, k) => `<span style="--k:${k}">${esc(w)}</span>`).join(' ')}</h2>
-      <p>ฝึกอ่านเร็วด้วยเรื่องภาษาอังกฤษ<br>ที่ใช้ศัพท์บท ${esc(chName(n))}</p><button class="rl-go" data-rdch="${n}" aria-label="${go} ตอนที่ ${n} ${t}">${go}<small>${t}</small></button><button class="rl-how" data-act="how">วิธีใช้</button></section>`;
+      <p>ฝึกอ่านเร็วด้วยเรื่องภาษาอังกฤษ <br>คำ<b>สีนี้</b>คือศัพท์บท ${esc(chName(n))}</p><button class="rl-go" data-rdch="${n}" aria-label="${go} ตอนที่ ${n} ${t}">${go}<small>${t}</small></button><button class="rl-how" data-act="how">วิธีใช้</button></section>`;
   };
   const lamp = ({n, st}, k) => `<button data-rl="${k}" class="${!st ? 'off' : S.rd.pos[n] === 'end' ? 'lit' : ''}" aria-label="ตอนที่ ${n}${st ? ' ' + esc(st.title) : ' ไม่มีในชุดที่ซื้อ'}${S.rd.pos[n] === 'end' ? ' อ่านจบแล้ว' : ''}"><i></i></button>`;
   return `<div class="wrap rl"><header class="top"><div class="brand">BearWithYou<span>.</span></div><span class="badge">อยู่ระหว่างพัฒนา</span></header>
@@ -884,31 +885,28 @@ const RL = (() => {
     now: () => rdEps()[at].n, to: k => to(k, true), step: d => to(at + d, true)
   };
 })();
-/* how to use it, in three steps (ui.how): what it is, the speed, the ways to read. Comes up by itself the first time the tab is
-   opened (until S.rd.how), and from the front page after that. The reader plays all the while; only the words under it change */
+/* how to use it: three short things to do (ui.how), each done on the spot with the words running above. Comes up by itself the
+   first time the tab is opened (until S.rd.how), and from the front page after that */
 const TAP = matchMedia('(pointer:fine)').matches ? 'คลิก' : 'แตะจอ';
 const RD_MODES = [['serial', 'ทีละคำ'], ['mark', 'ไฮไลต์'], ['scroll', 'เลื่อนจอ']];
-const HOW_MODE = {serial:'คำขึ้นมาตรงกลางจอทีละคำ', mark:'เห็นทั้งย่อหน้า คำที่ต้องอ่านสว่างขึ้นทีละคำ', scroll:'ข้อความเลื่อนขึ้นเอง อ่านตามไปเรื่อยๆ'};
+const HOW = [['มองตรงกลางจอที่เดียว', 'คำจะขึ้นมาเองทีละคำ ตาไม่ต้องวิ่งซ้ายขวา'],
+  ['อย่าอ่านออกเสียงในหัว', 'เห็นคำแล้วนึกความหมายเลย'],
+  ['ค่อยๆ เร่งความเร็ว', 'เลื่อนขึ้นทีละนิด เท่าที่ยังอ่านรู้เรื่อง']];
 function howView(){
   return `<div class="rsv how" data-act="rd-play"><header class="nav" data-act="rd-none"><button class="navback" data-act="how-back" aria-label="กลับ" title="กลับ">${IC.back}</button>
       <div class="navc"><h1 class="navt">อ่านเร็ว <small>อยู่ระหว่างพัฒนา</small></h1><span class="nbar"><i id="how-bar"></i></span></div><button class="how-skip" data-act="how-skip">ข้าม</button></header>
     <div class="rd-stage" aria-hidden="true"></div><p class="rd-tip"></p>
     <div class="how-body" data-act="rd-none"><div class="how-slot"></div><div class="how-say" aria-live="polite"></div><button class="rl-go" data-act="how-next">ต่อไป</button></div></div>`;
 }
-function howSay(){
-  const p = [`<i>คำจะขึ้นมาตรงกลางทีละคำ</i> <i>ตาไม่ต้องไล่บรรทัด</i><br>คำ<b>สีนี้</b>คือศัพท์ใน Vocab 500`,
-    'ลองเลื่อนดู เอาเท่าที่ยังอ่านรู้เรื่อง<br>เจ้าของภาษาอ่านเฉลี่ยราว 240 คำ/นาที', HOW_MODE[S.rd.mode]][ui.how];
-  app.querySelector('.how-say').innerHTML = `<h2>${['ฝึกอ่านอังกฤษให้เร็วขึ้น', 'ปรับความเร็วได้เอง', 'เลือกวิธีอ่านได้ 3 แบบ'][ui.how]}</h2><p>${p}</p>`;
-}
 function howStep(k){
-  ui.how = k; howSay();
-  const q = x => app.querySelector(x), last = k === 2, go = q('.how-body .rl-go');
+  ui.how = k;
+  const q = x => app.querySelector(x), last = k === HOW.length - 1, go = q('.how-body .rl-go');
+  q('.how-say').innerHTML = `<h2>${k + 1}. ${HOW[k][0]}</h2><p>${HOW[k][1]}</p>`;
   if (!RM()) q('.how-say').animate([{opacity: 0}, {opacity: 1}], {duration: 260});
-  q('.how-slot').innerHTML = k === 1 ? rdSpeed() : last ? rdSeg('mode', 'วิธีอ่าน', RD_MODES) : '';
-  q('#how-bar').style.width = (k + 1) / 3 * 100 + '%';
+  q('.how-slot').innerHTML = last ? rdSpeed() : '';
+  q('#how-bar').style.width = (k + 1) / HOW.length * 100 + '%';
   q('.how-skip').style.visibility = last ? 'hidden' : '';
-  if (last) { go.dataset.rdch = ui.at; go.textContent = `อ่านตอนที่ ${ui.at}`; } else { delete go.dataset.rdch; go.textContent = 'ต่อไป'; }
-  RD.demo(last);
+  if (last) { go.dataset.rdch = ui.at; go.textContent = `เริ่มอ่านตอนที่ ${ui.at}`; } else { delete go.dataset.rdch; go.textContent = 'ต่อไป'; }
 }
 const rdFill = (v, lo, hi) => (hi > lo ? (v - lo) / (hi - lo) * 100 : 100) + '%';
 const rdRange = (k, lo, hi, step, v, label) => `<input type="range" min="${lo}" max="${hi}" step="${step}" value="${v}" data-rd="${k}" style="--f:${rdFill(v, lo, hi)}"${label ? ` aria-label="${label}"` : ''}>`;
@@ -918,7 +916,7 @@ function rsvpView(){
   const b = (act, ic, label, c = '') => `<button class="rd-b${c}" data-act="${act}"${c ? ` aria-label="${label}" title="${label}">${ic}` : `>${ic}<small>${label}</small>`}</button>`;
   return `<div class="rsv${S.rd.tap > 2 ? ' know' : ''}" data-act="rd-play"><header class="nav rd-ui"><button class="navback" data-act="read" aria-label="กลับ" title="กลับ">${IC.back}</button>
       <div class="navc"><span class="navt">ตอนที่ ${ui.rd} <small id="rd-n"></small></span><span class="nbar"><i id="rd-bar"></i></span></div><span></span></header>
-    <div class="rd-stage"></div><p class="rd-tip">${TAP}เพื่อหยุด</p>
+    <div class="rd-stage"></div><p class="rd-cue rd-ui">มองตรงกลาง อย่าอ่านออกเสียงในหัว</p><p class="rd-tip">${TAP}เพื่อหยุด</p>
     <div class="rd-ctl rd-ui" data-act="rd-none">${rdSeg('mode', 'วิธีอ่าน', RD_MODES)}${rdSpeed()}
       <div class="rd-row">${b('rd-top', IC.redo, 'เริ่มใหม่')}${b('rd-prev', IC.sprev, 'ย้อน<i>ประโยค</i>')}${b('rd-play', IC.play, 'เล่น', ' play')}${b('rd-next', IC.snext, 'ข้าม<i>ประโยค</i>')}${b('rd-set', IC.gear, 'ตั้งค่า')}</div></div></div>`;
 }
@@ -937,9 +935,9 @@ function rdSheet(){
 const RD = (() => {
   let ch = 0, U = [], W = [], at0 = [], avg = 5, i = 0, on = false, end = false;
   let tm = 0, due = 0, roll = null, lock = null, shown = '', spans = [], lit = null, fullH = 0, wide = 0, fit = {}, asked = {};
-  /* the how-to plays a piece of the story over and over: one word at a time in its first steps (demo 1), then the way chosen there (2) */
-  let demo = 0;
-  const P = () => demo ? {...S.rd, mode: demo > 1 ? S.rd.mode : 'serial', lines: 1, per: 1, al: 'center', big: innerWidth > 767 && innerHeight > 620 ? 92 : 58, txt: innerWidth > 767 ? 28 : 22} : S.rd;
+  /* the how-to plays a piece of the story over and over, one word at a time */
+  let demo = false;
+  const P = () => demo ? {...S.rd, mode: 'serial', lines: 1, per: 1, al: 'center', big: innerWidth > 767 && innerHeight > 620 ? 92 : 58} : S.rd;
   const $ = q => app.querySelector(q), cx = document.createElement('canvas').getContext('2d');
   const stop1 = u => at0[u] + U[u].w.length;                       // where sentence u ends
   const step = () => { const p = P(); return p.mode === 'serial' ? p.lines * p.per : 1; };
@@ -960,6 +958,7 @@ const RD = (() => {
   function head(){
     const n = $('#rd-n'); if (!n) return;
     n.textContent = `· ประโยค ${end ? U.length : W[i].u + 1}/${U.length}`;
+    $('.rd-cue').style.visibility = end || i ? 'hidden' : '';
     $('#rd-bar').style.width = (end ? 1 : i / W.length) * 100 + '%';
   }
   const line = k => spans[k].offsetTop;
@@ -1058,7 +1057,7 @@ const RD = (() => {
   function stop(){ if (!on) return; halt(); sync(); keep(); head(); }
   function finish(){
     if (demo) {
-      tm = setTimeout(() => { if (roll) { roll.onfinish = null; roll.cancel(); roll = null; } i = 0; show(); if (shown === 'scroll') rollOn(); else { due = performance.now(); tick(); } }, 900);
+      tm = setTimeout(() => { i = 0; show(); due = performance.now(); tick(); }, 900);
       return;
     }
     halt(); end = true; keep(); layout(); state(); }
@@ -1076,14 +1075,12 @@ const RD = (() => {
   return {
     size, layout, stop, playing: () => on,
     toggle(){ if (!on) return play(); S.rd.tap = (S.rd.tap || 0) + 1; if (S.rd.tap > 2 && !demo) $('.rsv').classList.add('know'); stop(); save(); },
-    /* the how-to's piece: about 50 words from the first sentence with a taught word in it, out of the reader's first episode so that
-       it gives nothing away of the later ones */
-    demo(own){ const d = own ? 2 : 1; if (d === demo) return; const was = on; stop(); demo = d; i = 0; layout(true); if (was) play(); },
-    redo(){ stop(); layout(); play(); },
     /* leaving the page: keep the place */
-    leave(){ if (on) halt(); if (ch) { sync(); keep(); } ch = 0; U = []; W = []; demo = 0; },
+    leave(){ if (on) halt(); if (ch) { sync(); keep(); } ch = 0; U = []; W = []; demo = false; },
     mount(n, how){
-      U = rdUnits(n); ch = n; W = []; at0 = []; demo = how ? 1 : 0;
+      U = rdUnits(n); ch = n; W = []; at0 = []; demo = !!how;
+      /* the how-to's piece: about 50 words from the first sentence with a taught word in it, out of the reader's first episode
+         so that it gives nothing away of the later ones */
       if (how) { const a = Math.max(0, U.findIndex(u => u.w.some(w => w.h.includes('<b>')))); let c = 0; U = U.slice(a).filter(u => (c += u.w.length) <= 50); }
       U.forEach((u, k) => { at0.push(W.length); u.w.forEach(w => { w.u = k; W.push(w); }); });
       avg = W.reduce((a, w) => a + w.t.length, 0) / W.length;
@@ -1726,7 +1723,7 @@ document.addEventListener('click', e => {
   if (d.ch) { navigate(() => startChapter(+d.ch)); return; }
   if (d.rdch) { navigate(() => { ui.rd = S.rd.last = +d.rdch; ui.at = 0; S.rd.how = 1; save(); goView('rsvp'); }); return; }
   if (d.rl) { RL.to(+d.rl); return; }
-  if (d.rdk) { rdSet(d.rdk, d.v); save(); b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (ui.view === 'how') { howSay(); RD.redo(); } return; }
+  if (d.rdk) { rdSet(d.rdk, d.v); save(); b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
   if (d.rv) { navigate(() => startReview(d.rv)); return; }
   if (d.jump != null) { const j = +d.jump, bk = j < ui.q.i; ui.sheet = false; ui.arm = false; sheet.innerHTML = ''; navigate(() => { ui.q.i = j; ui.sel = null; render(); scrollTo(0, 0); }, bk); return; }
   switch (d.act) {

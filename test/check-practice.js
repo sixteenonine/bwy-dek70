@@ -179,15 +179,16 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     ok(rd.rdEps().map(e => e.n + (e.off ? "-" : "+")).join() === "1-,2+,3+", "อ่านเร็ว: หน้าเลือกตอนมีทุกตอน ตอนของบทที่ไม่ได้ซื้ออ่านไม่ได้ บทที่ซื้อแต่ยังไม่มีเรื่องไม่โชว์");
     const rdAt = (last, pos) => { rdS.rd = { last, pos }; return rd.rdNow(); };
     ok([rdAt(0, {}), rdAt(3, { 3: "-1.0" }), rdAt(2, { 2: "end" }), rdAt(3, { 3: "end" }), rdAt(1, {})].join() === "2,3,3,3,2", "อ่านเร็ว: เปิดมาที่ตอนที่อ่านค้างไว้ อ่านจบแล้วเปิดตอนถัดไปที่ซื้อ");
-    // วิธีใช้: ขึ้นเองครั้งแรกที่เปิดแท็บ บอก 3 เรื่อง แล้วเปิดดูซ้ำได้จากหน้าแรก
-    const how = (html.match(/const HOW_MODE = [\s\S]*?function howView\(\)\{[\s\S]*?\n(?=const rdFill)/) || [""])[0];
+    // วิธีใช้: ขึ้นเองครั้งแรกที่เปิดแท็บ เป็นคำสั่งสั้นๆ 3 ขั้นที่ทำตามได้ทันที แล้วเปิดดูซ้ำได้จากหน้าแรก
+    const how = (html.match(/const HOW = [\s\S]*?function howView\(\)\{[\s\S]*?\n(?=const rdFill)/) || [""])[0];
     ok(/ui\.view !== 'rsvp' && !S\.rd\.how && rdNow\(\); navigate\(\(\) => goView\(how \? 'how' : 'read'\)/.test(html) && /class="rl-how" data-act="how">วิธีใช้</.test(html) && /case 'how-skip': S\.rd\.how = 1; save\(\)/.test(html),
       "อ่านเร็ว: วิธีใช้ขึ้นเองครั้งแรก ข้ามได้ ไม่ขึ้นซ้ำ และเปิดดูใหม่ได้จากหน้าแรก");
-    ok(["อยู่ระหว่างพัฒนา", "คำจะขึ้นมาตรงกลางทีละคำ", "ปรับความเร็วได้เอง", "เลือกวิธีอ่านได้ 3 แบบ", 'data-act="how-skip"'].every(t => how.includes(t)) && ["serial", "mark", "scroll"].every(m => new RegExp(m + ":'[^']+'").test(how)),
-      "อ่านเร็ว: วิธีใช้บอกว่าคืออะไร ปรับความเร็วได้ เลือกวิธีอ่านได้ 3 แบบ มีป้ายอยู่ระหว่างพัฒนา");
+    const howSteps = new Function((how.match(/const HOW = [\s\S]*?\]\];/) || ["const HOW = [];"])[0] + " return HOW;")();
+    ok(howSteps.map(x => x[0]).join("|") === "มองตรงกลางจอที่เดียว|อย่าอ่านออกเสียงในหัว|ค่อยๆ เร่งความเร็ว" && howSteps.every(x => x[0].length <= 25 && x[1].length <= 45) && /last \? rdSpeed\(\)/.test(how) && ["อยู่ระหว่างพัฒนา", 'data-act="how-skip"'].every(t => how.includes(t)),
+      "อ่านเร็ว: วิธีใช้เป็นคำสั่งสั้นๆ 3 ขั้น (มองตรงกลาง / อย่าอ่านออกเสียงในหัว / เร่งความเร็ว) ขั้นสุดท้ายมีแถบให้เลื่อน มีป้ายอยู่ระหว่างพัฒนา");
     ok(/function keep\(\)\{ if \(demo \|\| /.test(html), "อ่านเร็ว: ตัวอย่างในวิธีใช้ไม่ไปขยับที่คั่นหนังสือ");
     const rsvp = (html.match(/function rsvpView\(\)\{[\s\S]*?\n\}/) || [""])[0];
-    ok(/<p class="rd-tip">\$\{TAP\}เพื่อหยุด<\/p>/.test(rsvp) && /rdSeg\('mode', 'วิธีอ่าน', RD_MODES\)/.test(rsvp) && ["เริ่มใหม่", "ย้อน<i>ประโยค</i>", "ข้าม<i>ประโยค</i>", "ตั้งค่า"].every(t => rsvp.includes(t)),
+    ok(/<p class="rd-tip">\$\{TAP\}เพื่อหยุด<\/p>/.test(rsvp) && /rdSeg\('mode', 'วิธีอ่าน', RD_MODES\)/.test(rsvp) && rsvp.includes("อย่าอ่านออกเสียงในหัว") && ["เริ่มใหม่", "ย้อน<i>ประโยค</i>", "ข้าม<i>ประโยค</i>", "ตั้งค่า"].every(t => rsvp.includes(t)),
       "อ่านเร็ว: หน้าอ่านเลือกวิธีอ่านได้เลย ปุ่มมีชื่อ ตอนเล่นบอกว่าหยุดยังไง");
     ok(/due \+= took\(i, b\)/.test(html) && /document\.hidden\) stop\(\)/.test(html) && /S\.owner = S\.code; S\.rd\.pos = \{\}/.test(html),
       "อ่านเร็ว: จับเวลาจากกำหนดเดิม (ความเร็วไม่เพี้ยนสะสม) สลับแอปแล้วหยุด เปลี่ยน ID แล้วเริ่มนับที่อ่านใหม่");
