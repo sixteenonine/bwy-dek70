@@ -287,11 +287,17 @@ body:has(.rl) #app{flex:1;display:flex}
 .rl-sun i{position:absolute;left:0;top:0;height:100%}
 .rl-sun i::before{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 16%,transparent),0 0 34px 8px color-mix(in srgb,var(--acc) 42%,transparent)}
 .rl-sun i::after{content:"";position:absolute;left:50%;top:calc(50% + 12px);width:3px;height:26px;margin-left:-1.5px;border-radius:2px;background:linear-gradient(color-mix(in srgb,var(--acc) 60%,transparent),transparent);filter:blur(1px)}
-.rl-book{flex:none;margin:0;text-align:center;font:400 15px/1.4 Literata,Georgia,serif;color:var(--muted)}
+.rl-how{height:44px;margin-top:10px;padding:0 18px;font-size:15px;color:var(--text)}
+.rl-pg{flex:none;display:flex;align-items:center;justify-content:center;gap:6px}
+.rl-pg button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.rl-pg button:disabled{opacity:.2}
+.rl-pg svg{width:20px;height:20px}
+.rl-pg p{margin:0;min-width:190px;text-align:center;font-size:15px;line-height:1.45;color:var(--ink)}
+.rl-pg i{display:block;font:400 14px/1.4 Literata,Georgia,serif;color:var(--muted)}
 .rl-none{margin:auto;padding:24px;text-align:center;color:var(--muted)}
-@media(min-width:768px) and (min-height:621px){.rl-ep p{margin-top:26px;font-size:18px}.rl-go{height:62px;margin-top:44px;padding:0 36px;border-radius:31px;font-size:19px}.rl-go small{font-size:17px}.rl-book{font-size:17px}}
-@media(max-height:620px){.rl{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.rl-ep{padding:12px 24px}.rl-ep h2{font-size:36px}.rl-ep p{margin-top:14px}.rl-go{height:52px;margin-top:24px}.rl-sea{height:60px}.rl-book{display:none}}
-@media(max-height:480px){.rl-ep{padding:8px 24px}.rl-ep h2{font-size:34px;max-width:none}.rl-ep p{margin-top:8px}.rl-go{height:48px;margin-top:14px}.rl-sea{height:48px}}
+@media(min-width:768px) and (min-height:621px){.rl-ep p{margin-top:26px;font-size:18px}.rl-go{height:62px;margin-top:44px;padding:0 36px;border-radius:31px;font-size:19px}.rl-go small{font-size:17px}.rl-how{margin-top:14px;font-size:17px}.rl-pg p{min-width:240px;font-size:17px}.rl-pg i{font-size:16px}}
+@media(max-height:620px){.rl{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.rl-ep{padding:12px 24px}.rl-ep h2{font-size:36px}.rl-ep p{margin-top:14px}.rl-go{height:52px;margin-top:24px}.rl-how{margin-top:4px}.rl-sea{height:48px}.rl-pg i{display:none}}
+@media(max-height:480px){.rl-ep{padding:8px 24px}.rl-ep h2{font-size:34px;max-width:none}.rl-ep p{margin-top:8px}.rl-ep p br{display:none}.rl-go{height:48px;margin-top:14px}.rl-how{height:36px}.rl-sea{height:40px}.rl-pg{display:none}}
 @media(prefers-reduced-motion:reduce){.rl-ep.on h2 span,.rl-go{transition:none}}
 /* speed reading: the reader. While it plays only the words are on screen; a tap anywhere stops it and brings the rest back */
 .rsv{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);background:var(--bg);font-family:Prompt,Anuphan,"Noto Sans Thai",system-ui,sans-serif;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -317,6 +323,13 @@ body:has(.rl) #app{flex:1;display:flex}
 .rd-end p{margin:0;font-size:15px;color:var(--muted)}
 .rd-end .btn{margin-top:22px;font-family:Prompt,system-ui,sans-serif}
 .rd-ctl{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:400px;margin:0 auto;padding:12px 0 28px;cursor:default}
+.rd-ctl .seg{width:100%}
+/* the buttons are gone while it plays, so the way to stop is written where they were. Once the reader has stopped it a few times it only shows for a moment */
+.rd-tip{margin:0;text-align:center;font-size:15px;color:var(--muted);pointer-events:none}
+.rsv:not(.how) .rd-tip{position:absolute;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom));opacity:0}
+.rsv.on:not(.how) .rd-tip{opacity:1;transition:opacity .3s .2s}
+.rsv.on.know .rd-tip{animation:tipOut 2.6s both}
+@keyframes tipOut{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}
 .rd-sp{width:100%;text-align:center;font-size:14px;color:var(--muted)}
 .rd-sp b{font-size:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;margin:0 2px}
 /* sliders: --f is how far along the thumb is */
@@ -325,14 +338,35 @@ input[data-rd]::-webkit-slider-runnable-track{height:6px;border-radius:3px;backg
 input[data-rd]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--f),var(--track) var(--f))}
 input[data-rd]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(15,15,20,.06),0 1px 3px rgba(0,0,0,.28),0 3px 8px rgba(0,0,0,.16)}
 input[data-rd]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(15,15,20,.06),0 1px 3px rgba(0,0,0,.28),0 3px 8px rgba(0,0,0,.16)}
-.rd-row{display:flex;justify-content:space-between;align-items:center;width:100%}
-.rd-b{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--text)}
+.rd-row{align-items:center;width:100%}
+.rd-row{display:grid;grid-template-columns:1fr 1.25fr auto 1.25fr 1fr}
+.rd-b{height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--text);white-space:nowrap}
+.rd-b small{font-size:12px;line-height:1.3}
+.rd-b small i{font-style:normal}
+@media(max-width:359px){.rd-b small i{display:none}}
 .rd-b:hover{color:var(--ink)}
 .rd-b svg{width:24px;height:24px}
-.rd-b.play{width:68px;height:68px;background:var(--acc);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 4px -1px color-mix(in srgb,var(--acc) 50%,transparent),0 14px 26px -10px color-mix(in srgb,var(--acc) 75%,transparent)}
+.rd-b.play{width:68px;height:68px;border-radius:50%;background:var(--acc);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 4px -1px color-mix(in srgb,var(--acc) 50%,transparent),0 14px 26px -10px color-mix(in srgb,var(--acc) 75%,transparent)}
 .rd-b.play:hover{color:#fff}
 .rd-b.play svg{width:28px;height:28px}
-@media(max-height:480px){.rd-ctl{flex-direction:row;max-width:760px;gap:28px;padding:2px 0 8px}.rd-b.play{width:52px;height:52px}}
+@media(max-height:480px){.rd-ctl{flex-direction:row;max-width:760px;gap:24px;padding:2px 0 8px}.rd-ctl .seg{flex:0 0 216px}.rd-b small{display:none}.rd-b.play{width:52px;height:52px}.rsv:not(.how) .rd-tip{bottom:20px}}
+/* speed reading: how to use it. The reader itself plays above, on a piece of the story, and each step changes something in it */
+.how{cursor:default}
+.how .rd-stage{cursor:pointer}
+.how .rd-tip{padding:4px 0 8px;font-size:14px}
+.how-skip{justify-self:end;height:44px;padding:0 6px;font-size:15px;color:var(--text)}
+.how-body{display:flex;flex-direction:column;align-items:center;width:100%;max-width:440px;margin:0 auto;padding:0 4px 28px;text-align:center}
+.how-slot{display:grid;align-items:center;width:100%;min-height:84px}
+.how-say{min-height:128px;margin-top:8px}
+.how-say h2{margin:0;font-size:25px;font-weight:600;line-height:1.35;color:var(--ink);text-wrap:balance}
+.how-say p{margin:8px 0 0;font-size:16px;line-height:1.6;color:var(--text);text-wrap:balance}
+.how-say b{font-weight:600;color:var(--acc)}
+.how-say i{font-style:normal;white-space:nowrap}
+.how-body .rl-go{justify-content:center;min-width:200px;margin-top:20px}
+@media(min-width:768px) and (min-height:621px){.how-body{max-width:520px;padding-bottom:64px}.how-say{min-height:150px;margin-top:20px}.how-say h2{font-size:34px}.how-say p{margin-top:12px;font-size:19px}.how .rd-tip{font-size:16px}}
+@media(min-width:768px) and (min-height:621px) and (max-height:820px){.rl-ep{padding:12px 24px}.rl-ep h2{font-size:62px}.rl-ep p{margin-top:14px}.rl-go{height:56px;margin-top:24px}.rl-how{margin-top:4px}.rl-sea{height:52px}.how-body{padding-bottom:28px}.how-say{min-height:122px;margin-top:8px}}
+@media(max-height:620px){.how-say h2{font-size:22px}.how-say p{margin-top:4px;font-size:15px}.how-say{min-height:104px;margin-top:0}.how-body{padding-bottom:16px}.how-body .rl-go{margin-top:12px}}
+@media(max-height:480px){.how-body{flex-direction:row;gap:24px;max-width:760px;text-align:left}.how-say{flex:1;min-height:0;order:-1}.how-slot{width:230px;min-height:0}.how-slot:empty{display:none}.how-body .rl-go{min-width:0;margin:0;white-space:nowrap}}
 /* speed reading: settings. No dark shade, and the reader gets the room above the panel, so every change shows as it is made */
 .sheet.rds .shade{background:none}
 .sheet.rds .panel{max-width:520px;display:grid;gap:14px;box-shadow:0 -14px 44px rgba(0,0,0,.2)}
@@ -604,10 +638,10 @@ const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 let ITEMS = [], BY = {}, CH = [];
 const app = document.getElementById('app'), sheet = document.getElementById('sheet');
-const ui = {view:'code', q:null, sel:null, flash:null, err:'', sheet:false, arm:false};
+const ui = {at:0, view:'code', q:null, sel:null, flash:null, err:'', sheet:false, arm:false};
 if (!S.hint || typeof S.hint !== 'object') S.hint = {};
 /* speed reading: the settings, and the place in each chapter (pos: episode → sentence id, or 'end'). On this device only */
-S.rd = Object.assign({wpm:300, mode:'serial', lines:1, per:1, big:48, txt:26, font:'serif', al:'center', slow:false}, S.rd);
+S.rd = Object.assign({wpm:200, mode:'serial', lines:1, per:1, big:48, txt:26, font:'serif', al:'center', slow:false}, S.rd);
 if (!S.rd.pos || typeof S.rd.pos !== 'object') S.rd.pos = {};
 const L4 = ['A','B','C','D'];
 const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -818,14 +852,14 @@ function readView(){
     const mins = Math.max(1, Math.round(U.reduce((a, u, k) => k < from ? a : a + u.w.length + rdRest(U, k), 0) / S.rd.wpm));
     const go = at === 'end' ? 'อ่านอีกครั้ง' : from ? 'อ่านต่อ' : 'เริ่มอ่าน', t = `${from ? 'อีก ' : ''}${mins} นาที`;
     return `<section class="rl-ep" aria-label="ตอนที่ ${n}"><h2 lang="en">${st.title.split(' ').map((w, k) => `<span style="--k:${k}">${esc(w)}</span>`).join(' ')}</h2>
-      <p>ตอนที่ ${n} ใช้ศัพท์บท ${esc(chName(n))}</p><button class="rl-go" data-rdch="${n}" aria-label="${go} ตอนที่ ${n} ${t}">${go}<small>${t}</small></button></section>`;
+      <p>ฝึกอ่านเร็วด้วยเรื่องภาษาอังกฤษ<br>ที่ใช้ศัพท์บท ${esc(chName(n))}</p><button class="rl-go" data-rdch="${n}" aria-label="${go} ตอนที่ ${n} ${t}">${go}<small>${t}</small></button><button class="rl-how" data-act="how">วิธีใช้</button></section>`;
   };
   const lamp = ({n, st}, k) => `<button data-rl="${k}" class="${!st ? 'off' : S.rd.pos[n] === 'end' ? 'lit' : ''}" aria-label="ตอนที่ ${n}${st ? ' ' + esc(st.title) : ' ไม่มีในชุดที่ซื้อ'}${S.rd.pos[n] === 'end' ? ' อ่านจบแล้ว' : ''}"><i></i></button>`;
   return `<div class="wrap rl"><header class="top"><div class="brand">BearWithYou<span>.</span></div><span class="badge">อยู่ระหว่างพัฒนา</span></header>
     ${own ? `<h1 class="sr">อ่านเร็ว ${esc(own.st.book)}</h1>
     <div class="rl-eps" style="--beat:${Math.round(Math.min(400, Math.max(120, 60000 / S.rd.wpm)))}ms">${eps.map(page).join('')}</div>
     <nav class="rl-sea" aria-label="เลือกตอน"><div><span class="rl-sun"><i style="width:${100 / eps.length}%"></i></span>${eps.map(lamp).join('')}</div></nav>
-    <p class="rl-book" lang="en">${esc(own.st.book)}</p>` : '<p class="rl-none">ยังไม่มีเรื่องให้อ่าน</p>'}</div>${tabbar()}`;
+    <div class="rl-pg"><button data-act="rl-prev" aria-label="ตอนก่อนหน้า">${IC.back}</button><p><i lang="en">${esc(own.st.book)}</i><span id="rl-n"></span></p><button data-act="rl-next" aria-label="ตอนถัดไป">${IC.chev}</button></div>` : '<p class="rl-none">ยังไม่มีเรื่องให้อ่าน</p>'}</div>${tabbar()}`;
 }
 /* the front page's moves: the light follows the finger along the horizon, and the title lights up once its page has come to rest */
 const RL = (() => {
@@ -839,49 +873,81 @@ const RL = (() => {
     at = k;
     [...b.children].forEach((e, j) => e.classList.toggle('on', j === k));
     app.querySelectorAll('[data-rl]').forEach((e, j) => j === k ? e.setAttribute('aria-current', 'true') : e.removeAttribute('aria-current'));
+    const eps = rdEps();
+    app.querySelector('#rl-n').textContent = `ตอนที่ ${eps[k].n} จาก ${Object.keys(CH_NAME).length}`;
+    app.querySelector('[data-act=rl-prev]').disabled = !k; app.querySelector('[data-act=rl-next]').disabled = k === eps.length - 1;
   }
   const to = (k, smooth) => { const b = box(); if (b && b.children[k]) b.scrollTo({left: k * b.clientWidth, behavior: smooth && !RM() ? 'smooth' : 'instant'}); };
   addEventListener('resize', () => { if (ui.view === 'read') { to(at); follow(); } });
   return {
-    mount(){ const b = box(); if (!b) return; at = Math.max(0, rdEps().findIndex(e => e.n === rdNow())); to(at); b.addEventListener('scroll', follow, {passive: true}); requestAnimationFrame(follow); },
-    to: k => to(k, true), step: d => to(at + d, true)
+    mount(){ const b = box(); if (!b) return; const n = ui.at || rdNow(); ui.at = 0; at = Math.max(0, rdEps().findIndex(e => e.n === n)); to(at); b.addEventListener('scroll', follow, {passive: true}); requestAnimationFrame(follow); },
+    now: () => rdEps()[at].n, to: k => to(k, true), step: d => to(at + d, true)
   };
 })();
+/* how to use it, in three steps (ui.how): what it is, the speed, the ways to read. Comes up by itself the first time the tab is
+   opened (until S.rd.how), and from the front page after that. The reader plays all the while; only the words under it change */
+const TAP = matchMedia('(pointer:fine)').matches ? 'คลิก' : 'แตะจอ';
+const RD_MODES = [['serial', 'ทีละคำ'], ['mark', 'ไฮไลต์'], ['scroll', 'เลื่อนจอ']];
+const HOW_MODE = {serial:'คำขึ้นมาตรงกลางจอทีละคำ', mark:'เห็นทั้งย่อหน้า คำที่ต้องอ่านสว่างขึ้นทีละคำ', scroll:'ข้อความเลื่อนขึ้นเอง อ่านตามไปเรื่อยๆ'};
+function howView(){
+  return `<div class="rsv how" data-act="rd-play"><header class="nav" data-act="rd-none"><button class="navback" data-act="how-back" aria-label="กลับ" title="กลับ">${IC.back}</button>
+      <div class="navc"><h1 class="navt">อ่านเร็ว <small>อยู่ระหว่างพัฒนา</small></h1><span class="nbar"><i id="how-bar"></i></span></div><button class="how-skip" data-act="how-skip">ข้าม</button></header>
+    <div class="rd-stage" aria-hidden="true"></div><p class="rd-tip"></p>
+    <div class="how-body" data-act="rd-none"><div class="how-slot"></div><div class="how-say" aria-live="polite"></div><button class="rl-go" data-act="how-next">ต่อไป</button></div></div>`;
+}
+function howSay(){
+  const p = [`<i>คำจะขึ้นมาตรงกลางทีละคำ</i> <i>ตาไม่ต้องไล่บรรทัด</i><br>คำ<b>สีนี้</b>คือศัพท์ใน Vocab 500`,
+    'ลองเลื่อนดู เอาเท่าที่ยังอ่านรู้เรื่อง<br>เจ้าของภาษาอ่านเฉลี่ยราว 240 คำ/นาที', HOW_MODE[S.rd.mode]][ui.how];
+  app.querySelector('.how-say').innerHTML = `<h2>${['ฝึกอ่านอังกฤษให้เร็วขึ้น', 'ปรับความเร็วได้เอง', 'เลือกวิธีอ่านได้ 3 แบบ'][ui.how]}</h2><p>${p}</p>`;
+}
+function howStep(k){
+  ui.how = k; howSay();
+  const q = x => app.querySelector(x), last = k === 2, go = q('.how-body .rl-go');
+  if (!RM()) q('.how-say').animate([{opacity: 0}, {opacity: 1}], {duration: 260});
+  q('.how-slot').innerHTML = k === 1 ? rdSpeed() : last ? rdSeg('mode', 'วิธีอ่าน', RD_MODES) : '';
+  q('#how-bar').style.width = (k + 1) / 3 * 100 + '%';
+  q('.how-skip').style.visibility = last ? 'hidden' : '';
+  if (last) { go.dataset.rdch = ui.at; go.textContent = `อ่านตอนที่ ${ui.at}`; } else { delete go.dataset.rdch; go.textContent = 'ต่อไป'; }
+  RD.demo(last);
+}
 const rdFill = (v, lo, hi) => (hi > lo ? (v - lo) / (hi - lo) * 100 : 100) + '%';
 const rdRange = (k, lo, hi, step, v, label) => `<input type="range" min="${lo}" max="${hi}" step="${step}" value="${v}" data-rd="${k}" style="--f:${rdFill(v, lo, hi)}"${label ? ` aria-label="${label}"` : ''}>`;
+const rdSpeed = () => `<label class="rd-sp">ความเร็ว <b data-rdv="wpm">${S.rd.wpm}</b> คำ/นาที${rdRange('wpm', 50, 1000, 10, S.rd.wpm, 'ความเร็ว คำต่อนาที')}</label>`;
+const rdSeg = (k, label, o) => `<div class="seg" role="group" aria-label="${label}">${o.map(([v, t, al, st]) => `<button data-rdk="${k}" data-v="${v}" aria-pressed="${S.rd[k] === v}"${al ? ` aria-label="${al}" title="${al}"` : ''}${st ? ` style='font-family:${st}'` : ''}>${t}</button>`).join('')}</div>`;
 function rsvpView(){
-  const b = (act, ic, label, c = '') => `<button class="rd-b${c}" data-act="${act}" aria-label="${label}" title="${label}">${ic}</button>`;
-  return `<div class="rsv" data-act="rd-play"><header class="nav rd-ui"><button class="navback" data-act="read" aria-label="กลับ" title="กลับ">${IC.back}</button>
+  const b = (act, ic, label, c = '') => `<button class="rd-b${c}" data-act="${act}"${c ? ` aria-label="${label}" title="${label}">${ic}` : `>${ic}<small>${label}</small>`}</button>`;
+  return `<div class="rsv${S.rd.tap > 2 ? ' know' : ''}" data-act="rd-play"><header class="nav rd-ui"><button class="navback" data-act="read" aria-label="กลับ" title="กลับ">${IC.back}</button>
       <div class="navc"><span class="navt">ตอนที่ ${ui.rd} <small id="rd-n"></small></span><span class="nbar"><i id="rd-bar"></i></span></div><span></span></header>
-    <div class="rd-stage"></div>
-    <div class="rd-ctl rd-ui" data-act="rd-none"><label class="rd-sp">ความเร็ว <b data-rdv="wpm">${S.rd.wpm}</b> คำ/นาที${rdRange('wpm', 50, 1000, 10, S.rd.wpm, 'ความเร็ว คำต่อนาที')}</label>
-      <div class="rd-row">${b('rd-top', IC.redo, 'เริ่มตอนนี้ใหม่')}${b('rd-prev', IC.sprev, 'ประโยคก่อนหน้า')}${b('rd-play', IC.play, 'เล่น', ' play')}${b('rd-next', IC.snext, 'ประโยคถัดไป')}${b('rd-set', IC.gear, 'ตั้งค่าการอ่าน')}</div></div></div>`;
+    <div class="rd-stage"></div><p class="rd-tip">${TAP}เพื่อหยุด</p>
+    <div class="rd-ctl rd-ui" data-act="rd-none">${rdSeg('mode', 'วิธีอ่าน', RD_MODES)}${rdSpeed()}
+      <div class="rd-row">${b('rd-top', IC.redo, 'เริ่มใหม่')}${b('rd-prev', IC.sprev, 'ย้อน<i>ประโยค</i>')}${b('rd-play', IC.play, 'เล่น', ' play')}${b('rd-next', IC.snext, 'ข้าม<i>ประโยค</i>')}${b('rd-set', IC.gear, 'ตั้งค่า')}</div></div></div>`;
 }
 const RD_FONT = {serif:'Literata,"Times New Roman",serif', sans:'Prompt,system-ui,sans-serif', mono:'ui-monospace,Menlo,Consolas,monospace'};
 function rdSheet(){
   const p = S.rd, z = RD.size();
-  const seg = (k, label, o) => `<div class="seg" role="group" aria-label="${label}">${o.map(([v, t, al, st]) => `<button data-rdk="${k}" data-v="${v}" aria-pressed="${p[k] === v}"${al ? ` aria-label="${al}" title="${al}"` : ''}${st ? ` style='font-family:${st}'` : ''}>${t}</button>`).join('')}</div>`;
   const rg = (k, label, lo, hi, v) => `<label class="rg"><span>${label}</span><b data-rdv="${k}">${v}</b>${rdRange(k, lo, hi, 1, v)}</label>`;
   return `<div class="sheet rds"><div class="shade" data-act="rd-close"></div><div class="panel" role="dialog" aria-modal="true" aria-label="ตั้งค่าการอ่าน">
     <div class="ph"><h2 style="margin:0">ตั้งค่าการอ่าน</h2><button class="ib" data-act="rd-close" aria-label="ปิด">${IC.close}</button></div>
-    ${seg('mode', 'วิธีอ่าน', [['serial', 'ทีละคำ'], ['mark', 'ไฮไลต์'], ['scroll', 'เลื่อนจอ']])}
     ${p.mode === 'serial' ? rg('lines', 'จำนวนบรรทัด', 1, 5, p.lines) + rg('per', 'คำต่อบรรทัด', 1, 5, p.per) : ''}
     ${rg('size', 'ขนาดตัวอักษร', z.lo, z.hi, z.v)}
-    <div class="two">${seg('font', 'แบบตัวอักษร', [['serif', 'Serif', '', RD_FONT.serif], ['sans', 'Sans', '', RD_FONT.sans], ['mono', 'Mono', '', RD_FONT.mono]])}${seg('al', 'จัดข้อความ', [['left', IC.al_left, 'ชิดซ้าย'], ['center', IC.al_center, 'กึ่งกลาง'], ['right', IC.al_right, 'ชิดขวา']])}</div>
+    <div class="two">${rdSeg('font', 'แบบตัวอักษร', [['serif', 'Serif', '', RD_FONT.serif], ['sans', 'Sans', '', RD_FONT.sans], ['mono', 'Mono', '', RD_FONT.mono]])}${rdSeg('al', 'จัดข้อความ', [['left', IC.al_left, 'ชิดซ้าย'], ['center', IC.al_center, 'กึ่งกลาง'], ['right', IC.al_right, 'ชิดขวา']])}</div>
     ${p.mode === 'scroll' ? '' : `<button class="stg" role="switch" aria-checked="${!!p.slow}" data-act="rd-slow"><span>ช้าลงเมื่อเจอคำยาว<small>คำสั้นผ่านไวขึ้น ความเร็วเฉลี่ยเท่าเดิม</small></span><i class="tgl" aria-hidden="true"></i></button>`}</div></div>`;
 }
 /* the player. Its parts change in place (render() only builds the page), as a word can change 16 times a second */
 const RD = (() => {
   let ch = 0, U = [], W = [], at0 = [], avg = 5, i = 0, on = false, end = false;
   let tm = 0, due = 0, roll = null, lock = null, shown = '', spans = [], lit = null, fullH = 0, wide = 0, fit = {}, asked = {};
+  /* the how-to plays a piece of the story over and over: one word at a time in its first steps (demo 1), then the way chosen there (2) */
+  let demo = 0;
+  const P = () => demo ? {...S.rd, mode: demo > 1 ? S.rd.mode : 'serial', lines: 1, per: 1, al: 'center', big: innerWidth > 767 && innerHeight > 620 ? 92 : 58, txt: innerWidth > 767 ? 28 : 22} : S.rd;
   const $ = q => app.querySelector(q), cx = document.createElement('canvas').getContext('2d');
   const stop1 = u => at0[u] + U[u].w.length;                       // where sentence u ends
-  const step = () => S.rd.mode === 'serial' ? S.rd.lines * S.rd.per : 1;
+  const step = () => { const p = P(); return p.mode === 'serial' ? p.lines * p.per : 1; };
   const next = () => Math.min(i + step(), stop1(W[i].u));          // a group never runs into the next sentence
   /* the biggest letters that fit: 19 of 20 lines set the size for the whole episode, so it holds still from group to
      group, and a longer line is made smaller on its own */
   function size(){
-    const p = S.rd, st = $('.rd-stage'), se = p.mode === 'serial', per = se ? p.per : 1;
+    const p = P(), st = $('.rd-stage'), se = p.mode === 'serial', per = se ? p.per : 1;
     const key = [ch, W.length, per, p.font, !!asked[p.font]].join();
     if (fit.key !== key) {
       cx.font = '600 100px ' + RD_FONT[p.font];
@@ -893,7 +959,7 @@ const RD = (() => {
   }
   function head(){
     const n = $('#rd-n'); if (!n) return;
-    n.textContent = `· ${end ? U.length : W[i].u + 1}/${U.length}`;
+    n.textContent = `· ประโยค ${end ? U.length : W[i].u + 1}/${U.length}`;
     $('#rd-bar').style.width = (end ? 1 : i / W.length) * 100 + '%';
   }
   const line = k => spans[k].offsetTop;
@@ -906,7 +972,7 @@ const RD = (() => {
     if (line(i) !== line(a)) i = a;   // a sentence that starts further along this line keeps its place
   }
   function show(){
-    const p = S.rd;
+    const p = P();
     if (shown === 'serial') {
       i = at0[W[i].u] + Math.floor((i - at0[W[i].u]) / step()) * step();
       const b = next(), el = $('.rd-now'); let h = '';
@@ -926,7 +992,7 @@ const RD = (() => {
     if (!on) head();
   }
   function layout(held){
-    const p = S.rd, st = $('.rd-stage'); if (!st) return;
+    const p = P(), st = $('.rd-stage'); if (!st) return;
     if (held !== true) sync();
     wide = innerWidth;
     if (!$('.rsv').classList.contains('set')) fullH = st.clientHeight;
@@ -940,10 +1006,10 @@ const RD = (() => {
     if (p.mode === 'scroll') $('.rd-box').addEventListener('scroll', () => { if (!on && shown === 'scroll') { sync(); head(); } }, {passive: true});
     show();
     /* measured with a stand-in font until the real one is here: measure again once it is */
-    if (!asked[p.font] && document.fonts) { const f = p.font; document.fonts.load('600 40px ' + RD_FONT[f].split(',')[0]).catch(() => {}).then(() => { asked[f] = 1; if (ui.view === 'rsvp' && !on && S.rd.font === f) layout(); }); }
+    if (!asked[p.font] && document.fonts) { const f = p.font; document.fonts.load('600 40px ' + RD_FONT[f].split(',')[0]).catch(() => {}).then(() => { asked[f] = 1; if (W.length && !on && S.rd.font === f) layout(); }); }
   }
   function took(a, b){
-    const p = S.rd, base = 60000 / p.wpm, n = b - a;
+    const p = P(), base = 60000 / p.wpm, n = b - a;
     let t = base * n;
     /* long words get more time and short ones less, by how a word compares with the episode's average, so the speed stays true */
     if (p.slow) { let c = 0; for (let k = a; k < b; k++) c += W[k].t.length; t = base * (.4 * n + .6 * c / avg); }
@@ -966,7 +1032,7 @@ const RD = (() => {
   async function awake(){
     try {
       if (!on) { const l = lock; lock = null; if (l) await l.release(); return; }
-      if (lock || !navigator.wakeLock) return;
+      if (demo || lock || !navigator.wakeLock) return;
       const l = await navigator.wakeLock.request('screen');
       if (on && !lock) lock = l; else l.release();
     } catch (e) {}
@@ -974,9 +1040,10 @@ const RD = (() => {
   function state(){
     const r = $('.rsv'); if (!r) return;
     r.classList.toggle('on', on);
+    if (demo) { $('.rd-tip').textContent = on ? TAP + 'เพื่อหยุด' : `หยุดอยู่ ${TAP}อีกทีเพื่ออ่านต่อ`; return; }
     const b = $('.rd-b.play'), t = on ? 'หยุด' : end ? 'อ่านใหม่' : 'เล่น'; b.setAttribute('aria-label', t); b.title = t;
   }
-  function keep(){ if (!W.length || (S.rd.pos[ch] === 'end' && !end && i === 0)) return; S.rd.pos[ch] = end ? 'end' : U[W[i].u].id; save(); }
+  function keep(){ if (demo || !W.length || (S.rd.pos[ch] === 'end' && !end && i === 0)) return; S.rd.pos[ch] = end ? 'end' : U[W[i].u].id; save(); }
   function play(){
     if (on || !W.length) return;
     if (end) { end = false; i = 0; layout(); }
@@ -989,26 +1056,39 @@ const RD = (() => {
     state(); awake();
   }
   function stop(){ if (!on) return; halt(); sync(); keep(); head(); }
-  function finish(){ halt(); end = true; keep(); layout(); state(); }
+  function finish(){
+    if (demo) {
+      tm = setTimeout(() => { if (roll) { roll.onfinish = null; roll.cancel(); roll = null; } i = 0; show(); if (shown === 'scroll') rollOn(); else { due = performance.now(); tick(); } }, 900);
+      return;
+    }
+    halt(); end = true; keep(); layout(); state(); }
   function go(k){ stop(); sync(); const was = end; end = false; i = k; was ? layout() : show(); keep(); state(); }
   /* turning the phone wraps the text anew, so the place is kept by its word, not by how far the text had rolled;
      a change of height alone (the browser's bar coming or going) does not interrupt the reading */
   addEventListener('resize', () => {
-    if (ui.view !== 'rsvp' || !W.length || (on && innerWidth === wide)) return;
+    if (!W.length || (on && innerWidth === wide)) return;
+    const was = on;
     if (on) { const k = roll ? Math.min(W.length - 1, i + Math.round((roll.currentTime || 0) * S.rd.wpm / 60000)) : i; halt(); i = k; keep(); }
     layout(true);
+    if (demo && was) play();
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (demo) play(); });
   return {
     size, layout, stop, playing: () => on,
-    toggle: () => on ? stop() : play(),
+    toggle(){ if (!on) return play(); S.rd.tap = (S.rd.tap || 0) + 1; if (S.rd.tap > 2 && !demo) $('.rsv').classList.add('know'); stop(); save(); },
+    /* the how-to's piece: about 50 words from the first sentence with a taught word in it, out of the reader's first episode so that
+       it gives nothing away of the later ones */
+    demo(own){ const d = own ? 2 : 1; if (d === demo) return; const was = on; stop(); demo = d; i = 0; layout(true); if (was) play(); },
+    redo(){ stop(); layout(); play(); },
     /* leaving the page: keep the place */
-    leave(){ if (on) halt(); if (ch) { sync(); keep(); } ch = 0; U = []; W = []; },
-    mount(n){
-      U = rdUnits(n); ch = n; W = []; at0 = [];
+    leave(){ if (on) halt(); if (ch) { sync(); keep(); } ch = 0; U = []; W = []; demo = 0; },
+    mount(n, how){
+      U = rdUnits(n); ch = n; W = []; at0 = []; demo = how ? 1 : 0;
+      if (how) { const a = Math.max(0, U.findIndex(u => u.w.some(w => w.h.includes('<b>')))); let c = 0; U = U.slice(a).filter(u => (c += u.w.length) <= 50); }
       U.forEach((u, k) => { at0.push(W.length); u.w.forEach(w => { w.u = k; W.push(w); }); });
       avg = W.reduce((a, w) => a + w.t.length, 0) / W.length;
-      i = at0[Math.max(0, U.findIndex(u => u.id === S.rd.pos[n]))]; end = false; shown = ''; layout(); state();
+      i = demo ? 0 : at0[Math.max(0, U.findIndex(u => u.id === S.rd.pos[n]))]; end = false; shown = ''; layout(); state();
+      if (demo) play();
     },
     top(){ go(0); },
     skip(d){
@@ -1213,10 +1293,11 @@ function sheetView(){
 function render(){
   const v = ui.view;
   RD.leave();
-  app.innerHTML = v === 'code' ? gateView() : v === 'home' ? homeView() : v === 'review' ? reviewView() : v === 'mock' ? mockView() : v === 'read' ? readView() : v === 'rsvp' ? rsvpView() : v === 'out' ? outView() : v === 'quiz' ? quizView() : '';
+  app.innerHTML = v === 'code' ? gateView() : v === 'home' ? homeView() : v === 'review' ? reviewView() : v === 'mock' ? mockView() : v === 'read' ? readView() : v === 'rsvp' ? rsvpView() : v === 'how' ? howView() : v === 'out' ? outView() : v === 'quiz' ? quizView() : '';
   sheet.innerHTML = ui.sheet && v === 'quiz' ? sheetView() : '';
   if (v === 'rsvp') RD.mount(ui.rd);
   if (v === 'read') RL.mount();
+  if (v === 'how') { ui.at = ui.at || rdNow(); RD.mount(CH.map(c => c.n).find(story), true); howStep(0); }
   ui.flash = null;
   fadeIn();
   try { LED.sync(); } catch (e) {}
@@ -1643,15 +1724,21 @@ document.addEventListener('click', e => {
   if (d.act === 'pal') { ui.pal = !ui.pal; render(); return; }
   if (d.pick != null) { pick(+d.pick); return; }
   if (d.ch) { navigate(() => startChapter(+d.ch)); return; }
-  if (d.rdch) { navigate(() => { ui.rd = S.rd.last = +d.rdch; save(); goView('rsvp'); }); return; }
+  if (d.rdch) { navigate(() => { ui.rd = S.rd.last = +d.rdch; ui.at = 0; S.rd.how = 1; save(); goView('rsvp'); }); return; }
   if (d.rl) { RL.to(+d.rl); return; }
-  if (d.rdk) { rdSet(d.rdk, d.v); save(); if (d.rdk === 'mode') { rdPanel(true); const n = sheet.querySelector(`[data-rdk=mode][data-v=${d.v}]`); if (n) n.focus(); } else b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
+  if (d.rdk) { rdSet(d.rdk, d.v); save(); b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (ui.view === 'how') { howSay(); RD.redo(); } return; }
   if (d.rv) { navigate(() => startReview(d.rv)); return; }
   if (d.jump != null) { const j = +d.jump, bk = j < ui.q.i; ui.sheet = false; ui.arm = false; sheet.innerHTML = ''; navigate(() => { ui.q.i = j; ui.sel = null; render(); scrollTo(0, 0); }, bk); return; }
   switch (d.act) {
     case 'home': navigate(() => goView('home'), true); break;
     case 'mock': navigate(() => goView('mock')); break;
-    case 'read': RD.stop(); navigate(() => goView('read'), ui.view === 'rsvp'); break;
+    case 'read': { RD.stop(); const how = ui.view !== 'rsvp' && !S.rd.how && rdNow(); navigate(() => goView(how ? 'how' : 'read'), ui.view === 'rsvp'); break; }
+    case 'how': ui.at = RL.now(); navigate(() => goView('how')); break;
+    case 'how-next': howStep(ui.how + 1); break;
+    case 'how-back': if (ui.how) { howStep(ui.how - 1); break; }   // from the first step, out
+    case 'how-skip': S.rd.how = 1; save(); navigate(() => goView('read'), true); break;
+    case 'rl-prev': RL.step(-1); break;
+    case 'rl-next': RL.step(1); break;
     case 'rd-play': RD.toggle(); break;
     case 'rd-top': RD.top(); break;
     case 'rd-prev': RD.skip(-1); break;
@@ -1713,6 +1800,13 @@ document.addEventListener('keydown', e => {
   if (ui.view !== 'read' || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'ArrowLeft') RL.step(-1); else if (e.key === 'ArrowRight') RL.step(1); else return;
   e.preventDefault();
+});
+
+/* speed reading, how to use it: space plays and stops, Esc leaves */
+document.addEventListener('keydown', e => {
+  if (ui.view !== 'how' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'Escape') app.querySelector('[data-act=how-skip]').click();
+  else if (e.key === ' ' && !e.target.closest('button,input')) { e.preventDefault(); RD.toggle(); }
 });
 
 /* speed reading: space plays and stops, left and right move by a sentence, Esc closes or goes back */
