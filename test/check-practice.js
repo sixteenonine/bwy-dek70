@@ -161,25 +161,20 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     const warpFn = (html.match(/function warpPrep\(\)\{[\s\S]*?\nfunction warp\(\)\{[\s\S]*?\n\}/) || [""])[0];
     ok(/f\.pause\(\); an\.push\(f\)/.test(warpFn) && /idle\(step\)/.test(warpFn) && /p\.an\.forEach\(f => f\.play\(\)\)/.test(warpFn) && /\n  warpPrep\(\);/.test(html.match(/function pick\(i\)\{[\s\S]*?\n\}/)[0]),
       "แสงวิ่งตอนตอบถูก: เตรียมไว้ก่อนตอนเลือกคำตอบ (ทีละนิดตอนเครื่องว่าง) ตอนกดตรวจแค่กดเล่น ไม่หน่วงจังหวะที่หน้าเริ่มเลื่อน");
-    // ---------- แท็บอ่านเร็ว: เอาฟังก์ชันจัดประโยคในหน้าเว็บมาลองกับข้อสอบสมมติ ----------
-    const rdSrc = (html.match(/function rdUnit\(id, segs\)\{[\s\S]*?\n(?=function readView)/) || [""])[0];
-    const conv = { lines: [["Ann", "Hi, {1} now."], ["Ben", "{2} Sure."]] };
-    const rdItems = [
-      { id: "C1-1", chapter: 1, num: 1, type: "bold_target", stem: "A very kind , quiet man.", target: ["kind"], options: ["w", "x", "y", "z"], key: 1 },
-      { id: "C1-2", chapter: 1, num: 2, type: "cloze", stem: "She will ________.", options: ["go", "SECRET", "y", "z"], key: 2 },
-      { id: "C8-1", chapter: 8, num: 1, type: "cloze_conversation", stem: "(conversation blank 1)", options: ["come in", "x", "y", "z"], key: 1, conv },
-      { id: "C8-2", chapter: 8, num: 2, type: "cloze_conversation", stem: "(conversation blank 2)", options: ["w", "x", "Why not?", "z"], key: 3, conv },
-    ];
-    const rdUnits = ans => new Function("CH", "S", "esc", "reEsc", "convItem", rdSrc + "; return rdUnits;")(
-      [1, 8].map(n => ({ n, items: rdItems.filter(i => i.chapter === n) })), { ans }, s => s, s => s, (it, n) => rdItems.find(i => i.chapter === 8 && i.num === n));
-    const rdText = (ans, n) => rdUnits(ans)(n).map(u => u.w.map(w => w.h).join(" "));
-    ok(rdSrc && JSON.stringify(rdText({}, 1)) === '["A very <b>kind</b>, quiet man."]' && rdText({}, 8).length === 0 && rdText({ "C8-1": 0 }, 8).length === 0,
-      "อ่านเร็ว: ข้อเติมคำที่ยังไม่ทำ และบทสนทนาที่ยังทำไม่ครบ ไม่อยู่ในเนื้อหา (ไม่หลุดเฉลย)");
-    ok(rdText({ "C1-2": 0 }, 1)[1] === "She will <b>SECRET</b>." && JSON.stringify(rdText({ "C8-1": 1, "C8-2": 2 }, 8)) === '["Ann: Hi, <b>come</b> <b>in</b> now.","Ben: <b>Why</b> <b>not?</b> Sure."]',
-      "อ่านเร็ว: ทำแล้วเติมคำตอบลงช่องว่างให้ พร้อมชื่อคนพูดในบทสนทนา");
+    // ---------- แท็บอ่านเร็ว: เอาฟังก์ชันจัดเรื่องในหน้าเว็บมาลองกับเรื่องสมมติ ----------
+    const rdSrc = (html.match(/const story = n =>[\s\S]*?\n(?=function readView)/) || [""])[0];
+    const rdStory = { book: "B", title: "T", recap: ["Before."], text: [["A [kind], *quiet* man.", "He left."], ["“[In the nick of time],” she said."]] };
+    const rdCh = [{ n: 2, items: [{ id: "C2-1", story: rdStory, stem: "SECRET", options: ["SECRET"], key: 1 }] }, { n: 3, items: [{ id: "C3-1", story: { ...rdStory, recap: ["Skip."] } }] }, { n: 5, items: [{ id: "C5-1" }] }];
+    const rd = new Function("CH", "esc", rdSrc + "; return { rdUnits, rdRest };")(rdCh, s => s.replace(/</g, "&lt;"));
+    const rdText = n => rd.rdUnits(n).map(u => u.w.map(w => w.h).join(" "));
+    ok(rdSrc && rdText(2).join("|") === "Before.|A <b>kind</b>, <i>quiet</i> man.|He left.|“<b>In</b> <b>the</b> <b>nick</b> <b>of</b> <b>time</b>,” she said." && !rdText(2).join().includes("SECRET"),
+      "อ่านเร็ว: อ่านเรื่องที่แนบมากับข้อแรกของบท คำที่สอนขึ้นสีธีม ไม่ดึงโจทย์หรือเฉลยมา");
+    ok(rdText(3)[0].startsWith("A ") && rdText(5).length === 0 && rd.rdUnits(2)[1].id === rd.rdUnits(3)[0].id,
+      "อ่านเร็ว: ย่อเรื่องก่อนหน้าโชว์เฉพาะคนที่ไม่มีบทก่อนหน้า บทที่ยังไม่มีเรื่องไม่พัง");
+    ok(rd.rdUnits(2).map((u, k, U) => rd.rdRest(U, k)).join() === "2,1,2,2", "อ่านเร็ว: จบประโยคพัก 1 คำ จบย่อหน้าพัก 2 คำ");
     ok(/data-act="read"/.test(html) && /v === 'read' \? readView\(\) : v === 'rsvp' \? rsvpView\(\)/.test(html) && /min="50" max="1000"|rdRange\('wpm', 50, 1000, 10/.test(html) && ["serial", "mark", "scroll"].every(m => html.includes(`['${m}', '`)),
       "อ่านเร็ว: มีแท็บ ตัวอ่าน 3 แบบ ตั้งความเร็ว 50–1000 คำ/นาที");
-    ok(/due \+= took\(i, b\)/.test(html) && /document\.hidden\) stop\(\)/.test(html) && /S\.owner = S\.code; S\.rd\.at = \{\}/.test(html),
+    ok(/due \+= took\(i, b\)/.test(html) && /document\.hidden\) stop\(\)/.test(html) && /S\.owner = S\.code; S\.rd\.pos = \{\}/.test(html),
       "อ่านเร็ว: จับเวลาจากกำหนดเดิม (ความเร็วไม่เพี้ยนสะสม) สลับแอปแล้วหยุด เปลี่ยน ID แล้วเริ่มนับที่อ่านใหม่");
     const fontFiles = [...new Set([...html.matchAll(/url\(\/fonts\/([\w.-]+)\)/g)].map(m => m[1]))];
     ok(!/fonts\.googleapis|fonts\.gstatic|https?:\/\/[^"')\s]*\.woff2/.test(html) && fontFiles.length >= 13 && fontFiles.every(f => fs.existsSync(path.join(root, "links", "fonts", f))), "ฟอนต์หน้าเว็บฝึก: โหลดจาก /fonts ของเว็บเอง (ไม่ไป Google) และมีไฟล์ครบทุกตัวที่หน้าเรียก");

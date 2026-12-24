@@ -262,7 +262,6 @@ h2{font-size:18px;margin:0 0 12px}
 .rdh{margin:0 0 40px}
 .rdh .meta{max-width:44ch}
 .rdl .chr span:nth-child(2) small{display:block!important}
-.rdnote{margin:18px 0 0;font-size:14px;color:var(--muted)}
 /* speed reading: the reader. While it plays only the words are on screen; a tap anywhere stops it and brings the rest back */
 .rsv{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);background:var(--bg);font-family:Prompt,Anuphan,"Noto Sans Thai",system-ui,sans-serif;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .rsv .nav{width:100%;max-width:840px;margin:0 auto}
@@ -285,6 +284,7 @@ h2{font-size:18px;margin:0 0 12px}
 .rd-end{text-align:center}
 .rd-end h2{font-size:24px;margin:0 0 6px;color:var(--ink)}
 .rd-end p{margin:0;font-size:15px;color:var(--muted)}
+.rd-end .btn{margin-top:22px;font-family:Prompt,system-ui,sans-serif}
 .rd-ctl{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:400px;margin:0 auto;padding:12px 0 28px;cursor:default}
 .rd-sp{width:100%;text-align:center;font-size:14px;color:var(--muted)}
 .rd-sp b{font-size:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;margin:0 2px}
@@ -575,9 +575,9 @@ let ITEMS = [], BY = {}, CH = [];
 const app = document.getElementById('app'), sheet = document.getElementById('sheet');
 const ui = {view:'code', q:null, sel:null, flash:null, err:'', sheet:false, arm:false};
 if (!S.hint || typeof S.hint !== 'object') S.hint = {};
-/* speed reading: the settings, and the place in each chapter (at: chapter → sentence id, or 'end'). On this device only */
+/* speed reading: the settings, and the place in each chapter (pos: episode → sentence id, or 'end'). On this device only */
 S.rd = Object.assign({wpm:300, mode:'serial', lines:1, per:1, big:48, txt:26, font:'serif', al:'center', slow:false}, S.rd);
-if (!S.rd.at || typeof S.rd.at !== 'object') S.rd.at = {};
+if (!S.rd.pos || typeof S.rd.pos !== 'object') S.rd.pos = {};
 const L4 = ['A','B','C','D'];
 const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hinted = it => ui.q.mode === 'rv' ? !!ui.q.sh[it.id] : !!S.hint[it.id];
@@ -601,7 +601,7 @@ async function loadItems(){
     if (r.status === 401) throw new CodeError('code');
     if (r.ok) me = await r.json();
   } catch (e) { if (e instanceof CodeError) throw e; }
-  if (S.owner !== S.code) { S.ans = {}; S.hint = {}; S.rev = 0; S.dirty = false; S.owner = S.code; S.rd.at = {}; save(); }
+  if (S.owner !== S.code) { S.ans = {}; S.hint = {}; S.rev = 0; S.dirty = false; S.owner = S.code; S.rd.pos = {}; save(); }
   if (me) pull(me.progress, me.rev);
   let r;
   try { r = await fetch('/api/items', {headers: auth(), cache: 'no-cache'}); }
@@ -747,68 +747,53 @@ function reviewView(){
 }
 
 /* ---------- speed reading ("อ่านเร็ว" tab, brought over from the owner's admissim.com) ----------
-   Reads the sentences of a chapter one after another at a speed in words per minute, in three ways (S.rd.mode):
+   Reads one long story at a speed in words per minute, an episode for each chapter, in three ways (S.rd.mode):
    serial = a few words at a time in one spot (RSVP), mark = the whole text with one word lit, scroll = the text rolls up.
-   Only sentences that give no answer away are read: bold-word items always, a fill-in item once it is answered (its blank
-   filled in), a chapter 8 conversation once every blank in it is answered. The word being taught is in the theme colour. */
-function rdUnit(id, segs){
-  let s = ''; const lit = [];
-  segs.forEach(([t, on]) => { if (on) lit.push([s.length, s.length + t.length]); s += t; });
-  return {id, w: [...s.matchAll(/\S+/g)].map(m => {
-    const a = m.index, b = a + m[0].length, l = lit.find(([x, y]) => x < b && y > a);
-    const x = l ? Math.max(a, l[0]) : b, y = l ? Math.min(b, l[1]) : b;
-    return {t: m[0], h: esc(s.slice(a, x)) + (l ? `<b>${esc(s.slice(x, y))}</b>` : '') + esc(s.slice(y, b))};
+   An episode comes with the first item of its chapter (story: {book, title, recap, text: paragraphs of sentences}), so a
+   reader has the episodes of the chapters they bought; the recap is for one who does not have the episode before.
+   In a sentence, [word] is a word taught in that chapter (in the theme colour) and *words* are in italics. */
+const story = n => { const c = CH.find(c => c.n === n), it = c && c.items.find(it => it.story); return it ? it.story : null; };
+function rdUnit(id, p, src){
+  let s = ''; const tag = [];
+  for (const m of src.matchAll(/\[([^\]]+)\]|\*([^*]+)\*|[^[*]+/g)) { const t = m[1] || m[2] || m[0]; s += t; for (let k = 0; k < t.length; k++) tag.push(m[1] ? 'b' : m[2] ? 'i' : ''); }
+  return {id, p, w: [...s.matchAll(/\S+/g)].map(m => {
+    let h = '';
+    for (let a = m.index, end = a + m[0].length, b; a < end; a = b) {
+      for (b = a + 1; b < end && tag[b] === tag[a]; b++);
+      const x = esc(s.slice(a, b)); h += tag[a] ? `<${tag[a]}>${x}</${tag[a]}>` : x;
+    }
+    return {t: m[0], h};
   })};
 }
+/* the sentences of an episode, each with its paragraph (p). Ids count from the end, so a place holds with or without the recap */
 function rdUnits(n){
-  const ch = CH.find(c => c.n === n), out = [], seen = new Set();
-  const ans = o => [o.options[o.key - 1], true];
-  for (const it of ch ? ch.items : []) {
-    if (it.type === 'cloze_conversation') {
-      const L = it.conv && it.conv.lines; if (!Array.isArray(L)) continue;
-      const nos = L.flatMap(l => [...String(l[1]).matchAll(/\{(\d+)\}/g)].map(m => +m[1]));
-      if (seen.has(nos[0])) continue; seen.add(nos[0]);
-      if (!nos.every(b => { const o = convItem(it, b); return o && o.id in S.ans; })) continue;
-      L.forEach(([who, t], j) => out.push(rdUnit(`${it.id}.${j}`, [[who + ': ', false], ...String(t).split(/(\{\d+\})/).map(x => {
-        const m = /^\{(\d+)\}$/.exec(x); return m ? ans(convItem(it, +m[1])) : [x, false];
-      })])));
-      continue;
-    }
-    const stem = it.stem.replace(/\s+([,.;:?!])/g, '$1');
-    if (it.type === 'cloze') {
-      if (it.id in S.ans) out.push(rdUnit(it.id, stem.split(/_{3,}/).flatMap((x, j) => j ? [ans(it), [x, false]] : [[x, false]])));
-      continue;
-    }
-    const t = it.target && it.target[0], m = t && new RegExp('\\b' + reEsc(t) + '\\b', 'i').exec(stem);
-    out.push(rdUnit(it.id, m ? [[stem.slice(0, m.index), false], [m[0], true], [stem.slice(m.index + m[0].length), false]] : [[stem, false]]));
-  }
-  return out;
+  const st = story(n); if (!st) return [];
+  const P = st.recap && st.recap.length && !story(n - 1) ? [st.recap, ...st.text] : st.text;
+  return P.flatMap((q, p) => q.map((x, k) => rdUnit(`${p - P.length}.${k}`, p, x)));
 }
+const rdRest = (U, u) => U[u + 1] && U[u + 1].p === U[u].p ? 1 : 2;   // a breath after a sentence, in words: longer at the end of a paragraph
 function readView(){
-  let miss = false;
+  const book = CH.map(c => story(c.n)).find(Boolean);
   const rows = CH.map(ch => {
-    const U = rdUnits(ch.n), n = U.reduce((a, u) => a + u.w.length, 0), at = S.rd.at[ch.n];
-    if (ch.items.some(it => it.type !== 'bold_target' && !(it.id in S.ans))) miss = true;
-    const no = `<span class="no">${String(ch.n).padStart(2, '0')}</span>`, name = esc(chName(ch.n));
-    if (!U.length) return `<li><div class="chr off" role="group" aria-label="บทที่ ${ch.n} ${name} ยังอ่านไม่ได้">${no}<span><b>${name}</b><small>ทำบทสนทนาในบทนี้ให้ครบก่อน แล้วจะอ่านได้</small></span><span></span>${IC.lock}</div></li>`;
-    const mins = Math.max(1, Math.round((n + U.length * RD_REST) / S.rd.wpm));
+    const st = story(ch.n); if (!st) return '';
+    const U = rdUnits(ch.n), n = U.reduce((a, u) => a + u.w.length, 0), at = S.rd.pos[ch.n];
+    const mins = Math.max(1, Math.round(U.reduce((a, u, k) => a + u.w.length + rdRest(U, k), 0) / S.rd.wpm));
     const done = at === 'end' ? U.length : Math.max(0, U.findIndex(u => u.id === at));
-    return `<li><button class="chr" data-rdch="${ch.n}" aria-label="อ่านบทที่ ${ch.n} ${name} ${n} คำ ประมาณ ${mins} นาที">${no}<span><b>${name}</b><small>${n.toLocaleString('en-US')} คำ · ประมาณ ${mins} นาที</small></span>${chRing(done, U.length)}${IC.chev}</button></li>`;
+    return `<li><button class="chr" data-rdch="${ch.n}" aria-label="ตอนที่ ${ch.n} ${esc(st.title)} คำศัพท์บท ${esc(chName(ch.n))} ${n} คำ ประมาณ ${mins} นาที"><span class="no">${String(ch.n).padStart(2, '0')}</span><span><b>${esc(st.title)}</b><small>${esc(chName(ch.n))}<br>${n.toLocaleString('en-US')} คำ · ประมาณ ${mins} นาที</small></span>${chRing(done, U.length)}${IC.chev}</button></li>`;
   }).join('') + offRows();
   return `<div class="wrap"><header class="top"><div class="brand">BearWithYou<span>.</span></div></header>
-    <section class="rdh"><p class="eb">ฝึกอ่านภาษาอังกฤษให้เร็วขึ้น</p><h1>Speed <em>Read</em></h1><p class="meta">อ่านประโยคจากโจทย์ Vocab 500 ต่อกันทั้งบท ตั้งความเร็วเองได้</p></section>
-    <div class="sec"><h3>เลือกบท</h3><span>${S.rd.wpm} คำ/นาที</span></div><ul class="chl rdl">${rows}</ul>
-    ${miss ? '<p class="rdnote">ข้อเติมคำที่ยังไม่ได้ทำจะยังไม่อยู่ในนี้ ทำข้อไหนแล้ว ประโยคของข้อนั้นจะเพิ่มเข้ามาเอง</p>' : ''}</div>${tabbar()}`;
+    <section class="rdh"><p class="eb">ฝึกอ่านภาษาอังกฤษให้เร็วขึ้น</p><h1>Speed <em>Read</em></h1><p class="meta">เรื่องยาวเรื่องเดียว 8 ตอน แต่ละตอนใช้คำศัพท์จากบทนั้น ตั้งความเร็วเองได้</p></section>
+    <div class="sec"><h3>${book ? esc(book.book) : 'เลือกตอน'}</h3><span>${S.rd.wpm} คำ/นาที</span></div><ul class="chl rdl">${rows}</ul></div>${tabbar()}`;
 }
 const rdFill = (v, lo, hi) => (hi > lo ? (v - lo) / (hi - lo) * 100 : 100) + '%';
 const rdRange = (k, lo, hi, step, v, label) => `<input type="range" min="${lo}" max="${hi}" step="${step}" value="${v}" data-rd="${k}" style="--f:${rdFill(v, lo, hi)}"${label ? ` aria-label="${label}"` : ''}>`;
 function rsvpView(){
   const b = (act, ic, label, c = '') => `<button class="rd-b${c}" data-act="${act}" aria-label="${label}" title="${label}">${ic}</button>`;
   return `<div class="rsv" data-act="rd-play"><header class="nav rd-ui"><button class="navback" data-act="read" aria-label="กลับ" title="กลับ">${IC.back}</button>
-      <div class="navc"><span class="navt">บทที่ ${ui.rd} <small id="rd-n"></small></span><span class="nbar"><i id="rd-bar"></i></span></div><span></span></header>
+      <div class="navc"><span class="navt">ตอนที่ ${ui.rd} <small id="rd-n"></small></span><span class="nbar"><i id="rd-bar"></i></span></div><span></span></header>
     <div class="rd-stage"></div>
     <div class="rd-ctl rd-ui" data-act="rd-none"><label class="rd-sp">ความเร็ว <b data-rdv="wpm">${S.rd.wpm}</b> คำ/นาที${rdRange('wpm', 50, 1000, 10, S.rd.wpm, 'ความเร็ว คำต่อนาที')}</label>
-      <div class="rd-row">${b('rd-top', IC.redo, 'เริ่มบทใหม่')}${b('rd-prev', IC.sprev, 'ประโยคก่อนหน้า')}${b('rd-play', IC.play, 'เล่น', ' play')}${b('rd-next', IC.snext, 'ประโยคถัดไป')}${b('rd-set', IC.gear, 'ตั้งค่าการอ่าน')}</div></div></div>`;
+      <div class="rd-row">${b('rd-top', IC.redo, 'เริ่มตอนนี้ใหม่')}${b('rd-prev', IC.sprev, 'ประโยคก่อนหน้า')}${b('rd-play', IC.play, 'เล่น', ' play')}${b('rd-next', IC.snext, 'ประโยคถัดไป')}${b('rd-set', IC.gear, 'ตั้งค่าการอ่าน')}</div></div></div>`;
 }
 const RD_FONT = {serif:'Literata,"Times New Roman",serif', sans:'Prompt,system-ui,sans-serif', mono:'ui-monospace,Menlo,Consolas,monospace'};
 function rdSheet(){
@@ -824,7 +809,6 @@ function rdSheet(){
     ${p.mode === 'scroll' ? '' : `<button class="stg" role="switch" aria-checked="${!!p.slow}" data-act="rd-slow"><span>ช้าลงเมื่อเจอคำยาว<small>คำสั้นผ่านไวขึ้น ความเร็วเฉลี่ยเท่าเดิม</small></span><i class="tgl" aria-hidden="true"></i></button>`}</div></div>`;
 }
 /* the player. Its parts change in place (render() only builds the page), as a word can change 16 times a second */
-const RD_REST = 2;   // a breath at the end of a sentence, in words: the next sentence is about something else
 const RD = (() => {
   let ch = 0, U = [], W = [], at0 = [], avg = 5, i = 0, on = false, end = false;
   let tm = 0, due = 0, roll = null, lock = null, shown = '', spans = [], lit = null, fullH = 0, wide = 0, fit = {}, asked = {};
@@ -832,7 +816,7 @@ const RD = (() => {
   const stop1 = u => at0[u] + U[u].w.length;                       // where sentence u ends
   const step = () => S.rd.mode === 'serial' ? S.rd.lines * S.rd.per : 1;
   const next = () => Math.min(i + step(), stop1(W[i].u));          // a group never runs into the next sentence
-  /* the biggest letters that fit: 19 of 20 lines set the size for the whole chapter, so it holds still from group to
+  /* the biggest letters that fit: 19 of 20 lines set the size for the whole episode, so it holds still from group to
      group, and a longer line is made smaller on its own */
   function size(){
     const p = S.rd, st = $('.rd-stage'), se = p.mode === 'serial', per = se ? p.per : 1;
@@ -857,7 +841,7 @@ const RD = (() => {
     let a = 0, b = spans.length - 1; const y = box.scrollTop + 4;
     while (a < b) { const m = (a + b + 1) >> 1; if (line(m) <= y) a = m; else b = m - 1; }
     while (a > 0 && line(a - 1) === line(a)) a--;
-    i = a;
+    if (line(i) !== line(a)) i = a;   // a sentence that starts further along this line keeps its place
   }
   function show(){
     const p = S.rd;
@@ -884,12 +868,12 @@ const RD = (() => {
     if (held !== true) sync();
     wide = innerWidth;
     if (!$('.rsv').classList.contains('set')) fullH = st.clientHeight;
-    if (end) { shown = ''; st.className = 'rd-stage'; st.style.cssText = ''; st.innerHTML = `<div class="rd-end"><h2>อ่านจบบทที่ ${ch} แล้ว</h2><p>${W.length.toLocaleString('en-US')} คำ</p></div>`; head(); return; }
+    if (end) { shown = ''; st.className = 'rd-stage'; st.style.cssText = ''; st.innerHTML = `<div class="rd-end"><h2>อ่านจบตอนที่ ${ch} แล้ว</h2><p>${W.length.toLocaleString('en-US')} คำ</p>${story(ch + 1) ? `<button class="btn" data-rdch="${ch + 1}">อ่านตอนที่ ${ch + 1}</button>` : ''}</div>`; head(); return; }
     shown = p.mode; lit = null;
     st.className = 'rd-stage ' + p.mode;
     st.style.fontFamily = RD_FONT[p.font]; st.style.textAlign = p.al; st.style.fontSize = size().v + 'px';
     st.innerHTML = p.mode === 'serial' ? '<div class="rd-now"></div>'
-      : `<div class="rd-box"><i></i><div class="rd-txt" lang="en">${U.map(u => `<p>${u.w.map(w => `<span>${w.h}</span>`).join(' ')}</p>`).join('')}</div><i></i></div>`;
+      : `<div class="rd-box"><i></i><div class="rd-txt" lang="en">${U.map((u, k) => (k && U[k - 1].p === u.p ? ' ' : (k ? '</p>' : '') + '<p>') + u.w.map(w => `<span>${w.h}</span>`).join(' ')).join('')}</p></div><i></i></div>`;
     spans = p.mode === 'serial' ? [] : [...st.querySelectorAll('.rd-txt span')];
     if (p.mode === 'scroll') $('.rd-box').addEventListener('scroll', () => { if (!on && shown === 'scroll') { sync(); head(); } }, {passive: true});
     show();
@@ -899,9 +883,9 @@ const RD = (() => {
   function took(a, b){
     const p = S.rd, base = 60000 / p.wpm, n = b - a;
     let t = base * n;
-    /* long words get more time and short ones less, by how a word compares with the chapter's average, so the speed stays true */
+    /* long words get more time and short ones less, by how a word compares with the episode's average, so the speed stays true */
     if (p.slow) { let c = 0; for (let k = a; k < b; k++) c += W[k].t.length; t = base * (.4 * n + .6 * c / avg); }
-    return b === stop1(W[a].u) ? t + base * RD_REST : t;
+    return b === stop1(W[a].u) ? t + base * rdRest(U, W[a].u) : t;
   }
   /* each change is timed from when the last one was due, not from when it happened, so late timers don't add up */
   function tick(){
@@ -930,7 +914,7 @@ const RD = (() => {
     r.classList.toggle('on', on);
     const b = $('.rd-b.play'), t = on ? 'หยุด' : end ? 'อ่านใหม่' : 'เล่น'; b.setAttribute('aria-label', t); b.title = t;
   }
-  function keep(){ if (!W.length || (S.rd.at[ch] === 'end' && !end && i === 0)) return; S.rd.at[ch] = end ? 'end' : U[W[i].u].id; save(); }
+  function keep(){ if (!W.length || (S.rd.pos[ch] === 'end' && !end && i === 0)) return; S.rd.pos[ch] = end ? 'end' : U[W[i].u].id; save(); }
   function play(){
     if (on || !W.length) return;
     if (end) { end = false; i = 0; layout(); }
@@ -962,14 +946,17 @@ const RD = (() => {
       U = rdUnits(n); ch = n; W = []; at0 = [];
       U.forEach((u, k) => { at0.push(W.length); u.w.forEach(w => { w.u = k; W.push(w); }); });
       avg = W.reduce((a, w) => a + w.t.length, 0) / W.length;
-      i = at0[Math.max(0, U.findIndex(u => u.id === S.rd.at[n]))]; end = false; shown = ''; layout(); state();
+      i = at0[Math.max(0, U.findIndex(u => u.id === S.rd.pos[n]))]; end = false; shown = ''; layout(); state();
     },
     top(){ go(0); },
     skip(d){
       stop(); sync();
       if (end) { if (d < 0) go(at0[U.length - 1]); return; }
-      const u = W[i].u;
-      if (d < 0) go(i > at0[u] + step() - 1 ? at0[u] : at0[Math.max(0, u - 1)]); else if (u + 1 < U.length) go(at0[u + 1]);
+      /* in rolling text, on to a sentence that starts on another line, or the press would show nothing */
+      const u = W[i].u, same = k => shown === 'scroll' && line(at0[k]) === line(i);
+      let k = d > 0 ? u + 1 : i > at0[u] + step() - 1 ? u : Math.max(0, u - 1);
+      while (U[k + d] && same(k)) k += d;
+      if (U[k]) go(at0[k]);
     }
   };
 })();
