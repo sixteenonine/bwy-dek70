@@ -960,7 +960,8 @@ function howStep(k){
 }
 /* does it really work, for a student who has long readings to get through. Every number is out of the paper linked under it (read 2026-12-25):
    change one only with the paper at hand. The exam's 5,000 words are the owner's own count of the 2568 and 2569 papers, choices included;
-   the minutes are 5,000 over the speeds of the students in the Vietnamese study, 119 before and 168 after. That study trained on timed articles, so say so */
+   the minutes are 5,000 over the speeds of the students in the Vietnamese study, 119 before and 168 after. That study trained on timed articles, so say so.
+   The steps at the end and the line about words running on are the owner's own words (12-25) */
 function whyView(){
   const src = (url, t) => `<a href="${url}" target="_blank" rel="noopener">${t}</a>`;
   const bar = (c, t, wpm, min) => `<div${c}><span>${t} ${wpm} คำ/นาที</span><b>${min} นาที</b><i style="--w:${(min / 42 * 100).toFixed(1)}%"></i></div>`;
@@ -973,20 +974,17 @@ function whyView(){
     <section><h2>คนที่ฝึก อ่านไวขึ้นจริง</h2>
       <p>นักศึกษาเวียดนามเรียนอังกฤษเป็นภาษาต่างประเทศเหมือนเรา พอฝึกอ่านบทความจับเวลา 20 เรื่อง ก็ไวขึ้นจาก 119 เป็น 168 <span>คำ/นาที</span> และ 87% เข้าใจเรื่องที่อ่านดีขึ้นด้วย</p>
       ${src('https://doi.org/10.26686/wgtn.12543422', 'Tran และ Nation ปี 2014 วารสาร Electronic Journal of Foreign Language Teaching')}</section>
-    <section><h2>ตาไม่ต้องกวาดทีละบรรทัด</h2>
-      <p>เวลาเจอ reading ยาวๆ ตาต้องวิ่งไปมาทุกบรรทัด ในนี้คำขึ้นมาตรงกลางจอให้เลย ในห้องทดลอง คน 13 คนอ่านแบบนี้ได้ 1,171 <span>คำ/นาที</span> แบบหน้ากระดาษได้ 303</p>
-      ${src('https://doi.org/10.1016/0042-6989(92)90032-E', 'Rubin และ Turano ปี 1992 วารสาร Vision Research')}</section>
     <section><h2>ไวขึ้นแล้วยังอ่านรู้เรื่อง</h2>
-      <p>ทดลองกับ 209 คน อ่านแบบคำขึ้น<span>ทีละคำ</span>ไม่เกิน 350 <span>คำ/นาที</span> เข้าใจไม่ต่างจากอ่านปกติ เกินนั้นเริ่มเข้าใจน้อยลง เลยไม่ต้องเร่งจนสุด</p>
+      <p>ทดลองกับ 209 คน อ่านแบบคำขึ้น<span>ทีละคำ</span>ไม่เกิน 350 <span>คำ/นาที</span> เข้าใจไม่ต่างจากอ่านปกติ</p>
       ${src('https://doi.org/10.1504/IJHFE.2018.096118', 'Di Nocera, Ricciardi และ Juola ปี 2018 วารสาร International Journal of Human Factors and Ergonomics')}</section>
     <section><h2>เลิกหยุดแปล<span>ทีละคำ</span></h2>
-      <p>งานวิจัยกับคนเรียนอังกฤษพบว่า นิสัยแปลเป็นภาษาตัวเองอาจทำให้อ่านไม่ไวขึ้นสักที ในนี้คำไปต่อเรื่อยๆ เลยได้ฝึกเข้าใจจากภาษาอังกฤษตรงๆ</p>
+      <p>งานวิจัยกับคนเรียนอังกฤษพบว่า นิสัยแปลเป็นภาษาตัวเองอาจทำให้อ่านไม่ไวขึ้นสักที การที่คำวิ่งไปต่อเรื่อยๆ จะช่วยฝึกให้สมองเลิกแปล</p>
       ${src('https://doi.org/10.65961/ajelt-2010-1-006', 'Chung ปี 2010 วารสาร Asian Journal of English Language Teaching')}</section>
     <section><h2>ยิ่งรู้ศัพท์ ยิ่งอ่านไว</h2>
-      <p>นักวิจัยที่รวบรวมงานเรื่องอ่านเร็วสรุปว่า อยากไวขึ้นแล้วยังเข้าใจดี ต้องอ่านบ่อยๆ และรู้ศัพท์เยอะขึ้น เรื่องในนี้เลยใส่ศัพท์จาก Vocab 500 ไว้ทุกตอน</p>
+      <p>นักวิจัยที่รวบรวมงานเรื่องอ่านเร็วสรุปว่า อยากไวขึ้นแล้วยังเข้าใจดี ต้องอ่านบ่อยๆ และรู้ศัพท์เยอะขึ้น</p>
       ${src('https://doi.org/10.1177/1529100615623267', 'Rayner และทีม ปี 2016 วารสาร Psychological Science in the Public Interest')}</section>
-    <section><h2>ฝึกแบบนี้</h2>
-      <ol><li>เริ่มที่ 200 คำ/นาที</li><li>ยังอ่านรู้เรื่อง ค่อยขยับทีละนิด ไม่ต้องเกิน 350</li><li>อ่านจบตอน แล้วลองจับเวลาอ่าน passage จริงต่อ</li></ol>
+    <section><h2>Step ในการฝึก</h2>
+      <ol><li>หยุดอ่านออกเสียงในหัว</li><li>หยุดแปล ไม่รู้คำไหนข้ามไปก่อน</li><li>ค่อยๆ เร่งความเร็ว</li></ol>
       <button class="rl-go" data-rdch="${ui.at}">อ่านตอนที่ ${ui.at}</button></section></main>`;
 }
 const rdFill = (v, lo, hi) => (hi > lo ? (v - lo) / (hi - lo) * 100 : 100) + '%';
