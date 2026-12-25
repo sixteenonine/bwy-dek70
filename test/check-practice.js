@@ -145,9 +145,13 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     ok(/data: \{ans: S\.ans, hint: S\.hint\}/.test(html), "สวิตช์แสดงโจทย์: เก็บในเครื่องเท่านั้น ส่งขึ้นเซิร์ฟเวอร์แค่คำตอบกับคำใบ้");
     const warp = (html.match(/function warpPrep\(\)\{[\s\S]*?\nfunction warp\(\)\{[\s\S]*?\n\}/) || [""])[0];
     ok(/s\.animate\(U\.map/.test(warp) && !/canvas|getContext|requestAnimationFrame|mixBlendMode/.test(warp), "แสงตอบถูก: ขยับด้วย transform/opacity ให้การ์ดจอทำ ไม่วาด canvas ทุกเฟรม (เดิมกระตุก)");
-    ok(/addEventListener\('scroll', \(\) => \{\s*if \(on && !pend\) pend = requestAnimationFrame\(\(\) => \{ pend = 0; if \(on\) raf \? show\(\) :/.test(html), "ไฟ LED หน้าแรก: เลื่อนจอแล้ววาดไม่เกินเฟรมละครั้ง และขยับแค่รอยตัดตัวหนังสือ (ไม่คำนวณไฟใหม่ทั้งจอ)");
-    const cutFn = (html.match(/function cut\(\)\{[\s\S]*?\n  \}/) || [""])[0];
-    ok(/ctx\.drawImage\(MK\.c, MK\.x, MK\.y - scrollY\)/.test(cutFn) && !/shadowBlur|fillRect/.test(cutFn), "ไฟ LED หน้าแรก: ขอบฟุ้งรอบตัวหนังสือวาดครั้งเดียวแล้วใช้ซ้ำ (ไม่ทำเงาเบลอใหม่ทุกเฟรม)");
+    /* แสงหน้าแรกแบบ /vocab500 (แทนไฟ LED ตั้งแต่ 25 ธ.ค.) */
+    const sky = (html.match(/const SKY = \(\(\) => \{[\s\S]*?\n\}\)\(\);/) || [""])[0], skyCss = (html.match(/\n\.sky\{[\s\S]*?\/\* --lit is/) || [""])[0];
+    ok(!/id="leds"|const LED|body::before\{/.test(html) && /<div class="sky" id="sky" aria-hidden="true">/.test(html), "แสงหน้าแรก: ไม่เหลือไฟ LED กับพื้นจุดแบบเดิม มีแสงโค้งแทน");
+    ok(/on = ui\.view === 'home' && S\.leds !== false/.test(sky) && /classList\.toggle\('lit', on\)/.test(sky) && /data-act="leds"/.test(html) && /\.lit \.gl\{display:block\}/.test(html), "แสงหน้าแรก: ขึ้นเฉพาะหน้าแรก และสวิตช์ไฟวิ่งปิดได้ทั้งแสงโค้งและแสงรอบปุ่ม");
+    ok(/if \(on && !pend\) pend = requestAnimationFrame\(draw\)/.test(sky) && !/getContext|setInterval/.test(sky) && /mv\.style\.transform/.test(sky) && /rim\.style\.opacity/.test(sky), "แสงหน้าแรก: เลื่อนจอแล้วขยับแค่ transform/opacity ไม่เกินเฟรมละครั้ง");
+    ok(skyCss && !/\d(vw|vh|dvh|svh)\b/.test(skyCss) && !/teal|#2DD4BF/i.test(skyCss), "แสงหน้าแรก: ขนาดในแสงเป็น % หรือ px (vw/vh ค้างใน Safari) และใช้สีหลักที่เลือก");
+    ok((html.match(/\$\{GLOW\}<\/button>/g) || []).length === 3 && !/ทำครบแล้ว\$\{GLOW\}/.test(html), "แสงรอบปุ่ม: เริ่มทำ ทำต่อ และทบทวน (ไม่มีที่ปุ่ม ทำครบแล้ว)");
     const ring = (html.match(/\.hitfx i\{[^}]*\}/) || [""])[0];
     ok(/box-shadow:0 0 10px var\(--hc\),0 0 24px var\(--hc\)/.test(ring) && /animation:hitRing/.test(ring) && !/\.hitfx span\{/.test(html), "วงแสงรอบปุ่ม: แสงฟุ้งติดอยู่กับวงที่ขยายด้วย inset (แบบขยายด้วย scale ทำให้แสงยืด เจ้าของร้านไม่เอา)");
     const glide = (html.match(/function glideRender\(\)\{[\s\S]*?\n\}/) || [""])[0];
