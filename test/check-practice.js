@@ -145,9 +145,14 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     ok(/data: \{ans: S\.ans, hint: S\.hint\}/.test(html), "สวิตช์แสดงโจทย์: เก็บในเครื่องเท่านั้น ส่งขึ้นเซิร์ฟเวอร์แค่คำตอบกับคำใบ้");
     const warp = (html.match(/function warpPrep\(\)\{[\s\S]*?\nfunction warp\(\)\{[\s\S]*?\n\}/) || [""])[0];
     ok(/s\.animate\(U\.map/.test(warp) && !/canvas|getContext|requestAnimationFrame|mixBlendMode/.test(warp), "แสงตอบถูก: ขยับด้วย transform/opacity ให้การ์ดจอทำ ไม่วาด canvas ทุกเฟรม (เดิมกระตุก)");
-    ok(/addEventListener\('scroll', \(\) => \{\s*if \(on && !pend\) pend = requestAnimationFrame\(\(\) => \{ pend = 0; if \(on\) raf \? show\(\) :/.test(html), "ไฟ LED หน้าแรก: เลื่อนจอแล้ววาดไม่เกินเฟรมละครั้ง และขยับแค่รอยตัดตัวหนังสือ (ไม่คำนวณไฟใหม่ทั้งจอ)");
-    const cutFn = (html.match(/function cut\(\)\{[\s\S]*?\n  \}/) || [""])[0];
-    ok(/ctx\.drawImage\(MK\.c, MK\.x, MK\.y - scrollY\)/.test(cutFn) && !/shadowBlur|fillRect/.test(cutFn), "ไฟ LED หน้าแรก: ขอบฟุ้งรอบตัวหนังสือวาดครั้งเดียวแล้วใช้ซ้ำ (ไม่ทำเงาเบลอใหม่ทุกเฟรม)");
+    /* แสงหน้าแรกแบบ /vocab500 (แทนไฟ LED ตั้งแต่ 25 ธ.ค.) */
+    const sky = (html.match(/const SKY = \(\(\) => \{[\s\S]*?\n\}\)\(\);/) || [""])[0], skyCss = (html.match(/\n\.sky\{[\s\S]*?\/\* --lit is/) || [""])[0];
+    ok(!/id="leds"|const LED|body::before\{/.test(html) && /<div class="sky" id="sky" aria-hidden="true">/.test(html), "แสงหน้าแรก: ไม่เหลือไฟ LED กับพื้นจุดแบบเดิม มีแสงโค้งแทน");
+    ok(/on = ui\.view === 'home' && S\.leds !== false/.test(sky) && /classList\.toggle\('lit', on\)/.test(sky) && /data-act="leds"/.test(html) && /\.lit \.gl\{display:block\}/.test(html), "แสงหน้าแรก: ขึ้นเฉพาะหน้าแรก และสวิตช์ไฟวิ่งปิดได้ทั้งแสงโค้งและแสงรอบปุ่ม");
+    ok(/if \(on && !pend\) pend = requestAnimationFrame\(draw\)/.test(sky) && !/getContext|setInterval/.test(sky) && /mv\.style\.transform/.test(sky) && /rim\.style\.opacity/.test(sky), "แสงหน้าแรก: เลื่อนจอแล้วขยับแค่ transform/opacity ไม่เกินเฟรมละครั้ง");
+    ok(skyCss && !/\d(vw|vh|dvh|svh)\b/.test(skyCss) && !/teal|#2DD4BF/i.test(skyCss), "แสงหน้าแรก: ขนาดในแสงเป็น % หรือ px (vw/vh ค้างใน Safari) และใช้สีหลักที่เลือก");
+    ok(/<span class="glr">/.test(html) && !/(^|\})\.rg\{[^}]*position:absolute/m.test(html) && /<label class="rg">/.test(html), "แสงรอบปุ่ม: ไม่ใช้ชื่อคลาสซ้ำกับแถบเลื่อนในแผงตั้งค่าการอ่าน (เคยทำให้แถบหาย)");
+    ok((html.match(/\$\{GLOW\}<\/button>/g) || []).length === 3 && !/ทำครบแล้ว\$\{GLOW\}/.test(html), "แสงรอบปุ่ม: เริ่มทำ ทำต่อ และทบทวน (ไม่มีที่ปุ่ม ทำครบแล้ว)");
     const ring = (html.match(/\.hitfx i\{[^}]*\}/) || [""])[0];
     ok(/box-shadow:0 0 10px var\(--hc\),0 0 24px var\(--hc\)/.test(ring) && /animation:hitRing/.test(ring) && !/\.hitfx span\{/.test(html), "วงแสงรอบปุ่ม: แสงฟุ้งติดอยู่กับวงที่ขยายด้วย inset (แบบขยายด้วย scale ทำให้แสงยืด เจ้าของร้านไม่เอา)");
     const glide = (html.match(/function glideRender\(\)\{[\s\S]*?\n\}/) || [""])[0];
@@ -161,6 +166,48 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     const warpFn = (html.match(/function warpPrep\(\)\{[\s\S]*?\nfunction warp\(\)\{[\s\S]*?\n\}/) || [""])[0];
     ok(/f\.pause\(\); an\.push\(f\)/.test(warpFn) && /idle\(step\)/.test(warpFn) && /p\.an\.forEach\(f => f\.play\(\)\)/.test(warpFn) && /\n  warpPrep\(\);/.test(html.match(/function pick\(i\)\{[\s\S]*?\n\}/)[0]),
       "แสงวิ่งตอนตอบถูก: เตรียมไว้ก่อนตอนเลือกคำตอบ (ทีละนิดตอนเครื่องว่าง) ตอนกดตรวจแค่กดเล่น ไม่หน่วงจังหวะที่หน้าเริ่มเลื่อน");
+    // ---------- แท็บอ่านเร็ว: เอาฟังก์ชันจัดเรื่องในหน้าเว็บมาลองกับเรื่องสมมติ ----------
+    const rdSrc = (html.match(/const story = n =>[\s\S]*?\n(?=function readView)/) || [""])[0];
+    const rdStory = { book: "B", title: "T", recap: ["Before."], text: [["A [kind], *quiet* man.", "He left."], ["“[In the nick of time],” she said."]] };
+    const rdCh = [{ n: 2, items: [{ id: "C2-1", story: rdStory, stem: "SECRET", options: ["SECRET"], key: 1 }] }, { n: 3, items: [{ id: "C3-1", story: { ...rdStory, recap: ["Skip."] } }] }, { n: 5, items: [{ id: "C5-1" }] }];
+    const rdS = { rd: { pos: {}, last: 0 } };
+    const rd = new Function("CH", "esc", "S", "CH_NAME", rdSrc + "; return { rdUnits, rdRest, rdNow, rdEps };")(rdCh, s => s.replace(/</g, "&lt;"), rdS, { 1: "A", 2: "B", 3: "C", 5: "E" });
+    const rdText = n => rd.rdUnits(n).map(u => u.w.map(w => w.h).join(" "));
+    ok(rdSrc && rdText(2).join("|") === "Before.|A <b>kind</b>, <i>quiet</i> man.|He left.|“<b>In</b> <b>the</b> <b>nick</b> <b>of</b> <b>time</b>,” she said." && !rdText(2).join().includes("SECRET"),
+      "อ่านเร็ว: อ่านเรื่องที่แนบมากับข้อแรกของบท คำที่สอนขึ้นสีธีม ไม่ดึงโจทย์หรือเฉลยมา");
+    ok(rdText(3)[0].startsWith("A ") && rdText(5).length === 0 && rd.rdUnits(2)[1].id === rd.rdUnits(3)[0].id,
+      "อ่านเร็ว: ย่อเรื่องก่อนหน้าโชว์เฉพาะคนที่ไม่มีบทก่อนหน้า บทที่ยังไม่มีเรื่องไม่พัง");
+    ok(rd.rdUnits(2).map((u, k, U) => rd.rdRest(U, k)).join() === "2,1,2,2", "อ่านเร็ว: จบประโยคพัก 1 คำ จบย่อหน้าพัก 2 คำ");
+    ok(/data-act="read"/.test(html) && /v === 'read' \? readView\(\) : v === 'rsvp' \? rsvpView\(\)/.test(html) && /min="50" max="1000"|rdRange\('wpm', 50, 1000, 10/.test(html) && html.includes("const RD_MODES = [['serial', 'ทีละคำ'], ['scroll', 'เลื่อนจอ']];") && !/ไฮไลต์|'mark'|rd-stage\.mark/.test(html) && html.includes("if (S.rd.mode !== 'scroll') S.rd.mode = 'serial';"),
+      "อ่านเร็ว: มีแท็บ ตัวอ่าน 2 แบบ (ไม่มีไฮไลต์ เครื่องที่เคยเลือกไว้กลับเป็นทีละคำ) ตั้งความเร็ว 50–1000 คำ/นาที");
+    ok(/<div class="wrap rl"><header class="top">.*<span class="badge">อยู่ระหว่างพัฒนา<\/span><\/header>/.test(html), "อ่านเร็ว: หัวแท็บมีป้าย อยู่ระหว่างพัฒนา");
+    ok(rd.rdEps().map(e => e.n + (e.off ? "-" : "+")).join() === "1-,2+,3+", "อ่านเร็ว: หน้าเลือกตอนมีทุกตอน ตอนของบทที่ไม่ได้ซื้ออ่านไม่ได้ บทที่ซื้อแต่ยังไม่มีเรื่องไม่โชว์");
+    const rdAt = (last, pos) => { rdS.rd = { last, pos }; return rd.rdNow(); };
+    ok([rdAt(0, {}), rdAt(3, { 3: "-1.0" }), rdAt(2, { 2: "end" }), rdAt(3, { 3: "end" }), rdAt(1, {})].join() === "2,3,3,3,2", "อ่านเร็ว: เปิดมาที่ตอนที่อ่านค้างไว้ อ่านจบแล้วเปิดตอนถัดไปที่ซื้อ");
+    // วิธีใช้: ขึ้นเองครั้งแรกที่เปิดแท็บ เป็นคำสั่งสั้นๆ 3 ขั้นที่ทำตามได้ทันที แล้วเปิดดูซ้ำได้จากหน้าแรก
+    const how = (html.match(/const HOW = [\s\S]*?function howView\(\)\{[\s\S]*?\n(?=const rdFill)/) || [""])[0];
+    ok(/const back = ui\.view === 'rsvp' \|\| ui\.view === 'why', how = !back && !S\.rd\.how && rdNow\(\); navigate\(\(\) => goView\(how \? 'how' : 'read'\)/.test(html) && /class="rl-how" data-act="how">วิธีใช้</.test(html) && /case 'how-skip': S\.rd\.how = 1; save\(\)/.test(html),
+      "อ่านเร็ว: วิธีใช้ขึ้นเองครั้งแรก ข้ามได้ ไม่ขึ้นซ้ำ และเปิดดูใหม่ได้จากหน้าแรก");
+    const howSteps = new Function((how.match(/const HOW = [\s\S]*?\]\];/) || ["const HOW = [];"])[0] + " return HOW;")();
+    ok(howSteps.map(x => x[0]).join("|") === "มองตรงกลางจอที่เดียว|ไม่อ่านออกเสียงในหัว|ค่อยๆ เร่งความเร็ว" && howSteps[1][1] === "สมองเราไม่ต้องอ่านออกเสียงก็เข้าใจความหมายได้" && howSteps[2][1] === "ไม่กดดันตัวเองเกินไป" && howSteps.every(x => x[0].length <= 25 && x[1].length <= 50) && /last \? rdSpeed\(\)/.test(how) && ["อยู่ระหว่างพัฒนา", 'data-act="how-skip"'].every(t => how.includes(t)),
+      "อ่านเร็ว: วิธีใช้เป็นคำสั่งสั้นๆ 3 ขั้น (มองตรงกลาง / ไม่อ่านออกเสียงในหัว / เร่งความเร็ว) ขั้นสุดท้ายมีแถบให้เลื่อน มีป้ายอยู่ระหว่างพัฒนา");
+    ok(/function keep\(\)\{ if \(demo \|\| /.test(html), "อ่านเร็ว: ตัวอย่างในวิธีใช้ไม่ไปขยับที่คั่นหนังสือ");
+    // มันได้ผลจริงเหรอ?: ปุ่มอยู่ข้างเริ่มอ่าน เปิดหน้างานวิจัย ทุกข้อมีลิงก์ไปตัวงานจริง
+    ok(/<div class="rl-act"><button class="rl-go" data-rdch="[^>]*>\$\{go\}<\/button><button class="rl-go ask" data-act="why">มันได้ผลจริงเหรอ\?<\/button><\/div>/.test(html) && !html.includes("<b>สีนี้</b>"),
+      "อ่านเร็ว: หน้าแรกมีปุ่ม มันได้ผลจริงเหรอ? ข้างเริ่มอ่าน และไม่มีบรรทัดคำสีนี้คือศัพท์บท");
+    const why = (html.match(/function whyView\(\)\{[\s\S]*?\n\}/) || [""])[0];
+    ok(["10.26686/wgtn.12543422", "10.1504/IJHFE.2018.096118", "10.65961/ajelt-2010-1-006", "10.1177/1529100615623267"].every(d => why.includes("src('https://doi.org/" + d + "'")) && (why.match(/<section>/g) || []).length === 6 && /rel="noopener"/.test(why),
+      "อ่านเร็ว: หน้างานวิจัยมี 4 งาน แต่ละงานมีลิงก์ DOI ไปตัวจริง");
+    const bars = [...why.matchAll(/bar\('[^']*', '[^']*', (\d+), (\d+)\)/g)].map(m => [+m[1], +m[2]]);
+    ok(bars.length === 2 && bars.every(([w, m]) => Math.round(5000 / w) === m) && why.includes(`เร็วขึ้น ${bars[0][1] - bars[1][1]} นาที`) && why.includes(`จาก ${bars[0][0]} เป็น ${bars[1][0]}`),
+      "อ่านเร็ว: เวลาอ่านข้อสอบ 5,000 คำ ก่อนและหลังฝึก คิดเลขตรงกับความเร็วในงานวิจัย");
+    ok(["<li>เลิกอ่านออกเสียงในหัว</li><li>เลิกแปล ไม่รู้คำไหนข้ามไปก่อน</li><li>ค่อยๆ เร่งความเร็ว</li>", "209 คน", "ไม่เกิน 350", "บทความจับเวลา 20 เรื่อง", "ถ้าอ่านไวขึ้นได้เท่านักศึกษาในงานวิจัย"].every(x => why.includes(x)) && !/การันตี|รับรองผล/.test(why) && /v === 'why' \? whyView\(\)/.test(html) && /case 'how': case 'why': ui\.at = RL\.now\(\)/.test(html),
+      "อ่านเร็ว: หน้างานวิจัยบอกตัวเลขตามงานจริง ไม่การันตีผล กลับมาที่ตอนเดิม");
+    const rsvp = (html.match(/function rsvpView\(\)\{[\s\S]*?\n\}/) || [""])[0];
+    ok(/<p class="rd-tip">\$\{TAP\}เพื่อหยุด<\/p>/.test(rsvp) && /rdSeg\('mode', 'วิธีอ่าน', RD_MODES\)/.test(rsvp) && rsvp.includes("ไม่อ่านออกเสียงในหัว") && ["เริ่มใหม่", "ย้อน<i>ประโยค</i>", "ข้าม<i>ประโยค</i>", "ตั้งค่า"].every(t => rsvp.includes(t)),
+      "อ่านเร็ว: หน้าอ่านเลือกวิธีอ่านได้เลย ปุ่มมีชื่อ ตอนเล่นบอกว่าหยุดยังไง");
+    ok(/due \+= took\(i, b\)/.test(html) && /document\.hidden\) stop\(\)/.test(html) && /S\.owner = S\.code; S\.rd\.pos = \{\}/.test(html),
+      "อ่านเร็ว: จับเวลาจากกำหนดเดิม (ความเร็วไม่เพี้ยนสะสม) สลับแอปแล้วหยุด เปลี่ยน ID แล้วเริ่มนับที่อ่านใหม่");
     const fontFiles = [...new Set([...html.matchAll(/url\(\/fonts\/([\w.-]+)\)/g)].map(m => m[1]))];
     ok(!/fonts\.googleapis|fonts\.gstatic|https?:\/\/[^"')\s]*\.woff2/.test(html) && fontFiles.length >= 13 && fontFiles.every(f => fs.existsSync(path.join(root, "links", "fonts", f))), "ฟอนต์หน้าเว็บฝึก: โหลดจาก /fonts ของเว็บเอง (ไม่ไป Google) และมีไฟล์ครบทุกตัวที่หน้าเรียก");
     ok(["OFL.txt", "OFL-anuphan.txt", "OFL-instrument-serif.txt", "OFL-literata.txt"].every(f => fs.existsSync(path.join(root, "links", "fonts", f))), "ฟอนต์หน้าเว็บฝึก: มีไฟล์สัญญาอนุญาต (SIL OFL) ของทั้ง 4 ฟอนต์อยู่ด้วย");

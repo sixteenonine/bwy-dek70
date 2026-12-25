@@ -37,9 +37,6 @@
 html,body{margin:0;color:var(--ink)}
 html{background:var(--bg)}
 body{font:16px/1.6 Anuphan,"Noto Sans Thai",-apple-system,system-ui,sans-serif;overflow-x:clip;min-height:100vh;padding:env(safe-area-inset-top) 0 0}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,var(--dotc,rgba(13,148,136,.5)) 1.3px,transparent 1.9px);background-size:15px 15px;-webkit-mask-image:radial-gradient(ellipse 90% 70% at 30% 40%,transparent 45%,#000 100%);mask-image:radial-gradient(ellipse 90% 70% at 30% 40%,transparent 45%,#000 100%);opacity:var(--dots)}
-body::before{transition:opacity .8s ease}
-body:not(.home)::before{opacity:0}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button:disabled{cursor:default}
@@ -105,7 +102,7 @@ button.brand{padding:10px 0;min-height:44px;text-align:left}
 .chip[data-act=acct]:hover{transform:rotate(45deg)}
 .chip[data-act=pal]:hover .dot,.chip[data-act=pal][aria-expanded=true] .dot{transform:scale(1.12)}
 .chip:hover{color:var(--ink)}
-/* header card (frosted glass, the LED lights show through blurred): eyebrow, title, score line and the ring; the buttons sit under it */
+/* header card (frosted glass, the arc of light shows through blurred): eyebrow, title, score line and the ring; the buttons sit under it */
 .hero{margin-bottom:56px}
 .hcard{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:center;padding:28px 32px;margin-bottom:20px;background:color-mix(in srgb,var(--n) 50%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-color:color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 32px rgba(0,0,0,.22)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wrap{--n:#141416}}
@@ -240,10 +237,41 @@ h2{font-size:18px;margin:0 0 12px}
 .lock .btn{margin-top:12px}
 .badge{display:inline-block;font-size:13px;font-weight:600;color:var(--acc2);background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:999px;padding:4px 12px;margin-bottom:14px}
 
-/* LED lights on home — ported from bearwithyou.pages.dev/vocab500 (links/vocab500 in bwy-dek70) */
-.leds{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .8s ease}
-.leds.on{opacity:1}
-@media print{.leds{display:none}}
+/* the light on home, as on /vocab500 since 12-23 (the owner asked for the same here on 12-25; it was moving LED dots before): a grainy arc of
+   light in the theme colour behind the header card, rising and brightening as the page scrolls, and a light that runs round the start button.
+   All of it goes with the "ไฟวิ่ง" switch (body.lit). As on /vocab500: sizes inside the gradients in % or px only, never vw or vh, or Safari
+   keeps an old width after the screen was shrunk for a moment */
+.sky{--l1:12%;--l2:30%;--l3:62%;--l4:92%;--l5:100%;--l6:78%;--l7:50%;--l8:27%;--k:#000;--rx:64%;--ry:420px;--rim:500px;position:absolute;z-index:-1;top:0;left:0;right:0;height:calc(var(--rim) + 200px);overflow:hidden;pointer-events:none;contain:strict;opacity:0;translate:0 70px;transition:opacity .8s ease,translate 1.4s cubic-bezier(.16,1,.3,1)}
+.lit .sky{opacity:1;translate:0 0}
+/* .mv starts 60px above the page, so nothing opens up at the top while it is still low */
+.sky .mv{--y:calc(var(--rim) + 60px);position:absolute;inset:-60px 0 0;will-change:transform}
+.sky i{position:absolute;inset:0}
+.sky .g{background:linear-gradient(var(--bg) 60px,transparent 260px,transparent var(--y),var(--bg) calc(var(--y) + 128px)),url(/vocab500/grain.png) 0 0/192px,radial-gradient(var(--rx) var(--ry) at 50% calc(var(--y) - var(--ry)),var(--bg) 66%,color-mix(in srgb,var(--lit) var(--l1),var(--k)) 78%,color-mix(in srgb,var(--lit) var(--l2),var(--k)) 88%,color-mix(in srgb,var(--lit) var(--l3),var(--k)) 96%,color-mix(in srgb,var(--lit) var(--l4),var(--k)) 103%,color-mix(in srgb,var(--lit) var(--l5),var(--k)) 112%,color-mix(in srgb,var(--lit) var(--l6),var(--k)) 130%,color-mix(in srgb,var(--lit) var(--l7),var(--k)) 165%,color-mix(in srgb,var(--lit) var(--l8),var(--k)) 220%);background-blend-mode:normal,overlay,normal;-webkit-mask-image:radial-gradient(var(--rx) var(--ry) at 50% calc(var(--y) - var(--ry)),transparent 64%,#000 90%);mask-image:radial-gradient(var(--rx) var(--ry) at 50% calc(var(--y) - var(--ry)),transparent 64%,#000 90%)}
+.sky .r{will-change:opacity;-webkit-mask-image:linear-gradient(transparent 60px,#000 260px);mask-image:linear-gradient(transparent 60px,#000 260px);background:radial-gradient(var(--rx) var(--ry) at 50% calc(var(--y) - var(--ry)),transparent 86%,color-mix(in srgb,var(--lit) 55%,transparent) 94%,color-mix(in srgb,var(--lit) 50%,#fff) 98%,color-mix(in srgb,var(--lit) 6%,#fff) 100.5%,color-mix(in srgb,var(--lit) 6%,#fff) 103%,color-mix(in srgb,var(--lit) 50%,#fff) 106%,color-mix(in srgb,var(--lit) 50%,transparent) 113%,transparent 126%)}
+@media not all and (prefers-color-scheme:dark){:root:not([data-theme=dark]) .sky{--l1:8%;--l2:22%;--l3:50%;--l4:80%;--l5:92%;--l6:70%;--l7:44%;--l8:24%;--k:var(--bg)}}
+:root[data-theme=light] .sky{--l1:8%;--l2:22%;--l3:50%;--l4:80%;--l5:92%;--l6:70%;--l7:44%;--l8:24%;--k:var(--bg)}
+/* --lit is the theme colour as light: the bright one of its two shades, whether the page is light or dark (applyAcc) */
+:root{--lit:#2DD4BF}
+/* the light round a button: a ring cut out with a mask, two lights turning inside it (transform only). .c in the theme colour leads, .w white
+   follows, they meet and rest at the middle of the top edge; 5.4 s a round. "ทบทวน" has the same light, standing still */
+.gl{display:none;position:absolute;inset:-1px;border-radius:23px;pointer-events:none;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--lit) 95%,transparent)) drop-shadow(0 0 9px color-mix(in srgb,var(--lit) 55%,transparent))}
+.lit .gl{display:block}
+.glr{position:absolute;inset:0;border-radius:inherit;padding:2px;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.glr i{position:absolute;left:-25%;top:50%;width:150%;aspect-ratio:1;margin-top:-75%}
+.glr .c{background:conic-gradient(from -78deg,transparent,var(--lit) 40deg,color-mix(in srgb,var(--lit) 40%,#fff) 78deg,var(--lit) 116deg,transparent 156deg)}
+.glr .w{background:conic-gradient(from -58deg,rgba(255,255,255,0),rgba(255,255,255,.55) 30deg,#fff 50deg,#fff 66deg,rgba(255,255,255,.55) 86deg,rgba(255,255,255,0) 116deg)}
+.go .glr i{will-change:transform}.go .glr .c{animation:run-c 5.4s linear infinite}.go .glr .w{animation:run-w 5.4s linear infinite}
+@keyframes run-w{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.5,0,.6,.9)}40%{transform:rotate(360deg);animation-timing-function:cubic-bezier(.35,.2,.4,1)}72%,100%{transform:rotate(720deg)}}
+@keyframes run-c{0%{transform:rotate(120deg);animation-timing-function:cubic-bezier(.4,.1,.6,.9)}37%{transform:rotate(362deg);animation-timing-function:cubic-bezier(.35,.2,.4,1)}68%,86%{transform:rotate(720deg);animation-timing-function:cubic-bezier(.6,0,.8,.7)}100%{transform:rotate(840deg)}}
+/* a deep fill under the light, which drowned in the bright one */
+.cta .btn{position:relative}
+.lit .sec h3,.lit .sec span,.lit .hero .meta span{color:var(--text)}
+/* all done: half see-through on the glow, the words could hardly be read */
+.lit .cta .btn.go:disabled{opacity:1;color:var(--text);background:color-mix(in srgb,var(--n) 62%,transparent)}
+.lit .cta .btn.go:not(:disabled){--d1:84%;--d2:62%;--d3:50%;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) var(--d1),#000),color-mix(in srgb,var(--acc) var(--d2),#000) 60%,color-mix(in srgb,var(--acc) var(--d3),#000))}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lit .cta .btn.go:not(:disabled){--d1:61%;--d2:43%;--d3:34%}}
+:root[data-theme=dark] .lit .cta .btn.go:not(:disabled){--d1:61%;--d2:43%;--d3:34%}
+@media print{.sky,.gl{display:none!important}}
 /* tabbar */
 .tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bar);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);z-index:5}
 .tabbar{gap:10px;padding-top:12px}
@@ -254,6 +282,158 @@ h2{font-size:18px;margin:0 0 12px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tab.on{background:color-mix(in srgb,var(--bg) 70%,#000);box-shadow:inset 0 2px 6px rgba(0,0,0,.6),inset 0 1px 2px rgba(0,0,0,.5)}}
 :root[data-theme=dark] .tab.on{background:color-mix(in srgb,var(--bg) 70%,#000);box-shadow:inset 0 2px 6px rgba(0,0,0,.6),inset 0 1px 2px rgba(0,0,0,.5)}
 .tab.on svg{color:var(--ink)}
+.tab span{white-space:nowrap}
+@media(max-width:560px){.tabbar{gap:8px;padding-left:12px;padding-right:12px}.tab{gap:6px;padding:0 4px;font-size:14px}.tab svg{width:18px;height:18px}}
+@media(max-width:350px){.tab svg{display:none}}
+
+/* speed reading: the front page. One episode at a time, like the title page of a book; swipe for the next. Under it the sea's
+   horizon with a lamp for each episode: lit once it is read, and the light itself stands over the one on the page */
+body:has(.rl){display:flex;flex-direction:column;min-height:calc(100svh - env(safe-area-inset-top))}
+body:has(.rl) #app{flex:1;display:flex}
+.rl{flex:1;display:flex;flex-direction:column;max-width:none;padding:16px 0 calc(100px + env(safe-area-inset-bottom))}
+.rl .top{width:100%;max-width:760px;margin:4px auto 0;padding:0 16px}
+.rl .badge{margin:0;padding:3px 11px;background:none;border:1px solid var(--line2);font-weight:500;color:var(--muted)}
+.rl-eps{flex:1;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rl-eps::-webkit-scrollbar{display:none}
+.rl-ep{flex:none;width:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.rl-ep h2{margin:0;max-width:9em;font:400 clamp(38px,12.4vw,80px)/1.08 Literata,Anuphan,Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+/* the title lights up a word at a time, at the reader's own speed */
+.rl-ep h2 span{color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.rl-ep.on h2 span{color:var(--ink);transition:color .3s ease calc(200ms + var(--k)*var(--beat))}
+.rl-ep p{margin:20px 0 0;font-size:15px;color:var(--muted);text-wrap:balance}
+.rl-act{display:flex;justify-content:center;gap:10px;margin-top:36px}
+.rl-go{display:inline-flex;align-items:center;height:56px;padding:0 28px;white-space:nowrap;border-radius:28px;background:var(--pri);color:var(--pri-ink);font-size:17px;font-weight:600;transition:transform .15s}
+.rl-go.ask{padding:0 20px;background:none;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);font-size:16px;font-weight:500}
+@media(max-width:359px){.rl-act{gap:8px}.rl-go{padding:0 20px;font-size:16px}.rl-go.ask{padding:0 14px;font-size:15px}}
+.rl-go:active{transform:scale(.97)}
+.rl-sea{position:relative;flex:none;height:72px}
+.rl-sea::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line2)}
+.rl-sea>div{position:relative;display:flex;height:100%;max-width:440px;margin:0 auto;padding:0 12px}
+.rl-sea button{flex:1;display:grid;place-items:center}
+.rl-sea button i{width:7px;height:7px;border-radius:50%;background:var(--line2)}
+.rl-sea .lit i{background:var(--acc)}
+.rl-sea .off i{background:var(--bg);box-shadow:inset 0 0 0 1px var(--line2)}
+.rl-sun{position:absolute;inset:0 12px;pointer-events:none}
+.rl-sun i{position:absolute;left:0;top:0;height:100%}
+.rl-sun i::before{content:"";position:absolute;left:50%;top:50%;width:13px;height:13px;margin:-6.5px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 16%,transparent),0 0 34px 8px color-mix(in srgb,var(--acc) 42%,transparent)}
+.rl-sun i::after{content:"";position:absolute;left:50%;top:calc(50% + 12px);width:3px;height:26px;margin-left:-1.5px;border-radius:2px;background:linear-gradient(color-mix(in srgb,var(--acc) 60%,transparent),transparent);filter:blur(1px)}
+.rl-how{height:44px;margin-top:10px;padding:0 18px;font-size:15px;color:var(--text)}
+.rl-pg{flex:none;display:flex;align-items:center;justify-content:center;gap:6px}
+.rl-pg button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.rl-pg button:disabled{opacity:.2}
+.rl-pg svg{width:20px;height:20px}
+.rl-pg p{margin:0;min-width:190px;text-align:center;font-size:15px;line-height:1.45;color:var(--ink)}
+.rl-pg i{display:block;font:400 14px/1.4 Literata,Georgia,serif;color:var(--muted)}
+.rl-none{margin:auto;padding:24px;text-align:center;color:var(--muted)}
+@media(min-width:768px) and (min-height:621px){.rl-ep p{margin-top:26px;font-size:18px}.rl-act{margin-top:44px;gap:14px}.rl-go{height:62px;padding:0 36px;border-radius:31px;font-size:19px}.rl-go.ask{padding:0 28px;font-size:18px}.rl-how{margin-top:14px;font-size:17px}.rl-pg p{min-width:240px;font-size:17px}.rl-pg i{font-size:16px}}
+@media(max-height:620px){.rl{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.rl-ep{padding:12px 24px}.rl-ep h2{font-size:36px}.rl-ep p{margin-top:14px}.rl-act{margin-top:24px}.rl-go{height:52px}.rl-how{margin-top:4px}.rl-sea{height:48px}.rl-pg i{display:none}}
+@media(max-height:480px){.rl-ep{padding:8px 24px}.rl-ep h2{font-size:34px;max-width:none}.rl-ep p{margin-top:8px}.rl-ep p br{display:none}.rl-act{margin-top:14px}.rl-go{height:48px}.rl-how{height:36px}.rl-sea{height:40px}.rl-pg{display:none}}
+@media(prefers-reduced-motion:reduce){.rl-ep.on h2 span,.rl-go{transition:none}}
+/* speed reading: the reader. While it plays only the words are on screen; a tap anywhere stops it and brings the rest back */
+.rsv{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);background:var(--bg);font-family:Prompt,Anuphan,"Noto Sans Thai",system-ui,sans-serif;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.rsv .nav{width:100%;max-width:840px;margin:0 auto}
+.rsv .navc:hover{background:none}
+.rd-ui{transition:opacity .25s}
+.rsv.on .rd-ui{opacity:0;pointer-events:none}
+.rd-stage{position:relative;flex:1;min-height:0;width:100%;max-width:960px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;color:var(--ink);line-height:1.35}
+.rd-stage b{font-weight:600;color:var(--acc)}
+.rd-now div{white-space:nowrap}
+.rd-box{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+.rd-box::-webkit-scrollbar{display:none}
+.rsv.on .rd-box{overflow:hidden}
+.rd-box>i{display:block;height:50%}
+.rd-txt{position:relative;max-width:720px;margin:0 auto;line-height:1.7}
+.rd-txt p{margin:0 0 .8em}
+.rd-end{text-align:center}
+.rd-end h2{font-size:24px;margin:0 0 6px;color:var(--ink)}
+.rd-end p{margin:0;font-size:15px;color:var(--muted)}
+.rd-end .btn{margin-top:22px;font-family:Prompt,system-ui,sans-serif}
+.rd-ctl{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:400px;margin:0 auto;padding:12px 0 28px;cursor:default}
+.rd-ctl .seg{width:100%}
+/* the buttons are gone while it plays, so the way to stop is written where they were. Once the reader has stopped it a few times it only shows for a moment */
+.rd-cue{margin:0;padding:4px 0 8px;text-align:center;font-size:15px;color:var(--text)}
+.rsv.set .rd-cue{display:none}
+.rd-tip{margin:0;text-align:center;font-size:15px;color:var(--muted);pointer-events:none}
+.rsv:not(.how) .rd-tip{position:absolute;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom));opacity:0}
+.rsv.on:not(.how) .rd-tip{opacity:1;transition:opacity .3s .2s}
+.rsv.on.know .rd-tip{animation:tipOut 2.6s both}
+@keyframes tipOut{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}
+.rd-sp{width:100%;text-align:center;font-size:14px;color:var(--muted)}
+.rd-sp b{font-size:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;margin:0 2px}
+/* sliders: --f is how far along the thumb is */
+input[data-rd]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;margin:0;background:none;cursor:pointer}
+input[data-rd]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--f),var(--track) var(--f))}
+input[data-rd]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--f),var(--track) var(--f))}
+input[data-rd]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(15,15,20,.06),0 1px 3px rgba(0,0,0,.28),0 3px 8px rgba(0,0,0,.16)}
+input[data-rd]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(15,15,20,.06),0 1px 3px rgba(0,0,0,.28),0 3px 8px rgba(0,0,0,.16)}
+.rd-row{align-items:center;width:100%}
+.rd-row{display:grid;grid-template-columns:1fr 1.25fr auto 1.25fr 1fr}
+.rd-b{height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--text);white-space:nowrap}
+.rd-b small{font-size:12px;line-height:1.3}
+.rd-b small i{font-style:normal}
+@media(max-width:359px){.rd-b small i{display:none}}
+.rd-b:hover{color:var(--ink)}
+.rd-b svg{width:24px;height:24px}
+.rd-b.play{width:68px;height:68px;border-radius:50%;background:var(--acc);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 4px -1px color-mix(in srgb,var(--acc) 50%,transparent),0 14px 26px -10px color-mix(in srgb,var(--acc) 75%,transparent)}
+.rd-b.play:hover{color:#fff}
+.rd-b.play svg{width:28px;height:28px}
+@media(max-height:480px){.rd-ctl{flex-direction:row;max-width:760px;gap:24px;padding:2px 0 8px}.rd-ctl .seg{flex:0 0 216px}.rd-b small{display:none}.rd-cue{padding:0 0 4px}.rd-b.play{width:52px;height:52px}.rsv:not(.how) .rd-tip{bottom:20px}}
+/* speed reading: how to use it. The reader itself plays above, on a piece of the story, and each step changes something in it */
+.how{cursor:default}
+.how .rd-stage{cursor:pointer}
+.how .rd-tip{padding:4px 0 8px;font-size:14px}
+.how-skip{justify-self:end;height:44px;padding:0 6px;font-size:15px;color:var(--text)}
+.how-body{display:flex;flex-direction:column;align-items:center;width:100%;max-width:440px;margin:0 auto;padding:0 4px 28px;text-align:center}
+.how-slot{display:grid;align-items:center;width:100%;min-height:84px}
+.how-say{min-height:96px;margin-top:8px}
+.how-say h2{margin:0;font-size:28px;font-weight:600;line-height:1.35;color:var(--ink);text-wrap:balance}
+.how-say p{margin:8px 0 0;font-size:16px;line-height:1.6;color:var(--text);text-wrap:balance}
+.how-body .rl-go{justify-content:center;min-width:200px;margin-top:20px}
+@media(min-width:768px) and (min-height:621px){.how-body{max-width:520px;padding-bottom:64px}.how-say{min-height:116px;margin-top:20px}.how-say h2{font-size:38px}.how-say p{margin-top:12px;font-size:19px}.how .rd-tip{font-size:16px}}
+@media(min-width:768px) and (min-height:621px) and (max-height:820px){.rl-ep{padding:12px 24px}.rl-ep h2{font-size:62px}.rl-ep p{margin-top:14px}.rl-act{margin-top:24px}.rl-go{height:56px}.rl-how{margin-top:4px}.rl-sea{height:52px}.how-body{padding-bottom:28px}.how-say{min-height:104px;margin-top:8px}}
+@media(max-height:620px){.how-say h2{font-size:24px}.how-say p{margin-top:4px;font-size:15px}.how-say{min-height:64px;margin-top:0}.how-body{padding-bottom:16px}.how-body .rl-go{margin-top:12px}}
+@media(max-height:480px){.how-body{flex-direction:row;gap:24px;max-width:760px;text-align:left}.how-say{flex:1;min-height:0;order:-1}.how-slot{width:230px;min-height:0}.how-slot:empty{display:none}.how-body .rl-go{min-width:0;margin:0;white-space:nowrap}}
+/* speed reading: does it really work. The answer first, then a finding at a time with the paper it comes from */
+.why{max-width:620px;padding:8px 20px calc(56px + env(safe-area-inset-bottom))}
+.why .navback{width:44px;height:44px;margin:0 0 0 -12px}
+.why h1{margin:28px 0 0;font-size:34px;font-weight:600;line-height:1.25;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.why .ans{margin:12px 0 0;font-size:19px;line-height:1.6;color:var(--ink);text-wrap:pretty}
+.why section{margin-top:52px}
+.why h2{margin:0;font-size:22px;font-weight:600;line-height:1.4;color:var(--ink);text-wrap:balance}
+.why section p{margin:8px 0 0;font-size:16px;line-height:1.75;color:var(--text);text-wrap:pretty}
+.why section p span,.why h2 span{white-space:nowrap}
+.why section a{display:inline-block;margin-top:8px;padding:6px 0;font-size:14px;line-height:1.5;color:var(--muted);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
+.why section a:hover{color:var(--ink)}
+.why .rl-go{margin-top:28px}
+/* the time to read the exam through once, before and after the practice: a bar each, from the same left edge */
+.spd{display:grid;gap:18px;margin:24px 0 0}
+.spd div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px;font-size:15px;line-height:1.5;color:var(--muted)}
+.spd b{font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.spd i{flex:0 0 100%;height:12px;margin-top:6px}
+.spd i::before{content:"";display:block;width:var(--w);height:100%;border-radius:0 4px 4px 0;background:var(--line2)}
+.spd .now{color:var(--ink)}.spd .now i::before{background:var(--acc)}
+.why section .fine{margin-top:16px;font-size:14px;line-height:1.6;color:var(--muted)}
+.why ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:12px;font-size:17px;line-height:1.6;color:var(--ink)}
+.why li{counter-increment:n;display:grid;grid-template-columns:24px 1fr}
+.why li::before{content:counter(n) ".";color:var(--muted)}
+@media(min-width:768px){.why{padding-top:24px}.why h1{margin-top:36px;font-size:46px}.why .ans{font-size:22px}.why section{margin-top:64px}.why h2{font-size:26px}.why section p{font-size:18px}.why section a,.why section .fine{font-size:15px}.why ol{font-size:19px}.spd div{font-size:17px}.spd b{font-size:24px}.spd i{height:14px}}
+/* speed reading: settings. No dark shade, and the reader gets the room above the panel, so every change shows as it is made */
+.sheet.rds .shade{background:none}
+.sheet.rds .panel{max-width:520px;display:grid;gap:14px;box-shadow:0 -14px 44px rgba(0,0,0,.2)}
+.sheet.rds .ph{margin:0}
+.rsv.set{bottom:var(--ph)}
+.rsv.set .rd-ctl{display:none}
+.rsv.set .rd-stage{overflow:hidden}
+@media(max-height:480px){.sheet.rds{justify-items:end}.sheet.rds .panel{max-width:50%;height:100%;max-height:none;align-content:start;border-radius:22px 0 0 22px}.rsv.set{bottom:0;right:50%}}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--well)}
+.seg button{flex:1;min-height:44px;padding:0 6px;border-radius:11px;display:grid;place-items:center;font-size:15px;color:var(--muted);transition:background .15s,color .15s}
+.seg button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 18%,var(--card));color:var(--acc2);font-weight:600}
+.rg{display:grid;grid-template-columns:1fr auto;font-size:14px;color:var(--text)}
+.rg b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.rg input{grid-column:1/-1}
+.rds .two{display:flex;gap:10px}.rds .two .seg:first-child{flex:3}.rds .two .seg:last-child{flex:2}
+.rds .stg{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:48px;padding:0;text-align:left;font-size:15px;color:var(--ink)}
+.rds .stg small{display:block;font-size:13px;color:var(--muted)}
 
 /* quiz — ported from BearWithYou Daily */
 .qv{width:100%;max-width:840px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:0 16px env(safe-area-inset-bottom);font-family:Prompt,Anuphan,"Noto Sans Thai",system-ui,sans-serif;color:var(--text);line-height:1.5;--gap-block:32px;--h-ctrl:48px;--h-circle:28px}
@@ -403,7 +583,7 @@ header.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;pa
 </style>
 </head>
 <body>
-<canvas class="leds" id="leds" aria-hidden="true"></canvas>
+<div class="sky" id="sky" aria-hidden="true"><div class="mv"><i class="g"></i><i class="r"></i></div></div>
 <div id="app"><div class="loading" role="status"><i class="spin" aria-hidden="true"></i><span class="sr">กำลังโหลด</span></div></div>
 <div id="sheet"></div>
 <script>
@@ -431,6 +611,13 @@ const IC = {
   chev:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
   bulb:'<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>',
   close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  bolt:'<svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>',
+  play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
+  sprev:'<svg viewBox="0 0 24 24"><path d="M6 5v14M19 5.5v13L9.5 12z"/></svg>',
+  snext:'<svg viewBox="0 0 24 24"><path d="M18 5v14M5 5.5v13l9.5-6.5z"/></svg>',
+  al_left:'<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg>',
+  al_center:'<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M5.5 18h13"/></svg>',
+  al_right:'<svg viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M7 18h13"/></svg>',
   gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
 };
 
@@ -462,15 +649,11 @@ function examRing(){
 /* accent colour (S.acc); teal is the stylesheet default (the owner moved the site from orange to teal on 2026-12-21)
    people who never picked a colour get teal; a saved pick (orange included) is kept */
 const ACCENTS = [
-  {id:'teal', name:'เขียวน้ำทะเล', sw:'#14B8A6', L:['#0D9488', '#0F766E'], D:['#2DD4BF', '#5EEAD4'], dot:'rgba(13,148,136,.5)',
-    led:{a:[13,148,136], a2:'#14B8A6', a3:'#0F766E', b:[45,212,191], b2:'#5EEAD4', t:'#CCFBF1'}},
-  {id:'orange', name:'ส้ม', sw:'#FF5A26', L:['#FF3D00', '#E03500'], D:['#FF5A26', '#FF7A4D'], dot:'rgba(255,96,40,.55)'},
-  {id:'blue', name:'น้ำเงิน', sw:'#3B7BF6', L:['#2563EB', '#1D4ED8'], D:['#5B9BFF', '#85B5FF'], dot:'rgba(59,123,246,.5)',
-    led:{a:[37,99,235], a2:'#3B82F6', a3:'#1D4ED8', b:[76,141,255], b2:'#7AAAFF', t:'#D3E3FF'}},
-  {id:'violet', name:'ม่วง', sw:'#8B5CF6', L:['#7C3AED', '#6D28D9'], D:['#A07CFF', '#BFA2FF'], dot:'rgba(124,58,237,.5)',
-    led:{a:[124,58,237], a2:'#8B5CF6', a3:'#6D28D9', b:[155,107,255], b2:'#B794FF', t:'#E6DAFF'}},
-  {id:'pink', name:'ชมพู', sw:'#EC4899', L:['#E11D74', '#BE185D'], D:['#FF5CA8', '#FF85BE'], dot:'rgba(225,29,116,.5)',
-    led:{a:[225,29,116], a2:'#EC4899', a3:'#BE185D', b:[255,79,160], b2:'#FF7DB8', t:'#FFD1E6'}},
+  {id:'teal', name:'เขียวน้ำทะเล', sw:'#14B8A6', L:['#0D9488', '#0F766E'], D:['#2DD4BF', '#5EEAD4']},
+  {id:'orange', name:'ส้ม', sw:'#FF5A26', L:['#FF3D00', '#E03500'], D:['#FF5A26', '#FF7A4D']},
+  {id:'blue', name:'น้ำเงิน', sw:'#3B7BF6', L:['#2563EB', '#1D4ED8'], D:['#5B9BFF', '#85B5FF']},
+  {id:'violet', name:'ม่วง', sw:'#8B5CF6', L:['#7C3AED', '#6D28D9'], D:['#A07CFF', '#BFA2FF']},
+  {id:'pink', name:'ชมพู', sw:'#EC4899', L:['#E11D74', '#BE185D'], D:['#FF5CA8', '#FF85BE']},
 ];
 const hx2hsl = x => { const n = parseInt(x.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
   let hh = 0, s = 0; if (d) { s = d / (1 - Math.abs(2 * l - 1)); hh = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; hh *= 60; if (hh < 0) hh += 360; } return [hh, s, l]; };
@@ -484,25 +667,28 @@ function customAcc(hex){
   while (lA > .2 && lum(C(lA)) > .25) lA -= .02;
   while (dA < .85 && lum(C(dA)) < .2) dA += .02;
   const a = C(lA), b = C(dA);
-  return {id:'custom', name:'กำหนดเอง', sw:hex, L:[rgb2hx(a), rgb2hx(C(lA - .08))], D:[rgb2hx(b), rgb2hx(C(dA + .09))], dot:`rgba(${a.join(',')},.5)`,
-    led:{a, a2:rgb2hx(C(lA + .08)), a3:rgb2hx(C(lA - .08)), b, b2:rgb2hx(C(dA + .08)), t:rgb2hx(C(.9, Math.min(s, .9)))}};
+  return {id:'custom', name:'กำหนดเอง', sw:hex, L:[rgb2hx(a), rgb2hx(C(lA - .08))], D:[rgb2hx(b), rgb2hx(C(dA + .09))]};
 }
 const accOf = () => S.acc === 'custom' && /^#[0-9a-f]{6}$/i.test(S.accHex || '') ? customAcc(S.accHex) : ACCENTS.find(a => a.id === S.acc) || ACCENTS[0];
 const ACC = () => getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#0D9488';
 function applyAcc(){
   const a = accOf(); let st = document.getElementById('acc-css');
   if (!st) { st = document.createElement('style'); st.id = 'acc-css'; document.head.appendChild(st); }
-  st.textContent = a.L ? `:root{--acc:${a.L[0]};--acc2:${a.L[1]};--dotc:${a.dot}}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--acc:${a.D[0]};--acc2:${a.D[1]}}}:root[data-theme=dark]{--acc:${a.D[0]};--acc2:${a.D[1]}}` : '';
+  st.textContent = a.L ? `:root{--acc:${a.L[0]};--acc2:${a.L[1]};--lit:${a.D[0]}}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--acc:${a.D[0]};--acc2:${a.D[1]}}}:root[data-theme=dark]{--acc:${a.D[0]};--acc2:${a.D[1]}}` : '';
 }
 try { applyAcc(); } catch (e) {}
 const palette = () => { const cur = accOf(); return `<div class="pal"><div class="sw" role="group" aria-label="สีหลัก">${ACCENTS.map(a => `<button class="${a.id === cur.id ? 'on' : ''}" style="--sw:${a.sw}" data-acc="${a.id}" aria-label="สี${a.name}" aria-pressed="${a.id === cur.id}"></button>`).join('')}<i aria-hidden="true"></i><label class="cus${cur.id === 'custom' ? ' on' : ''}" data-act="cus" style="--sw:${esc(S.accHex || '#14B8A6')}" title="เลือกสีเอง"><input type="color" data-cus value="${esc(S.accHex || '#14B8A6')}" aria-label="เลือกสีเอง"></label></div><div class="row"><span>ไฟวิ่ง</span><button class="tg${S.leds !== false ? ' on' : ''}" role="switch" aria-checked="${S.leds !== false}" aria-label="ไฟวิ่ง" data-act="leds"></button></div></div>`; };
-function setAcc(){ applyAcc(); try { LED.recolor(); } catch (e) {} const id = accOf().id; document.querySelectorAll('.pal [data-acc]').forEach(x => { const o = x.dataset.acc === id; x.classList.toggle('on', o); x.setAttribute('aria-pressed', o); }); const c = document.querySelector('.pal .cus'); if (c) { c.classList.toggle('on', id === 'custom'); if (S.accHex) c.style.setProperty('--sw', S.accHex); } }
+function setAcc(){ applyAcc(); const id = accOf().id; document.querySelectorAll('.pal [data-acc]').forEach(x => { const o = x.dataset.acc === id; x.classList.toggle('on', o); x.setAttribute('aria-pressed', o); }); const c = document.querySelector('.pal .cus'); if (c) { c.classList.toggle('on', id === 'custom'); if (S.accHex) c.style.setProperty('--sw', S.accHex); } }
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 let ITEMS = [], BY = {}, CH = [];
 const app = document.getElementById('app'), sheet = document.getElementById('sheet');
-const ui = {view:'code', q:null, sel:null, flash:null, err:'', sheet:false, arm:false};
+const ui = {at:0, view:'code', q:null, sel:null, flash:null, err:'', sheet:false, arm:false};
 if (!S.hint || typeof S.hint !== 'object') S.hint = {};
+/* speed reading: the settings, and the place in each chapter (pos: episode → sentence id, or 'end'). On this device only */
+S.rd = Object.assign({wpm:200, mode:'serial', lines:1, per:1, big:48, txt:26, font:'serif', al:'center', slow:false}, S.rd);
+if (S.rd.mode !== 'scroll') S.rd.mode = 'serial';   // a device may still hold the highlight way, which is gone
+if (!S.rd.pos || typeof S.rd.pos !== 'object') S.rd.pos = {};
 const L4 = ['A','B','C','D'];
 const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hinted = it => ui.q.mode === 'rv' ? !!ui.q.sh[it.id] : !!S.hint[it.id];
@@ -526,7 +712,7 @@ async function loadItems(){
     if (r.status === 401) throw new CodeError('code');
     if (r.ok) me = await r.json();
   } catch (e) { if (e instanceof CodeError) throw e; }
-  if (S.owner !== S.code) { S.ans = {}; S.hint = {}; S.rev = 0; S.dirty = false; S.owner = S.code; save(); }
+  if (S.owner !== S.code) { S.ans = {}; S.hint = {}; S.rev = 0; S.dirty = false; S.owner = S.code; S.rd.pos = {}; S.rd.last = 0; save(); }
   if (me) pull(me.progress, me.rev);
   let r;
   try { r = await fetch('/api/items', {headers: auth(), cache: 'no-cache'}); }
@@ -617,8 +803,8 @@ function solo(it, answered){
 /* ---------- rendering pieces ---------- */
 const cover = () => `<div class="cover" aria-hidden="true"><small>by BearWithYou</small><b>โจทย์</b><b>Vocab</b><strong>500</strong><i></i><em>A-LEVEL</em></div>`;
 function tabbar(){
-  const on = ui.view === 'mock' ? 'mock' : 'v500';
-  return `<nav class="tabbar"><button class="tab${on === 'v500' ? ' on' : ''}" data-act="home">${IC.book}<span>Vocab 500</span></button><button class="tab${on === 'mock' ? ' on' : ''}" data-act="mock">${IC.lock}<span>Mock 80</span></button></nav>`;
+  const on = ui.view === 'mock' || ui.view === 'read' ? ui.view : 'v500';
+  return `<nav class="tabbar"><button class="tab${on === 'v500' ? ' on' : ''}" data-act="home">${IC.book}<span>Vocab 500</span></button><button class="tab${on === 'read' ? ' on' : ''}" data-act="read">${IC.bolt}<span>อ่านเร็ว</span></button><button class="tab${on === 'mock' ? ' on' : ''}" data-act="mock">${IC.lock}<span>Mock 80</span></button></nav>`;
 }
 
 function gateView(){
@@ -635,25 +821,30 @@ function firstOpen(){
   for (const ch of CH) { const i = ch.items.findIndex(it => !(it.id in S.ans)); if (i >= 0) return {ch:ch.n, i}; }
   return null;
 }
+/* chapters not bought: shown under the bought ones, faded with a lock, not tappable */
+const offRows = () => Object.keys(CH_NAME).map(Number).filter(n => !CH.some(c => c.n === n)).map(n =>
+  `<li><div class="chr off" role="group" aria-label="บทที่ ${n} ${esc(chName(n))} ยังไม่ได้ซื้อ"><span class="no">${String(n).padStart(2, '0')}</span><span><b>${esc(chName(n))}</b><small>บทที่ ${n}${CH_COUNT[n] ? ` · ${CH_COUNT[n]} ข้อ` : ''}</small></span><span></span>${IC.lock}</div></li>`).join('');
+/* progress of a chapter: a small ring, or a tick when it is complete */
+const chRing = (done, total) => done >= total ? `<span class="pr ok" aria-hidden="true">${IC.ok}</span>`
+  : `<span class="pr" aria-hidden="true"><svg viewBox="0 0 28 28"><circle class="t" cx="14" cy="14" r="11"/>${done ? `<circle class="f" cx="14" cy="14" r="11" pathLength="100" stroke-dasharray="${Math.max(4, Math.round(done / total * 100))} 100"/>` : ''}</svg></span>`;
+/* the light round a button on home */
+const GLOW = '<span class="gl" aria-hidden="true"><span class="glr"><i class="c"></i><i class="w"></i></span></span>';
 function homeView(){
   const st = stats(ITEMS), nx = firstOpen(), wr = st.wrong;
   /* short labels so the buttons fit one row on a phone; the chapter and item stay in the aria-label */
-  const cont = !st.done ? `<button class="btn go" data-act="cont" aria-label="เริ่มทำข้อแรก">เริ่มทำ</button>`
-    : nx ? `<button class="btn go" data-act="cont" aria-label="ทำต่อ บทที่ ${nx.ch} ข้อ ${CH.find(c => c.n === nx.ch).items[nx.i].num}">ทำต่อ</button>`
+  const cont = !st.done ? `<button class="btn go" data-act="cont" aria-label="เริ่มทำข้อแรก">เริ่มทำ${GLOW}</button>`
+    : nx ? `<button class="btn go" data-act="cont" aria-label="ทำต่อ บทที่ ${nx.ch} ข้อ ${CH.find(c => c.n === nx.ch).items[nx.i].num}">ทำต่อ${GLOW}</button>`
     : `<button class="btn go" disabled aria-label="ทำครบ ${st.total} ข้อแล้ว">ทำครบแล้ว</button>`;
   const meta = st.done ? `<span>ถูก <b>${st.ok}</b></span><span>ผิด <b>${wr}</b></span>` : `${CH.length} บท · ${st.total} ข้อ · มีเฉลยภาษาไทยทุกข้อ`;
   const rows = CH.map(ch => {
     const s = stats(ch.items);
     return `<li><button class="chr${nx && nx.ch === ch.n ? ' cur' : ''}" data-ch="${ch.n}" aria-label="บทที่ ${ch.n} ${esc(chName(ch.n))} ทำแล้ว ${s.done} จาก ${s.total}">
       <span class="no">${String(ch.n).padStart(2, '0')}</span><span><b>${esc(chName(ch.n))}</b><small>บทที่ ${ch.n}</small></span>
-      ${s.done >= s.total ? `<span class="pr ok" aria-hidden="true">${IC.ok}</span>`
-        : `<span class="pr" aria-hidden="true"><svg viewBox="0 0 28 28"><circle class="t" cx="14" cy="14" r="11"/>${s.done ? `<circle class="f" cx="14" cy="14" r="11" pathLength="100" stroke-dasharray="${Math.max(4, Math.round(s.done / s.total * 100))} 100"/>` : ''}</svg></span>`}${IC.chev}<i class="ln" style="width:${s.done / s.total * 100}%"></i></button></li>`;
-  }).join('') + Object.keys(CH_NAME).map(Number).filter(n => !CH.some(c => c.n === n)).map(n =>
-    /* chapters not bought: shown under the bought ones, faded with a lock, not tappable */
-    `<li><div class="chr off" role="group" aria-label="บทที่ ${n} ${esc(chName(n))} ยังไม่ได้ซื้อ"><span class="no">${String(n).padStart(2, '0')}</span><span><b>${esc(chName(n))}</b><small>บทที่ ${n}${CH_COUNT[n] ? ` · ${CH_COUNT[n]} ข้อ` : ''}</small></span><span></span>${IC.lock}</div></li>`).join('');
+      ${chRing(s.done, s.total)}${IC.chev}<i class="ln" style="width:${s.done / s.total * 100}%"></i></button></li>`;
+  }).join('') + offRows();
   return `<div class="wrap"><header class="top"><span class="brand">BearWithYou<span>.</span></span><div class="topr"><div class="bw"><button class="chip" data-act="pal" aria-label="เปลี่ยนสีหลัก" title="เปลี่ยนสี" aria-expanded="${ui.pal ? 'true' : 'false'}"><i class="dot"></i></button>${ui.pal ? palette() : ''}</div><button class="chip" data-act="acct" aria-label="ตั้งค่า · ID ${esc(S.code)} · ออกจากระบบ" title="ตั้งค่า">${IC.gear}</button></div></header>
     <section class="hero"><div class="card hcard"><div class="ht"><p class="eb">โจทย์ศัพท์เสริมก่อนสอบ A-Level</p><h1>Vocab <em>500</em></h1><p class="meta">${meta}</p></div>${examRing()}</div>
-      <div class="cta">${cont}<button class="btn q stg" role="switch" aria-checked="${stemOn()}" data-act="stem"><span>แสดงโจทย์</span><i class="tgl" aria-hidden="true"></i></button>${wr ? `<button class="btn rvb" data-act="review" aria-label="ทบทวนข้อที่ผิด ${wr} ข้อ">ทบทวน</button>` : ''}</div></section>
+      <div class="cta">${cont}<button class="btn q stg" role="switch" aria-checked="${stemOn()}" data-act="stem"><span>แสดงโจทย์</span><i class="tgl" aria-hidden="true"></i></button>${wr ? `<button class="btn rvb" data-act="review" aria-label="ทบทวนข้อที่ผิด ${wr} ข้อ">ทบทวน${GLOW}</button>` : ''}</div></section>
     <div class="sec"><h3>เลือกบท</h3><span>${st.done ? `ทำแล้ว ${st.done} ข้อ` : ''}</span></div><ul class="chl">${rows}</ul></div>${tabbar()}`;
 }
 
@@ -666,6 +857,334 @@ function reviewView(){
   }).join('');
   return `<div class="wrap rvp"><div class="sub"><button class="ib" data-act="home" aria-label="กลับหน้าหลัก">${IC.back}</button><div><h1>ข้อที่ตอบผิด</h1><p>${list.length ? `${list.length} ข้อ · กดข้อไหนก็ได้เพื่อเริ่มทำใหม่` : 'ยังไม่มีข้อที่ตอบผิด'}</p></div></div>
     ${list.length ? `<button class="btn go wide" data-act="rvall">เริ่มทบทวน ${list.length} ข้อ</button><div class="rows">${rows}</div>` : `<div class="card empty">ข้อที่ตอบผิดจะมารวมอยู่ที่นี่</div>`}</div>${tabbar()}`;
+}
+
+/* ---------- speed reading ("อ่านเร็ว" tab, brought over from the owner's admissim.com) ----------
+   Reads one long story at a speed in words per minute, an episode for each chapter, in two ways (S.rd.mode):
+   serial = a few words at a time in one spot (RSVP), scroll = the text rolls up. (The owner had a third, the whole text with
+   one word highlighted, taken out on 2026-12-25.)
+   An episode comes with the first item of its chapter (story: {book, title, recap, text: paragraphs of sentences}), so a
+   reader has the episodes of the chapters they bought; the recap is for one who does not have the episode before.
+   In a sentence, [word] is a word taught in that chapter (in the theme colour) and *words* are in italics. */
+const story = n => { const c = CH.find(c => c.n === n), it = c && c.items.find(it => it.story); return it ? it.story : null; };
+function rdUnit(id, p, src){
+  let s = ''; const tag = [];
+  for (const m of src.matchAll(/\[([^\]]+)\]|\*([^*]+)\*|[^[*]+/g)) { const t = m[1] || m[2] || m[0]; s += t; for (let k = 0; k < t.length; k++) tag.push(m[1] ? 'b' : m[2] ? 'i' : ''); }
+  return {id, p, w: [...s.matchAll(/\S+/g)].map(m => {
+    let h = '';
+    for (let a = m.index, end = a + m[0].length, b; a < end; a = b) {
+      for (b = a + 1; b < end && tag[b] === tag[a]; b++);
+      const x = esc(s.slice(a, b)); h += tag[a] ? `<${tag[a]}>${x}</${tag[a]}>` : x;
+    }
+    return {t: m[0], h};
+  })};
+}
+/* the sentences of an episode, each with its paragraph (p). Ids count from the end, so a place holds with or without the recap */
+function rdUnits(n){
+  const st = story(n); if (!st) return [];
+  const P = st.recap && st.recap.length && !story(n - 1) ? [st.recap, ...st.text] : st.text;
+  return P.flatMap((q, p) => q.map((x, k) => rdUnit(`${p - P.length}.${k}`, p, x)));
+}
+const rdRest = (U, u) => U[u + 1] && U[u + 1].p === U[u].p ? 1 : 2;   // a breath after a sentence, in words: longer at the end of a paragraph
+/* the episode the page opens on: the one opened last, or the one after it once that is finished */
+function rdNow(){
+  const own = CH.map(c => c.n).filter(story), l = S.rd.last;
+  return !own.includes(l) ? own[0] : S.rd.pos[l] === 'end' ? own.find(n => n > l) || l : l;
+}
+/* every episode of the book, with those of chapters not bought (off); a bought chapter that has no story yet is left out */
+const rdEps = () => CH.some(c => story(c.n)) ? Object.keys(CH_NAME).map(Number).map(n => ({n, st: story(n), off: !CH.some(c => c.n === n)})).filter(e => e.st || e.off) : [];
+function readView(){
+  const eps = rdEps(), own = eps.find(e => e.st);
+  const page = ({n, st}) => {
+    if (!st) return `<section class="rl-ep" aria-label="ตอนที่ ${n}"><h2><span style="--k:0">ตอนที่ ${n}</span></h2><p>มากับบท ${esc(chName(n))} ซึ่งไม่มีในชุดที่ซื้อ</p></section>`;
+    const U = rdUnits(n), at = S.rd.pos[n], from = at === 'end' ? 0 : Math.max(0, U.findIndex(u => u.id === at));
+    const mins = Math.max(1, Math.round(U.reduce((a, u, k) => k < from ? a : a + u.w.length + rdRest(U, k), 0) / S.rd.wpm));
+    const go = at === 'end' ? 'อ่านอีกครั้ง' : from ? 'อ่านต่อ' : 'เริ่มอ่าน', t = from ? `อีก ${mins} นาทีจบตอน` : `อ่านจบใน ${mins} นาที`;
+    return `<section class="rl-ep" aria-label="ตอนที่ ${n}"><h2 lang="en">${st.title.split(' ').map((w, k) => `<span style="--k:${k}">${esc(w)}</span>`).join(' ')}</h2>
+      <p>ฝึกอ่านเร็วด้วยเรื่องภาษาอังกฤษ <br>${t}</p><div class="rl-act"><button class="rl-go" data-rdch="${n}" aria-label="${go} ตอนที่ ${n}">${go}</button><button class="rl-go ask" data-act="why">มันได้ผลจริงเหรอ?</button></div><button class="rl-how" data-act="how">วิธีใช้</button></section>`;
+  };
+  const lamp = ({n, st}, k) => `<button data-rl="${k}" class="${!st ? 'off' : S.rd.pos[n] === 'end' ? 'lit' : ''}" aria-label="ตอนที่ ${n}${st ? ' ' + esc(st.title) : ' ไม่มีในชุดที่ซื้อ'}${S.rd.pos[n] === 'end' ? ' อ่านจบแล้ว' : ''}"><i></i></button>`;
+  return `<div class="wrap rl"><header class="top"><div class="brand">BearWithYou<span>.</span></div><span class="badge">อยู่ระหว่างพัฒนา</span></header>
+    ${own ? `<h1 class="sr">อ่านเร็ว ${esc(own.st.book)}</h1>
+    <div class="rl-eps" style="--beat:${Math.round(Math.min(400, Math.max(120, 60000 / S.rd.wpm)))}ms">${eps.map(page).join('')}</div>
+    <nav class="rl-sea" aria-label="เลือกตอน"><div><span class="rl-sun"><i style="width:${100 / eps.length}%"></i></span>${eps.map(lamp).join('')}</div></nav>
+    <div class="rl-pg"><button data-act="rl-prev" aria-label="ตอนก่อนหน้า">${IC.back}</button><p><i lang="en">${esc(own.st.book)}</i><span id="rl-n"></span></p><button data-act="rl-next" aria-label="ตอนถัดไป">${IC.chev}</button></div>` : '<p class="rl-none">ยังไม่มีเรื่องให้อ่าน</p>'}</div>${tabbar()}`;
+}
+/* the front page's moves: the light follows the finger along the horizon, and the title lights up once its page has come to rest */
+const RL = (() => {
+  let at = 0;
+  const box = () => app.querySelector('.rl-eps');
+  function follow(){
+    const b = box(); if (!b || !b.clientWidth) return;
+    const x = b.scrollLeft / b.clientWidth, k = Math.round(x);
+    app.querySelector('.rl-sun i').style.transform = `translateX(${x * 100}%)`;
+    if (Math.abs(x - k) > .12) return;
+    at = k;
+    [...b.children].forEach((e, j) => e.classList.toggle('on', j === k));
+    app.querySelectorAll('[data-rl]').forEach((e, j) => j === k ? e.setAttribute('aria-current', 'true') : e.removeAttribute('aria-current'));
+    const eps = rdEps();
+    app.querySelector('#rl-n').textContent = `ตอนที่ ${eps[k].n} จาก ${Object.keys(CH_NAME).length}`;
+    app.querySelector('[data-act=rl-prev]').disabled = !k; app.querySelector('[data-act=rl-next]').disabled = k === eps.length - 1;
+  }
+  const to = (k, smooth) => { const b = box(); if (b && b.children[k]) b.scrollTo({left: k * b.clientWidth, behavior: smooth && !RM() ? 'smooth' : 'instant'}); };
+  addEventListener('resize', () => { if (ui.view === 'read') { to(at); follow(); } });
+  return {
+    mount(){ const b = box(); if (!b) return; const n = ui.at || rdNow(); ui.at = 0; at = Math.max(0, rdEps().findIndex(e => e.n === n)); to(at); b.addEventListener('scroll', follow, {passive: true}); requestAnimationFrame(follow); },
+    now: () => rdEps()[at].n, to: k => to(k, true), step: d => to(at + d, true)
+  };
+})();
+/* how to use it: three short things to do (ui.how), each done on the spot with the words running above. Comes up by itself the
+   first time the tab is opened (until S.rd.how), and from the front page after that */
+const TAP = matchMedia('(pointer:fine)').matches ? 'คลิก' : 'แตะจอ';
+const RD_MODES = [['serial', 'ทีละคำ'], ['scroll', 'เลื่อนจอ']];
+const HOW = [['มองตรงกลางจอที่เดียว', 'คำจะขึ้นมาเองทีละคำ ตาไม่ต้องวิ่งซ้ายขวา'],
+  ['ไม่อ่านออกเสียงในหัว', 'สมองเราไม่ต้องอ่านออกเสียงก็เข้าใจความหมายได้'],
+  ['ค่อยๆ เร่งความเร็ว', 'ไม่กดดันตัวเองเกินไป']];
+function howView(){
+  return `<div class="rsv how" data-act="rd-play"><header class="nav" data-act="rd-none"><button class="navback" data-act="how-back" aria-label="กลับ" title="กลับ">${IC.back}</button>
+      <div class="navc"><h1 class="navt">อ่านเร็ว <small>อยู่ระหว่างพัฒนา</small></h1><span class="nbar"><i id="how-bar"></i></span></div><button class="how-skip" data-act="how-skip">ข้าม</button></header>
+    <div class="rd-stage" aria-hidden="true"></div><p class="rd-tip"></p>
+    <div class="how-body" data-act="rd-none"><div class="how-slot"></div><div class="how-say" aria-live="polite"></div><button class="rl-go" data-act="how-next">ต่อไป</button></div></div>`;
+}
+function howStep(k){
+  ui.how = k;
+  const q = x => app.querySelector(x), last = k === HOW.length - 1, go = q('.how-body .rl-go');
+  q('.how-say').innerHTML = `<h2>${k + 1}. ${HOW[k][0]}</h2><p>${HOW[k][1]}</p>`;
+  if (!RM()) q('.how-say').animate([{opacity: 0}, {opacity: 1}], {duration: 260});
+  q('.how-slot').innerHTML = last ? rdSpeed() : '';
+  q('#how-bar').style.width = (k + 1) / HOW.length * 100 + '%';
+  q('.how-skip').style.visibility = last ? 'hidden' : '';
+  if (last) { go.dataset.rdch = ui.at; go.textContent = `เริ่มอ่านตอนที่ ${ui.at}`; } else { delete go.dataset.rdch; go.textContent = 'ต่อไป'; }
+}
+/* does it really work, for a student who has long readings to get through. Every number is out of the paper linked under it (read 2026-12-25):
+   change one only with the paper at hand. The exam's 5,000 words are the owner's own count of the 2568 and 2569 papers, choices included;
+   the minutes are 5,000 over the speeds of the students in the Vietnamese study, 119 before and 168 after. That study trained on timed articles, so say so.
+   The steps at the end and the line about words running on are the owner's own words (12-25) */
+function whyView(){
+  const src = (url, t) => `<a href="${url}" target="_blank" rel="noopener">${t}</a>`;
+  const bar = (c, t, wpm, min) => `<div${c}><span>${t} ${wpm} คำ/นาที</span><b>${min} นาที</b><i style="--w:${(min / 42 * 100).toFixed(1)}%"></i></div>`;
+  return `<main class="wrap why"><button class="navback" data-act="read" aria-label="กลับ" title="กลับ">${IC.back}</button>
+    <h1>มันได้ผลจริงเหรอ?</h1><p class="ans">ได้ผล มีน้องลองฝึกแล้วอ่านได้เร็วขึ้นจริง และมีงานวิจัยรองรับ</p>
+    <section><h2>อ่านไวขึ้น ก็เหลือเวลาคิดมากขึ้น</h2>
+      <p>A-Level อังกฤษมีให้อ่านราว 5,000 คำ ใน 90 นาที ถ้าอ่านไวขึ้นได้เท่านักศึกษาในงานวิจัย จะอ่านจบเร็วขึ้น 12 นาที</p>
+      <div class="spd">${bar('', 'ก่อนฝึก', 119, 42)}${bar(' class="now"', 'หลังฝึก', 168, 30)}</div>
+      <p class="fine">ใช้ความเร็วจากงานวิจัยข้อถัดไป คิดจากการอ่านรอบเดียว นับคำจากข้อสอบปี 68 และ 69 รวมตัวเลือก</p></section>
+    <section><h2>คนที่ฝึก อ่านไวขึ้นจริง</h2>
+      <p>นักศึกษาเวียดนามเรียนอังกฤษเป็นภาษาต่างประเทศเหมือนเรา พอฝึกอ่านบทความจับเวลา 20 เรื่อง ก็ไวขึ้นจาก 119 เป็น 168 <span>คำ/นาที</span> และ 87% เข้าใจเรื่องที่อ่านดีขึ้นด้วย</p>
+      ${src('https://doi.org/10.26686/wgtn.12543422', 'Tran และ Nation ปี 2014 วารสาร Electronic Journal of Foreign Language Teaching')}</section>
+    <section><h2>ไวขึ้นแล้วยังอ่านรู้เรื่อง</h2>
+      <p>ทดลองกับ 209 คน อ่านแบบคำขึ้น<span>ทีละคำ</span>ไม่เกิน 350 <span>คำ/นาที</span> เข้าใจไม่ต่างจากอ่านปกติ</p>
+      ${src('https://doi.org/10.1504/IJHFE.2018.096118', 'Di Nocera, Ricciardi และ Juola ปี 2018 วารสาร International Journal of Human Factors and Ergonomics')}</section>
+    <section><h2>เลิกหยุดแปล<span>ทีละคำ</span></h2>
+      <p>งานวิจัยกับคนเรียนอังกฤษพบว่า นิสัยแปลเป็นภาษาตัวเองอาจทำให้อ่านไม่ไวขึ้นสักที การที่คำวิ่งไปต่อเรื่อยๆ จะช่วยฝึกให้สมองเลิกแปล</p>
+      ${src('https://doi.org/10.65961/ajelt-2010-1-006', 'Chung ปี 2010 วารสาร Asian Journal of English Language Teaching')}</section>
+    <section><h2>ยิ่งรู้ศัพท์ ยิ่งอ่านไว</h2>
+      <p>นักวิจัยที่รวบรวมงานเรื่องอ่านเร็วสรุปว่า อยากไวขึ้นแล้วยังเข้าใจดี ต้องอ่านบ่อยๆ และรู้ศัพท์เยอะขึ้น</p>
+      ${src('https://doi.org/10.1177/1529100615623267', 'Rayner และทีม ปี 2016 วารสาร Psychological Science in the Public Interest')}</section>
+    <section><h2>Step ในการฝึก</h2>
+      <ol><li>เลิกอ่านออกเสียงในหัว</li><li>เลิกแปล ไม่รู้คำไหนข้ามไปก่อน</li><li>ค่อยๆ เร่งความเร็ว</li></ol>
+      <button class="rl-go" data-rdch="${ui.at}">อ่านตอนที่ ${ui.at}</button></section></main>`;
+}
+const rdFill = (v, lo, hi) => (hi > lo ? (v - lo) / (hi - lo) * 100 : 100) + '%';
+const rdRange = (k, lo, hi, step, v, label) => `<input type="range" min="${lo}" max="${hi}" step="${step}" value="${v}" data-rd="${k}" style="--f:${rdFill(v, lo, hi)}"${label ? ` aria-label="${label}"` : ''}>`;
+const rdSpeed = () => `<label class="rd-sp">ความเร็ว <b data-rdv="wpm">${S.rd.wpm}</b> คำ/นาที${rdRange('wpm', 50, 1000, 10, S.rd.wpm, 'ความเร็ว คำต่อนาที')}</label>`;
+const rdSeg = (k, label, o) => `<div class="seg" role="group" aria-label="${label}">${o.map(([v, t, al, st]) => `<button data-rdk="${k}" data-v="${v}" aria-pressed="${S.rd[k] === v}"${al ? ` aria-label="${al}" title="${al}"` : ''}${st ? ` style='font-family:${st}'` : ''}>${t}</button>`).join('')}</div>`;
+function rsvpView(){
+  const b = (act, ic, label, c = '') => `<button class="rd-b${c}" data-act="${act}"${c ? ` aria-label="${label}" title="${label}">${ic}` : `>${ic}<small>${label}</small>`}</button>`;
+  return `<div class="rsv${S.rd.tap > 2 ? ' know' : ''}" data-act="rd-play"><header class="nav rd-ui"><button class="navback" data-act="read" aria-label="กลับ" title="กลับ">${IC.back}</button>
+      <div class="navc"><span class="navt">ตอนที่ ${ui.rd} <small id="rd-n"></small></span><span class="nbar"><i id="rd-bar"></i></span></div><span></span></header>
+    <div class="rd-stage"></div><p class="rd-cue rd-ui">มองตรงกลาง ไม่อ่านออกเสียงในหัว</p><p class="rd-tip">${TAP}เพื่อหยุด</p>
+    <div class="rd-ctl rd-ui" data-act="rd-none">${rdSeg('mode', 'วิธีอ่าน', RD_MODES)}${rdSpeed()}
+      <div class="rd-row">${b('rd-top', IC.redo, 'เริ่มใหม่')}${b('rd-prev', IC.sprev, 'ย้อน<i>ประโยค</i>')}${b('rd-play', IC.play, 'เล่น', ' play')}${b('rd-next', IC.snext, 'ข้าม<i>ประโยค</i>')}${b('rd-set', IC.gear, 'ตั้งค่า')}</div></div></div>`;
+}
+const RD_FONT = {serif:'Literata,"Times New Roman",serif', sans:'Prompt,system-ui,sans-serif', mono:'ui-monospace,Menlo,Consolas,monospace'};
+function rdSheet(){
+  const p = S.rd, z = RD.size();
+  const rg = (k, label, lo, hi, v) => `<label class="rg"><span>${label}</span><b data-rdv="${k}">${v}</b>${rdRange(k, lo, hi, 1, v)}</label>`;
+  return `<div class="sheet rds"><div class="shade" data-act="rd-close"></div><div class="panel" role="dialog" aria-modal="true" aria-label="ตั้งค่าการอ่าน">
+    <div class="ph"><h2 style="margin:0">ตั้งค่าการอ่าน</h2><button class="ib" data-act="rd-close" aria-label="ปิด">${IC.close}</button></div>
+    ${p.mode === 'serial' ? rg('lines', 'จำนวนบรรทัด', 1, 5, p.lines) + rg('per', 'คำต่อบรรทัด', 1, 5, p.per) : ''}
+    ${rg('size', 'ขนาดตัวอักษร', z.lo, z.hi, z.v)}
+    <div class="two">${rdSeg('font', 'แบบตัวอักษร', [['serif', 'Serif', '', RD_FONT.serif], ['sans', 'Sans', '', RD_FONT.sans], ['mono', 'Mono', '', RD_FONT.mono]])}${rdSeg('al', 'จัดข้อความ', [['left', IC.al_left, 'ชิดซ้าย'], ['center', IC.al_center, 'กึ่งกลาง'], ['right', IC.al_right, 'ชิดขวา']])}</div>
+    ${p.mode === 'scroll' ? '' : `<button class="stg" role="switch" aria-checked="${!!p.slow}" data-act="rd-slow"><span>ช้าลงเมื่อเจอคำยาว<small>คำสั้นผ่านไวขึ้น ความเร็วเฉลี่ยเท่าเดิม</small></span><i class="tgl" aria-hidden="true"></i></button>`}</div></div>`;
+}
+/* the player. Its parts change in place (render() only builds the page), as a word can change 16 times a second */
+const RD = (() => {
+  let ch = 0, U = [], W = [], at0 = [], avg = 5, i = 0, on = false, end = false;
+  let tm = 0, due = 0, roll = null, lock = null, shown = '', spans = [], fullH = 0, wide = 0, fit = {}, asked = {};
+  /* the how-to plays a piece of the story over and over, one word at a time */
+  let demo = false;
+  const P = () => demo ? {...S.rd, mode: 'serial', lines: 1, per: 1, al: 'center', big: innerWidth > 767 && innerHeight > 620 ? 92 : 58} : S.rd;
+  const $ = q => app.querySelector(q), cx = document.createElement('canvas').getContext('2d');
+  const stop1 = u => at0[u] + U[u].w.length;                       // where sentence u ends
+  const step = () => { const p = P(); return p.mode === 'serial' ? p.lines * p.per : 1; };
+  const next = () => Math.min(i + step(), stop1(W[i].u));          // a group never runs into the next sentence
+  /* the biggest letters that fit: 19 of 20 lines set the size for the whole episode, so it holds still from group to
+     group, and a longer line is made smaller on its own */
+  function size(){
+    const p = P(), st = $('.rd-stage'), se = p.mode === 'serial', per = se ? p.per : 1;
+    const key = [ch, W.length, per, p.font, !!asked[p.font]].join();
+    if (fit.key !== key) {
+      cx.font = '600 100px ' + RD_FONT[p.font];
+      const w = U.flatMap(u => { const o = []; for (let a = 0; a < u.w.length; a += per) o.push(cx.measureText(u.w.slice(a, a + per).map(x => x.t).join(' ')).width / 100); return o; }).sort((a, b) => a - b);
+      fit = {key, em: w[Math.min(w.length - 1, Math.floor(w.length * .95))] || 1};
+    }
+    const hi = Math.max(14, Math.floor(Math.min(se ? 120 : 64, st.clientWidth / fit.em, se ? fullH / (p.lines * 1.35) : 64)));
+    return {lo: Math.min(16, hi), hi, v: Math.min(hi, se ? p.big : p.txt)};
+  }
+  function head(){
+    const n = $('#rd-n'); if (!n) return;
+    n.textContent = `· ประโยค ${end ? U.length : W[i].u + 1}/${U.length}`;
+    $('.rd-cue').style.visibility = end || i ? 'hidden' : '';
+    $('#rd-bar').style.width = (end ? 1 : i / W.length) * 100 + '%';
+  }
+  const line = k => spans[k].offsetTop;
+  /* rolling text: the reading place is the middle of the box; find the first word of the line that is there */
+  function sync(){
+    const box = $('.rd-box'); if (shown !== 'scroll' || !box || end) return;
+    let a = 0, b = spans.length - 1; const y = box.scrollTop + 4;
+    while (a < b) { const m = (a + b + 1) >> 1; if (line(m) <= y) a = m; else b = m - 1; }
+    while (a > 0 && line(a - 1) === line(a)) a--;
+    if (line(i) !== line(a)) i = a;   // a sentence that starts further along this line keeps its place
+  }
+  function show(){
+    const p = P();
+    if (shown === 'serial') {
+      i = at0[W[i].u] + Math.floor((i - at0[W[i].u]) / step()) * step();
+      const b = next(), el = $('.rd-now'); let h = '';
+      for (let k = 0, a = i; k < p.lines; k++, a += p.per) h += `<div>${a < b ? W.slice(a, Math.min(b, a + p.per)).map(w => w.h).join(' ') : '&nbsp;'}</div>`;
+      el.innerHTML = h;
+      for (const d of el.children) if (d.scrollWidth > d.clientWidth + 1) d.style.zoom = d.clientWidth / d.scrollWidth;
+    } else if (shown === 'scroll') $('.rd-box').scrollTop = line(i);
+    if (!on) head();
+  }
+  function layout(held){
+    const p = P(), st = $('.rd-stage'); if (!st) return;
+    if (held !== true) sync();
+    wide = innerWidth;
+    if (!$('.rsv').classList.contains('set')) fullH = st.clientHeight;
+    if (end) { shown = ''; st.className = 'rd-stage'; st.style.cssText = ''; st.innerHTML = `<div class="rd-end"><h2>อ่านจบตอนที่ ${ch} แล้ว</h2><p>${W.length.toLocaleString('en-US')} คำ</p>${story(ch + 1) ? `<button class="btn" data-rdch="${ch + 1}">อ่านตอนที่ ${ch + 1}</button>` : ''}</div>`; head(); return; }
+    shown = p.mode;
+    st.className = 'rd-stage ' + p.mode;
+    st.style.fontFamily = RD_FONT[p.font]; st.style.textAlign = p.al; st.style.fontSize = size().v + 'px';
+    st.innerHTML = p.mode === 'serial' ? '<div class="rd-now"></div>'
+      : `<div class="rd-box"><i></i><div class="rd-txt" lang="en">${U.map((u, k) => (k && U[k - 1].p === u.p ? ' ' : (k ? '</p>' : '') + '<p>') + u.w.map(w => `<span>${w.h}</span>`).join(' ')).join('')}</p></div><i></i></div>`;
+    spans = p.mode === 'serial' ? [] : [...st.querySelectorAll('.rd-txt span')];
+    if (p.mode === 'scroll') $('.rd-box').addEventListener('scroll', () => { if (!on && shown === 'scroll') { sync(); head(); } }, {passive: true});
+    show();
+    /* measured with a stand-in font until the real one is here: measure again once it is */
+    if (!asked[p.font] && document.fonts) { const f = p.font; document.fonts.load('600 40px ' + RD_FONT[f].split(',')[0]).catch(() => {}).then(() => { asked[f] = 1; if (W.length && !on && S.rd.font === f) layout(); }); }
+  }
+  function took(a, b){
+    const p = P(), base = 60000 / p.wpm, n = b - a;
+    let t = base * n;
+    /* long words get more time and short ones less, by how a word compares with the episode's average, so the speed stays true */
+    if (p.slow) { let c = 0; for (let k = a; k < b; k++) c += W[k].t.length; t = base * (.4 * n + .6 * c / avg); }
+    return b === stop1(W[a].u) ? t + base * rdRest(U, W[a].u) : t;
+  }
+  /* each change is timed from when the last one was due, not from when it happened, so late timers don't add up */
+  function tick(){
+    const b = next(), now = performance.now();
+    if (now - due > 200) due = now;
+    due += took(i, b);
+    tm = setTimeout(() => { if (b >= W.length) return finish(); i = b; show(); tick(); }, Math.max(0, due - now));
+  }
+  /* rolling text is one long move the GPU plays by itself, at the speed that passes this many words a minute */
+  function rollOn(){
+    const box = $('.rd-box'), tx = $('.rd-txt'), H = tx.offsetHeight, left = H - box.scrollTop, v = H / W.length * S.rd.wpm / 60000;
+    if (left < 1) return finish();
+    roll = tx.animate([{transform: 'translateY(0)'}, {transform: `translateY(${-left}px)`}], {duration: left / v, fill: 'forwards'});
+    roll.v = v; roll.onfinish = finish;
+  }
+  async function awake(){
+    try {
+      if (!on) { const l = lock; lock = null; if (l) await l.release(); return; }
+      if (demo || lock || !navigator.wakeLock) return;
+      const l = await navigator.wakeLock.request('screen');
+      if (on && !lock) lock = l; else l.release();
+    } catch (e) {}
+  }
+  function state(){
+    const r = $('.rsv'); if (!r) return;
+    r.classList.toggle('on', on);
+    if (demo) { $('.rd-tip').textContent = on ? TAP + 'เพื่อหยุด' : `หยุดอยู่ ${TAP}อีกทีเพื่ออ่านต่อ`; return; }
+    const b = $('.rd-b.play'), t = on ? 'หยุด' : end ? 'อ่านใหม่' : 'เล่น'; b.setAttribute('aria-label', t); b.title = t;
+  }
+  function keep(){ if (demo || !W.length || (S.rd.pos[ch] === 'end' && !end && i === 0)) return; S.rd.pos[ch] = end ? 'end' : U[W[i].u].id; save(); }
+  function play(){
+    if (on || !W.length) return;
+    if (end) { end = false; i = 0; layout(); }
+    on = true; state(); awake();
+    if (shown === 'scroll') rollOn(); else { show(); due = performance.now(); tick(); }
+  }
+  function halt(){
+    on = false; clearTimeout(tm);
+    if (roll) { const r = roll, box = $('.rd-box'); roll = null; r.onfinish = null; const d = (r.currentTime || 0) * r.v; r.cancel(); if (box) box.scrollTop += d; }
+    state(); awake();
+  }
+  function stop(){ if (!on) return; halt(); sync(); keep(); head(); }
+  function finish(){
+    if (demo) {
+      tm = setTimeout(() => { i = 0; show(); due = performance.now(); tick(); }, 900);
+      return;
+    }
+    halt(); end = true; keep(); layout(); state(); }
+  function go(k){ stop(); sync(); const was = end; end = false; i = k; was ? layout() : show(); keep(); state(); }
+  /* turning the phone wraps the text anew, so the place is kept by its word, not by how far the text had rolled;
+     a change of height alone (the browser's bar coming or going) does not interrupt the reading */
+  addEventListener('resize', () => {
+    if (!W.length || (on && innerWidth === wide)) return;
+    const was = on;
+    if (on) { const k = roll ? Math.min(W.length - 1, i + Math.round((roll.currentTime || 0) * S.rd.wpm / 60000)) : i; halt(); i = k; keep(); }
+    layout(true);
+    if (demo && was) play();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (demo) play(); });
+  return {
+    size, layout, stop, playing: () => on,
+    toggle(){ if (!on) return play(); S.rd.tap = (S.rd.tap || 0) + 1; if (S.rd.tap > 2 && !demo) $('.rsv').classList.add('know'); stop(); save(); },
+    /* leaving the page: keep the place */
+    leave(){ if (on) halt(); if (ch) { sync(); keep(); } ch = 0; U = []; W = []; demo = false; },
+    mount(n, how){
+      U = rdUnits(n); ch = n; W = []; at0 = []; demo = !!how;
+      /* the how-to's piece: about 50 words from the first sentence with a taught word in it, out of the reader's first episode
+         so that it gives nothing away of the later ones */
+      if (how) { const a = Math.max(0, U.findIndex(u => u.w.some(w => w.h.includes('<b>')))); let c = 0; U = U.slice(a).filter(u => (c += u.w.length) <= 50); }
+      U.forEach((u, k) => { at0.push(W.length); u.w.forEach(w => { w.u = k; W.push(w); }); });
+      avg = W.reduce((a, w) => a + w.t.length, 0) / W.length;
+      i = demo ? 0 : at0[Math.max(0, U.findIndex(u => u.id === S.rd.pos[n]))]; end = false; shown = ''; layout(); state();
+      if (demo) play();
+    },
+    top(){ go(0); },
+    skip(d){
+      stop(); sync();
+      if (end) { if (d < 0) go(at0[U.length - 1]); return; }
+      /* in rolling text, on to a sentence that starts on another line, or the press would show nothing */
+      const u = W[i].u, same = k => shown === 'scroll' && line(at0[k]) === line(i);
+      let k = d > 0 ? u + 1 : i > at0[u] + step() - 1 ? u : Math.max(0, u - 1);
+      while (U[k + d] && same(k)) k += d;
+      if (U[k]) go(at0[k]);
+    }
+  };
+})();
+/* the settings panel is changed in place too, and lifts the reader above itself */
+function rdPanel(open){
+  const r = app.querySelector('.rsv'); if (!r) return;
+  RD.stop(); r.classList.remove('set');
+  if (open) { RD.layout(); sheet.innerHTML = rdSheet(); r.style.setProperty('--ph', sheet.querySelector('.panel').offsetHeight + 'px'); r.classList.add('set'); }
+  else sheet.innerHTML = '';
+  RD.layout();
+}
+function rdSet(k, v){
+  const p = S.rd; p[k === 'size' ? (p.mode === 'serial' ? 'big' : 'txt') : k] = v;
+  document.querySelectorAll(`[data-rdv="${k}"]`).forEach(e => { e.textContent = v; });
+  document.querySelectorAll(`[data-rd="${k}"]`).forEach(e => e.style.setProperty('--f', rdFill(v, +e.min, +e.max)));
+  if (k === 'wpm') return;
+  RD.layout();
+  if (k === 'size') return;
+  /* what fits changes with the font and the words in a line */
+  const z = RD.size(), e = sheet.querySelector('[data-rd=size]'); if (!e) return;
+  e.min = z.lo; e.max = z.hi; e.value = z.v; e.style.setProperty('--f', rdFill(z.v, z.lo, z.hi)); sheet.querySelector('[data-rdv=size]').textContent = z.v;
 }
 
 function mockView(){
@@ -838,15 +1357,19 @@ function sheetView(){
 
 function render(){
   const v = ui.view;
-  app.innerHTML = v === 'code' ? gateView() : v === 'home' ? homeView() : v === 'review' ? reviewView() : v === 'mock' ? mockView() : v === 'out' ? outView() : v === 'quiz' ? quizView() : '';
+  RD.leave();
+  app.innerHTML = v === 'code' ? gateView() : v === 'home' ? homeView() : v === 'review' ? reviewView() : v === 'mock' ? mockView() : v === 'read' ? readView() : v === 'rsvp' ? rsvpView() : v === 'how' ? howView() : v === 'why' ? whyView() : v === 'out' ? outView() : v === 'quiz' ? quizView() : '';
   sheet.innerHTML = ui.sheet && v === 'quiz' ? sheetView() : '';
+  if (v === 'rsvp') RD.mount(ui.rd);
+  if (v === 'read') RL.mount();
+  if (v === 'how') { RD.mount(CH.map(c => c.n).find(story), true); howStep(0); }
   ui.flash = null;
   fadeIn();
-  try { LED.sync(); } catch (e) {}
+  try { SKY.sync(); } catch (e) {}
 }
-function goView(v){ ui.view = v; ui.sheet = false; ui.arm = false; render(); scrollTo(0, 0); }
+function goView(v){ if (v === 'how' || v === 'why') ui.at = ui.at || rdNow(); ui.view = v; ui.sheet = false; ui.arm = false; render(); scrollTo(0, 0); }
 let navBusy = false, navFade = false, navDir = 'fwd';
-const pageEl = () => app.querySelector('.qv,.wrap,.gate');
+const pageEl = () => app.querySelector('.qv,.wrap,.gate,.rsv');
 function navigate(fn, back){
   if (RM() || navBusy) { fn(); return; }
   const t = pageEl(); if (!t) { fn(); return; }
@@ -861,167 +1384,28 @@ function fadeIn(){
   t.classList.add(c); t.addEventListener('animationend', e => { if (e.target === t) t.classList.remove(c); });
 }
 
-/* ---------- LED lights behind the home page (ported from the vocab500 sample page) ----------
-   Lights sit on the same 15px grid as the dots in body::before, drift as groups (2-layer noise, 12 fps),
-   are cut out behind bare text, run only while home is showing, and stay still for reduced motion. */
-const LED = (() => {
-  const cv = document.getElementById('leds');
-  if (!cv || !cv.getContext) return {sync(){}};
-  const ctx = cv.getContext('2d'), darkQ = matchMedia('(prefers-color-scheme: dark)');
-  const G = 15, FPS = 12, LV = [.62, .68, .74], SZ = 34, PAD = 7, SOFT = 12;
-  const buf = document.createElement('canvas'), bx = buf.getContext('2d'), rg = document.createRange();
-  let W = 0, H = 0, dpr = 1, AL = 1, spr = [], t0 = performance.now(), last = 0, raf = 0, on = false, TXT = null, root = null, dk = null;
-  const isDark = () => { const t = document.documentElement.getAttribute('data-theme'); return t === 'dark' || (t !== 'light' && darkQ.matches); };
-  function bare(e){
-    for (; e && e !== document.body; e = e.parentElement) {
-      const cs = getComputedStyle(e);
-      if (cs.backgroundImage !== 'none' || !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(cs.backgroundColor)) return false;
-    }
-    return true;
+/* ---------- the light behind the home page (as on /vocab500) ----------
+   The arc sits behind the foot of the header card, wherever that is on this screen, and has faded out before the list of chapters. Scrolling only moves and brightens two layers. */
+const SKY = (() => {
+  const el = document.getElementById('sky'), mv = el.firstElementChild, rim = mv.lastElementChild, phone = matchMedia('(max-width:560px)');
+  let on = false, pend = 0, end = 1, foot = 0;
+  function place(){
+    const h = on && app.querySelector('.hero'); if (!h) return;
+    /* on a phone the buttons are in the card; on a wide screen they stand under it on the bare page, so the light has to be past its brightest there */
+    const y = Math.round((phone.matches ? h.getBoundingClientRect().bottom - 84 : h.querySelector('.cta').getBoundingClientRect().top - 78) + scrollY);
+    if (y !== foot) el.style.setProperty('--rim', (foot = y) + 'px');
+    end = Math.max(1, Math.min(h.offsetHeight * .7, document.documentElement.scrollHeight - innerHeight)); draw();
   }
-  function texts(){
-    const out = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
-    while ((n = w.nextNode())) {
-      const p = n.parentElement;
-      if (!n.textContent.trim() || out.includes(p) || !p.getClientRects().length || !bare(p)) continue;
-      out.push(p);
-    }
-    return out.filter(e => !out.some(o => o !== e && o.contains(e)));
+  function draw(){
+    pend = 0; if (!on) return;
+    const p = RM() ? 1 : Math.max(0, Math.min(1, scrollY / end));
+    mv.style.transform = `translate3d(0,${((1 - p) * 40).toFixed(1)}px,0)`; rim.style.opacity = (.35 + .65 * p * p * (3 - 2 * p)).toFixed(3);
   }
-  /* the soft cut-outs behind the text are drawn once into MC (blurred boxes in page coordinates; 1x is enough, they are
-     blurred anyway) and stamped out of the lights with one drawImage a frame. MC is drawn again only when the text has
-     moved on the page (new view, slide-in, fonts, resize), never just because the page scrolled. */
-  const MC = document.createElement('canvas'), mc = MC.getContext('2d');
-  let MK = null;
-  function where(){
-    if (!TXT.length) return '';
-    const a = TXT[0].getBoundingClientRect(), b = TXT[TXT.length - 1].getBoundingClientRect(), y = scrollY;
-    return [a.left, a.top + y, a.width, b.left, b.top + y, b.width, document.documentElement.scrollHeight, W].map(Math.round).join();
-  }
-  function mask(sig){
-    const R = [], y0 = scrollY;
-    TXT.forEach(e => {
-      rg.selectNodeContents(e);
-      [...rg.getClientRects()].forEach(r => { if (r.width) R.push([r.left - PAD, r.top + y0 - PAD, r.width + PAD * 2, r.height + PAD * 2]); });
-    });
-    if (!R.length) return {sig, c: null};
-    const M = SOFT * 2, x = Math.floor(Math.min(...R.map(r => r[0]))) - M, y = Math.floor(Math.min(...R.map(r => r[1]))) - M;
-    MC.width = Math.ceil(Math.max(...R.map(r => r[0] + r[2]))) + M - x;
-    MC.height = Math.ceil(Math.max(...R.map(r => r[1] + r[3]))) + M - y;
-    mc.fillStyle = mc.shadowColor = '#000'; mc.shadowBlur = SOFT;
-    R.forEach(r => mc.fillRect(r[0] - x, r[1] - y, r[2], r[3]));
-    return {sig, c: MC, x, y};
-  }
-  function cut(){
-    if (!root) return;
-    if (!TXT) { TXT = texts(); MK = null; }
-    const sig = where();
-    if (!MK || MK.sig !== sig) MK = mask(sig);
-    if (!MK.c) return;
-    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out';
-    ctx.drawImage(MK.c, MK.x, MK.y - scrollY);
-    ctx.globalCompositeOperation = 'source-over';
-  }
-  function hash(x, y, z){
-    let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1440662683);
-    h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
-  }
-  function noise(x, y, z){
-    const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
-    let u = x - xi, v = y - yi, w = z - zi;
-    u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); w = w * w * (3 - 2 * w);
-    let a0 = hash(xi, yi, zi), b0 = hash(xi + 1, yi, zi), c0 = hash(xi, yi + 1, zi), d0 = hash(xi + 1, yi + 1, zi);
-    let a1 = hash(xi, yi, zi + 1), b1 = hash(xi + 1, yi, zi + 1), c1 = hash(xi, yi + 1, zi + 1), d1 = hash(xi + 1, yi + 1, zi + 1);
-    a0 += (b0 - a0) * u; c0 += (d0 - c0) * u; a1 += (b1 - a1) * u; c1 += (d1 - c1) * u;
-    a0 += (c0 - a0) * v; a1 += (c1 - a1) * v;
-    return a0 + (a1 - a0) * w;
-  }
-  function mk(paint){
-    const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = Math.ceil(SZ * dpr);
-    x.scale(dpr, dpr); x.translate(SZ / 2, SZ / 2); paint(x); return c;
-  }
-  function ring(x, col, lw, glow, blur, fill){
-    x.shadowColor = glow; x.shadowBlur = blur * dpr;
-    x.beginPath(); x.arc(0, 0, 4.4, 0, 6.283); x.lineWidth = lw; x.strokeStyle = col; x.stroke();
-    x.shadowBlur = 0; x.fillStyle = fill; x.beginPath(); x.arc(0, 0, 3, 0, 6.283); x.fill();
-  }
-  function sprites(){
-    dk = isDark(); AL = dk ? .9 : .7;
-    const P = accOf().led, rgb = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
-    const L = P ? {core:P.a2, ring:P.a, hi:P.a3, g1:rgb(P.a, .4), g2:rgb(P.a, .5), f1:rgb(P.a, .1), f2:rgb(P.a, .16)}
-                : {core:'#FE6A1A', ring:'#FE5300', hi:'#E04A00', g1:'rgba(254,83,0,.4)', g2:'rgba(254,83,0,.5)', f1:'rgba(254,83,0,.1)', f2:'rgba(254,83,0,.16)'};
-    const D = P ? {core:P.b2, ring:P.b2, hi:P.t, g0:rgb(P.b, .9), g1:rgb(P.b, .95), g2:rgb(P.b, 1), f1:rgb(P.b, .22), f2:rgb(P.b, .34)}
-                : {core:'#FF7A33', ring:'#FF6A1A', hi:'#FFD2B3', g0:'rgba(254,96,20,.9)', g1:'rgba(254,96,20,.95)', g2:'rgba(255,128,56,1)', f1:'rgba(254,100,30,.22)', f2:'rgba(255,168,110,.34)'};
-    spr = [
-      mk(x => { x.shadowColor = dk ? D.g0 : L.g1; x.shadowBlur = 4 * dpr; x.fillStyle = dk ? D.core : L.core; x.beginPath(); x.arc(0, 0, 1.7, 0, 6.283); x.fill(); }),
-      mk(x => ring(x, dk ? D.ring : L.ring, 1.3, dk ? D.g1 : L.g1, 6, dk ? D.f1 : L.f1)),
-      mk(x => ring(x, dk ? D.hi : L.hi, 1.6, dk ? D.g2 : L.g2, 9, dk ? D.f2 : L.f2))
-    ];
-  }
-  function size(){
-    W = innerWidth; H = innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cv.width = buf.width = Math.round(W * dpr); cv.height = buf.height = Math.round(H * dpr);
-    sprites(); draw(performance.now());
-  }
-  function calm(){
-    try {
-      const a = root && root.querySelector('.sec'), b = root && root.querySelector('.chl');
-      return a && b ? [a.getBoundingClientRect().top - 10, b.getBoundingClientRect().bottom + 10] : null;
-    } catch (e) { return null; }
-  }
-  function draw(now){
-    const t = RM() ? 4 : (now - t0) / 1000, cols = Math.ceil(W / G) + 1, rows = Math.ceil(H / G) + 1;
-    bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, buf.width, buf.height); bx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const z = calm(), FE = 70;
-    for (let j = 0; j < rows; j++) {
-      const y = G / 2 + j * G, d = z ? Math.max(z[0] - y, y - z[1], 0) : 1e9, f = d >= FE ? 0 : (c => c * c * (3 - 2 * c))(1 - d / FE);
-      const tt = t * (1 - .8 * f), off = .07 * f, am = 1 - .45 * f;
-      for (let i = 0; i < cols; i++) {
-      const X = i + tt * .35, Y = j + tt * .55, n = .62 * noise(X / 5.5, Y / 5.5, tt * .22) + .38 * noise(X / 2.3, Y / 2.3, tt * .5 + 7.3) - off;
-      if (n < LV[0]) continue;
-      const k = n >= LV[2] ? 2 : n >= LV[1] ? 1 : 0;
-      bx.globalAlpha = am * AL * Math.min(1, .3 + (n - LV[k]) / .05);
-      bx.drawImage(spr[k], G / 2 + i * G - SZ / 2, y - SZ / 2, SZ, SZ);
-      }
-    }
-    show();
-  }
-  function show(){
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.drawImage(buf, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cut();
-  }
-  function loop(now){
-    raf = requestAnimationFrame(loop);
-    if (now - last < 1000 / FPS - 4) return;
-    last = now; draw(now);
-  }
-  function go(){
-    cancelAnimationFrame(raf); raf = 0;
-    if (on && !document.hidden && !RM()) raf = requestAnimationFrame(loop);
-  }
-  addEventListener('resize', () => { TXT = null; if (on) size(); });
-  // scrolling (as on /vocab500): at most once a frame, only move the cut-outs along with the text; the lights
-  // themselves are redrawn 12 times a second by loop. With reduced motion there is no loop, so redraw them here.
-  let pend = 0;
-  addEventListener('scroll', () => {
-    if (on && !pend) pend = requestAnimationFrame(() => { pend = 0; if (on) raf ? show() : draw(performance.now()); });
-  }, {passive:true});
-  document.addEventListener('visibilitychange', go);
-  const re = () => { if (on && isDark() !== dk) { sprites(); draw(performance.now()); } };
-  if (darkQ.addEventListener) darkQ.addEventListener('change', re);
-  new MutationObserver(re).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
-  return {
-    recolor(){ if (spr.length || on) { sprites(); if (on) draw(performance.now()); } },
-    sync(){
-      const home = ui.view === 'home', want = home && S.leds !== false;
-      root = want ? app.querySelector('.wrap') : null; TXT = null;
-      if (want && !on) { on = true; size(); }
-      else if (want) requestAnimationFrame(() => { TXT = null; show(); });
-      if (want) setTimeout(() => { if (on) { TXT = null; show(); } }, 450);
-      on = want; cv.classList.toggle('on', want); document.body.classList.toggle('home', home); go();
-    }
-  };
+  const soon = () => { if (on && !pend) pend = requestAnimationFrame(draw); };
+  addEventListener('scroll', soon, {passive:true});
+  addEventListener('resize', place);
+  if (window.ResizeObserver) new ResizeObserver(place).observe(app);
+  return {sync(){ on = ui.view === 'home' && S.leds !== false; document.body.classList.toggle('lit', on); place(); }};
 })();
 
 /* ---------- actions ---------- */
@@ -1262,15 +1646,32 @@ document.addEventListener('click', e => {
   const d = b.dataset;
   if (d.acc) { S.acc = d.acc; save(); setAcc(); hitFx(b, ACC(), {r:13}); return; }
   if (d.act === 'cus') return;
-  if (d.act === 'leds') { S.leds = S.leds === false; save(); b.classList.toggle('on', S.leds); b.setAttribute('aria-checked', S.leds); try { LED.sync(); } catch (e) {} return; }
+  if (d.act === 'leds') { S.leds = S.leds === false; save(); b.classList.toggle('on', S.leds); b.setAttribute('aria-checked', S.leds); try { SKY.sync(); } catch (e) {} return; }
   if (d.act === 'pal') { ui.pal = !ui.pal; render(); return; }
   if (d.pick != null) { pick(+d.pick); return; }
   if (d.ch) { navigate(() => startChapter(+d.ch)); return; }
+  if (d.rdch) { navigate(() => { ui.rd = S.rd.last = +d.rdch; ui.at = 0; S.rd.how = 1; save(); goView('rsvp'); }); return; }
+  if (d.rl) { RL.to(+d.rl); return; }
+  if (d.rdk) { rdSet(d.rdk, d.v); save(); b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
   if (d.rv) { navigate(() => startReview(d.rv)); return; }
   if (d.jump != null) { const j = +d.jump, bk = j < ui.q.i; ui.sheet = false; ui.arm = false; sheet.innerHTML = ''; navigate(() => { ui.q.i = j; ui.sel = null; render(); scrollTo(0, 0); }, bk); return; }
   switch (d.act) {
     case 'home': navigate(() => goView('home'), true); break;
     case 'mock': navigate(() => goView('mock')); break;
+    case 'read': { RD.stop(); const back = ui.view === 'rsvp' || ui.view === 'why', how = !back && !S.rd.how && rdNow(); navigate(() => goView(how ? 'how' : 'read'), back); break; }
+    case 'how': case 'why': ui.at = RL.now(); navigate(() => goView(d.act)); break;
+    case 'how-next': howStep(ui.how + 1); break;
+    case 'how-back': if (ui.how) { howStep(ui.how - 1); break; }   // from the first step, out
+    case 'how-skip': S.rd.how = 1; save(); navigate(() => goView('read'), true); break;
+    case 'rl-prev': RL.step(-1); break;
+    case 'rl-next': RL.step(1); break;
+    case 'rd-play': RD.toggle(); break;
+    case 'rd-top': RD.top(); break;
+    case 'rd-prev': RD.skip(-1); break;
+    case 'rd-next': RD.skip(1); break;
+    case 'rd-set': rdPanel(true); break;
+    case 'rd-close': rdPanel(false); break;
+    case 'rd-slow': S.rd.slow = !S.rd.slow; save(); b.setAttribute('aria-checked', S.rd.slow); break;
     case 'acct': navigate(() => goView('out')); break;
     case 'review': navigate(() => goView('review')); break;
     case 'rvall': navigate(() => startReview()); break;
@@ -1292,11 +1693,12 @@ document.addEventListener('click', e => {
   }
 });
 document.addEventListener('input', e => {
+  const r = e.target.closest && e.target.closest('input[data-rd]'); if (r) { rdSet(r.dataset.rd, +r.value); return; }
   const c = e.target.closest && e.target.closest('input[data-cus]'); if (!c || !/^#[0-9a-f]{6}$/i.test(c.value)) return;
   S.acc = 'custom'; S.accHex = c.value.toUpperCase(); setAcc();
 });
 document.addEventListener('change', e => {
-  if (e.target.closest && e.target.closest('input[data-cus]')) { save(); return; }
+  if (e.target.closest && e.target.closest('input[data-cus],input[data-rd]')) { save(); return; }
   const s = e.target.closest && e.target.closest('select[data-cd]'); if (!s) return;
   S.exam = s.value; save();
   const w = s.closest('.ring'); if (w) { w.outerHTML = examRing(); const ns = document.querySelector('.ring select'); if (ns) ns.focus(); }
@@ -1317,6 +1719,34 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Enter' && !e.target.closest('button')) { if (answered) navigate(() => move(1)); else check(); }
   else if (e.key === 'ArrowRight' && pickOf(curItem()) !== undefined) navigate(() => move(1));
   else if (e.key === 'ArrowLeft' && ui.q.i > 0) navigate(() => move(-1), true);
+});
+
+/* speed reading, front page: left and right turn to the episode before or after */
+document.addEventListener('keydown', e => {
+  if (ui.view !== 'read' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowLeft') RL.step(-1); else if (e.key === 'ArrowRight') RL.step(1); else return;
+  e.preventDefault();
+});
+
+/* speed reading, how to use it: space plays and stops, Esc leaves; Esc leaves the page on whether it works too */
+document.addEventListener('keydown', e => {
+  if (ui.view === 'why' && e.key === 'Escape') { app.querySelector('.navback').click(); return; }
+  if (ui.view !== 'how' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'Escape') app.querySelector('[data-act=how-skip]').click();
+  else if (e.key === ' ' && !e.target.closest('button,input')) { e.preventDefault(); RD.toggle(); }
+});
+
+/* speed reading: space plays and stops, left and right move by a sentence, Esc closes or goes back */
+document.addEventListener('keydown', e => {
+  if (ui.view !== 'rsvp' || e.metaKey || e.ctrlKey || e.altKey) return;
+  const act = a => { const b = document.querySelector(`[data-act=${a}]`); if (b) b.click(); };
+  if (sheet.innerHTML) { if (e.key === 'Escape') rdPanel(false); return; }
+  if (e.key === 'Escape') { if (RD.playing()) RD.stop(); else act('read'); }
+  else if (e.key === 'Tab') RD.stop();   // the buttons are hidden while it plays
+  else if (e.target.closest('input')) return;
+  else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); RD.toggle(); }
+  else if (e.key === 'ArrowLeft') RD.skip(-1);
+  else if (e.key === 'ArrowRight') RD.skip(1);
 });
 
 /* code from the LINE link: …/practice/?openExternalBrowser=1#CODE (or ?c=CODE), then take it out of the address bar */
