@@ -256,11 +256,11 @@ h2{font-size:18px;margin:0 0 12px}
    follows, they meet and rest at the middle of the top edge; 5.4 s a round. "ทบทวน" has the same light, standing still */
 .gl{display:none;position:absolute;inset:-1px;border-radius:23px;pointer-events:none;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--lit) 95%,transparent)) drop-shadow(0 0 9px color-mix(in srgb,var(--lit) 55%,transparent))}
 .lit .gl{display:block}
-.rg{position:absolute;inset:0;border-radius:inherit;padding:2px;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.rg i{position:absolute;left:-25%;top:50%;width:150%;aspect-ratio:1;margin-top:-75%}
-.rg .c{background:conic-gradient(from -78deg,transparent,var(--lit) 40deg,color-mix(in srgb,var(--lit) 40%,#fff) 78deg,var(--lit) 116deg,transparent 156deg)}
-.rg .w{background:conic-gradient(from -58deg,rgba(255,255,255,0),rgba(255,255,255,.55) 30deg,#fff 50deg,#fff 66deg,rgba(255,255,255,.55) 86deg,rgba(255,255,255,0) 116deg)}
-.go .rg i{will-change:transform}.go .rg .c{animation:run-c 5.4s linear infinite}.go .rg .w{animation:run-w 5.4s linear infinite}
+.glr{position:absolute;inset:0;border-radius:inherit;padding:2px;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.glr i{position:absolute;left:-25%;top:50%;width:150%;aspect-ratio:1;margin-top:-75%}
+.glr .c{background:conic-gradient(from -78deg,transparent,var(--lit) 40deg,color-mix(in srgb,var(--lit) 40%,#fff) 78deg,var(--lit) 116deg,transparent 156deg)}
+.glr .w{background:conic-gradient(from -58deg,rgba(255,255,255,0),rgba(255,255,255,.55) 30deg,#fff 50deg,#fff 66deg,rgba(255,255,255,.55) 86deg,rgba(255,255,255,0) 116deg)}
+.go .glr i{will-change:transform}.go .glr .c{animation:run-c 5.4s linear infinite}.go .glr .w{animation:run-w 5.4s linear infinite}
 @keyframes run-w{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.5,0,.6,.9)}40%{transform:rotate(360deg);animation-timing-function:cubic-bezier(.35,.2,.4,1)}72%,100%{transform:rotate(720deg)}}
 @keyframes run-c{0%{transform:rotate(120deg);animation-timing-function:cubic-bezier(.4,.1,.6,.9)}37%{transform:rotate(362deg);animation-timing-function:cubic-bezier(.35,.2,.4,1)}68%,86%{transform:rotate(720deg);animation-timing-function:cubic-bezier(.6,0,.8,.7)}100%{transform:rotate(840deg)}}
 /* a deep fill under the light, which drowned in the bright one */
@@ -344,10 +344,6 @@ body:has(.rl) #app{flex:1;display:flex}
 .rd-box>i{display:block;height:50%}
 .rd-txt{position:relative;max-width:720px;margin:0 auto;line-height:1.7}
 .rd-txt p{margin:0 0 .8em}
-.rd-stage.mark span{color:color-mix(in srgb,var(--ink) 32%,transparent);transition:color .12s}
-.rd-stage.mark span b{color:color-mix(in srgb,var(--acc) 48%,transparent)}
-.rd-stage.mark span.on{color:var(--ink)}
-.rd-stage.mark span.on b{color:var(--acc)}
 .rd-end{text-align:center}
 .rd-end h2{font-size:24px;margin:0 0 6px;color:var(--ink)}
 .rd-end p{margin:0;font-size:15px;color:var(--muted)}
@@ -691,6 +687,7 @@ const ui = {at:0, view:'code', q:null, sel:null, flash:null, err:'', sheet:false
 if (!S.hint || typeof S.hint !== 'object') S.hint = {};
 /* speed reading: the settings, and the place in each chapter (pos: episode → sentence id, or 'end'). On this device only */
 S.rd = Object.assign({wpm:200, mode:'serial', lines:1, per:1, big:48, txt:26, font:'serif', al:'center', slow:false}, S.rd);
+if (S.rd.mode !== 'scroll') S.rd.mode = 'serial';   // a device may still hold the highlight way, which is gone
 if (!S.rd.pos || typeof S.rd.pos !== 'object') S.rd.pos = {};
 const L4 = ['A','B','C','D'];
 const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -831,7 +828,7 @@ const offRows = () => Object.keys(CH_NAME).map(Number).filter(n => !CH.some(c =>
 const chRing = (done, total) => done >= total ? `<span class="pr ok" aria-hidden="true">${IC.ok}</span>`
   : `<span class="pr" aria-hidden="true"><svg viewBox="0 0 28 28"><circle class="t" cx="14" cy="14" r="11"/>${done ? `<circle class="f" cx="14" cy="14" r="11" pathLength="100" stroke-dasharray="${Math.max(4, Math.round(done / total * 100))} 100"/>` : ''}</svg></span>`;
 /* the light round a button on home */
-const GLOW = '<span class="gl" aria-hidden="true"><span class="rg"><i class="c"></i><i class="w"></i></span></span>';
+const GLOW = '<span class="gl" aria-hidden="true"><span class="glr"><i class="c"></i><i class="w"></i></span></span>';
 function homeView(){
   const st = stats(ITEMS), nx = firstOpen(), wr = st.wrong;
   /* short labels so the buttons fit one row on a phone; the chapter and item stay in the aria-label */
@@ -863,8 +860,9 @@ function reviewView(){
 }
 
 /* ---------- speed reading ("อ่านเร็ว" tab, brought over from the owner's admissim.com) ----------
-   Reads one long story at a speed in words per minute, an episode for each chapter, in three ways (S.rd.mode):
-   serial = a few words at a time in one spot (RSVP), mark = the whole text with one word lit, scroll = the text rolls up.
+   Reads one long story at a speed in words per minute, an episode for each chapter, in two ways (S.rd.mode):
+   serial = a few words at a time in one spot (RSVP), scroll = the text rolls up. (The owner had a third, the whole text with
+   one word highlighted, taken out on 2026-12-25.)
    An episode comes with the first item of its chapter (story: {book, title, recap, text: paragraphs of sentences}), so a
    reader has the episodes of the chapters they bought; the recap is for one who does not have the episode before.
    In a sentence, [word] is a word taught in that chapter (in the theme colour) and *words* are in italics. */
@@ -938,7 +936,7 @@ const RL = (() => {
 /* how to use it: three short things to do (ui.how), each done on the spot with the words running above. Comes up by itself the
    first time the tab is opened (until S.rd.how), and from the front page after that */
 const TAP = matchMedia('(pointer:fine)').matches ? 'คลิก' : 'แตะจอ';
-const RD_MODES = [['serial', 'ทีละคำ'], ['mark', 'ไฮไลต์'], ['scroll', 'เลื่อนจอ']];
+const RD_MODES = [['serial', 'ทีละคำ'], ['scroll', 'เลื่อนจอ']];
 const HOW = [['มองตรงกลางจอที่เดียว', 'คำจะขึ้นมาเองทีละคำ ตาไม่ต้องวิ่งซ้ายขวา'],
   ['ไม่อ่านออกเสียงในหัว', 'สมองเราไม่ต้องอ่านออกเสียงก็เข้าใจความหมายได้'],
   ['ค่อยๆ เร่งความเร็ว', 'ไม่กดดันตัวเองเกินไป']];
@@ -1013,7 +1011,7 @@ function rdSheet(){
 /* the player. Its parts change in place (render() only builds the page), as a word can change 16 times a second */
 const RD = (() => {
   let ch = 0, U = [], W = [], at0 = [], avg = 5, i = 0, on = false, end = false;
-  let tm = 0, due = 0, roll = null, lock = null, shown = '', spans = [], lit = null, fullH = 0, wide = 0, fit = {}, asked = {};
+  let tm = 0, due = 0, roll = null, lock = null, shown = '', spans = [], fullH = 0, wide = 0, fit = {}, asked = {};
   /* the how-to plays a piece of the story over and over, one word at a time */
   let demo = false;
   const P = () => demo ? {...S.rd, mode: 'serial', lines: 1, per: 1, al: 'center', big: innerWidth > 767 && innerHeight > 620 ? 92 : 58} : S.rd;
@@ -1057,15 +1055,6 @@ const RD = (() => {
       for (let k = 0, a = i; k < p.lines; k++, a += p.per) h += `<div>${a < b ? W.slice(a, Math.min(b, a + p.per)).map(w => w.h).join(' ') : '&nbsp;'}</div>`;
       el.innerHTML = h;
       for (const d of el.children) if (d.scrollWidth > d.clientWidth + 1) d.style.zoom = d.clientWidth / d.scrollWidth;
-    } else if (shown === 'mark') {
-      if (lit) lit.classList.remove('on');
-      lit = spans[i]; lit.classList.add('on');
-      /* the lit word stays near the middle: the text takes its new place at once and the move is played on the GPU */
-      const box = $('.rd-box'), y0 = box.scrollTop, d = line(i) - y0, H = box.clientHeight;
-      if (d > H * .12 || d < -H * .3) {
-        box.scrollTop = line(i);
-        if (on && !RM()) $('.rd-txt').animate([{translate: `0 ${box.scrollTop - y0}px`}, {translate: '0 0'}], {duration: 260, easing: GEASE});
-      }
     } else if (shown === 'scroll') $('.rd-box').scrollTop = line(i);
     if (!on) head();
   }
@@ -1075,7 +1064,7 @@ const RD = (() => {
     wide = innerWidth;
     if (!$('.rsv').classList.contains('set')) fullH = st.clientHeight;
     if (end) { shown = ''; st.className = 'rd-stage'; st.style.cssText = ''; st.innerHTML = `<div class="rd-end"><h2>อ่านจบตอนที่ ${ch} แล้ว</h2><p>${W.length.toLocaleString('en-US')} คำ</p>${story(ch + 1) ? `<button class="btn" data-rdch="${ch + 1}">อ่านตอนที่ ${ch + 1}</button>` : ''}</div>`; head(); return; }
-    shown = p.mode; lit = null;
+    shown = p.mode;
     st.className = 'rd-stage ' + p.mode;
     st.style.fontFamily = RD_FONT[p.font]; st.style.textAlign = p.al; st.style.fontSize = size().v + 'px';
     st.innerHTML = p.mode === 'serial' ? '<div class="rd-now"></div>'

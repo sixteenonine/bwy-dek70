@@ -151,6 +151,7 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     ok(/on = ui\.view === 'home' && S\.leds !== false/.test(sky) && /classList\.toggle\('lit', on\)/.test(sky) && /data-act="leds"/.test(html) && /\.lit \.gl\{display:block\}/.test(html), "แสงหน้าแรก: ขึ้นเฉพาะหน้าแรก และสวิตช์ไฟวิ่งปิดได้ทั้งแสงโค้งและแสงรอบปุ่ม");
     ok(/if \(on && !pend\) pend = requestAnimationFrame\(draw\)/.test(sky) && !/getContext|setInterval/.test(sky) && /mv\.style\.transform/.test(sky) && /rim\.style\.opacity/.test(sky), "แสงหน้าแรก: เลื่อนจอแล้วขยับแค่ transform/opacity ไม่เกินเฟรมละครั้ง");
     ok(skyCss && !/\d(vw|vh|dvh|svh)\b/.test(skyCss) && !/teal|#2DD4BF/i.test(skyCss), "แสงหน้าแรก: ขนาดในแสงเป็น % หรือ px (vw/vh ค้างใน Safari) และใช้สีหลักที่เลือก");
+    ok(/<span class="glr">/.test(html) && !/(^|\})\.rg\{[^}]*position:absolute/m.test(html) && /<label class="rg">/.test(html), "แสงรอบปุ่ม: ไม่ใช้ชื่อคลาสซ้ำกับแถบเลื่อนในแผงตั้งค่าการอ่าน (เคยทำให้แถบหาย)");
     ok((html.match(/\$\{GLOW\}<\/button>/g) || []).length === 3 && !/ทำครบแล้ว\$\{GLOW\}/.test(html), "แสงรอบปุ่ม: เริ่มทำ ทำต่อ และทบทวน (ไม่มีที่ปุ่ม ทำครบแล้ว)");
     const ring = (html.match(/\.hitfx i\{[^}]*\}/) || [""])[0];
     ok(/box-shadow:0 0 10px var\(--hc\),0 0 24px var\(--hc\)/.test(ring) && /animation:hitRing/.test(ring) && !/\.hitfx span\{/.test(html), "วงแสงรอบปุ่ม: แสงฟุ้งติดอยู่กับวงที่ขยายด้วย inset (แบบขยายด้วย scale ทำให้แสงยืด เจ้าของร้านไม่เอา)");
@@ -177,8 +178,8 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     ok(rdText(3)[0].startsWith("A ") && rdText(5).length === 0 && rd.rdUnits(2)[1].id === rd.rdUnits(3)[0].id,
       "อ่านเร็ว: ย่อเรื่องก่อนหน้าโชว์เฉพาะคนที่ไม่มีบทก่อนหน้า บทที่ยังไม่มีเรื่องไม่พัง");
     ok(rd.rdUnits(2).map((u, k, U) => rd.rdRest(U, k)).join() === "2,1,2,2", "อ่านเร็ว: จบประโยคพัก 1 คำ จบย่อหน้าพัก 2 คำ");
-    ok(/data-act="read"/.test(html) && /v === 'read' \? readView\(\) : v === 'rsvp' \? rsvpView\(\)/.test(html) && /min="50" max="1000"|rdRange\('wpm', 50, 1000, 10/.test(html) && ["serial", "mark", "scroll"].every(m => html.includes(`['${m}', '`)),
-      "อ่านเร็ว: มีแท็บ ตัวอ่าน 3 แบบ ตั้งความเร็ว 50–1000 คำ/นาที");
+    ok(/data-act="read"/.test(html) && /v === 'read' \? readView\(\) : v === 'rsvp' \? rsvpView\(\)/.test(html) && /min="50" max="1000"|rdRange\('wpm', 50, 1000, 10/.test(html) && html.includes("const RD_MODES = [['serial', 'ทีละคำ'], ['scroll', 'เลื่อนจอ']];") && !/ไฮไลต์|'mark'|rd-stage\.mark/.test(html) && html.includes("if (S.rd.mode !== 'scroll') S.rd.mode = 'serial';"),
+      "อ่านเร็ว: มีแท็บ ตัวอ่าน 2 แบบ (ไม่มีไฮไลต์ เครื่องที่เคยเลือกไว้กลับเป็นทีละคำ) ตั้งความเร็ว 50–1000 คำ/นาที");
     ok(/<div class="wrap rl"><header class="top">.*<span class="badge">อยู่ระหว่างพัฒนา<\/span><\/header>/.test(html), "อ่านเร็ว: หัวแท็บมีป้าย อยู่ระหว่างพัฒนา");
     ok(rd.rdEps().map(e => e.n + (e.off ? "-" : "+")).join() === "1-,2+,3+", "อ่านเร็ว: หน้าเลือกตอนมีทุกตอน ตอนของบทที่ไม่ได้ซื้ออ่านไม่ได้ บทที่ซื้อแต่ยังไม่มีเรื่องไม่โชว์");
     const rdAt = (last, pos) => { rdS.rd = { last, pos }; return rd.rdNow(); };
