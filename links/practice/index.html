@@ -273,9 +273,10 @@ body:has(.rl) #app{flex:1;display:flex}
 .rl-ep h2 span{color:color-mix(in srgb,var(--ink) 22%,transparent)}
 .rl-ep.on h2 span{color:var(--ink);transition:color .3s ease calc(200ms + var(--k)*var(--beat))}
 .rl-ep p{margin:20px 0 0;font-size:15px;color:var(--muted);text-wrap:balance}
-.rl-ep p b{font-weight:600;color:var(--acc)}
-.rl-go{display:inline-flex;align-items:center;gap:10px;height:56px;margin-top:36px;padding:0 30px;border-radius:28px;background:var(--pri);color:var(--pri-ink);font-size:17px;font-weight:600;transition:transform .15s}
-.rl-go small{font-size:15px;font-weight:400;opacity:.66}
+.rl-act{display:flex;justify-content:center;gap:10px;margin-top:36px}
+.rl-go{display:inline-flex;align-items:center;height:56px;padding:0 28px;white-space:nowrap;border-radius:28px;background:var(--pri);color:var(--pri-ink);font-size:17px;font-weight:600;transition:transform .15s}
+.rl-go.ask{padding:0 20px;background:none;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);font-size:16px;font-weight:500}
+@media(max-width:359px){.rl-act{gap:8px}.rl-go{padding:0 20px;font-size:16px}.rl-go.ask{padding:0 14px;font-size:15px}}
 .rl-go:active{transform:scale(.97)}
 .rl-sea{position:relative;flex:none;height:72px}
 .rl-sea::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line2)}
@@ -296,9 +297,9 @@ body:has(.rl) #app{flex:1;display:flex}
 .rl-pg p{margin:0;min-width:190px;text-align:center;font-size:15px;line-height:1.45;color:var(--ink)}
 .rl-pg i{display:block;font:400 14px/1.4 Literata,Georgia,serif;color:var(--muted)}
 .rl-none{margin:auto;padding:24px;text-align:center;color:var(--muted)}
-@media(min-width:768px) and (min-height:621px){.rl-ep p{margin-top:26px;font-size:18px}.rl-go{height:62px;margin-top:44px;padding:0 36px;border-radius:31px;font-size:19px}.rl-go small{font-size:17px}.rl-how{margin-top:14px;font-size:17px}.rl-pg p{min-width:240px;font-size:17px}.rl-pg i{font-size:16px}}
-@media(max-height:620px){.rl{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.rl-ep{padding:12px 24px}.rl-ep h2{font-size:36px}.rl-ep p{margin-top:14px}.rl-go{height:52px;margin-top:24px}.rl-how{margin-top:4px}.rl-sea{height:48px}.rl-pg i{display:none}}
-@media(max-height:480px){.rl-ep{padding:8px 24px}.rl-ep h2{font-size:34px;max-width:none}.rl-ep p{margin-top:8px}.rl-ep p br{display:none}.rl-go{height:48px;margin-top:14px}.rl-how{height:36px}.rl-sea{height:40px}.rl-pg{display:none}}
+@media(min-width:768px) and (min-height:621px){.rl-ep p{margin-top:26px;font-size:18px}.rl-act{margin-top:44px;gap:14px}.rl-go{height:62px;padding:0 36px;border-radius:31px;font-size:19px}.rl-go.ask{padding:0 28px;font-size:18px}.rl-how{margin-top:14px;font-size:17px}.rl-pg p{min-width:240px;font-size:17px}.rl-pg i{font-size:16px}}
+@media(max-height:620px){.rl{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.rl-ep{padding:12px 24px}.rl-ep h2{font-size:36px}.rl-ep p{margin-top:14px}.rl-act{margin-top:24px}.rl-go{height:52px}.rl-how{margin-top:4px}.rl-sea{height:48px}.rl-pg i{display:none}}
+@media(max-height:480px){.rl-ep{padding:8px 24px}.rl-ep h2{font-size:34px;max-width:none}.rl-ep p{margin-top:8px}.rl-ep p br{display:none}.rl-act{margin-top:14px}.rl-go{height:48px}.rl-how{height:36px}.rl-sea{height:40px}.rl-pg{display:none}}
 @media(prefers-reduced-motion:reduce){.rl-ep.on h2 span,.rl-go{transition:none}}
 /* speed reading: the reader. While it plays only the words are on screen; a tap anywhere stops it and brings the rest back */
 .rsv{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);background:var(--bg);font-family:Prompt,Anuphan,"Noto Sans Thai",system-ui,sans-serif;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -365,9 +366,31 @@ input[data-rd]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:5
 .how-say p{margin:8px 0 0;font-size:16px;line-height:1.6;color:var(--text);text-wrap:balance}
 .how-body .rl-go{justify-content:center;min-width:200px;margin-top:20px}
 @media(min-width:768px) and (min-height:621px){.how-body{max-width:520px;padding-bottom:64px}.how-say{min-height:116px;margin-top:20px}.how-say h2{font-size:38px}.how-say p{margin-top:12px;font-size:19px}.how .rd-tip{font-size:16px}}
-@media(min-width:768px) and (min-height:621px) and (max-height:820px){.rl-ep{padding:12px 24px}.rl-ep h2{font-size:62px}.rl-ep p{margin-top:14px}.rl-go{height:56px;margin-top:24px}.rl-how{margin-top:4px}.rl-sea{height:52px}.how-body{padding-bottom:28px}.how-say{min-height:104px;margin-top:8px}}
+@media(min-width:768px) and (min-height:621px) and (max-height:820px){.rl-ep{padding:12px 24px}.rl-ep h2{font-size:62px}.rl-ep p{margin-top:14px}.rl-act{margin-top:24px}.rl-go{height:56px}.rl-how{margin-top:4px}.rl-sea{height:52px}.how-body{padding-bottom:28px}.how-say{min-height:104px;margin-top:8px}}
 @media(max-height:620px){.how-say h2{font-size:24px}.how-say p{margin-top:4px;font-size:15px}.how-say{min-height:64px;margin-top:0}.how-body{padding-bottom:16px}.how-body .rl-go{margin-top:12px}}
 @media(max-height:480px){.how-body{flex-direction:row;gap:24px;max-width:760px;text-align:left}.how-say{flex:1;min-height:0;order:-1}.how-slot{width:230px;min-height:0}.how-slot:empty{display:none}.how-body .rl-go{min-width:0;margin:0;white-space:nowrap}}
+/* speed reading: does it really work. The answer first, then a finding at a time with the paper it comes from */
+.why{max-width:620px;padding:8px 20px calc(56px + env(safe-area-inset-bottom))}
+.why .navback{width:44px;height:44px;margin:0 0 0 -12px}
+.why h1{margin:28px 0 0;font-size:34px;font-weight:600;line-height:1.25;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.why .ans{margin:12px 0 0;font-size:19px;line-height:1.6;color:var(--ink);text-wrap:pretty}
+.why section{margin-top:52px}
+.why h2{margin:0;font-size:22px;font-weight:600;line-height:1.4;color:var(--ink);text-wrap:balance}
+.why section p{margin:8px 0 0;font-size:16px;line-height:1.75;color:var(--text);text-wrap:pretty}
+.why section p span{white-space:nowrap}
+.why section a{display:inline-block;margin-top:8px;padding:6px 0;font-size:14px;line-height:1.5;color:var(--muted);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
+.why section a:hover{color:var(--ink)}
+.why .rl-go{margin-top:28px}
+/* the five speeds that were tested, as lamps on the horizon of the front page: lit where the text was still understood */
+.wpm{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin:26px 0 20px;text-align:center;font-size:14px;line-height:1.45;color:var(--text)}
+.wpm::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--line2)}
+.wpm b{position:relative;display:grid;justify-items:center;gap:10px;font-size:17px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.wpm b::before{content:"";width:13px;height:13px;margin:3px 0;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px var(--bg),0 0 18px 5px color-mix(in srgb,var(--acc) 40%,transparent)}
+.wpm .dim{font-weight:400;color:var(--muted)}
+.wpm .dim::before{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--muted),0 0 0 5px var(--bg)}
+.wpm span{margin-top:4px;padding:0 4px}
+.wpm span:first-of-type{grid-column:1/4}.wpm span:last-of-type{grid-column:4/6}
+@media(min-width:768px){.why{padding-top:24px}.why h1{margin-top:36px;font-size:46px}.why .ans{font-size:22px}.why section{margin-top:64px}.why h2{font-size:26px}.why section p{font-size:18px}.why section a,.wpm{font-size:15px}}
 /* speed reading: settings. No dark shade, and the reader gets the room above the panel, so every change shows as it is made */
 .sheet.rds .shade{background:none}
 .sheet.rds .panel{max-width:520px;display:grid;gap:14px;box-shadow:0 -14px 44px rgba(0,0,0,.2)}
@@ -851,9 +874,9 @@ function readView(){
     if (!st) return `<section class="rl-ep" aria-label="ตอนที่ ${n}"><h2><span style="--k:0">ตอนที่ ${n}</span></h2><p>มากับบท ${esc(chName(n))} ซึ่งไม่มีในชุดที่ซื้อ</p></section>`;
     const U = rdUnits(n), at = S.rd.pos[n], from = at === 'end' ? 0 : Math.max(0, U.findIndex(u => u.id === at));
     const mins = Math.max(1, Math.round(U.reduce((a, u, k) => k < from ? a : a + u.w.length + rdRest(U, k), 0) / S.rd.wpm));
-    const go = at === 'end' ? 'อ่านอีกครั้ง' : from ? 'อ่านต่อ' : 'เริ่มอ่าน', t = `${from ? 'อีก ' : ''}${mins} นาที`;
+    const go = at === 'end' ? 'อ่านอีกครั้ง' : from ? 'อ่านต่อ' : 'เริ่มอ่าน', t = from ? `อีก ${mins} นาทีจบตอน` : `อ่านจบใน ${mins} นาที`;
     return `<section class="rl-ep" aria-label="ตอนที่ ${n}"><h2 lang="en">${st.title.split(' ').map((w, k) => `<span style="--k:${k}">${esc(w)}</span>`).join(' ')}</h2>
-      <p>ฝึกอ่านเร็วด้วยเรื่องภาษาอังกฤษ <br>คำ<b>สีนี้</b>คือศัพท์บท ${esc(chName(n))}</p><button class="rl-go" data-rdch="${n}" aria-label="${go} ตอนที่ ${n} ${t}">${go}<small>${t}</small></button><button class="rl-how" data-act="how">วิธีใช้</button></section>`;
+      <p>ฝึกอ่านเร็วด้วยเรื่องภาษาอังกฤษ <br>${t}</p><div class="rl-act"><button class="rl-go" data-rdch="${n}" aria-label="${go} ตอนที่ ${n}">${go}</button><button class="rl-go ask" data-act="why">มันได้ผลจริงเหรอ?</button></div><button class="rl-how" data-act="how">วิธีใช้</button></section>`;
   };
   const lamp = ({n, st}, k) => `<button data-rl="${k}" class="${!st ? 'off' : S.rd.pos[n] === 'end' ? 'lit' : ''}" aria-label="ตอนที่ ${n}${st ? ' ' + esc(st.title) : ' ไม่มีในชุดที่ซื้อ'}${S.rd.pos[n] === 'end' ? ' อ่านจบแล้ว' : ''}"><i></i></button>`;
   return `<div class="wrap rl"><header class="top"><div class="brand">BearWithYou<span>.</span></div><span class="badge">อยู่ระหว่างพัฒนา</span></header>
@@ -890,8 +913,8 @@ const RL = (() => {
 const TAP = matchMedia('(pointer:fine)').matches ? 'คลิก' : 'แตะจอ';
 const RD_MODES = [['serial', 'ทีละคำ'], ['mark', 'ไฮไลต์'], ['scroll', 'เลื่อนจอ']];
 const HOW = [['มองตรงกลางจอที่เดียว', 'คำจะขึ้นมาเองทีละคำ ตาไม่ต้องวิ่งซ้ายขวา'],
-  ['อย่าอ่านออกเสียงในหัว', 'เห็นคำแล้วนึกความหมายเลย'],
-  ['ค่อยๆ เร่งความเร็ว', 'เลื่อนขึ้นทีละนิด เท่าที่ยังอ่านรู้เรื่อง']];
+  ['ไม่อ่านออกเสียงในหัว', 'สมองเราไม่ต้องอ่านออกเสียงก็เข้าใจความหมายได้'],
+  ['ค่อยๆ เร่งความเร็ว', 'ไม่กดดันตัวเองเกินไป']];
 function howView(){
   return `<div class="rsv how" data-act="rd-play"><header class="nav" data-act="rd-none"><button class="navback" data-act="how-back" aria-label="กลับ" title="กลับ">${IC.back}</button>
       <div class="navc"><h1 class="navt">อ่านเร็ว <small>อยู่ระหว่างพัฒนา</small></h1><span class="nbar"><i id="how-bar"></i></span></div><button class="how-skip" data-act="how-skip">ข้าม</button></header>
@@ -908,6 +931,29 @@ function howStep(k){
   q('.how-skip').style.visibility = last ? 'hidden' : '';
   if (last) { go.dataset.rdch = ui.at; go.textContent = `เริ่มอ่านตอนที่ ${ui.at}`; } else { delete go.dataset.rdch; go.textContent = 'ต่อไป'; }
 }
+/* does it really work. Every number is out of the paper linked under it (read 2026-12-25), and what speaks against it is there too:
+   change a line only with the paper at hand */
+function whyView(){
+  const src = (url, t) => `<a href="${url}" target="_blank" rel="noopener">${t}</a>`;
+  return `<main class="wrap why"><button class="navback" data-act="read" aria-label="กลับ" title="กลับ">${IC.back}</button>
+    <h1>มันได้ผลจริงเหรอ?</h1><p class="ans">ได้ผล ถ้าไม่เร่งจนอ่านไม่รู้เรื่อง และฝึกบ่อยๆ</p>
+    <section><h2>ตาไม่ต้องวิ่ง เลยอ่านได้ไวขึ้น</h2>
+      <p>ในห้องทดลอง คน 13 คนอ่านแบบคำขึ้น<span>ทีละคำ</span>ได้เฉลี่ย 1,171 คำ/นาที ส่วนแบบหน้าหนังสือปกติได้ 303 คำ/นาที</p>
+      ${src('https://doi.org/10.1016/0042-6989(92)90032-E', 'Rubin และ Turano ปี 1992 วารสาร Vision Research')}</section>
+    <section><h2>ไม่เกิน 350 คำ/นาที ยังเข้าใจเหมือนอ่านปกติ</h2>
+      <p>ทดลองกับ 209 คน เทียบการอ่านปกติกับแบบคำขึ้น<span>ทีละคำ</span> 5 ความเร็ว</p>
+      <div class="wpm" role="img" aria-label="ที่ 250 300 และ 350 คำต่อนาที เข้าใจไม่ต่างจากอ่านปกติ ที่ 400 และ 450 เข้าใจน้อยลง"><b>250</b><b>300</b><b>350</b><b class="dim">400</b><b class="dim">450</b><span>เข้าใจไม่ต่างจากอ่านปกติ</span><span>เข้าใจน้อยลง</span></div>
+      ${src('https://doi.org/10.1504/IJHFE.2018.096118', 'Di Nocera, Ricciardi และ Juola ปี 2018 วารสาร International Journal of Human Factors and Ergonomics')}</section>
+    <section><h2>ฝึกต่อเนื่องแล้วไวขึ้นจริง</h2>
+      <p>นักศึกษาเวียดนามที่ฝึกอ่านภาษาอังกฤษแบบจับเวลา 20 เรื่อง อ่านเรื่องอื่นไวขึ้นเฉลี่ย 48 คำ/นาที กลุ่มที่ไม่ได้ฝึกไวขึ้น 15 และคนที่ฝึกส่วนใหญ่ไม่ได้เข้าใจน้อยลง</p><p>งานนี้ฝึกกับบทอ่านปกติ ไม่ใช่แบบคำขึ้น<span>ทีละคำ</span></p>
+      ${src('https://doi.org/10.26686/wgtn.12543422', 'Tran และ Nation ปี 2014 วารสาร Electronic Journal of Foreign Language Teaching')}</section>
+    <section><h2>แต่ไม่ได้ทำให้ไวขึ้น 2–3 เท่า</h2>
+      <p>นักวิจัยที่รวบรวมงานเรื่องอ่านเร็วบอกว่า ยิ่งเร่งยิ่งเข้าใจน้อยลง ทางที่ไวขึ้นแล้วยังเข้าใจดี คืออ่านบ่อยๆ และรู้ศัพท์ให้เยอะขึ้น</p>
+      ${src('https://doi.org/10.1177/1529100615623267', 'Rayner และทีม ปี 2016 วารสาร Psychological Science in the Public Interest')}</section>
+    <section><h2>เริ่มแบบนี้ได้เลย</h2>
+      <p>เริ่มที่ 200 คำ/นาที แล้วค่อยๆ ขยับ ไม่ต้องเกิน 350 ประโยคไหนไม่ทัน กดย้อนประโยคได้ แต่ละคนอาจได้ผลไม่เท่ากัน</p>
+      <button class="rl-go" data-rdch="${ui.at}">อ่านตอนที่ ${ui.at}</button></section></main>`;
+}
 const rdFill = (v, lo, hi) => (hi > lo ? (v - lo) / (hi - lo) * 100 : 100) + '%';
 const rdRange = (k, lo, hi, step, v, label) => `<input type="range" min="${lo}" max="${hi}" step="${step}" value="${v}" data-rd="${k}" style="--f:${rdFill(v, lo, hi)}"${label ? ` aria-label="${label}"` : ''}>`;
 const rdSpeed = () => `<label class="rd-sp">ความเร็ว <b data-rdv="wpm">${S.rd.wpm}</b> คำ/นาที${rdRange('wpm', 50, 1000, 10, S.rd.wpm, 'ความเร็ว คำต่อนาที')}</label>`;
@@ -916,7 +962,7 @@ function rsvpView(){
   const b = (act, ic, label, c = '') => `<button class="rd-b${c}" data-act="${act}"${c ? ` aria-label="${label}" title="${label}">${ic}` : `>${ic}<small>${label}</small>`}</button>`;
   return `<div class="rsv${S.rd.tap > 2 ? ' know' : ''}" data-act="rd-play"><header class="nav rd-ui"><button class="navback" data-act="read" aria-label="กลับ" title="กลับ">${IC.back}</button>
       <div class="navc"><span class="navt">ตอนที่ ${ui.rd} <small id="rd-n"></small></span><span class="nbar"><i id="rd-bar"></i></span></div><span></span></header>
-    <div class="rd-stage"></div><p class="rd-cue rd-ui">มองตรงกลาง อย่าอ่านออกเสียงในหัว</p><p class="rd-tip">${TAP}เพื่อหยุด</p>
+    <div class="rd-stage"></div><p class="rd-cue rd-ui">มองตรงกลาง ไม่อ่านออกเสียงในหัว</p><p class="rd-tip">${TAP}เพื่อหยุด</p>
     <div class="rd-ctl rd-ui" data-act="rd-none">${rdSeg('mode', 'วิธีอ่าน', RD_MODES)}${rdSpeed()}
       <div class="rd-row">${b('rd-top', IC.redo, 'เริ่มใหม่')}${b('rd-prev', IC.sprev, 'ย้อน<i>ประโยค</i>')}${b('rd-play', IC.play, 'เล่น', ' play')}${b('rd-next', IC.snext, 'ข้าม<i>ประโยค</i>')}${b('rd-set', IC.gear, 'ตั้งค่า')}</div></div></div>`;
 }
@@ -1290,16 +1336,16 @@ function sheetView(){
 function render(){
   const v = ui.view;
   RD.leave();
-  app.innerHTML = v === 'code' ? gateView() : v === 'home' ? homeView() : v === 'review' ? reviewView() : v === 'mock' ? mockView() : v === 'read' ? readView() : v === 'rsvp' ? rsvpView() : v === 'how' ? howView() : v === 'out' ? outView() : v === 'quiz' ? quizView() : '';
+  app.innerHTML = v === 'code' ? gateView() : v === 'home' ? homeView() : v === 'review' ? reviewView() : v === 'mock' ? mockView() : v === 'read' ? readView() : v === 'rsvp' ? rsvpView() : v === 'how' ? howView() : v === 'why' ? whyView() : v === 'out' ? outView() : v === 'quiz' ? quizView() : '';
   sheet.innerHTML = ui.sheet && v === 'quiz' ? sheetView() : '';
   if (v === 'rsvp') RD.mount(ui.rd);
   if (v === 'read') RL.mount();
-  if (v === 'how') { ui.at = ui.at || rdNow(); RD.mount(CH.map(c => c.n).find(story), true); howStep(0); }
+  if (v === 'how') { RD.mount(CH.map(c => c.n).find(story), true); howStep(0); }
   ui.flash = null;
   fadeIn();
   try { LED.sync(); } catch (e) {}
 }
-function goView(v){ ui.view = v; ui.sheet = false; ui.arm = false; render(); scrollTo(0, 0); }
+function goView(v){ if (v === 'how' || v === 'why') ui.at = ui.at || rdNow(); ui.view = v; ui.sheet = false; ui.arm = false; render(); scrollTo(0, 0); }
 let navBusy = false, navFade = false, navDir = 'fwd';
 const pageEl = () => app.querySelector('.qv,.wrap,.gate,.rsv');
 function navigate(fn, back){
@@ -1729,8 +1775,8 @@ document.addEventListener('click', e => {
   switch (d.act) {
     case 'home': navigate(() => goView('home'), true); break;
     case 'mock': navigate(() => goView('mock')); break;
-    case 'read': { RD.stop(); const how = ui.view !== 'rsvp' && !S.rd.how && rdNow(); navigate(() => goView(how ? 'how' : 'read'), ui.view === 'rsvp'); break; }
-    case 'how': ui.at = RL.now(); navigate(() => goView('how')); break;
+    case 'read': { RD.stop(); const back = ui.view === 'rsvp' || ui.view === 'why', how = !back && !S.rd.how && rdNow(); navigate(() => goView(how ? 'how' : 'read'), back); break; }
+    case 'how': case 'why': ui.at = RL.now(); navigate(() => goView(d.act)); break;
     case 'how-next': howStep(ui.how + 1); break;
     case 'how-back': if (ui.how) { howStep(ui.how - 1); break; }   // from the first step, out
     case 'how-skip': S.rd.how = 1; save(); navigate(() => goView('read'), true); break;
@@ -1799,8 +1845,9 @@ document.addEventListener('keydown', e => {
   e.preventDefault();
 });
 
-/* speed reading, how to use it: space plays and stops, Esc leaves */
+/* speed reading, how to use it: space plays and stops, Esc leaves; Esc leaves the page on whether it works too */
 document.addEventListener('keydown', e => {
+  if (ui.view === 'why' && e.key === 'Escape') { app.querySelector('.navback').click(); return; }
   if (ui.view !== 'how' || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'Escape') app.querySelector('[data-act=how-skip]').click();
   else if (e.key === ' ' && !e.target.closest('button,input')) { e.preventDefault(); RD.toggle(); }

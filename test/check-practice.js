@@ -181,14 +181,22 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     ok([rdAt(0, {}), rdAt(3, { 3: "-1.0" }), rdAt(2, { 2: "end" }), rdAt(3, { 3: "end" }), rdAt(1, {})].join() === "2,3,3,3,2", "อ่านเร็ว: เปิดมาที่ตอนที่อ่านค้างไว้ อ่านจบแล้วเปิดตอนถัดไปที่ซื้อ");
     // วิธีใช้: ขึ้นเองครั้งแรกที่เปิดแท็บ เป็นคำสั่งสั้นๆ 3 ขั้นที่ทำตามได้ทันที แล้วเปิดดูซ้ำได้จากหน้าแรก
     const how = (html.match(/const HOW = [\s\S]*?function howView\(\)\{[\s\S]*?\n(?=const rdFill)/) || [""])[0];
-    ok(/ui\.view !== 'rsvp' && !S\.rd\.how && rdNow\(\); navigate\(\(\) => goView\(how \? 'how' : 'read'\)/.test(html) && /class="rl-how" data-act="how">วิธีใช้</.test(html) && /case 'how-skip': S\.rd\.how = 1; save\(\)/.test(html),
+    ok(/const back = ui\.view === 'rsvp' \|\| ui\.view === 'why', how = !back && !S\.rd\.how && rdNow\(\); navigate\(\(\) => goView\(how \? 'how' : 'read'\)/.test(html) && /class="rl-how" data-act="how">วิธีใช้</.test(html) && /case 'how-skip': S\.rd\.how = 1; save\(\)/.test(html),
       "อ่านเร็ว: วิธีใช้ขึ้นเองครั้งแรก ข้ามได้ ไม่ขึ้นซ้ำ และเปิดดูใหม่ได้จากหน้าแรก");
     const howSteps = new Function((how.match(/const HOW = [\s\S]*?\]\];/) || ["const HOW = [];"])[0] + " return HOW;")();
-    ok(howSteps.map(x => x[0]).join("|") === "มองตรงกลางจอที่เดียว|อย่าอ่านออกเสียงในหัว|ค่อยๆ เร่งความเร็ว" && howSteps.every(x => x[0].length <= 25 && x[1].length <= 45) && /last \? rdSpeed\(\)/.test(how) && ["อยู่ระหว่างพัฒนา", 'data-act="how-skip"'].every(t => how.includes(t)),
-      "อ่านเร็ว: วิธีใช้เป็นคำสั่งสั้นๆ 3 ขั้น (มองตรงกลาง / อย่าอ่านออกเสียงในหัว / เร่งความเร็ว) ขั้นสุดท้ายมีแถบให้เลื่อน มีป้ายอยู่ระหว่างพัฒนา");
+    ok(howSteps.map(x => x[0]).join("|") === "มองตรงกลางจอที่เดียว|ไม่อ่านออกเสียงในหัว|ค่อยๆ เร่งความเร็ว" && howSteps[1][1] === "สมองเราไม่ต้องอ่านออกเสียงก็เข้าใจความหมายได้" && howSteps[2][1] === "ไม่กดดันตัวเองเกินไป" && howSteps.every(x => x[0].length <= 25 && x[1].length <= 50) && /last \? rdSpeed\(\)/.test(how) && ["อยู่ระหว่างพัฒนา", 'data-act="how-skip"'].every(t => how.includes(t)),
+      "อ่านเร็ว: วิธีใช้เป็นคำสั่งสั้นๆ 3 ขั้น (มองตรงกลาง / ไม่อ่านออกเสียงในหัว / เร่งความเร็ว) ขั้นสุดท้ายมีแถบให้เลื่อน มีป้ายอยู่ระหว่างพัฒนา");
     ok(/function keep\(\)\{ if \(demo \|\| /.test(html), "อ่านเร็ว: ตัวอย่างในวิธีใช้ไม่ไปขยับที่คั่นหนังสือ");
+    // มันได้ผลจริงเหรอ?: ปุ่มอยู่ข้างเริ่มอ่าน เปิดหน้างานวิจัย ทุกข้อมีลิงก์ไปตัวงานจริง
+    ok(/<div class="rl-act"><button class="rl-go" data-rdch="[^>]*>\$\{go\}<\/button><button class="rl-go ask" data-act="why">มันได้ผลจริงเหรอ\?<\/button><\/div>/.test(html) && !html.includes("<b>สีนี้</b>"),
+      "อ่านเร็ว: หน้าแรกมีปุ่ม มันได้ผลจริงเหรอ? ข้างเริ่มอ่าน และไม่มีบรรทัดคำสีนี้คือศัพท์บท");
+    const why = (html.match(/function whyView\(\)\{[\s\S]*?\n\}/) || [""])[0];
+    ok(["10.1016/0042-6989(92)90032-E", "10.1504/IJHFE.2018.096118", "10.26686/wgtn.12543422", "10.1177/1529100615623267"].every(d => why.includes("src('https://doi.org/" + d + "'")) && (why.match(/<section>/g) || []).length === 5 && /rel="noopener"/.test(why),
+      "อ่านเร็ว: หน้างานวิจัยมี 4 งาน แต่ละงานมีลิงก์ DOI ไปตัวจริง");
+    ok(["1,171", "303", "209 คน", "ไม่เกิน 350", "เข้าใจน้อยลง", "ไม่ใช่แบบคำขึ้น", "แต่ไม่ได้ทำให้ไวขึ้น 2–3 เท่า"].every(t => why.includes(t)) && /v === 'why' \? whyView\(\)/.test(html) && /case 'how': case 'why': ui\.at = RL\.now\(\)/.test(html),
+      "อ่านเร็ว: หน้างานวิจัยบอกตัวเลขตามงานจริงและบอกข้อจำกัดด้วย กลับมาที่ตอนเดิม");
     const rsvp = (html.match(/function rsvpView\(\)\{[\s\S]*?\n\}/) || [""])[0];
-    ok(/<p class="rd-tip">\$\{TAP\}เพื่อหยุด<\/p>/.test(rsvp) && /rdSeg\('mode', 'วิธีอ่าน', RD_MODES\)/.test(rsvp) && rsvp.includes("อย่าอ่านออกเสียงในหัว") && ["เริ่มใหม่", "ย้อน<i>ประโยค</i>", "ข้าม<i>ประโยค</i>", "ตั้งค่า"].every(t => rsvp.includes(t)),
+    ok(/<p class="rd-tip">\$\{TAP\}เพื่อหยุด<\/p>/.test(rsvp) && /rdSeg\('mode', 'วิธีอ่าน', RD_MODES\)/.test(rsvp) && rsvp.includes("ไม่อ่านออกเสียงในหัว") && ["เริ่มใหม่", "ย้อน<i>ประโยค</i>", "ข้าม<i>ประโยค</i>", "ตั้งค่า"].every(t => rsvp.includes(t)),
       "อ่านเร็ว: หน้าอ่านเลือกวิธีอ่านได้เลย ปุ่มมีชื่อ ตอนเล่นบอกว่าหยุดยังไง");
     ok(/due \+= took\(i, b\)/.test(html) && /document\.hidden\) stop\(\)/.test(html) && /S\.owner = S\.code; S\.rd\.pos = \{\}/.test(html),
       "อ่านเร็ว: จับเวลาจากกำหนดเดิม (ความเร็วไม่เพี้ยนสะสม) สลับแอปแล้วหยุด เปลี่ยน ID แล้วเริ่มนับที่อ่านใหม่");
