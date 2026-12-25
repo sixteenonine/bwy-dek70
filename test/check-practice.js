@@ -191,10 +191,13 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     ok(/<div class="rl-act"><button class="rl-go" data-rdch="[^>]*>\$\{go\}<\/button><button class="rl-go ask" data-act="why">มันได้ผลจริงเหรอ\?<\/button><\/div>/.test(html) && !html.includes("<b>สีนี้</b>"),
       "อ่านเร็ว: หน้าแรกมีปุ่ม มันได้ผลจริงเหรอ? ข้างเริ่มอ่าน และไม่มีบรรทัดคำสีนี้คือศัพท์บท");
     const why = (html.match(/function whyView\(\)\{[\s\S]*?\n\}/) || [""])[0];
-    ok(["10.1016/0042-6989(92)90032-E", "10.1504/IJHFE.2018.096118", "10.26686/wgtn.12543422", "10.1177/1529100615623267"].every(d => why.includes("src('https://doi.org/" + d + "'")) && (why.match(/<section>/g) || []).length === 5 && /rel="noopener"/.test(why),
-      "อ่านเร็ว: หน้างานวิจัยมี 4 งาน แต่ละงานมีลิงก์ DOI ไปตัวจริง");
-    ok(["1,171", "303", "209 คน", "ไม่เกิน 350", "เข้าใจน้อยลง", "ไม่ใช่แบบคำขึ้น", "แต่ไม่ได้ทำให้ไวขึ้น 2–3 เท่า"].every(t => why.includes(t)) && /v === 'why' \? whyView\(\)/.test(html) && /case 'how': case 'why': ui\.at = RL\.now\(\)/.test(html),
-      "อ่านเร็ว: หน้างานวิจัยบอกตัวเลขตามงานจริงและบอกข้อจำกัดด้วย กลับมาที่ตอนเดิม");
+    ok(["10.26686/wgtn.12543422", "10.1016/0042-6989(92)90032-E", "10.1504/IJHFE.2018.096118", "10.65961/ajelt-2010-1-006", "10.1177/1529100615623267"].every(d => why.includes("src('https://doi.org/" + d + "'")) && (why.match(/<section>/g) || []).length === 7 && /rel="noopener"/.test(why),
+      "อ่านเร็ว: หน้างานวิจัยมี 5 งาน แต่ละงานมีลิงก์ DOI ไปตัวจริง");
+    const bars = [...why.matchAll(/bar\('[^']*', '[^']*', (\d+), (\d+)\)/g)].map(m => [+m[1], +m[2]]);
+    ok(bars.length === 2 && bars.every(([w, m]) => Math.round(5000 / w) === m) && why.includes(`เร็วขึ้น ${bars[0][1] - bars[1][1]} นาที`) && why.includes(`จาก ${bars[0][0]} เป็น ${bars[1][0]}`),
+      "อ่านเร็ว: เวลาอ่านข้อสอบ 5,000 คำ ก่อนและหลังฝึก คิดเลขตรงกับความเร็วในงานวิจัย");
+    ok(["1,171", "303", "209 คน", "ไม่เกิน 350", "เข้าใจน้อยลง", "บทความจับเวลา 20 เรื่อง", "ถ้าอ่านไวขึ้นได้เท่านักศึกษาในงานวิจัย"].every(x => why.includes(x)) && !/การันตี|รับรองผล/.test(why) && /v === 'why' \? whyView\(\)/.test(html) && /case 'how': case 'why': ui\.at = RL\.now\(\)/.test(html),
+      "อ่านเร็ว: หน้างานวิจัยบอกตัวเลขตามงานจริง ไม่การันตีผล กลับมาที่ตอนเดิม");
     const rsvp = (html.match(/function rsvpView\(\)\{[\s\S]*?\n\}/) || [""])[0];
     ok(/<p class="rd-tip">\$\{TAP\}เพื่อหยุด<\/p>/.test(rsvp) && /rdSeg\('mode', 'วิธีอ่าน', RD_MODES\)/.test(rsvp) && rsvp.includes("ไม่อ่านออกเสียงในหัว") && ["เริ่มใหม่", "ย้อน<i>ประโยค</i>", "ข้าม<i>ประโยค</i>", "ตั้งค่า"].every(t => rsvp.includes(t)),
       "อ่านเร็ว: หน้าอ่านเลือกวิธีอ่านได้เลย ปุ่มมีชื่อ ตอนเล่นบอกว่าหยุดยังไง");

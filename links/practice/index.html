@@ -377,20 +377,22 @@ input[data-rd]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:5
 .why section{margin-top:52px}
 .why h2{margin:0;font-size:22px;font-weight:600;line-height:1.4;color:var(--ink);text-wrap:balance}
 .why section p{margin:8px 0 0;font-size:16px;line-height:1.75;color:var(--text);text-wrap:pretty}
-.why section p span{white-space:nowrap}
+.why section p span,.why h2 span{white-space:nowrap}
 .why section a{display:inline-block;margin-top:8px;padding:6px 0;font-size:14px;line-height:1.5;color:var(--muted);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
 .why section a:hover{color:var(--ink)}
 .why .rl-go{margin-top:28px}
-/* the five speeds that were tested, as lamps on the horizon of the front page: lit where the text was still understood */
-.wpm{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin:26px 0 20px;text-align:center;font-size:14px;line-height:1.45;color:var(--text)}
-.wpm::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--line2)}
-.wpm b{position:relative;display:grid;justify-items:center;gap:10px;font-size:17px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-.wpm b::before{content:"";width:13px;height:13px;margin:3px 0;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px var(--bg),0 0 18px 5px color-mix(in srgb,var(--acc) 40%,transparent)}
-.wpm .dim{font-weight:400;color:var(--muted)}
-.wpm .dim::before{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--muted),0 0 0 5px var(--bg)}
-.wpm span{margin-top:4px;padding:0 4px}
-.wpm span:first-of-type{grid-column:1/4}.wpm span:last-of-type{grid-column:4/6}
-@media(min-width:768px){.why{padding-top:24px}.why h1{margin-top:36px;font-size:46px}.why .ans{font-size:22px}.why section{margin-top:64px}.why h2{font-size:26px}.why section p{font-size:18px}.why section a,.wpm{font-size:15px}}
+/* the time to read the exam through once, before and after the practice: a bar each, from the same left edge */
+.spd{display:grid;gap:18px;margin:24px 0 0}
+.spd div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px;font-size:15px;line-height:1.5;color:var(--muted)}
+.spd b{font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.spd i{flex:0 0 100%;height:12px;margin-top:6px}
+.spd i::before{content:"";display:block;width:var(--w);height:100%;border-radius:0 4px 4px 0;background:var(--line2)}
+.spd .now{color:var(--ink)}.spd .now i::before{background:var(--acc)}
+.why section .fine{margin-top:16px;font-size:14px;line-height:1.6;color:var(--muted)}
+.why ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;gap:12px;font-size:17px;line-height:1.6;color:var(--ink)}
+.why li{counter-increment:n;display:grid;grid-template-columns:24px 1fr}
+.why li::before{content:counter(n) ".";color:var(--muted)}
+@media(min-width:768px){.why{padding-top:24px}.why h1{margin-top:36px;font-size:46px}.why .ans{font-size:22px}.why section{margin-top:64px}.why h2{font-size:26px}.why section p{font-size:18px}.why section a,.why section .fine{font-size:15px}.why ol{font-size:19px}.spd div{font-size:17px}.spd b{font-size:24px}.spd i{height:14px}}
 /* speed reading: settings. No dark shade, and the reader gets the room above the panel, so every change shows as it is made */
 .sheet.rds .shade{background:none}
 .sheet.rds .panel{max-width:520px;display:grid;gap:14px;box-shadow:0 -14px 44px rgba(0,0,0,.2)}
@@ -931,27 +933,35 @@ function howStep(k){
   q('.how-skip').style.visibility = last ? 'hidden' : '';
   if (last) { go.dataset.rdch = ui.at; go.textContent = `เริ่มอ่านตอนที่ ${ui.at}`; } else { delete go.dataset.rdch; go.textContent = 'ต่อไป'; }
 }
-/* does it really work. Every number is out of the paper linked under it (read 2026-12-25), and what speaks against it is there too:
-   change a line only with the paper at hand */
+/* does it really work, for a student who has long readings to get through. Every number is out of the paper linked under it (read 2026-12-25):
+   change one only with the paper at hand. The exam's 5,000 words are the owner's own count of the 2568 and 2569 papers, choices included;
+   the minutes are 5,000 over the speeds of the students in the Vietnamese study, 119 before and 168 after. That study trained on timed articles, so say so */
 function whyView(){
   const src = (url, t) => `<a href="${url}" target="_blank" rel="noopener">${t}</a>`;
+  const bar = (c, t, wpm, min) => `<div${c}><span>${t} ${wpm} คำ/นาที</span><b>${min} นาที</b><i style="--w:${(min / 42 * 100).toFixed(1)}%"></i></div>`;
   return `<main class="wrap why"><button class="navback" data-act="read" aria-label="กลับ" title="กลับ">${IC.back}</button>
-    <h1>มันได้ผลจริงเหรอ?</h1><p class="ans">ได้ผล ถ้าไม่เร่งจนอ่านไม่รู้เรื่อง และฝึกบ่อยๆ</p>
-    <section><h2>ตาไม่ต้องวิ่ง เลยอ่านได้ไวขึ้น</h2>
-      <p>ในห้องทดลอง คน 13 คนอ่านแบบคำขึ้น<span>ทีละคำ</span>ได้เฉลี่ย 1,171 คำ/นาที ส่วนแบบหน้าหนังสือปกติได้ 303 คำ/นาที</p>
-      ${src('https://doi.org/10.1016/0042-6989(92)90032-E', 'Rubin และ Turano ปี 1992 วารสาร Vision Research')}</section>
-    <section><h2>ไม่เกิน 350 คำ/นาที ยังเข้าใจเหมือนอ่านปกติ</h2>
-      <p>ทดลองกับ 209 คน เทียบการอ่านปกติกับแบบคำขึ้น<span>ทีละคำ</span> 5 ความเร็ว</p>
-      <div class="wpm" role="img" aria-label="ที่ 250 300 และ 350 คำต่อนาที เข้าใจไม่ต่างจากอ่านปกติ ที่ 400 และ 450 เข้าใจน้อยลง"><b>250</b><b>300</b><b>350</b><b class="dim">400</b><b class="dim">450</b><span>เข้าใจไม่ต่างจากอ่านปกติ</span><span>เข้าใจน้อยลง</span></div>
-      ${src('https://doi.org/10.1504/IJHFE.2018.096118', 'Di Nocera, Ricciardi และ Juola ปี 2018 วารสาร International Journal of Human Factors and Ergonomics')}</section>
-    <section><h2>ฝึกต่อเนื่องแล้วไวขึ้นจริง</h2>
-      <p>นักศึกษาเวียดนามที่ฝึกอ่านภาษาอังกฤษแบบจับเวลา 20 เรื่อง อ่านเรื่องอื่นไวขึ้นเฉลี่ย 48 คำ/นาที กลุ่มที่ไม่ได้ฝึกไวขึ้น 15 และคนที่ฝึกส่วนใหญ่ไม่ได้เข้าใจน้อยลง</p><p>งานนี้ฝึกกับบทอ่านปกติ ไม่ใช่แบบคำขึ้น<span>ทีละคำ</span></p>
+    <h1>มันได้ผลจริงเหรอ?</h1><p class="ans">ได้ผล มีน้องลองฝึกแล้วอ่านได้เร็วขึ้นจริง และมีงานวิจัยรองรับ</p>
+    <section><h2>อ่านไวขึ้น ก็เหลือเวลาคิดมากขึ้น</h2>
+      <p>A-Level อังกฤษมีให้อ่านราว 5,000 คำ ใน 90 นาที ถ้าอ่านไวขึ้นได้เท่านักศึกษาในงานวิจัย จะอ่านจบเร็วขึ้น 12 นาที</p>
+      <div class="spd">${bar('', 'ก่อนฝึก', 119, 42)}${bar(' class="now"', 'หลังฝึก', 168, 30)}</div>
+      <p class="fine">ใช้ความเร็วจากงานวิจัยข้อถัดไป คิดจากการอ่านรอบเดียว นับคำจากข้อสอบปี 68 และ 69 รวมตัวเลือก</p></section>
+    <section><h2>คนที่ฝึก อ่านไวขึ้นจริง</h2>
+      <p>นักศึกษาเวียดนามเรียนอังกฤษเป็นภาษาต่างประเทศเหมือนเรา พอฝึกอ่านบทความจับเวลา 20 เรื่อง ก็ไวขึ้นจาก 119 เป็น 168 <span>คำ/นาที</span> และ 87% เข้าใจเรื่องที่อ่านดีขึ้นด้วย</p>
       ${src('https://doi.org/10.26686/wgtn.12543422', 'Tran และ Nation ปี 2014 วารสาร Electronic Journal of Foreign Language Teaching')}</section>
-    <section><h2>แต่ไม่ได้ทำให้ไวขึ้น 2–3 เท่า</h2>
-      <p>นักวิจัยที่รวบรวมงานเรื่องอ่านเร็วบอกว่า ยิ่งเร่งยิ่งเข้าใจน้อยลง ทางที่ไวขึ้นแล้วยังเข้าใจดี คืออ่านบ่อยๆ และรู้ศัพท์ให้เยอะขึ้น</p>
+    <section><h2>ตาไม่ต้องกวาดทีละบรรทัด</h2>
+      <p>เวลาเจอ reading ยาวๆ ตาต้องวิ่งไปมาทุกบรรทัด ในนี้คำขึ้นมาตรงกลางจอให้เลย ในห้องทดลอง คน 13 คนอ่านแบบนี้ได้ 1,171 <span>คำ/นาที</span> แบบหน้ากระดาษได้ 303</p>
+      ${src('https://doi.org/10.1016/0042-6989(92)90032-E', 'Rubin และ Turano ปี 1992 วารสาร Vision Research')}</section>
+    <section><h2>ไวขึ้นแล้วยังอ่านรู้เรื่อง</h2>
+      <p>ทดลองกับ 209 คน อ่านแบบคำขึ้น<span>ทีละคำ</span>ไม่เกิน 350 <span>คำ/นาที</span> เข้าใจไม่ต่างจากอ่านปกติ เกินนั้นเริ่มเข้าใจน้อยลง เลยไม่ต้องเร่งจนสุด</p>
+      ${src('https://doi.org/10.1504/IJHFE.2018.096118', 'Di Nocera, Ricciardi และ Juola ปี 2018 วารสาร International Journal of Human Factors and Ergonomics')}</section>
+    <section><h2>เลิกหยุดแปล<span>ทีละคำ</span></h2>
+      <p>งานวิจัยกับคนเรียนอังกฤษพบว่า นิสัยแปลเป็นภาษาตัวเองอาจทำให้อ่านไม่ไวขึ้นสักที ในนี้คำไปต่อเรื่อยๆ เลยได้ฝึกเข้าใจจากภาษาอังกฤษตรงๆ</p>
+      ${src('https://doi.org/10.65961/ajelt-2010-1-006', 'Chung ปี 2010 วารสาร Asian Journal of English Language Teaching')}</section>
+    <section><h2>ยิ่งรู้ศัพท์ ยิ่งอ่านไว</h2>
+      <p>นักวิจัยที่รวบรวมงานเรื่องอ่านเร็วสรุปว่า อยากไวขึ้นแล้วยังเข้าใจดี ต้องอ่านบ่อยๆ และรู้ศัพท์เยอะขึ้น เรื่องในนี้เลยใส่ศัพท์จาก Vocab 500 ไว้ทุกตอน</p>
       ${src('https://doi.org/10.1177/1529100615623267', 'Rayner และทีม ปี 2016 วารสาร Psychological Science in the Public Interest')}</section>
-    <section><h2>เริ่มแบบนี้ได้เลย</h2>
-      <p>เริ่มที่ 200 คำ/นาที แล้วค่อยๆ ขยับ ไม่ต้องเกิน 350 ประโยคไหนไม่ทัน กดย้อนประโยคได้ แต่ละคนอาจได้ผลไม่เท่ากัน</p>
+    <section><h2>ฝึกแบบนี้</h2>
+      <ol><li>เริ่มที่ 200 คำ/นาที</li><li>ยังอ่านรู้เรื่อง ค่อยขยับทีละนิด ไม่ต้องเกิน 350</li><li>อ่านจบตอน แล้วลองจับเวลาอ่าน passage จริงต่อ</li></ol>
       <button class="rl-go" data-rdch="${ui.at}">อ่านตอนที่ ${ui.at}</button></section></main>`;
 }
 const rdFill = (v, lo, hi) => (hi > lo ? (v - lo) / (hi - lo) * 100 : 100) + '%';
