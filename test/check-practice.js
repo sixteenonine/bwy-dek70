@@ -200,7 +200,7 @@ const item = (ch, num) => ({ id: `C${ch}-${num}`, chapter: ch, num, type: "cloze
     const bars = [...why.matchAll(/bar\('[^']*', '[^']*', (\d+), (\d+)\)/g)].map(m => [+m[1], +m[2]]);
     ok(bars.length === 2 && bars.every(([w, m]) => Math.round(5000 / w) === m) && why.includes(`เร็วขึ้น ${bars[0][1] - bars[1][1]} นาที`) && why.includes(`จาก ${bars[0][0]} เป็น ${bars[1][0]}`),
       "อ่านเร็ว: เวลาอ่านข้อสอบ 5,000 คำ ก่อนและหลังฝึก คิดเลขตรงกับความเร็วในงานวิจัย");
-    ok(["<li>หยุดอ่านออกเสียงในหัว</li><li>หยุดแปล ไม่รู้คำไหนข้ามไปก่อน</li><li>ค่อยๆ เร่งความเร็ว</li>", "209 คน", "ไม่เกิน 350", "บทความจับเวลา 20 เรื่อง", "ถ้าอ่านไวขึ้นได้เท่านักศึกษาในงานวิจัย"].every(x => why.includes(x)) && !/การันตี|รับรองผล/.test(why) && /v === 'why' \? whyView\(\)/.test(html) && /case 'how': case 'why': ui\.at = RL\.now\(\)/.test(html),
+    ok(["<li>เลิกอ่านออกเสียงในหัว</li><li>เลิกแปล ไม่รู้คำไหนข้ามไปก่อน</li><li>ค่อยๆ เร่งความเร็ว</li>", "209 คน", "ไม่เกิน 350", "บทความจับเวลา 20 เรื่อง", "ถ้าอ่านไวขึ้นได้เท่านักศึกษาในงานวิจัย"].every(x => why.includes(x)) && !/การันตี|รับรองผล/.test(why) && /v === 'why' \? whyView\(\)/.test(html) && /case 'how': case 'why': ui\.at = RL\.now\(\)/.test(html),
       "อ่านเร็ว: หน้างานวิจัยบอกตัวเลขตามงานจริง ไม่การันตีผล กลับมาที่ตอนเดิม");
     const rsvp = (html.match(/function rsvpView\(\)\{[\s\S]*?\n\}/) || [""])[0];
     ok(/<p class="rd-tip">\$\{TAP\}เพื่อหยุด<\/p>/.test(rsvp) && /rdSeg\('mode', 'วิธีอ่าน', RD_MODES\)/.test(rsvp) && rsvp.includes("ไม่อ่านออกเสียงในหัว") && ["เริ่มใหม่", "ย้อน<i>ประโยค</i>", "ข้าม<i>ประโยค</i>", "ตั้งค่า"].every(t => rsvp.includes(t)),
