@@ -2,6 +2,7 @@
 <!-- หน้าผลสอบรวม Vocab Practice (bearwithyou.pages.dev/score) · ดู RUNBOOK.md หัวข้อ "หน้าผลสอบรวม /score"
      ตัวเลขดึงสดจาก Apps Script "BWY Stats Page" (นับคำตอบในฟอร์ม Vocab Practice ทุกพาร์ต อัปเดตทุก 10 นาที) ที่ config.api
      แก้ข้อความ/ราคาที่ก้อน JSON id="data" ด้านล่าง · ราคา ลิงก์ซื้อ ชื่อบท ต้องตรงกับ /vocab500 (เทสต์เช็กให้)
+     ช่วงมีโค้ดส่วนลด (config.promo ใน /vocab500): หน้านี้ขึ้นราคาเต็ม (was) ตัวใหญ่ ส่วนราคาโค้ด (price) เป็นลิงก์ไปรับโค้ดที่หมีใน /vocab500
      ?p=2 = เปิดมาที่ Pt.2 (ไม่ใส่ = พาร์ตล่าสุด) -->
 <html lang="th" class="intro">
 <head>
@@ -158,7 +159,8 @@ body::before{content:"";position:fixed;inset:-20vh 0;z-index:-2;pointer-events:n
 .bonus small{display:block;margin-top:3px;font-size:.86em;color:var(--sub)}
 .bonus img{flex:none;width:92px;height:auto}
 .buy{margin:16px 0 0;text-align:center}.buy .nm{margin:0;font-size:.98rem}
-.buy .pr{margin:0;line-height:1.2}.buy .pr b{font-size:2.4rem;font-weight:700;letter-spacing:-.01em}.buy .pr .was{margin-left:8px;color:var(--sub);font-size:1.1rem}
+.buy .pr{margin:0;line-height:1.2}.buy .pr b{font-size:2.4rem;font-weight:700;letter-spacing:-.01em}.buy .pr .cd{margin-left:10px;font-size:1.1rem}
+.cd{position:relative;display:inline-block;color:var(--acc);font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}.cd::after{content:"";position:absolute;inset:-12px -6px}
 .buy .btn.line{margin-top:8px;min-height:56px;font-size:1.18rem;border-radius:14px}
 .try{margin-top:8px;background:none;border-color:transparent;box-shadow:none;color:var(--sub);min-height:44px;font-size:.94rem}
 @media (hover:hover){.try:hover{color:var(--ink);background:var(--chip)}}
@@ -170,7 +172,7 @@ body::before{content:"";position:fixed;inset:-20vh 0;z-index:-2;pointer-events:n
 .barfill{position:absolute;z-index:19;background:var(--paper)}
 .barbuy .in{max-width:448px;margin:0 auto;display:flex;align-items:center;gap:12px}
 .barbuy .nm{flex:1;min-width:0;margin:0;line-height:1.3}.barbuy .nm b{display:block;font-size:1.02rem}.barbuy .nm>span{display:block;color:var(--sub);font-size:.88rem}
-.barbuy .was{font-weight:400;color:var(--sub);font-size:.9rem}
+.barbuy .cd{margin-left:2px;font-size:.84rem}
 .barbuy .btn{min-height:48px;padding:8px 12px;font-size:.98rem;border-radius:16px;gap:8px}.barbuy .btn.line svg{width:24px;height:24px}
 /* กล่องสำรองตอนกดสั่งซื้อในแอป X / TikTok (ลอกจาก /vocab500 ทั้งก้อน · เจ้าของเจอ 8 ธ.ค. 69: ในสองแอปนี้กดปุ่มแล้ว LINE ไม่เปิด แอปอื่นกดได้ปกติ)
    หน้าตาตามรูปที่เจ้าของส่งมา 8 ธ.ค. 69 · พื้นดำตัวขาวทั้งโหมดสว่าง/มืด · ตรงกลางทั้งแผ่น:
@@ -257,14 +259,14 @@ body::before{content:"";position:fixed;inset:-20vh 0;z-index:-2;pointer-events:n
 <aside class="bonus" id="bonus"><p><b>*ซื้อวันนี้</b><span id="bn">แถมฟรี
 ชีท idioms 100 สำนวน<small>(มูลค่า 59.-)</small></span></p><img src="/vocab500/bonus.webp" width="300" height="387" alt="ตัวอย่างชีท idioms ที่แถม" loading="lazy"></aside>
 <div class="buy"><p class="nm" data-c="offerName">รับเล่มเต็ม 500 ข้อ + ชีท idioms 100</p>
-<p class="pr"><b><span data-c="price">99</span> บาท</b><span class="was">(ปกติ <span data-c="was">189</span>.-)</span></p>
+<p class="pr"><b><span data-c="was">189</span> บาท</b><a class="cd" href="/vocab500">รับโค้ด เหลือ <span data-c="price">99</span>.-</a></p>
 <a class="btn line" href="https://lin.ee/6InmLVq" data-buy="box" target="_blank" rel="noopener"><span>สั่งซื้อผ่าน LINE</span><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2BA503"/><path d="M16 6.5c-6 0-10.8 3.9-10.8 8.8 0 4.4 3.9 8 9.1 8.7.4.1.9.3 1 .6.1.3.1.7 0 1l-.2 1c0 .3-.2 1.1 1 .6s6.4-3.8 8.7-6.5c1.6-1.8 2.4-3.6 2.4-5.4 0-4.9-4.8-8.8-10.8-8.8Z" fill="#fff"/><text x="16" y="17.6" text-anchor="middle" font-size="6.2" font-weight="700" fill="#34B804" font-family="Arial,sans-serif">LINE</text></svg></a>
 <a class="btn try" href="/vocab500">ลองทำฟรี 10 ข้อ / ดูตัวอย่างในเล่ม</a></div>
 </section>
 </main>
 
 <div class="barbuy" id="bar">
-<div class="in"><p class="nm"><b><span data-c="price">99</span> บาท <span class="was">(จาก <span data-c="was">189</span>.-)</span></b><span data-c="barName">เล่มเต็ม 500 โจทย์</span></p>
+<div class="in"><p class="nm"><b><span data-c="was">189</span> บาท <a class="cd" href="/vocab500">รับโค้ด เหลือ <span data-c="price">99</span>.-</a></b><span data-c="barName">เล่มเต็ม 500 โจทย์</span></p>
 <a class="btn line" href="https://lin.ee/6InmLVq" data-buy="bar" target="_blank" rel="noopener"><span>สั่งซื้อผ่าน LINE</span><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2BA503"/><path d="M16 6.5c-6 0-10.8 3.9-10.8 8.8 0 4.4 3.9 8 9.1 8.7.4.1.9.3 1 .6.1.3.1.7 0 1l-.2 1c0 .3-.2 1.1 1 .6s6.4-3.8 8.7-6.5c1.6-1.8 2.4-3.6 2.4-5.4 0-4.9-4.8-8.8-10.8-8.8Z" fill="#fff"/><text x="16" y="17.6" text-anchor="middle" font-size="6.2" font-weight="700" fill="#34B804" font-family="Arial,sans-serif">LINE</text></svg></a></div>
 </div>
 
