@@ -212,6 +212,9 @@
 --dark:linear-gradient(180deg,#3B3B3D 0%,#1C1C1E 55%,#0B0B0C 100%);--dark-line:transparent;--dark-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 3px rgba(0,0,0,.18),0 10px 22px -8px rgba(0,0,0,.45);
 --ok:#237A02;--ok-bg:#EBFAE6;--ok-line:#A6E88E;--ok-fill:linear-gradient(180deg,#52DA1E 0%,#3ACC04 55%,#32B504 100%);--no:#B42318;--no-bg:#FDEDEB;--no-line:#F2B1A9;
 --book:min(228px,60vw,calc((100vw - 40px) / 1.6));--hang:calc(var(--book) * .44)}
+/* จอเตี้ย (มือถือทั่วไป): ปกย่อลงพอให้การ์ดรับโค้ด (.gcard) พ้นแถบซื้อ เห็นโดยไม่ต้องเลื่อน (เจ้าของขอให้เด่น 26 ธ.ค. 69)
+   419px = ทุกอย่างในจอแรกที่ไม่ใช่ปก (หัว + ชื่อเล่ม + ปุ่ม + การ์ด + แถบซื้อ) · 1.4133 = สัดส่วนสูง/กว้างของปก · ไม่เล็กกว่า 112px */
+@supports (height:100svh){:root{--book:min(228px,60vw,calc((100vw - 40px) / 1.6),max(112px,calc((100svh - 419px - env(safe-area-inset-bottom,0px)) / 1.4133)))}}
 /* โหมดมืด: พื้นจุด ตัวหนังสือ การ์ด ปุ่ม แถบซื้อเป็นสีเข้ม · พื้นไล่สีกลับด้าน ขอบขาว → ส้มแดง → จางเป็นพื้นมืด */
 @media all{:root{color-scheme:dark;--paper:#0F0F11;--brand:#2DD4BF;--card:#1B1B1E;--ink:#F4F4F6;--sub:#A3A3AA;--mute:#6E6E76;--line:#2B2B30;--chip:#26262B;
 --glow:linear-gradient(180deg,#FFF 0%,#DCF8F5 10%,#8BE7DD 25%,#2BD3BE 42%,#1D8B7E 60%,#103D35 78%,var(--paper) 100%);
@@ -690,8 +693,8 @@ html.qfull{background:#EEEEF0}
 @media (max-width:380px){.lt-dk{--s:1.55}}@media (max-width:365px){.lt-dk{--s:1.32}}@media (min-width:600px){.lt-dk{--s:2}}
 @media (min-width:880px) and (pointer:fine){.lt-dk{--s:1.5}}@media (min-width:1200px) and (pointer:fine){.lt-dk{--s:2.1}}
 /* ---------- โค้ดส่วนลดที่หมีแจก (เจ้าของเลือก 26 ธ.ค. 69 "หมี + คลิป") ----------
-   .lt-tk = ตั๋วโค้ดหน้าซอง โผล่หลังการ์ดวางเสร็จ · .lt-tg = ป้ายบอกว่าหมีแจกอะไร · .was-b = บรรทัดใต้ชื่อในแถบซื้อ แตะแล้วเปิดจดหมาย · สคริปต์ promo */
-.lt-tk[hidden],.lt-tg[hidden]{display:none}
+   .lt-tk = ตั๋วโค้ดหน้าซอง โผล่หลังการ์ดวางเสร็จ · .gcard = การ์ดขาวใต้ปุ่ม "เริ่มทำ" แตะแล้วเปิดจดหมาย (เจ้าของเลือกแบบการ์ดขาวปุ่มดำ 26 ธ.ค. 69 แทนหมีโผล่ขอบจอ + ป้าย เพราะน้องมองไม่เห็น) · .was-b = บรรทัดใต้ชื่อในแถบซื้อ แตะแล้วเปิดจดหมาย · สคริปต์ promo */
+.lt-tk[hidden]{display:none}
 .lt-tk{left:17px;top:438px;z-index:7;width:310px;height:92px;display:flex;align-items:center;color:#fff;opacity:0;pointer-events:none;filter:drop-shadow(0 12px 18px rgba(0,20,17,.5))}
 .lt-tk::before{content:"";position:absolute;inset:0;border-radius:14px;background:#07100E;-webkit-mask:radial-gradient(circle 9px at 186px 0,transparent 97%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 9px at 186px 100%,transparent 97%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle 9px at 186px 0,transparent 97%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 9px at 186px 100%,transparent 97%,#000) 0 100%/100% 51% no-repeat}
 .lt-tk::after{content:"";position:absolute;left:185px;top:15px;bottom:15px;border-left:2px dashed rgba(127,245,226,.35)}
@@ -702,10 +705,16 @@ html.qfull{background:#EEEEF0}
 .lt-tk.used button{background:rgba(127,245,226,.16);color:#7FF5E2}
 .lt.open .lt-tk{opacity:1;pointer-events:auto;animation:lt-tk .55s cubic-bezier(.3,1.35,.45,1) 1.3s backwards}
 @keyframes lt-tk{from{opacity:0;transform:translate3d(0,-46px,0) scale(.8)}}
-.lt-tg{position:absolute;z-index:6;right:8px;padding:6px 11px 7px;border:0;border-radius:999px;background:#2DD4BF;color:#04211D;font:700 .84rem/1.15 "Prompt",sans-serif;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(0,0,0,.7);cursor:pointer;-webkit-tap-highlight-color:transparent;animation:lt-u .5s cubic-bezier(.3,1.35,.45,1) .55s backwards}
-.lt-tg.two{margin-top:-17px;padding:5px 11px 6px;border-radius:15px}.lt-tg small{display:block;margin-top:1px;font-size:.76rem;font-weight:600;text-align:center}
-.lt-tg::before{content:"";position:absolute;right:26px;top:-5px;width:12px;height:12px;border-radius:2px;background:inherit;transform:rotate(45deg)}.lt-tg::after{content:"";position:absolute;inset:-9px -8px}
-.qfull .lt-tg{display:none}@media (max-width:350px){.lt-tg{margin-top:-24px;font-size:.78rem}.lt-tg.two{margin-top:-38px}}
+.gcard{display:flex;align-items:center;gap:14px;width:100%;height:78px;margin:14px 0 0;padding:0 12px 0 16px;border:0;border-radius:20px;background:#fff;color:#060808;font:400 1rem/1.22 "Prompt",sans-serif;text-align:left;cursor:pointer;visibility:hidden;box-shadow:0 18px 44px -14px rgba(45,212,191,.75);-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.3,1.8,.5,1),background-color .5s,color .5s,box-shadow .5s}
+.gcard.on{visibility:visible;animation:gc-in .7s cubic-bezier(.16,1,.3,1) .15s backwards}@keyframes gc-in{from{opacity:0;translate:0 26px}}
+.gcard:active{transform:scale(.98)}.gcard:focus-visible{outline:3px solid #4C8DFF;outline-offset:3px}
+.gcard .ev{flex:none;width:50px;height:36px;rotate:-7deg;filter:drop-shadow(0 5px 7px rgba(0,60,52,.28))}.gcard.on .ev{animation:lt-wg 3.6s ease-in-out 1.6s 3}
+.gcard .t{flex:1;min-width:0;white-space:nowrap}.gcard .t b{display:block;font-size:1.28rem;font-weight:700;letter-spacing:-.01em}.gcard .t small{display:block;min-height:1.22em;font-size:.88rem;color:#0B7A70}
+.gcard .g{flex:none;display:flex;align-items:center;height:46px;padding:0 20px;border-radius:13px;background:#060808;color:#fff;font-weight:600}.gcard .g:empty{display:none}
+/* ใช้โค้ดแล้ว = การ์ดดำเงียบๆ ให้ปุ่มสั่งซื้อเด่นแทน · สิทธิ์เต็ม = ขาวหม่น ไม่มีปุ่ม */
+.gcard.used{background:#0B1211;color:#fff;box-shadow:inset 0 0 0 1px rgba(148,243,225,.3)}.gcard.used .t small{color:#7FF5E2}
+.gcard.off{background:#C9D3D1;box-shadow:none}.gcard.off .t small{color:#2F4844}.gcard.off .ev{filter:grayscale(.7)}
+@media (max-width:374px){.gcard{gap:11px;padding:0 10px 0 12px}.gcard .ev{width:42px;height:30px}.gcard .t b{font-size:1.16rem}.gcard .g{padding:0 15px}}@media (max-width:340px){.gcard .ev{display:none}}
 .bar .was-b{position:relative;margin:0;padding:0;border:0;background:none;color:#2DD4BF;font:600 .86rem/1.25 "Prompt",sans-serif;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.bar .was-b::after{content:"";position:absolute;inset:-26px -8px -12px -30px}
 .bar .was-b:disabled{color:#2DD4BF;text-decoration:none;cursor:default}
 @media (max-width:420px){.bar .was-b{font-size:.74rem}}@media (max-width:350px){.bar .was-b{font-size:.68rem}}
@@ -722,8 +731,8 @@ html.qfull{background:#EEEEF0}
 @keyframes lt-bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 @keyframes lt-wg{0%,72%,100%{transform:rotate(0)}76%,88%{transform:rotate(-3.5deg)}82%,94%{transform:rotate(3.5deg)}}
 @keyframes lt-bi{0%{opacity:0;transform:none}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate3d(var(--x),calc(var(--y) + 60px),0) rotate(var(--r))}}
-.calm .lt *,.calm .lt-dk,.calm .lt-dk *{animation:none!important;transition:none!important}
-@media print{.lt,.lt-dk,.lt-tg{display:none}}
+.calm .lt *,.calm .lt-dk,.calm .lt-dk *,.calm .gcard,.calm .gcard *{animation:none!important;transition:none!important}
+@media print{.lt,.lt-dk,.gcard{display:none}}
 /* ---------- สไตล์แสงโค้ง (เจ้าของส่งรูปแบบมา 23 ธ.ค. 69 "เอาสีเขียวทะเลเหมือนเดิม" + "มี scroll animation") ----------
    พื้นดำทั้งหน้าทุกเครื่อง · .sky = แสงโค้งหลังแถบหน้าในเล่ม (.g แสงนุ่ม + เกรน · .r เส้นโค้งสว่าง) · .grid = เส้นตาราง มุมตัดเรืองแสง
    ตอนเลื่อน (สคริปต์ arc): ลำแสง .bm วิ่งลงตามเส้นตั้ง → แสงโค้งยกตัวขึ้นและสว่าง · ขยับแค่ transform/opacity ไม่กี่ชิ้น */
@@ -823,6 +832,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
 <a class="btn go" href="#quiz" id="try"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>เริ่มทำ<span class="gl" aria-hidden="true"><span class="rg"><i class="c"></i><i class="w"></i></span></span></a>
 <a class="btn dark" href="#why" id="ask"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10.5v10"/><path d="M14.7 6.4 13.8 10.5h5.3a2 2 0 0 1 1.9 2.5l-1.8 6a2 2 0 0 1-1.9 1.5H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h2.5l3.7-7a2.8 2.8 0 0 1 3.5 2.9Z"/></svg>มันดียังไง?<span class="gl" aria-hidden="true"><span class="rg"><i class="c"></i><i class="w"></i></span></span></a>
 </div>
+<button type="button" class="gcard" id="gcard" aria-haspopup="dialog"><svg class="ev" viewBox="0 0 50 36" aria-hidden="true"><rect x=".5" y=".5" width="49" height="35" rx="5" fill="#2BC4B3"/><path d="M1.5 34 19 19M48.5 34 31 19" stroke="#0B6E65" stroke-opacity=".45" stroke-width="1.3"/><path d="M1.5 2.5 22 20.5q3 2.4 6 0L48.5 2.5" fill="#36D3C1" stroke="#0B6E65" stroke-width="1.5" stroke-linejoin="round"/><circle cx="25" cy="20.5" r="6" fill="#fff"/><circle cx="25" cy="20.5" r="2.4" fill="#0D9488"/></svg><span class="t"><b></b><small></small></span><span class="g"></span></button>
 <div class="author"><img src="/vocab500/author.webp" width="165" height="180" alt=""><p class="by" id="by">ออกแบบโดย พี่เจได <b>A-level ENG 86.25</b>
 คณะศึกษาศาสตร์ (TESOL) KKU</p></div>
 <div class="sky" aria-hidden="true"><div class="mv"><i class="g"></i><i class="r"></i></div></div>
@@ -928,7 +938,6 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
 <button type="button" class="lt-x" id="lt-x" aria-label="ปิดจดหมาย"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div>
 <button type="button" class="lt-dk" id="lt-dk" aria-label="เปิดจดหมายจากพี่เจได" hidden><span class="pk"><span class="bd"><img data-src="/vocab500/letter-bear.webp" alt="" width="60" height="81"><img class="hat" data-src="/vocab500/letter-hat.webp" alt="" width="54" height="38"><svg class="lt-f1" viewBox="-1 -2.58 2 2.7"><g fill="#1A110D"><circle cx="-.285" cy="-1.67" r=".066"/><circle cx=".285" cy="-1.67" r=".066"/></g><g fill="#fff"><circle cx="-.307" cy="-1.694" r=".02"/><circle cx=".263" cy="-1.694" r=".02"/></g></svg><svg viewBox="-1 -2.58 2 2.7"><path d="M0-1.64v.055M-.056-1.528 0-1.585l.056.057" fill="none" stroke="#1A110D" stroke-width=".026" stroke-linecap="round" stroke-linejoin="round"/></svg></span><svg class="me2" viewBox="0 0 44 30"><rect x="1" y="1" width="42" height="28" rx="4" fill="#2BC4B3"/><path d="M2 3 20 17q2 1.6 4 0L42 3" fill="none" stroke="#0B6E65" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="17.5" r="5" fill="#fff"/><circle cx="22" cy="17.5" r="2" fill="#0D9488"/></svg></span></button>
-<button type="button" class="lt-tg" id="lt-tg" hidden></button>
 
 <script>
 (function () {
@@ -1059,11 +1068,11 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
   // ---------- โค้ดส่วนลด (เจ้าของเลือก 26 ธ.ค. 69: หมีแจกโค้ด + โค้ดในคลิป ใช้โค้ดเดียวกันทุกที่ จำกัดจำนวน) ----------
   // ยังไม่มีโค้ด: แถบซื้อโชว์ราคาเต็ม (promo.full) + "รับโค้ด เหลือ ..." → เปิดจดหมายหมี · ใช้โค้ดแล้ว: ราคาในแถบวิ่งลงเหลือ price
   // ปุ่มซื้อเปิดแชท LINE พร้อมข้อความ "ใช้โค้ด XXX" พิมพ์รอไว้ น้องกดส่งเอง (ลิงก์ oaMessage ของ LINE ใช้ได้เฉพาะมือถือ/แท็บเล็ต จอคอมไป buyUrl เหมือนเดิม)
-  // เหลือกี่สิทธิ์: ถามบอท (promo.left) ตอนเปิดหน้าและตอนแตะหมี · ถามไม่ได้ = ไม่โชว์ตัวเลข ใช้โค้ดได้ปกติ · เหลือ 0 = ปุ่มใช้โค้ดกดไม่ได้
+  // เหลือกี่สิทธิ์: ถามบอท (promo.left) ตอนเปิดหน้าและตอนเปิดจดหมาย · ถามไม่ได้ = ไม่โชว์ตัวเลข (การ์ดบอกราคาแทน) ใช้โค้ดได้ปกติ · เหลือ 0 = ปุ่มใช้โค้ดกดไม่ได้
   // ราคาจริงบอทเป็นคนคิด หน้านี้แค่แสดง · จำโค้ดไว้ในเครื่อง (localStorage bwy-code) · สถิติ exam: vocab500:code:<โค้ด> = กดใช้โค้ด
   var PROMO = (function () {
     var M = C.promo; if (!M || !(M.full > C.price) || !C.letter) return null;
-    var pr = $(".bar .pr"), num = $(".bar .pr span"), hint = el("button", "was-b"), on = "", asked = 0, self = { code: M.code, left: null, ask: null, onleft: null };
+    var pr = $(".bar .pr"), num = $(".bar .pr span"), hint = el("button", "was-b"), on = "", asked = 0, self = { code: M.code, left: null, wait: false, ask: null, onleft: null };
     var TOUCH = /iphone|ipad|ipod|android/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
     function href(code) { return code && TOUCH && C.lineId ? "https://line.me/R/oaMessage/" + encodeURIComponent(C.lineId) + "/?" + encodeURIComponent(M.msg + " " + code) : C.buyUrl; }
     function paint(n) { num.textContent = n; }
@@ -1083,10 +1092,10 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     }
     self.check = function () { // ถามบอทไม่ถี่กว่า 30 วิ
       if (on || !M.left || !window.fetch || Date.now() - asked < 3e4) return;
-      asked = Date.now();
-      fetch(M.left).then(function (r) { return r.json(); }).then(function (d) {
-        self.left = typeof d.left === "number" ? d.left : null; label(); if (self.onleft) self.onleft();
-      }).catch(function () {});
+      asked = Date.now(); self.wait = self.left === null;
+      function done() { self.wait = false; label(); if (self.onleft) self.onleft(); }
+      setTimeout(function () { if (self.wait) done(); }, 2500); // เน็ตช้า: ไม่รอตัวเลข
+      fetch(M.left).then(function (r) { return r.json(); }).then(function (d) { self.left = typeof d.left === "number" ? d.left : null; done(); }).catch(done);
     };
     self.used = function () { return on; };
     self.use = function () { if (on) return; try { localStorage.setItem("bwy-code", self.code); } catch (e) {} track("code:" + self.code.toLowerCase(), "code"); set(self.code, true); };
@@ -2119,36 +2128,40 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
   // ---------- หมีถือจดหมาย (เจ้าของขอ 23 ธ.ค. 69 · เลิกแจก mock 26 ธ.ค. 69) ----------
   // ข้อความอยู่ที่ config.letter · ลบ config.letter ออก = ไม่มีหมี
   // ไม่เด้งเองเด็ดขาด เปิดหน้ามาเห็นแค่หมีตัวเล็ก น้องแตะหมีเองจดหมายถึงเด้ง (เจ้าของสั่ง 23 ธ.ค. 69)
-  // มี config.promo = มีตั๋วโค้ดหน้าซอง + ป้ายข้างหมี · กดใช้โค้ดแล้วจดหมายปิดเอง ราคาในแถบซื้อวิ่งลง
+  // มี config.promo = มีตั๋วโค้ดหน้าซอง + การ์ดขาว #gcard ใต้ปุ่ม "เริ่มทำ" เป็นที่กดแทนหมีตัวเล็ก · กดใช้โค้ดแล้วจดหมายปิดเอง ราคาในแถบซื้อวิ่งลง
+  // ไม่มี config.promo = ไม่มีการ์ด หมีตัวเล็กโผล่ขอบจอแบบเดิม
   // สถิติ exam: vocab500:letter:open = แตะเปิดซอง
   (function letter() {
-    var M = C.letter, lt = $("#lt"), dk = $("#lt-dk"), op = $("#lt-op"), x = $("#lt-x"), back = null;
+    var M = C.letter, lt = $("#lt"), dk = $("#lt-dk"), op = $("#lt-op"), x = $("#lt-x"), card = $("#gcard"), back = null, ready = null;
+    if (!PROMO) card.remove(); // ไม่มีจดหมาย = PROMO ว่างด้วย
     if (!M) return;
     if (!M.hat) $$("#lt .hat,#lt-dk .hat").forEach(function (h) { h.remove(); });
     function put(sel, t) { var e = $(sel, lt); String(t || "").split("\n").forEach(function (l, i) { if (i) e.appendChild(el("br")); e.appendChild(document.createTextNode(l)); }); }
     put(".lt-hi", M.hello); put(".lt-tp", M.tap); put("h2 b", M.hi); put("h2 i", M.to); put(".fr", M.from); put(".pg", M.page);
     M.text.split("\n\n").forEach(function (t, i) { $(".tx", lt).appendChild(el("p")); put(".tx p:nth-child(" + (i + 1) + ")", t); });
-    var tk = $("#lt-tk"), use = $("#lt-use"), tg = $("#lt-tg");
+    var tk = $("#lt-tk"), use = $("#lt-use");
     function ticket() {
       if (!PROMO) return;
       var u = PROMO.used(), n = PROMO.left, off = !u && n === 0, some = !u && n > 0;
       tk.hidden = false; tk.classList.toggle("used", !!u || off); use.disabled = !!u || off; use.textContent = u ? "ใช้แล้ว ✓" : off ? "เต็มแล้ว" : "ใช้โค้ดนี้";
       $(".nm", tk).textContent = "โค้ดส่วนลด" + (some ? " เหลือ " + n + " สิทธิ์" : ""); $("b", tk).textContent = u || PROMO.code;
       $(".sv", tk).textContent = off ? "สิทธิ์เต็มแล้ว เดี๋ยวเปิดเพิ่มนะ" : "จาก " + C.promo.full + " เป็น " + C.price + " บาท";
-      tg.textContent = off ? "โค้ดเต็มแล้ว" : "แตะรับโค้ดลด " + (C.promo.full - C.price) + ".-"; tg.classList.toggle("two", some); if (some) tg.appendChild(el("small", "", "เหลือ " + n + " สิทธิ์"));
+      card.className = "gcard on" + (u ? " used" : off ? " off" : "");
+      $("b", card).textContent = u ? "ใช้โค้ด " + u + " แล้ว" : off ? "โค้ดเต็มแล้ว" : "โค้ดลด " + (C.promo.full - C.price) + " บาท";
+      $("small", card).textContent = u ? "เหลือ " + C.price + " บาท กดสั่งซื้อได้เลย" : off ? "เดี๋ยวเปิดเพิ่มนะ" : some ? "เหลือ " + n + " สิทธิ์" : PROMO.wait ? "" : "จาก " + C.promo.full + " เหลือ " + C.price + " บาท";
+      $(".g", card).textContent = u || off ? "" : "รับโค้ด";
     }
     // หมีโผล่ขอบขวา: มือถืออยู่ข้างปก เหนือชื่อเล่ม · จอคอมอยู่แถวผู้ทำ (ข้างชื่อเป็นปุ่ม)
     function place() {
       var pc = SIDE.matches, e = $(pc ? ".author" : "#book"), H = e.offsetHeight, h = parseFloat(getComputedStyle(dk).height), y = 0;
       for (; e; e = e.offsetParent) y += e.offsetTop; // ไม่ใช้ getBoundingClientRect: ตอนหน้ากำลังเลื่อนเข้าที่ (เพิ่งเปิด / เพิ่งกลับจากลองทำ) ค่าเยื้อง หมีค้างผิดที่
       if (H) dk.style.top = Math.round(y + (pc ? H / 2 - h / 2 : H + 34 - h)) + "px";
-      if (H) tg.style.top = Math.round(y + (pc ? H / 2 + h * .36 : H + 28 - h * .1)) + "px";
     }
-    function peek() { dk.hidden = false; ticket(); tg.hidden = !PROMO || !!PROMO.used(); place(); }
+    function peek() { if (PROMO) return ticket(); dk.hidden = false; place(); }
     function fit() { lt.style.setProperty("--k", Math.min(1.35, (innerHeight - 24) / 584, (innerWidth - 16) / 344).toFixed(3)); }
     function show() {
       if (PROMO) PROMO.check();
-      fit(); ticket(); dk.hidden = tg.hidden = true; lt.classList.remove("open", "bye"); lt.hidden = false; back = document.activeElement;
+      fit(); ticket(); dk.hidden = true; lt.classList.remove("open", "bye"); lt.hidden = false; back = document.activeElement;
       document.documentElement.style.overflow = "hidden"; op.focus({ preventScroll: true });
     }
     function open() {
@@ -2161,12 +2174,12 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
       lt.classList.add("bye"); document.documentElement.style.overflow = "";
       setTimeout(function () { lt.hidden = true; peek(); if (back && back.focus) back.focus({ preventScroll: true }); }, 200);
     }
-    op.addEventListener("click", open); x.addEventListener("click", close); dk.addEventListener("click", show); tg.addEventListener("click", show);
-    if (PROMO) { PROMO.ask = show; PROMO.onleft = function () { ticket(); place(); }; PROMO.check(); }
+    op.addEventListener("click", open); x.addEventListener("click", close); dk.addEventListener("click", show); card.addEventListener("click", ask);
+    if (PROMO) { PROMO.ask = ask; PROMO.onleft = ticket; PROMO.check(); ticket(); }
     use.addEventListener("click", function () {
       if (use.disabled) return;
       tk.classList.add("used"); use.disabled = true; use.textContent = "ใช้แล้ว ✓";
-      setTimeout(close, 650); setTimeout(function () { PROMO.use(); tg.hidden = true; }, 850); // ปิดจดหมายก่อน ราคาค่อยวิ่ง จะได้เห็น
+      setTimeout(close, 650); setTimeout(function () { PROMO.use(); ticket(); }, 850); // ปิดจดหมายก่อน ราคาค่อยวิ่ง จะได้เห็น
     });
     lt.addEventListener("click", function (e) { if (e.target === lt) close(); });
     addEventListener("popstate", close);
@@ -2179,13 +2192,16 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     });
     // โหลดรูปหมีหลังหน้าเปิดเสร็จ ไม่แย่งเน็ตรูปปก · รูปพร้อมก่อนค่อยโชว์ จะได้ไม่เห็นหมีโผล่ทีละชิ้น
     // ฟอนต์หัวการ์ด (Libre Baskerville ตามรูปที่เจ้าของส่งมา) ขอจาก Google Fonts เฉพาะตัวอักษรที่ใช้ เล็กมาก
-    setTimeout(function () {
+    function load() {
+      if (ready) return ready;
       var f = el("link"); f.rel = "stylesheet";
       f.href = "https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,700;1,400&display=swap&text=" + encodeURIComponent(M.hi + M.to);
       document.head.appendChild(f);
-      Promise.all($$("#lt img,#lt-dk img").map(function (i) { i.src = i.getAttribute("data-src"); return i.decode ? i.decode().catch(function () {}) : 0; }))
-        .then(peek);
-    }, 1300);
+      return ready = Promise.all($$("#lt img,#lt-dk img").map(function (i) { i.src = i.getAttribute("data-src"); return i.decode ? i.decode().catch(function () {}) : 0; }));
+    }
+    // การ์ดกดได้ตั้งแต่เปิดหน้า: กดก่อนรูปหมีมา = รอรูปก่อนค่อยเด้ง แต่ไม่เกิน 1.2 วิ
+    function ask() { if (lt.hidden) Promise.race([load(), new Promise(function (ok) { setTimeout(ok, 1200); })]).then(function () { if (lt.hidden) show(); }); }
+    setTimeout(function () { load().then(peek); }, 1300);
   })();
 
   // เปิดมาพร้อม #quiz (หน้าลองทำ) หรือ #pages (ดูตัวอย่างหน้าเต็มจอ) เช่นลิงก์ที่แชร์ต่อ ให้เปิดเลย
