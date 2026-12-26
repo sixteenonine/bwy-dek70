@@ -1092,6 +1092,9 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     self.use = function () { if (on) return; try { localStorage.setItem("bwy-code", self.code); } catch (e) {} track("code:" + self.code.toLowerCase(), "code"); set(self.code, true); };
     self.reset = function () { try { localStorage.removeItem("bwy-code"); } catch (e) {} set("", false); };
     hint.type = "button"; hint.addEventListener("click", function () { if (self.ask) self.ask(); });
+    // แอปของ Meta ชอบต่อ &fbclid=... ท้ายลิงก์ แล้วไปโผล่ในช่องแชท LINE (เจ้าของเจอ 26 ธ.ค. 69): ตั้งลิงก์สะอาดใหม่ทุกครั้งที่กด
+    // ห้ามเอาลิงก์ line.me/R/oaMessage ไปวางใน IG / Messenger ตรงๆ ให้วางลิงก์ /vocab500 แทน
+    ["pointerdown", "click"].forEach(function (n) { document.addEventListener(n, function (e) { var a = e.target.closest && e.target.closest("a[data-buy]"); if (a) a.href = href(on); }, true); });
     $("#was").hidden = true; $("#was").after(hint);
     var old = ""; try { old = localStorage.getItem("bwy-code") || ""; } catch (e) {}
     set(old === M.code ? old : "", false); // โค้ดที่เลิกใช้แล้ว = เริ่มใหม่

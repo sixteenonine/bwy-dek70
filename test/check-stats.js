@@ -276,7 +276,7 @@ function examSide() {
   ok(!/ตรงข้อสอบ|เหมือนข้อสอบจริง|ออกสอบแน่|การันตี|TGAT|C2|ยากกว่า|อธิบายครบ/.test(JSON.stringify(C.why)), "vocab500: แผ่น มันดียังไง? ไม่มีข้อความที่ห้ามใช้");
   ok(!C.letter || (C.letter.url === undefined && !html.includes("lt-go") && ["hello", "tap", "hi", "to", "text", "from", "page"].every(k => typeof C.letter[k] === "string" && C.letter[k].trim()) && html.includes('id="lt"') && html.includes('id="lt-dk"')), "vocab500: จดหมายที่หมีถือ (config.letter) มีข้อความครบ และไม่มีปุ่มแจก mock (เจ้าของเลิกแจก 26 ธ.ค. 69)");
   ok(html.includes("#info .ctx{") && !/(^|[}\s,])\.ctx[\s{]/m.test(html.slice(0, html.indexOf("</head>")).replace(/\/\*[\s\S]*?\*\//g, "").replace(/#info \.ctx/g, "")), "vocab500: สไตล์บรรทัดใต้แผงเลื่อน (.ctx) ไม่ไปโดนกล่อง \"ดูประโยคในโจทย์\" ในหน้าลองทำ");
-  ok(!C.promo || (C.promo.full > C.price && C.letter && C.promo.msg && /^[A-Z0-9]{3,12}$/.test(C.promo.code) && /^https:\/\/[^\s"<>]+\/left$/.test(C.promo.left) && html.includes('id="lt-tk"')), "vocab500: โค้ดส่วนลด (config.promo) ราคาเต็มสูงกว่าราคาลด โค้ดเดียวเป็น A-Z 0-9 และมีที่ถามจำนวนสิทธิ์");
+  ok(!C.promo || (C.promo.full > C.price && C.letter && C.promo.msg && /^[A-Z0-9]{3,12}$/.test(C.promo.code) && /^https:\/\/[^\s"<>]+\/left$/.test(C.promo.left) && html.includes('id="lt-tk"') && html.includes('if (a) a.href = href(on); }, true)')), "vocab500: โค้ดส่วนลด (config.promo) ราคาเต็มสูงกว่าราคาลด โค้ดเดียวเป็น A-Z 0-9 มีที่ถามจำนวนสิทธิ์ และปุ่มซื้อตั้งลิงก์ LINE ใหม่ทุกครั้งที่กด");
   ok(!D.placeholder, "vocab500: ไม่มีข้อมูลตัวอย่างค้าง (ใส่โจทย์และรูปจริงแล้ว ลบ \"placeholder\" ออก)");
 }
 
