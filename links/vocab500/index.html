@@ -8,6 +8,8 @@
                lineId = ไอดี LINE OA (ร้านเดียวกับ buyUrl) ใช้ในกล่องสำรองตอนกดสั่งซื้อจากในแอป X / TikTok ซึ่งเปิด LINE ไม่ได้ (ใส่ "" = ไม่มีกล่องนี้)
                total = จำนวนข้อทั้งเล่ม (เทสต์เช็กกับชื่อและแถบซื้อ)
                letter = การ์ดปีใหม่ที่หมีถือ + ปุ่มของแจก (btn, url) · hat = หมีใส่หมวกซานต้า (พ้นเทศกาลเปลี่ยนเป็น false) \n = ขึ้นบรรทัดใหม่ \n\n = ขึ้นย่อหน้าใหม่ · ลบทั้งก้อน = ไม่มีหมี
+               promo = โค้ดส่วนลดที่หมีแจก: full = ราคาคนไม่มีโค้ด (ราคาหลังใช้โค้ด = price), codes = โค้ดตามช่องทางที่น้องเข้ามา ("all" = ไม่รู้ช่องทาง), msg = ข้อความที่พิมพ์รอไว้ใน LINE
+                       โค้ดต้องตรงกับที่บอท LINE รับ · ลบทั้งก้อน = กลับไปขาย price แบบเดิม ไม่มีโค้ด
                why = แผ่นที่เปิดจากปุ่มดำ "มันดียังไง?" · title = ชื่อปุ่มและหัวแผ่น, points = จุดเด่น [บรรทัดหนา, บรรทัดจาง], pages = ปุ่มเปิดหน้าตัวอย่าง (ใช้เฉพาะข้อความที่มีตัวเลขรองรับ ดู RUNBOOK.md)
                (ถ้าแก้ชื่อ/ราคา/ชื่อบท แก้ที่เขียนไว้ในหน้าให้ตรงด้วย เทสต์จะเช็กให้)
        quiz    q = โจทย์ (**คำ** = ตัวหนา), choices = ตัวเลือก 4 ข้อ ตามลำดับในเล่ม, answer = ข้อที่ถูก (0 = ข้อแรก),
@@ -53,6 +55,11 @@
     "buyUrl": "https://lin.ee/6InmLVq",
     "lineId": "@406hvyuh",
     "total": 500,
+    "promo": {
+      "full": 189,
+      "msg": "ใช้โค้ด",
+      "codes": { "all": "DEK70", "tiktok": "TIKTOK70", "instagram": "IG70", "x": "X70", "lemon8": "LEMON70" }
+    },
     "why": {
       "title": "มันดียังไง?",
       "points": [
@@ -684,6 +691,28 @@ html.qfull{background:#EEEEF0}
 .qfull .lt-dk{display:none}
 @media (max-width:380px){.lt-dk{--s:1.55}}@media (max-width:365px){.lt-dk{--s:1.32}}@media (min-width:600px){.lt-dk{--s:2}}
 @media (min-width:880px) and (pointer:fine){.lt-dk{--s:1.5}}@media (min-width:1200px) and (pointer:fine){.lt-dk{--s:2.1}}
+/* ---------- โค้ดส่วนลดที่หมีแจก (เจ้าของเลือก 26 ธ.ค. 69 "หมี + คลิป") ----------
+   .lt-tk = ตั๋วโค้ดหน้าซอง โผล่หลังการ์ดวางเสร็จ · .lt-tg = ป้ายบอกว่าหมีแจกอะไร · .was-b = บรรทัดใต้ชื่อในแถบซื้อ แตะแล้วเปิดจดหมาย · สคริปต์ promo */
+.lt-tk[hidden],.lt-tg[hidden]{display:none}
+.lt-tk{left:17px;top:438px;z-index:7;width:310px;height:92px;display:flex;align-items:center;color:#fff;opacity:0;pointer-events:none;filter:drop-shadow(0 12px 18px rgba(0,20,17,.5))}
+.lt-tk::before{content:"";position:absolute;inset:0;border-radius:14px;background:#07100E;-webkit-mask:radial-gradient(circle 9px at 186px 0,transparent 97%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 9px at 186px 100%,transparent 97%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle 9px at 186px 0,transparent 97%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 9px at 186px 100%,transparent 97%,#000) 0 100%/100% 51% no-repeat}
+.lt-tk::after{content:"";position:absolute;left:185px;top:15px;bottom:15px;border-left:2px dashed rgba(127,245,226,.35)}
+.lt-tk p{position:relative;width:186px;margin:0;padding-left:20px;line-height:1.2;white-space:nowrap}
+.lt-tk small{display:block;font-size:12.5px;color:#A9C9C4}.lt-tk b{display:block;margin:1px 0 2px;font-size:27px;font-weight:700;letter-spacing:.01em;color:#7FF5E2}
+.lt-tk button{position:relative;z-index:1;width:100px;height:48px;margin-left:12px;border:0;border-radius:13px;background:#2DD4BF;color:#04211D;font:700 15.5px/1 "Prompt",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lt-tk button:active{transform:scale(.96)}.lt-tk button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lt-tk.used button{background:rgba(127,245,226,.16);color:#7FF5E2}
+.lt.open .lt-tk{opacity:1;pointer-events:auto;animation:lt-tk .55s cubic-bezier(.3,1.35,.45,1) 1.3s backwards}
+@keyframes lt-tk{from{opacity:0;transform:translate3d(0,-46px,0) scale(.8)}}
+.lt-tg{position:absolute;z-index:6;right:8px;padding:6px 11px 7px;border:0;border-radius:999px;background:#2DD4BF;color:#04211D;font:700 .84rem/1.15 "Prompt",sans-serif;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(0,0,0,.7);cursor:pointer;-webkit-tap-highlight-color:transparent;animation:lt-u .5s cubic-bezier(.3,1.35,.45,1) .55s backwards}
+.lt-tg::before{content:"";position:absolute;right:26px;top:-5px;width:12px;height:12px;border-radius:2px;background:inherit;transform:rotate(45deg)}.lt-tg::after{content:"";position:absolute;inset:-9px -8px}
+.qfull .lt-tg{display:none}@media (max-width:350px){.lt-tg{margin-top:-24px;font-size:.78rem}}
+.bar .was-b{position:relative;margin:0;padding:0;border:0;background:none;color:#2DD4BF;font:600 .86rem/1.25 "Prompt",sans-serif;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.bar .was-b::after{content:"";position:absolute;inset:-26px -8px -12px -30px}
+.bar .was-b:disabled{color:#2DD4BF;text-decoration:none;cursor:default}
+@media (max-width:420px){.bar .was-b{font-size:.74rem}}@media (max-width:350px){.bar .was-b{font-size:.68rem}}
+.bar .pr.hit{animation:pr-hit .5s cubic-bezier(.3,1.5,.45,1)}.bar .pr.hit span{color:#7FF5E2}
+@keyframes pr-hit{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
+.ls-code{margin:14px 0 0;font-size:1rem;text-align:center;color:#fff}.ls-code b{color:#7FF5E2}
 @keyframes lt-pp{0%{transform:translate3d(0,152px,0);animation-timing-function:cubic-bezier(.3,.1,.3,1)}55%{transform:translate3d(0,-88px,0);animation-timing-function:cubic-bezier(.45,0,.3,1.25)}100%{transform:scale(1.05)}}
 @keyframes lt-me{from{opacity:0;transform:translate3d(0,34px,0) scale(.35)}}
 @keyframes lt-pk{from{translate:110px 20px}}
@@ -695,7 +724,7 @@ html.qfull{background:#EEEEF0}
 @keyframes lt-wg{0%,72%,100%{transform:rotate(0)}76%,88%{transform:rotate(-3.5deg)}82%,94%{transform:rotate(3.5deg)}}
 @keyframes lt-bi{0%{opacity:0;transform:none}12%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate3d(var(--x),calc(var(--y) + 60px),0) rotate(var(--r))}}
 .calm .lt *,.calm .lt-dk,.calm .lt-dk *{animation:none!important;transition:none!important}
-@media print{.lt,.lt-dk{display:none}}
+@media print{.lt,.lt-dk,.lt-tg{display:none}}
 /* ---------- สไตล์แสงโค้ง (เจ้าของส่งรูปแบบมา 23 ธ.ค. 69 "เอาสีเขียวทะเลเหมือนเดิม" + "มี scroll animation") ----------
    พื้นดำทั้งหน้าทุกเครื่อง · .sky = แสงโค้งหลังแถบหน้าในเล่ม (.g แสงนุ่ม + เกรน · .r เส้นโค้งสว่าง) · .grid = เส้นตาราง มุมตัดเรืองแสง
    ตอนเลื่อน (สคริปต์ arc): ลำแสง .bm วิ่งลงตามเส้นตั้ง → แสงโค้งยกตัวขึ้นและสว่าง · ขยับแค่ transform/opacity ไม่กี่ชิ้น */
@@ -893,6 +922,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
 </div></div>
 <div class="lt-b lt-ar" aria-hidden="true"><div class="lt-w"><img class="al" data-src="/vocab500/letter-arm.webp" alt="" width="59" height="118"><img class="ar" data-src="/vocab500/letter-arm.webp" alt="" width="59" height="118"></div></div>
 <div class="lt-me"><img data-src="/vocab500/letter-me.webp" alt="พี่เจได" width="121" height="121"></div>
+<div class="lt-tk" id="lt-tk" hidden><p><small>โค้ดส่วนลด</small><b></b><small class="sv"></small></p><button type="button" id="lt-use">ใช้โค้ดนี้</button></div>
 <button type="button" class="lt-op" id="lt-op" aria-label="เปิดจดหมาย"></button>
 <p class="lt-tp" aria-hidden="true"></p>
 <div class="lt-bt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -900,6 +930,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
 <button type="button" class="lt-x" id="lt-x" aria-label="ปิดจดหมาย"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div>
 <button type="button" class="lt-dk" id="lt-dk" aria-label="เปิดจดหมายจากพี่เจได" hidden><span class="pk"><span class="bd"><img data-src="/vocab500/letter-bear.webp" alt="" width="60" height="81"><img class="hat" data-src="/vocab500/letter-hat.webp" alt="" width="54" height="38"><svg class="lt-f1" viewBox="-1 -2.58 2 2.7"><g fill="#1A110D"><circle cx="-.285" cy="-1.67" r=".066"/><circle cx=".285" cy="-1.67" r=".066"/></g><g fill="#fff"><circle cx="-.307" cy="-1.694" r=".02"/><circle cx=".263" cy="-1.694" r=".02"/></g></svg><svg viewBox="-1 -2.58 2 2.7"><path d="M0-1.64v.055M-.056-1.528 0-1.585l.056.057" fill="none" stroke="#1A110D" stroke-width=".026" stroke-linecap="round" stroke-linejoin="round"/></svg></span><svg class="me2" viewBox="0 0 44 30"><rect x="1" y="1" width="42" height="28" rx="4" fill="#2BC4B3"/><path d="M2 3 20 17q2 1.6 4 0L42 3" fill="none" stroke="#0B6E65" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="17.5" r="5" fill="#fff"/><circle cx="22" cy="17.5" r="2" fill="#0D9488"/></svg></span></button>
+<button type="button" class="lt-tg" id="lt-tg" hidden></button>
 
 <script>
 (function () {
@@ -1026,6 +1057,55 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
   $$('[data-c="bonus"]').forEach(function (e) { var m = /^([\s\S]+)\n(\([^\n]*\))$/.exec(C.bonus || ""); if (m) { e.textContent = m[1]; e.appendChild(el("small", "", m[2])); } }); // "(มูลค่า ...)" ตัวเล็กจาง
   if (!(C.was > C.price)) $("#was").hidden = true; // ไม่มีราคาเต็ม (หรือไม่ได้ลด) = ไม่แสดง "(ลดจาก ...)"
   $$("a[data-buy]").forEach(function (a) { a.href = C.buyUrl; });
+
+  // ---------- โค้ดส่วนลด (เจ้าของเลือก 26 ธ.ค. 69: หมีแจกโค้ด + โค้ดในคลิป แยกตามช่องทาง) ----------
+  // ยังไม่มีโค้ด: แถบซื้อโชว์ราคาเต็ม (promo.full) + "รับโค้ด เหลือ ..." → เปิดจดหมายหมี · ใช้โค้ดแล้ว: ราคาในแถบวิ่งลงเหลือ price
+  // ปุ่มซื้อเปิดแชท LINE พร้อมข้อความ "ใช้โค้ด XXX" พิมพ์รอไว้ น้องกดส่งเอง (ลิงก์ oaMessage ของ LINE ใช้ได้เฉพาะมือถือ/แท็บเล็ต จอคอมไป buyUrl เหมือนเดิม)
+  // ราคาจริงบอทเป็นคนคิด หน้านี้แค่แสดง · จำโค้ดไว้ในเครื่อง (localStorage bwy-code) · สถิติ exam: vocab500:code:<โค้ด> = กดใช้โค้ด
+  var PROMO = (function () {
+    var M = C.promo; if (!M || !(M.full > C.price) || !C.letter) return null;
+    var PATH = { tt: "tiktok", tiktok: "tiktok", ig: "instagram", instagram: "instagram", x: "x", l8: "lemon8", lemon8: "lemon8" };
+    var pr = $(".bar .pr"), num = $(".bar .pr span"), hint = el("button", "was-b"), on = "", self = { code: "", onuse: null, ask: null };
+    // มาจากช่องทางไหน: ป้าย ?src= → หน้ารวมลิงก์ที่กดมา (/tt /ig /x /l8) → แอปที่เปิดอยู่ → เว็บที่ส่งมา
+    function channel() {
+      var ua = navigator.userAgent, r = null, m; try { r = document.referrer ? new URL(document.referrer) : null; } catch (e) {}
+      if ((m = PATH[SRC.toLowerCase().replace(/^bio-/, "").split(/[-_.]/)[0]])) return m;
+      if (r && r.hostname === location.hostname && (m = PATH[r.pathname.replace(/^\/|(\.html)?\/?$/g, "")])) return m;
+      if (/lemon8/i.test(ua)) return "lemon8";
+      if (/musical_ly|bytedance|tiktok/i.test(ua)) return "tiktok";
+      if (/instagram/i.test(ua)) return "instagram";
+      if (/twitter/i.test(ua)) return "x";
+      var h = r ? r.hostname : "";
+      return /lemon8/.test(h) ? "lemon8" : /tiktok/.test(h) ? "tiktok" : /instagram/.test(h) ? "instagram" : /(^|\.)(t\.co|x\.com|twitter\.com)$/.test(h) ? "x" : "all";
+    }
+    var TOUCH = /iphone|ipad|ipod|android/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    function href(code) { return code && TOUCH && C.lineId ? "https://line.me/R/oaMessage/" + encodeURIComponent(C.lineId) + "/?" + encodeURIComponent(M.msg + " " + code) : C.buyUrl; }
+    function paint(n) { num.textContent = n; }
+    function run(from, to) { // ราคาวิ่งลง .7 วิ แล้วเด้งหนึ่งที
+      if (REDUCE.matches) return paint(to);
+      var t0 = 0; requestAnimationFrame(function go(t) { t0 = t0 || t; var p = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - p, 3); paint(Math.round(from + (to - from) * e)); if (p < 1) requestAnimationFrame(go); else { pr.classList.add("hit"); setTimeout(function () { pr.classList.remove("hit"); }, 520); } });
+    }
+    function set(code, anim) {
+      on = code; hint.disabled = !!code;
+      hint.textContent = code ? "โค้ด " + code + " ✓" : "รับโค้ด เหลือ " + C.price + ".-";
+      if (anim) run(M.full, C.price); else paint(code ? C.price : M.full);
+      $$("a[data-buy]").forEach(function (a) { a.href = href(code); });
+      var ls = $("#ls .ls-id"), p = $("#ls .ls-code"); // กล่องแอด LINE ในแอป X / TikTok: บอกให้พิมพ์โค้ดเอง
+      if (p) p.remove();
+      if (ls && code) { p = el("p", "ls-code"); p.append("แล้วพิมพ์ ", el("b", "", code), " ในแชท"); ls.after(p); }
+    }
+    self.pick = function (ch) { self.code = M.codes[ch] || M.codes.all; };
+    self.used = function () { return on; };
+    self.use = function () { if (on) return; try { localStorage.setItem("bwy-code", self.code); } catch (e) {} track("code:" + self.code.toLowerCase(), "code"); set(self.code, true); };
+    self.reset = function () { try { localStorage.removeItem("bwy-code"); } catch (e) {} set("", false); };
+    hint.type = "button"; hint.addEventListener("click", function () { if (self.ask) self.ask(); });
+    $("#was").hidden = true; $("#was").after(hint);
+    self.pick(channel());
+    var old = ""; try { old = localStorage.getItem("bwy-code") || ""; } catch (e) {}
+    for (var k in M.codes) if (M.codes[k] === old) self.code = old; // โค้ดที่เลิกใช้แล้ว = เริ่มใหม่
+    set(self.code === old ? old : "", false);
+    return self;
+  })();
 
   // ---------- ปุ่มสั่งซื้อในแอป X / TikTok (เจ้าของเจอ 8 ธ.ค. 69): เบราว์เซอร์ในสองแอปนี้ไม่ยอมเปิดแอป LINE กดแล้วค้าง
   // แอปอื่น (IG FB LINE Lemon8 Safari Chrome) กดได้ปกติ ไม่แตะ · ในสองแอปนี้กดปุ่มซื้อแล้วขึ้นกล่อง #ls แทน:
@@ -2045,6 +2125,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
   // ---------- หมีถือจดหมายแจก mock A-Level (เจ้าของขอ 23 ธ.ค. 69) ----------
   // ข้อความ/ลิงก์อยู่ที่ config.letter · ลบ config.letter ออก = ไม่มีหมี
   // ไม่เด้งเองเด็ดขาด เปิดหน้ามาเห็นแค่หมีตัวเล็ก น้องแตะหมีเองจดหมายถึงเด้ง (เจ้าของสั่ง 23 ธ.ค. 69)
+  // มี config.promo = มีตั๋วโค้ดหน้าซอง + ป้ายข้างหมี · กดใช้โค้ดแล้วจดหมายปิดเอง ราคาในแถบซื้อวิ่งลง
   // สถิติ exam: vocab500:letter:open = แตะเปิดซอง · vocab500:letter:mock = กดปุ่มไป Google Drive
   (function letter() {
     var M = C.letter, lt = $("#lt"), dk = $("#lt-dk"), op = $("#lt-op"), x = $("#lt-x"), back = null;
@@ -2055,29 +2136,42 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     put(".lt-hi", M.hello); put(".lt-tp", M.tap); put("h2 b", M.hi); put("h2 i", M.to); put(".fr", M.from); put(".pg", M.page); put(".lt-go", M.btn);
     M.text.split("\n\n").forEach(function (t, i) { $(".tx", lt).appendChild(el("p")); put(".tx p:nth-child(" + (i + 1) + ")", t); });
     go.href = M.url;
+    var tk = $("#lt-tk"), use = $("#lt-use"), tg = $("#lt-tg");
+    function ticket() {
+      if (!PROMO) return;
+      var u = PROMO.used(); tk.hidden = false; tk.classList.toggle("used", !!u); use.disabled = !!u; use.textContent = u ? "ใช้แล้ว ✓" : "ใช้โค้ดนี้";
+      $("b", tk).textContent = u || PROMO.code; $(".sv", tk).textContent = C.promo.full + " เหลือ " + C.price + " บาท"; tg.textContent = "แตะรับโค้ดลด " + (C.promo.full - C.price) + ".-";
+    }
     // หมีโผล่ขอบขวา: มือถืออยู่ข้างปก เหนือชื่อเล่ม · จอคอมอยู่แถวผู้ทำ (ข้างชื่อเป็นปุ่ม)
     function place() {
       var pc = SIDE.matches, e = $(pc ? ".author" : "#book"), H = e.offsetHeight, h = parseFloat(getComputedStyle(dk).height), y = 0;
       for (; e; e = e.offsetParent) y += e.offsetTop; // ไม่ใช้ getBoundingClientRect: ตอนหน้ากำลังเลื่อนเข้าที่ (เพิ่งเปิด / เพิ่งกลับจากลองทำ) ค่าเยื้อง หมีค้างผิดที่
       if (H) dk.style.top = Math.round(y + (pc ? H / 2 - h / 2 : H + 34 - h)) + "px";
+      if (H) tg.style.top = Math.round(y + (pc ? H / 2 + h * .36 : H + 28 - h * .1)) + "px";
     }
-    function peek() { dk.hidden = false; place(); }
+    function peek() { dk.hidden = false; ticket(); tg.hidden = !PROMO || !!PROMO.used(); place(); }
     function fit() { lt.style.setProperty("--k", Math.min(1.35, (innerHeight - 24) / 584, (innerWidth - 16) / 344).toFixed(3)); }
     function show() {
-      fit(); dk.hidden = true; lt.classList.remove("open", "bye"); lt.hidden = false; back = document.activeElement;
+      fit(); ticket(); dk.hidden = tg.hidden = true; lt.classList.remove("open", "bye"); lt.hidden = false; back = document.activeElement;
       document.documentElement.style.overflow = "hidden"; op.focus({ preventScroll: true });
     }
     function open() {
       if (lt.classList.contains("open")) return;
       lt.classList.add("open"); track("letter:open");
-      setTimeout(function () { if (!lt.hidden) go.focus({ preventScroll: true }); }, 1350);
+      setTimeout(function () { if (!lt.hidden) (PROMO && !use.disabled ? use : go).focus({ preventScroll: true }); }, 1350);
     }
     function close() {
       if (lt.hidden || lt.classList.contains("bye")) return;
       lt.classList.add("bye"); document.documentElement.style.overflow = "";
       setTimeout(function () { lt.hidden = true; peek(); if (back && back.focus) back.focus({ preventScroll: true }); }, 200);
     }
-    op.addEventListener("click", open); x.addEventListener("click", close); dk.addEventListener("click", show);
+    op.addEventListener("click", open); x.addEventListener("click", close); dk.addEventListener("click", show); tg.addEventListener("click", show);
+    if (PROMO) PROMO.ask = show;
+    use.addEventListener("click", function () {
+      if (use.disabled) return;
+      tk.classList.add("used"); use.disabled = true; use.textContent = "ใช้แล้ว ✓";
+      setTimeout(close, 650); setTimeout(function () { PROMO.use(); tg.hidden = true; }, 850); // ปิดจดหมายก่อน ราคาค่อยวิ่ง จะได้เห็น
+    });
     go.addEventListener("click", function () { track("letter:mock"); });
     lt.addEventListener("click", function (e) { if (e.target === lt) close(); });
     addEventListener("popstate", close);
@@ -2086,7 +2180,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     addEventListener("keydown", function (e) {
       if (lt.hidden) return;
       if (e.key === "Escape") close();
-      else if (e.key === "Tab") { var a = lt.classList.contains("open") ? go : op; e.preventDefault(); (document.activeElement === a ? x : a).focus(); } // วนโฟกัสอยู่ในจดหมาย
+      else if (e.key === "Tab") { var a = lt.classList.contains("open") ? (PROMO && !use.disabled ? [use, go, x] : [go, x]) : [op, x]; e.preventDefault(); a[(a.indexOf(document.activeElement) + (e.shiftKey ? a.length - 1 : 1)) % a.length].focus(); } // วนโฟกัสอยู่ในจดหมาย
     });
     // โหลดรูปหมีหลังหน้าเปิดเสร็จ ไม่แย่งเน็ตรูปปก · รูปพร้อมก่อนค่อยโชว์ จะได้ไม่เห็นหมีโผล่ทีละชิ้น
     // ฟอนต์หัวการ์ด (Libre Baskerville ตามรูปที่เจ้าของส่งมา) ขอจาก Google Fonts เฉพาะตัวอักษรที่ใช้ เล็กมาก
