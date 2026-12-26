@@ -299,6 +299,7 @@ function scoreSide() {
   const shown = k => [...noScript.matchAll(new RegExp(`data-c="${k}">([^<]*)<`, "g"))].map(m => m[1]);
   ok(["price", "was", "barName", "offerName", "title", "kicker", "productTitle", "more"].every(k => shown(k).length && shown(k).every(v => v === String(C[k]))), "score: ข้อความที่เขียนไว้ในหน้าตรงกับ config");
   const chShown = [...noScript.matchAll(/<li><i>\d+<\/i>([^<]*)<\/li>/g)].map(m => m[1].replace(/&amp;/g, "&"));
+  ok(!VC.promo || (VC.promo.full === C.was && (html.match(/<b><span data-c="was">/g) || []).length === 2 && (html.match(/<a class="cd" href="\/vocab500">/g) || []).length === 2), "score: ช่วงมีโค้ดส่วนลด ราคาตัวใหญ่ทั้งสองที่เป็นราคาเต็ม และลิงก์รับโค้ดไป /vocab500");
   ok(chShown.length === C.chapters.length && chShown.every((v, i) => v === C.chapters[i]), "score: รายชื่อบทที่เขียนไว้ในหน้าตรงกับ config.chapters");
   const used = [...noScript.matchAll(/src="(\/[a-z0-9/_-]+\.(?:webp|jpg|png))"/g)].map(m => m[1]);
   ok(used.length >= 1 && used.every(f => fs.existsSync(path.join(root, "links", f))), "score: รูปที่หน้าเรียกใช้มีไฟล์จริง");
