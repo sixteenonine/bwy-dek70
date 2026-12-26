@@ -720,7 +720,10 @@ html.qfull{background:#EEEEF0}
 @media (max-width:420px){.bar .was-b{font-size:.74rem}}@media (max-width:350px){.bar .was-b{font-size:.68rem}}
 .bar .pr.hit{animation:pr-hit .5s cubic-bezier(.3,1.5,.45,1)}.bar .pr.hit span{color:#7FF5E2}
 @keyframes pr-hit{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
-.ls-code{margin:14px 0 0;font-size:1rem;text-align:center;color:#fff}.ls-code b{color:#7FF5E2}
+/* กล่องแอด LINE ตอนใช้โค้ดแล้ว (.ls.has สคริปต์ใส่): QR เป็นอันที่มีโค้ดอยู่ในตัว หน้าตาเหมือน QR ของ LINE (ใต้ QR ไม่ต้องมีคำบอกโค้ด) + แถวโค้ดกดคัดลอกได้ (เจ้าของสั่ง 26 ธ.ค. 69) */
+.ls.has .ls-in{padding-top:20px}.ls.has .ls-sub{margin-bottom:12px}.ls.has .ls-qr{width:min(262px,74%)}.ls.has .ls-or{margin:14px 0 8px}.ls.has .btn.line{margin-top:16px;min-height:54px}
+.ls-code{margin:12px 0 6px;font-size:1.02rem;line-height:1.35}
+.ls .ls-id.cp .id{background:#0B2B27;color:#7FF5E2;font-weight:700;letter-spacing:.04em;box-shadow:inset 0 0 0 1.5px #2DD4BF}.ls .ls-id.cp button{background:#2DD4BF;color:#04211D}.ls.has .ls-id .id{min-width:142px}
 @keyframes lt-pp{0%{transform:translate3d(0,152px,0);animation-timing-function:cubic-bezier(.3,.1,.3,1)}55%{transform:translate3d(0,-88px,0);animation-timing-function:cubic-bezier(.45,0,.3,1.25)}100%{transform:scale(1.05)}}
 @keyframes lt-me{from{opacity:0;transform:translate3d(0,34px,0) scale(.35)}}
 @keyframes lt-pk{from{translate:110px 20px}}
@@ -1072,7 +1075,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
   // ราคาจริงบอทเป็นคนคิด หน้านี้แค่แสดง · จำโค้ดไว้ในเครื่อง (localStorage bwy-code) · สถิติ exam: vocab500:code:<โค้ด> = กดใช้โค้ด
   var PROMO = (function () {
     var M = C.promo; if (!M || !(M.full > C.price) || !C.letter) return null;
-    var pr = $(".bar .pr"), num = $(".bar .pr span"), hint = el("button", "was-b"), on = "", asked = 0, self = { code: M.code, left: null, wait: false, ask: null, onleft: null };
+    var pr = $(".bar .pr"), num = $(".bar .pr span"), hint = el("button", "was-b"), on = "", asked = 0, self = { code: M.code, left: null, wait: false, ask: null, onleft: null, onset: null };
     var TOUCH = /iphone|ipad|ipod|android/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
     function href(code) { return code && TOUCH && C.lineId ? "https://line.me/R/oaMessage/" + encodeURIComponent(C.lineId) + "/?" + encodeURIComponent(M.msg + " " + code) : C.buyUrl; }
     function paint(n) { num.textContent = n; }
@@ -1086,9 +1089,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
       label();
       if (anim) run(M.full, C.price); else paint(code ? C.price : M.full);
       $$("a[data-buy]").forEach(function (a) { a.href = href(code); });
-      var ls = $("#ls .ls-id"), p = $("#ls .ls-code"); // กล่องแอด LINE ในแอป X / TikTok: บอกให้พิมพ์โค้ดเอง
-      if (p) p.remove();
-      if (ls && code) { p = el("p", "ls-code"); p.append("แล้วพิมพ์ ", el("b", "", code), " ในแชท"); ls.after(p); }
+      if (self.onset) self.onset(code); // กล่องแอด LINE ในแอป X / TikTok
     }
     self.check = function () { // ถามบอทไม่ถี่กว่า 30 วิ
       if (on || !M.left || !window.fetch || Date.now() - asked < 3e4) return;
@@ -1125,26 +1126,42 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     if (!inApp) return;
     var copy = $("#ls-copy"), open = $("#ls-open"), close = $("#ls-x"), back = null;
     var qr = $(".ls-qr img"); if (qr) qr.loading = "eager"; // โหลดรูป QR ไว้ก่อนเลยเฉพาะคนที่อยู่ในสองแอปนี้ กดแล้วเห็นทันที (คนอื่นไม่โหลด)
-    open.href = /android/i.test(ua)
-      ? "intent://ti/p/" + id + "#Intent;scheme=line;package=jp.naver.line.android;S.browser_fallback_url=" + encodeURIComponent(C.buyUrl) + ";end"
-      : "line://ti/p/" + id;
+    // ใช้โค้ดแล้ว น้องไม่ต้องพิมพ์โค้ดเอง: QR เปลี่ยนเป็นรูป line-qr-<โค้ด>.png = ลิงก์ line.me/R/oaMessage/%40<ไอดี>/?<โค้ด> (สแกนใน LINE แล้วแชทร้านเปิดพร้อมโค้ดในช่องพิมพ์)
+    // ปุ่ม "ลองเปิด LINE" ก็เปิดแชทพร้อมโค้ดแบบเดียวกัน · คนที่เพิ่มเพื่อนด้วยไอดี มีแถวโค้ดให้กดคัดลอก · เปลี่ยนโค้ด = ต้องทำรูป QR ใหม่ (RUNBOOK.md) เทสต์เช็กว่ามีไฟล์
+    var qrSrc = qr.getAttribute("src"), extra = [];
+    function fill(code) {
+      extra.forEach(function (n) { n.remove(); }); extra = [];
+      box.classList.toggle("has", !!code);
+      qr.src = code ? qrSrc.replace(".png", "-" + code.toLowerCase() + ".png") : qrSrc;
+      var to = code ? "oaMessage/" + encodeURIComponent(id) + "/?" + encodeURIComponent(code) : "ti/p/" + id;
+      open.href = /android/i.test(ua)
+        ? "intent://" + to + "#Intent;scheme=line;package=jp.naver.line.android;S.browser_fallback_url=" + encodeURIComponent(C.buyUrl) + ";end"
+        : "line://" + to;
+      if (!code) return;
+      var tip = el("p", "ls-code", "แล้ววางโค้ดนี้ในแชท"), row = el("div", "ls-id cp"), btn = el("button", "", "คัดลอก");
+      btn.type = "button"; row.append(el("span", "id", code), btn);
+      btn.addEventListener("click", function () { put(btn, code, "line:code", "กดค้างที่โค้ด"); });
+      $(".ls-id", box).after(tip, row); extra = [tip, row];
+    }
+    fill(PROMO ? PROMO.used() : ""); if (PROMO) PROMO.onset = fill;
     function hide() { box.hidden = true; if (back && back.focus) back.focus(); }
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[data-buy]");
       if (!a) return;
-      e.preventDefault(); back = a; copy.textContent = "คัดลอก"; box.hidden = false; copy.focus();
+      e.preventDefault(); back = a; $$(".ls-id button", box).forEach(function (b) { b.textContent = "คัดลอก"; }); box.hidden = false; copy.focus();
     });
-    function said(ok) { copy.textContent = ok ? "คัดลอกแล้ว ✓" : "กดค้างที่ไอดี"; }
-    function legacy() {
-      var t = el("textarea"); t.value = id; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    function legacy(text) {
+      var t = el("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
       document.body.appendChild(t); t.select(); t.setSelectionRange(0, 99);
       var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.remove(); return ok;
     }
-    copy.addEventListener("click", function () {
-      track("line:copy", "line:copy");
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(id).then(function () { said(true); }, function () { said(legacy()); });
-      else said(legacy());
-    });
+    function put(btn, text, name, hold) { // คัดลอก แล้วบอกผลบนปุ่ม · ปุ่มอื่นในกล่องกลับเป็น "คัดลอก" เพราะในเครื่องเก็บได้ทีละอย่าง
+      function said(ok) { $$(".ls-id button", box).forEach(function (b) { b.textContent = "คัดลอก"; }); btn.textContent = ok ? "คัดลอกแล้ว ✓" : hold; }
+      track(name, name);
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { said(true); }, function () { said(legacy(text)); });
+      else said(legacy(text));
+    }
+    copy.addEventListener("click", function () { put(copy, id, "line:copy", "กดค้างที่ไอดี"); });
     open.addEventListener("click", function () { track("line:open", "line:open"); });
     close.addEventListener("click", hide);
     box.addEventListener("click", function (e) { if (e.target === box) hide(); });

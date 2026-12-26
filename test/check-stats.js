@@ -233,6 +233,7 @@ function examSide() {
   const light = [...html.matchAll(/--(?:rx|ry|rim):([^;}]*)/g)].map(m => m[1]);
   ok(light.length >= 6 && light.every(v => !/v[wh]/.test(v)) && [...html.matchAll(/--r[xy]:([^;}]*)/g)].every(m => !/calc/.test(m[1])), "vocab500: ขนาดแสงโค้ง (--rx --ry --rim) เป็น % หรือ px ไม่ใช้ vw/vh");
   ok(!/\.(?:sky|grid)\{[^}]*z-index:-/.test(html) && html.includes("#info>:not(.sky,.grid){position:relative;z-index:2}"), "vocab500: แสงโค้ง/เส้นตารางไม่ใช้ z-index ติดลบ และเนื้อหาอยู่ชั้นบนของแสง");
+  ok(!C.promo || !C.lineId || (fs.existsSync(path.join(root, "links/vocab500/line-qr-" + C.promo.code.toLowerCase() + ".png")) && html.includes('PROMO.onset = fill')), "vocab500: มีรูป QR ที่ใส่โค้ดส่วนลดไว้ในตัว (line-qr-<โค้ด>.png) สำหรับกล่องแอด LINE ในแอป X / TikTok · เปลี่ยนโค้ดต้องทำรูปใหม่ (RUNBOOK.md)");
   ok(C.lineId === undefined || C.lineId === "" || (/^@[a-z0-9._-]+$/i.test(C.lineId) && html.includes('id="ls"') && shown("lineId").length === 1 && shown("lineId")[0] === C.lineId), "vocab500: config.lineId (ไอดี LINE OA) ตรงกับที่เขียนในกล่องสำรองตอนกดซื้อจากแอป X / TikTok");
   ok(shown("price").length && shown("price").every(v => v === String(C.price)) && shown("name").every(v => v === C.name) && shown("was").every(v => v === String(C.was)) && shown("barName").every(v => v === C.barName) && shown("count").every(v => v === String(Q.length)) && [...noScript.matchAll(/(\d+)(?:<\/[a-z]+>)?\s*บาท/g)].every(m => m[1] === String(C.price)), "vocab500: ชื่อ ราคา ราคาเต็ม ชื่อในแถบซื้อ จำนวนข้อ ที่เขียนไว้ในหน้าตรงกับ config");
   // ทำจบแล้วคะแนนขึ้นบนหน้าขาย ไม่มีหน้าคะแนนแยก (เจ้าของขอ 23 ธ.ค. 69) · offerName เหลือใช้ใน /score
@@ -259,7 +260,7 @@ function examSide() {
     const [w, h] = webpSize(fs.readFileSync(f));
     return w > 0 && w <= 220 && w === +m[2] && h === +m[3];
   }), "vocab500: แถบหน้าในเล่ม (s/) ชื่อไฟล์เรียงลำดับ รูปกว้างไม่เกิน 220px (หน้าเฉลยอ่านไม่ออก) และขนาดตรงกับที่เขียนในหน้า");
-  const keep = new Set(["index.html", "og.jpg", ...used, ...P.map(p => p.src)]);
+  const keep = new Set(["index.html", "og.jpg", ...used, ...P.map(p => p.src), ...(C.promo ? ["line-qr-" + C.promo.code.toLowerCase() + ".png"] : [])]);
   ok(files.every(f => keep.has(f)), `vocab500: ไม่มีไฟล์ค้างที่ไม่ได้ใช้${files.some(f => !keep.has(f)) ? " (" + files.filter(f => !keep.has(f)).join(", ") + ")" : ""}`);
   const bytes = files.reduce((a, f) => a + fs.statSync(path.join(dir, f)).size, 0);
   ok(bytes <= 2.5e6, `vocab500: ทั้งโฟลเดอร์ ${(bytes / 1e6).toFixed(2)} MB (ไม่เกิน 2.5 MB เปิดเร็วบนมือถือ)`);
