@@ -1128,12 +1128,11 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     var qr = $(".ls-qr img"); if (qr) qr.loading = "eager"; // โหลดรูป QR ไว้ก่อนเลยเฉพาะคนที่อยู่ในสองแอปนี้ กดแล้วเห็นทันที (คนอื่นไม่โหลด)
     // ใช้โค้ดแล้ว น้องไม่ต้องพิมพ์โค้ดเอง: QR เปลี่ยนเป็นรูป line-qr-<โค้ด>.png = ลิงก์ line.me/R/oaMessage/%40<ไอดี>/?<โค้ด> (สแกนใน LINE แล้วแชทร้านเปิดพร้อมโค้ดในช่องพิมพ์)
     // ปุ่ม "ลองเปิด LINE" ก็เปิดแชทพร้อมโค้ดแบบเดียวกัน · คนที่เพิ่มเพื่อนด้วยไอดี มีแถวโค้ดให้กดคัดลอก · เปลี่ยนโค้ด = ต้องทำรูป QR ใหม่ (RUNBOOK.md) เทสต์เช็กว่ามีไฟล์
-    var sub = $(".ls-sub", box), subText = sub.textContent, qrSrc = qr.getAttribute("src"), extra = [];
+    var qrSrc = qr.getAttribute("src"), extra = [];
     function fill(code) {
       extra.forEach(function (n) { n.remove(); }); extra = [];
       box.classList.toggle("has", !!code);
       qr.src = code ? qrSrc.replace(".png", "-" + code.toLowerCase() + ".png") : qrSrc;
-      sub.textContent = code ? "แคปรูป > สแกนใน LINE > กดส่ง" : subText;
       var to = code ? "oaMessage/" + encodeURIComponent(id) + "/?" + encodeURIComponent(code) : "ti/p/" + id;
       open.href = /android/i.test(ua)
         ? "intent://" + to + "#Intent;scheme=line;package=jp.naver.line.android;S.browser_fallback_url=" + encodeURIComponent(C.buyUrl) + ";end"
