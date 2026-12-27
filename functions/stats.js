@@ -311,7 +311,7 @@ export async function onRequestGet({ request, env }) {
   let all = [], prevRows = [], dayRows = [], activeRows = [], todayRows = [];
   try {
     [all, prevRows, dayRows, activeRows, todayRows] = (await env.DB.batch([
-      q("SELECT kind, k1, k2, SUM(n) AS n FROM daily WHERE day >= ?1 GROUP BY kind, k1, k2", from),
+      q("SELECT kind, k1, k2, SUM(n) AS n FROM daily WHERE day >= ?1 AND kind <> 'hour' GROUP BY kind, k1, k2", from), // hour = ยอดรายชั่วโมงของ /vocab500 หน้านี้ไม่ได้ใช้ ไม่ต้องดึงมา
       q(`SELECT kind, ${OPEN} AS o, SUM(n) AS n FROM daily WHERE day >= ?1 AND day < ?2 GROUP BY kind, o`, prevFrom, from),
       q(`SELECT day, kind, ${OPEN} AS o, SUM(n) AS n FROM daily WHERE day >= ?1 GROUP BY day, kind, o`, from),
       q("SELECT day, k1, k2, SUM(n) AS n FROM daily WHERE kind = 'active' AND day >= ?1 GROUP BY day, k1, k2", yesterday),

@@ -150,6 +150,40 @@ async function serverSide() {
   ok(/class="chg up">\+\d/.test(html) && html.includes('src="/icons/apps/instagram.webp"') && [...new Set(Object.values(ST.APP_ICON || {}))].length >= 10 && Object.values(ST.APP_ICON).every(k => fs.existsSync(path.join(root, "icons/apps", k + ".webp"))), "stats: แถบสรุปบอกเพิ่มวันนี้ (+ สีเขียว) และมี icon แอป (ไฟล์อยู่ครบ)");
   const empty = await call(ST.onRequestGet, "https://bwy-widget.pages.dev/stats?k=test-key-123456", { env: { DB: fakeD1(), STATS_KEY: "test-key-123456" } });
   ok(empty.status === 200 && !/undefined|NaN/.test(await empty.text()), "stats: ฐานข้อมูลว่าง (ยังไม่มีตาราง) ก็เปิดได้");
+  // ตัวนับรายชั่วโมงของ /vocab500 (kind hour): 1 เหตุการณ์เพิ่ม 1 แถว แยกจากยอดรายวัน (exam) ดูว่าโพสต์พาคนมากดตอนไหน
+  {
+    const clock = require("./mock-scriptable.js").state, was = clock.now;
+    const at = iso => { clock.now = Date.parse(iso); };
+    const h = { DB: fakeD1(), STATS_KEY: "test-key-123456" };
+    const exam = (...names) => ({ ref: "", ev: names.map(n => ["exam", n]) });
+    const FIVE = ["vocab500:open", "vocab500:start", "vocab500:letter:open", "vocab500:code:dek70", "vocab500:buy:bar"];
+    at("2026-12-28T20:59:59+07:00"); await post(TT, exam(...FIVE), h);
+    at("2026-12-28T21:00:00+07:00"); await post(TT, exam("vocab500:open"), h); await post(TT, exam("vocab500:open"), h); await post(IG, exam("vocab500:open", "vocab500:buy:quiz"), h);
+    at("2026-12-29T00:30:00+07:00"); await post(SA, { src: "tt", ref: "", ev: [["exam", "vocab500:open"]] }, h);
+    const list = kind => h.DB.db.prepare("SELECT day, k1, k2, n FROM daily WHERE kind = ?1").all(kind);
+    const n = (kind, day, k1, k2) => sum(list(kind).filter(r => r.day === day && r.k1 === k1 && r.k2 === k2));
+    ok(FIVE.every(k => n("hour", "2026-12-28", k, "20:tiktok") === 1), "hour: เปิดหน้า เริ่มทำ เปิดจดหมาย ใช้โค้ด กดสั่งซื้อ ลงชั่วโมงเวลาไทย พร้อมแอปที่มา");
+    ok(n("hour", "2026-12-28", "vocab500:open", "21:tiktok") === 2 && n("hour", "2026-12-28", "vocab500:open", "21:instagram") === 1 && n("hour", "2026-12-28", "vocab500:buy:quiz", "21:instagram") === 1, "hour: ขึ้นชั่วโมงใหม่ลงแถวใหม่ ชั่วโมงเดียวกันบวกเพิ่ม");
+    ok(n("hour", "2026-12-29", "vocab500:open", "00:tiktok") === 1 && n("exam", "2026-12-29", "vocab500:open", "tiktok") === 1, "hour: หลังเที่ยงคืนไทยเป็นวันใหม่ ชั่วโมง 00 วันตรงกับยอดรายวัน");
+    const byName = kind => JSON.stringify(Object.entries(list(kind).reduce((o, r) => { const k = r.day + " " + r.k1; o[k] = (o[k] || 0) + r.n; return o; }, {})).sort());
+    ok(sum(list("exam")) === 10 && sum(list("hour")) === 10 && byName("exam") === byName("hour"), "hour: ยอดรายวันเท่าเดิม และรวมทุกชั่วโมงได้เท่ายอดรายวัน (1 เหตุการณ์เพิ่ม 1 แถว)");
+    at("2026-12-29T09:00:00+07:00");
+    await post(TT, exam("vocab500:done:7", "vocab500:why:open", "vocab500:line:open", "score:open", "score:buy:bar", "vocab500:openx", "vocab500:<b>"), h);
+    await post(TT, { ref: "", ev: [["hub", "home"], ["hub", "vocab500"], ["visit", ""]] }, h);
+    ok(sum(list("hour")) === 10, "hour: เรื่องอื่น (คะแนน กล่อง LINE หน้า /score หน้ารวมลิงก์) ไม่เขียนแถวเพิ่ม");
+    // หน้า /stats: ทุกตัวเลขเหมือนไม่มีแถว hour ยกเว้นการ์ดโควตา ซึ่งต้องนับแถวที่เขียนเพิ่มด้วยเพราะกินโควตาจริง
+    const asked = [], batch = h.DB.batch;
+    h.DB.batch = async l => { const r = await batch(l); asked.push(...r); return r; };
+    const open = async () => (await call(ST.onRequestGet, "https://bwy-widget.pages.dev/stats?k=test-key-123456&v=links", { env: h })).text();
+    const writes = t => +(t.match(/เขียน D1 <b>([\d,]+)<\/b>/) || [])[1];
+    const noQuota = t => t.replace(/<div class="gwrap">[\s\S]*?<p class="gsub">เขียน D1 <b>[\d,]+<\/b>/g, "");
+    const withHour = await open();
+    ok(!(asked[0].results || []).some(r => r.kind === "hour"), "stats: ไม่ดึงแถวรายชั่วโมงมารวมในหน้า (กัน CPU เกินเพดาน)");
+    h.DB.db.prepare("DELETE FROM daily WHERE kind = 'hour'").run();
+    const without = await open();
+    ok(noQuota(withHour) !== withHour && noQuota(withHour) === noQuota(without) && writes(withHour) === writes(without) + 1, "stats: ตัวเลขทุกช่องเท่าเดิม มีแค่โควตาที่นับแถวรายชั่วโมงเพิ่มตามจริง");
+    clock.now = was;
+  }
 }
 const sum = rows => rows.reduce((a, r) => a + r.n, 0);
 
