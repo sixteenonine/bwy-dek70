@@ -723,20 +723,20 @@ html.qfull{background:#EEEEF0}
 .bar .was-b[hidden]{display:none}
 /* ---------- เวลาของโค้ด (เจ้าของขอ 27 ธ.ค. 69 "เปิดไปหน้าไหนก็เห็นเวลานับ แบบไม่รกจอ") ----------
    ป้ายเล็กป้ายเดียว #tm คร่อมขอบบนแถบซื้อ แตะแล้วเปิดจดหมาย · จอที่บังแถบซื้อ (ดูตัวอย่างเต็มจอ / กล่องแอด LINE / จดหมายที่ยังไม่แกะ) ป้ายย้ายไปมุมซ้ายบน
-   ตอนการ์ดขาว #gcard หรือตั๋วโค้ดอยู่บนจอ ป้ายซ่อน เพราะตรงนั้นบอกเวลาอยู่แล้ว ทั้งจอมีเวลาที่เดียวเสมอ · นาทีสุดท้าย = พื้นเขียวสว่าง · หมดเวลา = บอก 4 วิแล้วหายไป */
+   ตอนการ์ดขาว #gcard หรือตั๋วโค้ดอยู่บนจอ ป้ายซ่อน เพราะตรงนั้นบอกเวลาอยู่แล้ว ทั้งจอมีเวลาที่เดียวเสมอ · นาทีสุดท้าย = ป้ายแดงทั้งอัน · หมดเวลา = บอก 4 วิแล้วหายไป */
 .tm{position:fixed;left:50%;bottom:calc(var(--barh,72px) - 8px);z-index:21;display:flex;align-items:center;gap:6px;height:27px;margin:0;padding:0 12px 0 9px;border:0;border-radius:999px;background:#07100E;color:#fff;box-shadow:inset 0 0 0 1px rgba(45,212,191,.6),0 6px 16px -6px rgba(0,0,0,.7);font:600 .82rem/1 "Prompt",sans-serif;white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .25s,transform .25s,visibility 0s .25s;-webkit-tap-highlight-color:transparent}
 .tm[hidden]{display:none}
 .tm.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
 body:has(.why:not([hidden])) .tm{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}/* แยกกฎ: เครื่องเก่าที่ไม่รู้จัก :has จะได้ไม่ทิ้งบรรทัดบนไปด้วย */
 .tm::after{content:"";position:absolute;inset:-13px -8px 0}/* ที่แตะขยายขึ้นบน ไม่ลงไปทับปุ่มสั่งซื้อ */
-.tm svg{width:15px;height:15px;color:#2DD4BF}.tm i{font-style:normal}.tm b{min-width:2.2em;font-weight:700;color:#7FF5E2;text-align:right;font-variant-numeric:tabular-nums}
+.tm svg{width:15px;height:15px;color:#2DD4BF}.tm i{font-style:normal}.tm b{min-width:2.2em;font-weight:700;color:#FF5A50;text-align:right;font-variant-numeric:tabular-nums}
 .tm:focus-visible{outline:3px solid #4C8DFF;outline-offset:2px}
-.tm.end{background:#2DD4BF;color:#04211D;box-shadow:0 6px 16px -6px rgba(0,0,0,.7)}.tm.end svg,.tm.end b{color:#04211D}
+.tm.end{background:#DC2626;color:#fff;box-shadow:0 6px 16px -6px rgba(0,0,0,.7)}.tm.end svg,.tm.end b{color:#fff}
 .tm.late{background:#C9D3D1;color:#10201D;box-shadow:0 6px 16px -6px rgba(0,0,0,.7);padding:0 13px;cursor:default}.tm.late svg,.tm.late b{display:none}
 #ls:not([hidden])~.tm,#lb:not([hidden])~.tm,#lt:not([hidden]):not(.open)~.tm{opacity:1;visibility:visible;z-index:61;left:calc(12px + env(safe-area-inset-left,0px));top:calc(20px + env(safe-area-inset-top,0px));bottom:auto;transform:none;transition:none}
-#lb:not([hidden])~.tm i{display:none}/* ดูตัวอย่างเต็มจอ: ย่อเหลือ "โค้ดลด" ไม่ให้ชนเลขหน้า */
+#lb:not([hidden])~.tm i{display:none}/* ดูตัวอย่างเต็มจอ: ย่อเหลือ "หมดอายุใน" ไม่ให้ชนเลขหน้า */
 #lt.open:not([hidden])~.tm{display:none}
-.tl{font-variant-numeric:tabular-nums}.gcard .tl,.lt-tk .tl{font-weight:700}
+.tl{font-variant-numeric:tabular-nums}.gcard .tl,.lt-tk .tl{font-weight:700}.gcard .tl{color:#D92D20}.lt-tk .tl{color:#FF5A50}/* เลขเวลาสีแดง (เจ้าของสั่ง 27 ธ.ค. 69) พื้นมืดใช้แดงสว่างกว่า */
 .bar .pr.hit{animation:pr-hit .5s cubic-bezier(.3,1.5,.45,1)}.bar .pr.hit span{color:#7FF5E2}
 @keyframes pr-hit{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
 /* กล่องแอด LINE ตอนใช้โค้ดแล้ว (.ls.has สคริปต์ใส่): QR เป็นอันที่มีโค้ดอยู่ในตัว หน้าตาเหมือน QR ของ LINE (ใต้ QR ไม่ต้องมีคำบอกโค้ด) + แถวโค้ดกดคัดลอกได้ (เจ้าของสั่ง 26 ธ.ค. 69) */
@@ -1128,7 +1128,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
       try { o = JSON.parse(localStorage.getItem("bwy-time") || "null"); } catch (e) {}
       if (!o || !(o.t > 0)) o = t0 ? { d: new Date(t0 + 7 * 3600e3).toISOString().slice(0, 10), t: t0 } : null; // เครื่องที่จำค่าไม่ได้ ใช้ค่าในหน้านี้
       if (!o || (o.d !== d && !(n - o.t < MS)) || o.t > n + 6e4) { o = { d: d, t: n }; try { localStorage.setItem("bwy-time", JSON.stringify(o)); } catch (e) {} }
-      t0 = o.t; self.late = false; tm.classList.remove("late"); $("span", tm).innerHTML = "โค้ดลด<i> " + (M.full - C.price) + " บาท</i>"; tick(); label(); if (self.onleft) self.onleft();
+      t0 = o.t; self.late = false; tm.classList.remove("late"); $("span", tm).innerHTML = "<i>โค้ด</i>หมดอายุใน"; tick(); label(); if (self.onleft) self.onleft();
     }
     function tick() {
       clearTimeout(T); if (!t0 || !tm || kept) return;
@@ -1140,7 +1140,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
       if (s) { tm.hidden = false; T = setTimeout(tick, (left % 1e3 || 1e3) + 15); }
       else if (self.late && !was) { // เพิ่งหมดเวลา
         track("late"); label(); if (self.onleft) self.onleft();
-        if (seen) { tm.classList.add("late"); $("span", tm).textContent = "โค้ดหมดเวลาแล้ว"; setTimeout(function () { if (self.late) tm.hidden = true; }, 4000); } else tm.hidden = true;
+        if (seen) { tm.classList.add("late"); $("span", tm).textContent = "โค้ดหมดอายุแล้ว"; setTimeout(function () { if (self.late) tm.hidden = true; }, 4000); } else tm.hidden = true;
       } else if (!self.late) tm.hidden = true;
       seen = !!s;
     }
@@ -2229,12 +2229,12 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     function ticket() {
       if (!PROMO) return;
       var u = PROMO.used(), late = !u && PROMO.late, off = late || (!u && PROMO.left === 0), t = PROMO.time();
-      function say(e, text) { e.textContent = t ? "ใช้ได้อีก " : text; if (t) e.appendChild(el("span", "tl", t)); } // จับเวลาอยู่ = บอกเวลา ไม่งั้นบอกข้อความ
-      tk.hidden = false; tk.classList.toggle("used", !!u || off); use.disabled = !!u || off; use.textContent = u ? "ใช้แล้ว ✓" : late ? "หมดเวลา" : off ? "เต็มแล้ว" : "ใช้โค้ดนี้";
+      function say(e, text) { e.textContent = t ? "หมดอายุใน " : text; if (t) e.appendChild(el("span", "tl", t)); } // จับเวลาอยู่ = บอกเวลา ไม่งั้นบอกข้อความ
+      tk.hidden = false; tk.classList.toggle("used", !!u || off); use.disabled = !!u || off; use.textContent = u ? "ใช้แล้ว ✓" : late ? "หมดอายุ" : off ? "เต็มแล้ว" : "ใช้โค้ดนี้";
       say($(".nm", tk), late ? "ราคาเต็ม" : "โค้ดส่วนลด"); $("b", tk).textContent = late ? C.promo.full + " บาท" : u || PROMO.code; // หมดเวลา = ไม่โชว์โค้ดแล้ว
-      $(".sv", tk).textContent = late ? "โค้ดหมดเวลาแล้ว" : off ? "สิทธิ์เต็มแล้ว เดี๋ยวเปิดเพิ่มนะ" : "จาก " + C.promo.full + " เป็น " + C.price + " บาท";
+      $(".sv", tk).textContent = late ? "โค้ดหมดอายุแล้ว" : off ? "สิทธิ์เต็มแล้ว เดี๋ยวเปิดเพิ่มนะ" : "จาก " + C.promo.full + " เป็น " + C.price + " บาท";
       card.className = "gcard on" + (u ? " used" : off ? " off" : "");
-      $("b", card).textContent = u ? "ใช้โค้ด " + u + " แล้ว" : late ? "โค้ดหมดเวลาแล้ว" : off ? "โค้ดเต็มแล้ว" : "โค้ดลด " + (C.promo.full - C.price) + " บาท";
+      $("b", card).textContent = u ? "ใช้โค้ด " + u + " แล้ว" : late ? "โค้ดหมดอายุแล้ว" : off ? "โค้ดเต็มแล้ว" : "โค้ดลด " + (C.promo.full - C.price) + " บาท";
       say($("small", card), u ? "เหลือ " + C.price + " บาท กดสั่งซื้อได้เลย" : late ? "เล่มเต็ม " + C.promo.full + " บาท" : off ? "เดี๋ยวเปิดเพิ่มนะ" : "จาก " + C.promo.full + " เหลือ " + C.price + " บาท");
       $(".g", card).textContent = u || off ? "" : "รับโค้ด";
     }
