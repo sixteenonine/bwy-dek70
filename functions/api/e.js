@@ -4,7 +4,7 @@
 //   hub = หน้ารวมลิงก์ (home = เปิดหน้า เก็บเป็น home:<src> ถ้ามาจาก /tt /ig, อื่นๆ = id ปุ่มที่กด) · link = เปิดลิงก์ย่อ (ชื่อลิงก์) มาจากโดเมนหน้ารวมลิงก์ (links/ สร้างด้วย tools/make-links.js)
 //   exam = หน้าลองทำก่อนซื้อ (links/vocab500/) ค่า = <สินค้า>:open | start | done:<คะแนน> | buy:<ปุ่ม>
 // 1 event = เขียน 1 แถว ยกเว้นเรื่องหลักของ /vocab500 (HOURLY ใน lib/stats.js) เขียนเพิ่มอีก 1 แถวเป็นยอดรายชั่วโมง:
-//   hour = k1 เดียวกับ exam, k2 = <ชั่วโมงไทย 00-23>:<แอป> แยกจากยอดรายวัน หน้า /stats ไม่ได้ใช้
+//   hour = k1 เดียวกับ exam, k2 = <ชั่วโมงไทย 00-23>:<แอป> แยกจากยอดรายวัน หน้า /stats ใช้ในการ์ด "รายชั่วโมง /vocab500"
 import { appFrom, appFromSrc, bkkDay, bkkHour, deviceFrom, HOURLY, isBot, isDatacenter, later, clean, NO_CONTENT } from "../../lib/stats.js";
 
 const KINDS = new Set(["visit", "step", "copy", "appstore", "fold", "tap", "hub", "link", "exam"]);

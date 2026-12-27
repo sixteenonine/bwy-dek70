@@ -171,17 +171,26 @@ async function serverSide() {
     await post(TT, exam("vocab500:done:7", "vocab500:why:open", "vocab500:line:open", "score:open", "score:buy:bar", "vocab500:openx", "vocab500:<b>"), h);
     await post(TT, { ref: "", ev: [["hub", "home"], ["hub", "vocab500"], ["visit", ""]] }, h);
     ok(sum(list("hour")) === 10, "hour: เรื่องอื่น (คะแนน กล่อง LINE หน้า /score หน้ารวมลิงก์) ไม่เขียนแถวเพิ่ม");
-    // หน้า /stats: ทุกตัวเลขเหมือนไม่มีแถว hour ยกเว้นการ์ดโควตา ซึ่งต้องนับแถวที่เขียนเพิ่มด้วยเพราะกินโควตาจริง
+    // หน้า /stats: นอกจากการ์ดรายชั่วโมงเอง ทุกตัวเลขเหมือนไม่มีแถว hour ยกเว้นการ์ดโควตา ซึ่งต้องนับแถวที่เขียนเพิ่มด้วยเพราะกินโควตาจริง
     const asked = [], batch = h.DB.batch;
     h.DB.batch = async l => { const r = await batch(l); asked.push(...r); return r; };
     const open = async () => (await call(ST.onRequestGet, "https://bwy-widget.pages.dev/stats?k=test-key-123456&v=links", { env: h })).text();
     const writes = t => +(t.match(/เขียน D1 <b>([\d,]+)<\/b>/) || [])[1];
-    const noQuota = t => t.replace(/<div class="gwrap">[\s\S]*?<p class="gsub">เขียน D1 <b>[\d,]+<\/b>/g, "");
+    const hourPart = t => (t.match(/<section class="card s12 hourly">[\s\S]*?<\/section>/) || [""])[0];
+    const noQuota = t => t.replace(hourPart(t), "").replace(/<div class="gwrap">[\s\S]*?<p class="gsub">เขียน D1 <b>[\d,]+<\/b>/g, "");
     const withHour = await open();
-    ok(!(asked[0].results || []).some(r => r.kind === "hour"), "stats: ไม่ดึงแถวรายชั่วโมงมารวมในหน้า (กัน CPU เกินเพดาน)");
+    ok(!(asked[0].results || []).some(r => r.kind === "hour"), "stats: ยอดรวมทั้งหน้าไม่ดึงแถวรายชั่วโมงมาปน (กัน CPU เกินเพดาน)");
+    const hourData = t => JSON.parse((hourPart(t).match(/<script type="application\/json">([\s\S]*?)<\/script>/) || [, "null"])[1]);
+    // รันสคริปต์ของการ์ดจริงกับ DOM จำลองไม่ได้ในนี้ จึงแยกข้อความแบบเดียวกับที่หน้าเว็บแยก
+    const split = t => t.split(";").filter(Boolean).reduce((o, x) => { const [k, at, n] = x.split(","), [h, a] = at.split(":"), s = k.split(":")[0]; ((o[s] ||= {})[h] ||= {})[a] = (o[s][h][a] || 0) + +n; return o; }, {});
+    const hd = hourData(withHour), d28 = hd && split(hd.d["2026-12-28"]);
+    ok(d28 && d28.open["20"].tiktok === 1 && d28.open["21"].tiktok === 2 && d28.open["21"].instagram === 1 && d28.start["20"].tiktok === 1 && d28.letter["20"].tiktok === 1 && d28.code["20"].tiktok === 1 && split(hd.d["2026-12-29"]).open["00"].tiktok === 1, "stats: กราฟรายชั่วโมงได้เลขถูกวัน ถูกชั่วโมง แยกแอป");
+    ok(d28 && d28.buy["20"].tiktok === 1 && d28.buy["21"].instagram === 1, "stats: กราฟรายชั่วโมงรวมกดซื้อทุกปุ่มเป็นเส้นเดียว");
+    ok(hd && hd.today === "2026-12-29" && hd.hour === 9 && JSON.stringify([...hourPart(withHour).matchAll(/<option value="([\d-]+)"/g)].map(m => m[1])) === '["2026-12-29","2026-12-28"]' && withHour.indexOf("หน้าลองทำ /vocab500") < withHour.indexOf(hourPart(withHour)), "stats: เลือกวันได้จากใหม่ไปเก่า เริ่มที่วันนี้ อยู่ใต้การ์ด /vocab500");
     h.DB.db.prepare("DELETE FROM daily WHERE kind = 'hour'").run();
     const without = await open();
     ok(noQuota(withHour) !== withHour && noQuota(withHour) === noQuota(without) && writes(withHour) === writes(without) + 1, "stats: ตัวเลขทุกช่องเท่าเดิม มีแค่โควตาที่นับแถวรายชั่วโมงเพิ่มตามจริง");
+    ok(JSON.stringify((hourData(without) || {}).d) === '{"2026-12-29":""}' && !/undefined|NaN/.test(without), "stats: ยังไม่มีข้อมูลรายชั่วโมงก็เปิดได้ (มีแค่วันนี้ กราฟว่าง)");
     clock.now = was;
   }
 }

@@ -1,6 +1,6 @@
 // GET /stats?k=รหัสลับ  แดชบอร์ดสถิติของเจได (รหัสลับตั้งเป็นตัวแปร STATS_KEY ใน Cloudflare Pages)
 // เลือกช่วงวันได้ด้วย &d=7 / 14 / 30 · ตัวเลขเทียบกับช่วงก่อนหน้าที่ยาวเท่ากัน
-import { bkkDay, SCHEMA } from "../lib/stats.js";
+import { bkkDay, bkkHour, SCHEMA } from "../lib/stats.js";
 import { LINKS } from "../lib/links.js"; // หน้ารวมลิงก์ + ลิงก์ย่อ (สร้างจาก links/links.json)
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -169,6 +169,18 @@ details.more>summary::after{content:"+";margin-left:auto;width:26px;height:26px;
 details.more[open]>summary::after{content:"−"}
 details.more .minis{margin:0 0 14px}details.more .card{box-shadow:none;background:transparent}
 details.more .kpi{box-shadow:none;background:transparent}
+/* กราฟรายชั่วโมงของ /vocab500: 24 แท่ง ชี้หรือแตะแท่งไหน บรรทัดบนบอกจำนวนกับแอป */
+.dayp{border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:inherit;font-size:.86rem;font-weight:600;padding:6px 10px;max-width:100%}
+.hh-read{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:2px 10px;margin:14px 0 8px;font-size:.9rem;color:var(--sub)}.hh-read b{color:var(--ink);font-size:1.05rem;font-weight:600;font-variant-numeric:tabular-nums}
+.hh-read .apps{grid-column:1/-1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:0 14px;font-size:.84rem;min-height:1.5em;font-variant-numeric:tabular-nums}
+.hh-plot{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));height:190px;border-bottom:1px solid var(--dash);cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hh-plot>div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;border-radius:8px 8px 0 0}
+.hh-plot>div.on{background:var(--track)}
+.hh-plot b{font-size:.76rem;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums;visibility:hidden}.hh-plot .on b,.hh-plot .peak b{visibility:visible}
+.hh-plot i{display:block;width:min(22px,calc(100% - 3px));border-radius:4px 4px 0 0;background:var(--ink)}
+.hh-ax{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));color:var(--mute);font-size:.74rem;font-variant-numeric:tabular-nums;margin-top:5px;height:1.5em}.hh-ax span{display:flex;justify-content:center;white-space:nowrap;min-width:0}
+@media (max-width:380px){.hh-read .pk{display:none}}
+@media (max-width:600px){.dayp{font-size:16px}.hourly .seg{display:flex}.hourly .seg button{flex:1 1 auto;padding:7px 5px}.hh-read .apps{min-height:3em;gap:0 10px;font-size:.8rem}.hh-plot{height:160px}.hh-ax .odd{visibility:hidden}}
 `;
 
 // ชี้/แตะกราฟ = ขึ้นค่าของวันนั้น, แท็บสลับกราฟ, ปุ่ม Copy ลิงก์ (ไม่ใช้ template literal ในนี้ เพราะทั้งก้อนอยู่ใน template ของหน้า)
@@ -204,6 +216,57 @@ document.querySelectorAll("[data-view]").forEach(function (b) {
     try { history.replaceState(null, "", location.pathname + q(location.search)); } catch (e) {}
   });
 });
+// กราฟรายชั่วโมงของ /vocab500: เลือกวัน เลือกเรื่อง แล้วชี้หรือแตะแท่งดูแอปที่มา (ปกติเลือกชั่วโมงที่มากสุดไว้ให้)
+document.querySelectorAll(".hourly").forEach(function (c) {
+  var D = JSON.parse(c.querySelector("script").textContent), sel = c.querySelector("select"), tabs = c.querySelectorAll("[data-hk]");
+  var plot = c.querySelector(".hh-plot"), read = c.querySelector(".hh-read"), body = c.querySelector("tbody"), kind = "open", peak = -1, all = 0;
+  Object.keys(D.d).forEach(function (day) { // "open,20:tiktok,3;buy:bar,21:x,1" → { open: { 20: { tiktok: 3 } }, buy: { 21: { x: 1 } } } (buy:bar กับ buy:quiz รวมเป็น buy)
+    var o = {};
+    D.d[day].split(";").forEach(function (t) { var p = t.split(","); if (p.length !== 3) return; var k = p[0].split(":")[0], h = p[1].slice(0, 2), a = p[1].slice(3), s = o[k] || (o[k] = {}), x = s[h] || (s[h] = {}); x[a] = (x[a] || 0) + +p[2]; });
+    D.d[day] = o;
+  });
+  var pad = function (h) { return (h < 10 ? "0" : "") + h; }, num = function (n) { return n.toLocaleString("en-US"); };
+  var at = function (k, h) { return ((D.d[sel.value] || {})[k] || {})[pad(h)] || {}; };
+  var total = function (o) { return Object.keys(o).reduce(function (a, k) { return a + o[k]; }, 0); };
+  var add = function (to, tag, text, cls) { var e = document.createElement(tag); if (text !== null) e.textContent = text; if (cls) e.className = cls; to.appendChild(e); return e; };
+  var ahead = function (h) { return sel.value === D.today && h > D.hour; }; // วันนี้ยังไม่ถึงชั่วโมงนั้น
+  function show(h) {
+    Array.prototype.forEach.call(plot.children, function (x, i) { x.classList.toggle("on", i === h); });
+    read.textContent = "";
+    var o = all ? at(kind, h) : {}, n = total(o), apps;
+    add(read, "b", all ? pad(h) + ":00–" + pad(h) + ":59" : sel.value === D.today ? "วันนี้ยังไม่มี" : "วันนั้นไม่มี");
+    var c1 = add(read, "span", !all ? "" : ahead(h) ? "ยังไม่ถึงเวลา" : num(n) + " เครื่อง");
+    if (all && h === peak) add(c1, "span", " · มากสุด", "pk");
+    add(read, "span", "ทั้งวัน " + num(all));
+    apps = add(read, "span", null, "apps"); // เว้นที่ไว้เสมอ กราฟจะได้ไม่ขยับตอนเปลี่ยนแท่ง
+    var by = Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }), rest = by.length > 5 ? by.splice(4) : []; // เกิน 5 แอป: 4 แอปแรก + อื่นๆ (จอ 360 พอดี 2 บรรทัด)
+    by.forEach(function (a) { add(apps, "span", (D.apps[a] || a) + " " + num(o[a])); });
+    if (rest.length) add(apps, "span", "อื่นๆ " + num(rest.reduce(function (t, a) { return t + o[a]; }, 0)));
+  }
+  function draw() {
+    var ns = [], h, max = 0;
+    for (h = 0; h < 24; h++) { ns.push(total(at(kind, h))); if (ns[h] > max) { max = ns[h]; peak = h; } }
+    if (!max) peak = -1;
+    all = ns.reduce(function (a, n) { return a + n; }, 0);
+    plot.textContent = "";
+    ns.forEach(function (n, i) { var x = add(plot, "div", null, i === peak ? "peak" : ""); if (n) { add(x, "b", num(n)); add(x, "i", null).style.height = "max(3px, calc((100% - 22px) * " + (n / max).toFixed(4) + "))"; } });
+    show(peak);
+    body.textContent = "";
+    for (h = 0; h < 24; h++) {
+      var row = Array.prototype.map.call(tabs, function (t) { return total(at(t.dataset.hk, h)); });
+      if (!row.some(Boolean)) continue;
+      var tr = add(body, "tr", null); add(tr, "td", pad(h) + ":00"); row.forEach(function (n) { add(tr, "td", num(n)); });
+    }
+    if (!body.children.length) add(add(body, "tr", null), "td", "ยังไม่มีข้อมูล").colSpan = tabs.length + 1;
+  }
+  function pick(e) { var r = plot.getBoundingClientRect(); if (all) show(Math.min(23, Math.max(0, Math.floor((e.clientX - r.left) / r.width * 24)))); }
+  plot.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") pick(e); });
+  plot.addEventListener("click", pick);
+  plot.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") show(peak); });
+  sel.addEventListener("change", draw);
+  tabs.forEach(function (b) { b.addEventListener("click", function () { kind = b.dataset.hk; tabs.forEach(function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); draw(); }); });
+  draw();
+});
 document.querySelectorAll(".link button").forEach(function (b) {
   b.addEventListener("click", function () {
     var done = function (t) { b.textContent = t; b.classList.add("done"); setTimeout(function () { b.textContent = "Copy"; b.classList.remove("done"); }, 1600); };
@@ -221,10 +284,25 @@ const topbar = right => `<div class="top"><div class="brand"><span class="mark" 
 // หน้าลองทำก่อนซื้อ (links/<สินค้า>/ เช่น /vocab500): exam k1 = <สินค้า>:open | start | done:<คะแนน> | buy:<ปุ่ม>, k2 = แอป
 const EXAM_STEP = [["open", "เปิดหน้า"], ["start", "เริ่มทำ"], ["done", "ทำจบ"], ["buy", "กดซื้อ"]];
 const BUY_AT = { bar: "แถบล่างจอ", quiz: "หลังทำจบ" };
-function examCards(exam, examToday = []) {
+// รายชั่วโมงของ /vocab500 (kind hour, k2 = <ชั่วโมงไทย>:<แอป>) ไว้ดูว่าโพสต์พาคนมากดตอนไหน เลือกวันและเรื่องได้ในหน้าเลย (วาดด้วย JS ด้านบน)
+const HOUR_STEP = [["open", "เปิดหน้า"], ["start", "เริ่มทำ"], ["letter", "จดหมาย"], ["code", "ใช้โค้ด"], ["buy", "กดซื้อ"]];
+const TH_D = ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."];
+function hourCard(rows, today, hour) {
+  const d = { [today]: "" };
+  for (const r of rows) d[r.day] = r.t;
+  const apps = Object.fromEntries(Object.entries(APP).map(([k, name]) => [k, name.replace(/ [(/].*$/, "")])); // ชื่อสั้น เช่น Safari
+  const days = Object.keys(d).sort().reverse();
+  const pick = `<select class="dayp" aria-label="เลือกวัน">${days.map(x => `<option value="${x}">${TH_D[new Date(x + "T00:00:00Z").getUTCDay()]} ${thDate(x)}${x === today ? " (วันนี้)" : ""}</option>`).join("")}</select>`;
+  const tabs = `<div class="seg" role="group" aria-label="เลือกเรื่อง">${HOUR_STEP.map(([k, name], i) => `<button type="button" data-hk="${k}" aria-pressed="${!i}" class="${i ? "" : "on"}">${name}</button>`).join("")}</div>`;
+  const axis = Array.from({ length: 24 }, (_, h) => `<span${h % 6 ? ' class="odd"' : ""}>${h % 3 ? "" : String(h).padStart(2, "0") + ":00"}</span>`).join("");
+  const table = `<details class="table"><summary>ดูเป็นตาราง</summary><div class="scroll"><table><thead><tr><th>เวลา</th>${HOUR_STEP.map(x => `<th>${x[1]}</th>`).join("")}</tr></thead><tbody></tbody></table></div></details>`;
+  return card("s12 hourly", "รายชั่วโมง /vocab500", `${tabs}<p class="hh-read" aria-live="polite"></p><div class="hh-plot" role="img" aria-label="กราฟรายชั่วโมง ตัวเลขอยู่ในตารางด้านล่าง"></div><div class="hh-ax" aria-hidden="true">${axis}</div>${table}<script type="application/json">${JSON.stringify({ today, hour, d, apps }).replace(/</g, "\\u003c")}</script>`,
+    { aside: pick, note: "แตะแท่งเพื่อดูว่ามาจากแอปไหน · เวลาไทย · จดหมาย = เปิดจดหมายที่มีโค้ด · นับเครื่องละไม่เกิน 1 ครั้งต่อวัน คนที่กลับมาอีกในวันเดียวกันอยู่ในชั่วโมงแรกที่กด · เลือกวันได้ตั้งแต่วันที่เริ่มเก็บรายชั่วโมง" });
+}
+function examCards(exam, examToday = [], hours = "") {
   const part = (r, i) => r.k1.split(":")[i] || "";
   const products = [...new Set(exam.map(r => part(r, 0)))].filter(p => p && p !== "other");
-  if (!products.length) return card("s12", "หน้าลองทำก่อนซื้อ", `<p class="empty">ยังไม่มีข้อมูล</p>`, { note: "นับจากหน้า bearwithyou.pages.dev/vocab500 (เปิดหน้า → เริ่มทำ → ทำจบ → กดซื้อ)" });
+  if (!products.length) return card("s12", "หน้าลองทำก่อนซื้อ", `<p class="empty">ยังไม่มีข้อมูล</p>`, { note: "นับจากหน้า bearwithyou.pages.dev/vocab500 (เปิดหน้า → เริ่มทำ → ทำจบ → กดซื้อ)" }) + hours;
   return products.map(p => {
     const rows = exam.filter(r => part(r, 0) === p), n = s => sum(rows.filter(r => part(r, 1) === s)), base = n("open") || 1;
     const now = examToday.filter(r => part(r, 0) === p), nt = (s, x) => sum(now.filter(r => part(r, 1) === s && (x === undefined || part(r, 2) === x))); // วันนี้
@@ -233,12 +311,13 @@ function examCards(exam, examToday = []) {
     const buys = group(rows.filter(r => part(r, 1) === "buy"), r => part(r, 2));
     const sub = t => `<p class="lead" style="margin:0 0 10px">${t}</p>`;
     return card("s7", `หน้าลองทำ /${esc(p)}`, funnel, { note: "นับเครื่องละไม่เกิน 1 ครั้งต่อวันต่อขั้น · ป้ายสีเขียว = เพิ่มวันนี้ · เปอร์เซ็นต์เทียบกับเปิดหน้า · กดซื้อ = กดปุ่มที่พาไป LINE (ยังไม่ใช่ยอดขายจริง)" }) +
-      card("s5", `/${esc(p)} คะแนนและปุ่มซื้อ`, `${sub("คะแนนที่ได้")}${bars(scores, s => `ได้ ${s} คะแนน`, undefined, s => nt("done", s))}<div style="height:16px"></div>${sub("กดซื้อจากปุ่มไหน")}${bars(buys, b => BUY_AT[b] || b, undefined, b => nt("buy", b))}`, { note: "คะแนนนับรอบแรกที่ทำจบในวันนั้น · ปุ่มซื้อนับปุ่มแรกที่กดในวันนั้น · ป้ายสีเขียว = เพิ่มวันนี้" });
+      card("s5", `/${esc(p)} คะแนนและปุ่มซื้อ`, `${sub("คะแนนที่ได้")}${bars(scores, s => `ได้ ${s} คะแนน`, undefined, s => nt("done", s))}<div style="height:16px"></div>${sub("กดซื้อจากปุ่มไหน")}${bars(buys, b => BUY_AT[b] || b, undefined, b => nt("buy", b))}`, { note: "คะแนนนับรอบแรกที่ทำจบในวันนั้น · ปุ่มซื้อนับปุ่มแรกที่กดในวันนั้น · ป้ายสีเขียว = เพิ่มวันนี้" }) +
+      (p === "vocab500" ? hours : "");
   }).join("");
 }
 
 // แท็บ "หน้ารวมลิงก์" (bearwithyou.pages.dev): hub k1 = home / home:<ป้าย> (เปิดหน้า) หรือ id ปุ่ม (กด), k2 = แอป · link k1 = ชื่อลิงก์ย่อ
-function linksView({ of, ofToday, perDay, prevSum, dayList, today, days, quota, warn }) {
+function linksView({ of, ofToday, perDay, prevSum, dayList, today, days, quota, warn, hours }) {
   const isOpen = r => r.k1 === "home" || r.k1.startsWith("home:");
   const hub = of("hub"), opens = hub.filter(isOpen), clicks = hub.filter(r => !isOpen(r)), shorts = of("link");
   const hubToday = ofToday("hub"), opensToday = hubToday.filter(isOpen), clicksToday = hubToday.filter(r => !isOpen(r)); // วันนี้ (ป้าย +N)
@@ -281,7 +360,7 @@ ${tier("รายละเอียดสำคัญ")}
 ${card("s8", "รายวัน", charts + table, { aside: tabs })}
 ${card("s4", "เปิด BearLink จาก", bars(group(opens, srcOf), srcName, appIco, s => sum(opensToday.filter(r => srcOf(r) === s))), { note: "นับจากลิงก์ bio ที่กดเข้ามา (/tt /ig …) · เข้าตรง = เปิด bearwithyou.pages.dev เฉยๆ ไม่มี /tt /ig · ป้ายสีเขียว = เพิ่มวันนี้" })}
 ${card("s12", "กด", bars(ids.map(([id, list]) => [id, sum(list)]), id => titles.get(id) || id, appIco, id => sum(clicksToday.filter(r => r.k1 === id))), { note: "นับเครื่องละไม่เกิน 1 ครั้งต่อปุ่มต่อวัน · ป้ายสีเขียว = เพิ่มวันนี้ · แยกตามแอปดูในรายละเอียดเพิ่มเติมด้านล่าง" })}
-${examCards(of("exam"), ofToday("exam"))}
+${examCards(of("exam"), ofToday("exam"), hours)}
 </div>
 ${tier("เครื่องมือ", "กด Copy ไปใช้ได้เลย")}
 <div class="grid">
@@ -305,17 +384,18 @@ export async function onRequestGet({ request, env }) {
   const ago = i => bkkDay(Date.now() - i * 864e5);
   const today = ago(0), yesterday = ago(1), from = ago(days - 1), prevFrom = ago(days * 2 - 1);
   // ให้ D1 รวมตัวเลขให้ (GROUP BY) Function ได้แค่ผลรวมไม่กี่ร้อยแถว ไม่ต้องไล่ทุกแถวเอง
-  // (ถ้าดึงทุกแถวมารวมใน JS ช่วง 30 วันใช้ CPU เกินเพดาน 10 ms ของแผนฟรี) · ส่งทีเดียว 5 คำสั่ง (batch)
+  // (ถ้าดึงทุกแถวมารวมใน JS ช่วง 30 วันใช้ CPU เกินเพดาน 10 ms ของแผนฟรี) · ส่งทีเดียว 6 คำสั่ง (batch)
   const OPEN = "(kind = 'hub' AND (k1 = 'home' OR k1 LIKE 'home:%'))"; // เปิดหน้ารวมลิงก์ (ไม่ใช่กดปุ่ม)
   const q = (sql, ...a) => env.DB.prepare(sql).bind(...a);
-  let all = [], prevRows = [], dayRows = [], activeRows = [], todayRows = [];
+  let all = [], prevRows = [], dayRows = [], activeRows = [], todayRows = [], hourRows = [];
   try {
-    [all, prevRows, dayRows, activeRows, todayRows] = (await env.DB.batch([
-      q("SELECT kind, k1, k2, SUM(n) AS n FROM daily WHERE day >= ?1 AND kind <> 'hour' GROUP BY kind, k1, k2", from), // hour = ยอดรายชั่วโมงของ /vocab500 หน้านี้ไม่ได้ใช้ ไม่ต้องดึงมา
+    [all, prevRows, dayRows, activeRows, todayRows, hourRows] = (await env.DB.batch([
+      q("SELECT kind, k1, k2, SUM(n) AS n FROM daily WHERE day >= ?1 AND kind <> 'hour' GROUP BY kind, k1, k2", from), // hour = ยอดรายชั่วโมงของ /vocab500 ดึงแยกในคำสั่งสุดท้าย
       q(`SELECT kind, ${OPEN} AS o, SUM(n) AS n FROM daily WHERE day >= ?1 AND day < ?2 GROUP BY kind, o`, prevFrom, from),
       q(`SELECT day, kind, ${OPEN} AS o, SUM(n) AS n FROM daily WHERE day >= ?1 GROUP BY day, kind, o`, from),
       q("SELECT day, k1, k2, SUM(n) AS n FROM daily WHERE kind = 'active' AND day >= ?1 GROUP BY day, k1, k2", yesterday),
       q("SELECT kind, k1, k2, SUM(n) AS n FROM daily WHERE day = ?1 AND kind IN ('hub', 'exam') GROUP BY kind, k1, k2", today), // ยอดวันนี้ของแท็บหน้ารวมลิงก์ (ป้าย +N)
+      q("SELECT day, group_concat(substr(k1, 10) || ',' || k2 || ',' || n, ';') AS t FROM daily WHERE kind = 'hour' AND day >= ?1 GROUP BY day", from), // การ์ดรายชั่วโมง /vocab500: วันละ 1 ข้อความ "open,20:tiktok,3;..." หน้าเว็บแยกเอง (30 วันมีได้หลายพันแถว แยกในนี้ CPU เกินเพดาน)
     ])).map(r => (r && r.results) || []);
   } catch (e) { if (/no such table/i.test(String(e && e.message || e))) await env.DB.prepare(SCHEMA).run(); else throw e; }
   const byKind = new Map();
@@ -407,7 +487,7 @@ ${card("", "เปิดดูเพิ่ม", bars(extra))}
 </section>
 <section class="view" id="v-links"${view === "links" ? "" : " hidden"}>
 <h1>BearLink</h1>${lead}
-${linksView({ of, ofToday, perDay, prevSum, dayList, today, days, quota, warn })}
+${linksView({ of, ofToday, perDay, prevSum, dayList, today, days, quota, warn, hours: hourCard(hourRows, today, +bkkHour()) })}
 </section>
-<p class="foot">ไม่มีรหัสเครื่อง ไม่มี IP ไม่มี cookie · เก็บเป็นตัวเลขรวมรายวันเท่านั้น</p>`);
+<p class="foot">ไม่มีรหัสเครื่อง ไม่มี IP ไม่มี cookie · เก็บเป็นตัวเลขรวมเท่านั้น</p>`);
 }
