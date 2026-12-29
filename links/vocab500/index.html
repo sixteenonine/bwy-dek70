@@ -737,7 +737,7 @@ body:has(.why:not([hidden])) .tm{opacity:1;visibility:visible;transform:translat
 #lb:not([hidden])~.tm i{display:none}/* ดูตัวอย่างเต็มจอ: ย่อเหลือ "หมดอายุใน" ไม่ให้ชนเลขหน้า */
 @media (max-width:599px){body:has(.tm:not([hidden])) .lb .cnt{left:auto;right:66px}body:has(.tm:not([hidden])) .why-in{padding-bottom:32px}}/* มีป้ายเวลาอยู่: เลขหน้าขยับไปข้างกากบาท · ท้ายแผ่น "มันดียังไง?" เว้นที่ ไม่ให้ป้ายทับปุ่ม */
 #lt.open:not([hidden])~.tm{display:none}
-.tl{display:inline-flex;align-items:baseline;white-space:nowrap;font-weight:700}.tl .d{display:inline-block;width:.66em;text-align:center}.tl .n,.tl .c{line-height:1}.lt-tk .tl .n{font-size:22px}.lt-tk .tl .c{font-size:17.5px}.gcard .tl{color:#D92D20}.lt-tk .tl{color:#FF5A50}/* เลขเวลาสีแดง (เจ้าของสั่ง 27 ธ.ค. 69) พื้นมืดใช้แดงสว่างกว่า */
+.tl{display:inline-flex;align-items:baseline;white-space:nowrap;font-weight:700}.tl .d{display:inline-block;width:.66em;text-align:center}.tl .n,.tl .c{line-height:1}.lt-tk .tl{font-size:17.5px}.gcard .tl{color:#D92D20}.lt-tk .tl{color:#FF5A50}/* เลขเวลาสีแดง (เจ้าของสั่ง 27 ธ.ค. 69) พื้นมืดใช้แดงสว่างกว่า */
 .bar .pr.hit{animation:pr-hit .5s cubic-bezier(.3,1.5,.45,1)}.bar .pr.hit span{color:#7FF5E2}
 @keyframes pr-hit{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
 /* กล่องแอด LINE ตอนใช้โค้ดแล้ว (.ls.has สคริปต์ใส่): QR เป็นอันที่มีโค้ดอยู่ในตัว หน้าตาเหมือน QR ของ LINE (ใต้ QR ไม่ต้องมีคำบอกโค้ด) + แถวโค้ดกดคัดลอกได้ (เจ้าของสั่ง 26 ธ.ค. 69) */
@@ -1123,7 +1123,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     // ---------- เวลาของโค้ด ----------
     function rest() { return Math.min(MS, MS - (Date.now() - t0)); }
     self.time = function () { if (!t0 || on || self.late || self.left === 0) return ""; var c = Math.max(0, Math.floor(rest() / 10)), s = Math.floor(c / 100); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2) + "." + ("0" + c % 100).slice(-2); };
-    // "9:58.47" → .n = นาที:วินาที · .c = เสี้ยววิ (ในตั๋วตัวเล็กกว่านิดหน่อย ในการ์ดกับป้ายเท่ากันหมด) · เลขแต่ละตัวอยู่ในช่องกว้างเท่ากัน (.d) เพราะเลขของฟอนต์ Prompt กว้างไม่เท่ากัน ไม่ล็อกแล้วทั้งป้ายสั่น
+    // "9:58.47" → .n = นาที:วินาที · .c = เสี้ยววิ (ขนาดเท่ากันทุกตัว) · เลขแต่ละตัวอยู่ในช่องกว้างเท่ากัน (.d) เพราะเลขของฟอนต์ Prompt กว้างไม่เท่ากัน ไม่ล็อกแล้วทั้งป้ายสั่น
     self.show = function (e, s) {
       var d = e.cells, i, w = s.slice(0, s.indexOf("."));
       if (!d || d.length !== s.length) {
