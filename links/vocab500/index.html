@@ -215,8 +215,8 @@
 --ok:#237A02;--ok-bg:#EBFAE6;--ok-line:#A6E88E;--ok-fill:linear-gradient(180deg,#52DA1E 0%,#3ACC04 55%,#32B504 100%);--no:#B42318;--no-bg:#FDEDEB;--no-line:#F2B1A9;
 --book:min(228px,60vw,calc((100vw - 40px) / 1.6));--hang:calc(var(--book) * .44)}
 /* จอเตี้ย (มือถือทั่วไป): ปกย่อลงพอให้การ์ดรับโค้ด (.gcard) พ้นแถบซื้อ เห็นโดยไม่ต้องเลื่อน (เจ้าของขอให้เด่น 26 ธ.ค. 69)
-   435px = ทุกอย่างในจอแรกที่ไม่ใช่ปก (หัว + ชื่อเล่ม + ปุ่ม + การ์ด + แถบซื้อ) · 1.4133 = สัดส่วนสูง/กว้างของปก · ไม่เล็กกว่า 112px */
-@supports (height:100svh){:root{--book:min(228px,60vw,calc((100vw - 40px) / 1.6),max(112px,calc((100svh - 435px - env(safe-area-inset-bottom,0px)) / 1.4133)))}}
+   419px = ทุกอย่างในจอแรกที่ไม่ใช่ปก (หัว + ชื่อเล่ม + ปุ่ม + การ์ด + แถบซื้อ) · 1.4133 = สัดส่วนสูง/กว้างของปก · ไม่เล็กกว่า 112px */
+@supports (height:100svh){:root{--book:min(228px,60vw,calc((100vw - 40px) / 1.6),max(112px,calc((100svh - 419px - env(safe-area-inset-bottom,0px)) / 1.4133)))}}
 /* โหมดมืด: พื้นจุด ตัวหนังสือ การ์ด ปุ่ม แถบซื้อเป็นสีเข้ม · พื้นไล่สีกลับด้าน ขอบขาว → ส้มแดง → จางเป็นพื้นมืด */
 @media all{:root{color-scheme:dark;--paper:#0F0F11;--brand:#2DD4BF;--card:#1B1B1E;--ink:#F4F4F6;--sub:#A3A3AA;--mute:#6E6E76;--line:#2B2B30;--chip:#26262B;
 --glow:linear-gradient(180deg,#FFF 0%,#DCF8F5 10%,#8BE7DD 25%,#2BD3BE 42%,#1D8B7E 60%,#103D35 78%,var(--paper) 100%);
@@ -707,11 +707,11 @@ html.qfull{background:#EEEEF0}
 .lt-tk.used button{background:rgba(127,245,226,.16);color:#7FF5E2}
 .lt.open .lt-tk{opacity:1;pointer-events:auto;animation:lt-tk .55s cubic-bezier(.3,1.35,.45,1) 1.3s backwards}
 @keyframes lt-tk{from{opacity:0;transform:translate3d(0,-46px,0) scale(.8)}}
-.gcard{display:flex;align-items:center;gap:14px;width:100%;height:94px;margin:14px 0 0;padding:0 12px 0 16px;border:0;border-radius:20px;background:#fff;color:#060808;font:400 1rem/1.22 "Prompt",sans-serif;text-align:left;cursor:pointer;visibility:hidden;box-shadow:0 18px 44px -14px rgba(45,212,191,.75);-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.3,1.8,.5,1),background-color .5s,color .5s,box-shadow .5s}
+.gcard{display:flex;align-items:center;gap:14px;width:100%;height:78px;margin:14px 0 0;padding:0 12px 0 16px;border:0;border-radius:20px;background:#fff;color:#060808;font:400 1rem/1.22 "Prompt",sans-serif;text-align:left;cursor:pointer;visibility:hidden;box-shadow:0 18px 44px -14px rgba(45,212,191,.75);-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.3,1.8,.5,1),background-color .5s,color .5s,box-shadow .5s}
 .gcard.on{visibility:visible;animation:gc-in .7s cubic-bezier(.16,1,.3,1) .15s backwards}@keyframes gc-in{from{opacity:0;translate:0 26px}}
 .gcard:active{transform:scale(.98)}.gcard:focus-visible{outline:3px solid #4C8DFF;outline-offset:3px}
 .gcard .ev{flex:none;width:50px;height:36px;rotate:-7deg;filter:drop-shadow(0 5px 7px rgba(0,60,52,.28))}.gcard.on .ev{animation:lt-wg 3.6s ease-in-out 1.6s 3}
-.gcard .t{flex:1;min-width:0;white-space:nowrap}.gcard .t b{display:block;font-size:1.28rem;font-weight:700;letter-spacing:-.01em}.gcard .t small{display:block;min-height:1.22em;font-size:.88rem;color:#0B7A70}.gcard .t .tl{display:flex;margin-top:1px}
+.gcard .t{flex:1;min-width:0;white-space:nowrap}.gcard .t b{display:block;font-size:1.28rem;font-weight:700;letter-spacing:-.01em}.gcard .t small{display:block;min-height:1.22em;font-size:.88rem;color:#0B7A70}
 .gcard .g{flex:none;display:flex;align-items:center;height:46px;padding:0 20px;border-radius:13px;background:#060808;color:#fff;font-weight:600}.gcard .g:empty{display:none}
 /* ใช้โค้ดแล้ว = การ์ดดำเงียบๆ ให้ปุ่มสั่งซื้อเด่นแทน · หมดเวลา / โค้ดเต็ม = ขาวหม่น ไม่มีปุ่ม */
 .gcard.used{background:#0B1211;color:#fff;box-shadow:inset 0 0 0 1px rgba(148,243,225,.3)}.gcard.used .t small{color:#7FF5E2}
@@ -737,7 +737,7 @@ body:has(.why:not([hidden])) .tm{opacity:1;visibility:visible;transform:translat
 #lb:not([hidden])~.tm i{display:none}/* ดูตัวอย่างเต็มจอ: ย่อเหลือ "หมดอายุใน" ไม่ให้ชนเลขหน้า */
 @media (max-width:599px){body:has(.tm:not([hidden])) .lb .cnt{left:auto;right:66px}body:has(.tm:not([hidden])) .why-in{padding-bottom:32px}}/* มีป้ายเวลาอยู่: เลขหน้าขยับไปข้างกากบาท · ท้ายแผ่น "มันดียังไง?" เว้นที่ ไม่ให้ป้ายทับปุ่ม */
 #lt.open:not([hidden])~.tm{display:none}
-.tl{display:inline-flex;align-items:baseline;white-space:nowrap;font-weight:700}.tl .d{display:inline-block;width:.66em;text-align:center}.tl .n,.tl .c{line-height:1}.gcard .tl{font-size:1.56rem}.lt-tk .tl .n{font-size:22px}.lt-tk .tl .c{font-size:17.5px}.gcard .tl{color:#D92D20}.lt-tk .tl{color:#FF5A50}/* เลขเวลาสีแดง (เจ้าของสั่ง 27 ธ.ค. 69) พื้นมืดใช้แดงสว่างกว่า */
+.tl{display:inline-flex;align-items:baseline;white-space:nowrap;font-weight:700}.tl .d{display:inline-block;width:.66em;text-align:center}.tl .n,.tl .c{line-height:1}.lt-tk .tl .n{font-size:22px}.lt-tk .tl .c{font-size:17.5px}.gcard .tl{color:#D92D20}.lt-tk .tl{color:#FF5A50}/* เลขเวลาสีแดง (เจ้าของสั่ง 27 ธ.ค. 69) พื้นมืดใช้แดงสว่างกว่า */
 .bar .pr.hit{animation:pr-hit .5s cubic-bezier(.3,1.5,.45,1)}.bar .pr.hit span{color:#7FF5E2}
 @keyframes pr-hit{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
 /* กล่องแอด LINE ตอนใช้โค้ดแล้ว (.ls.has สคริปต์ใส่): QR เป็นอันที่มีโค้ดอยู่ในตัว หน้าตาเหมือน QR ของ LINE (ใต้ QR ไม่ต้องมีคำบอกโค้ด) + แถวโค้ดกดคัดลอกได้ (เจ้าของสั่ง 26 ธ.ค. 69) */
