@@ -737,7 +737,7 @@ body:has(.why:not([hidden])) .tm{opacity:1;visibility:visible;transform:translat
 #lb:not([hidden])~.tm i{display:none}/* ดูตัวอย่างเต็มจอ: ย่อเหลือ "หมดอายุใน" ไม่ให้ชนเลขหน้า */
 @media (max-width:599px){body:has(.tm:not([hidden])) .lb .cnt{left:auto;right:66px}body:has(.tm:not([hidden])) .why-in{padding-bottom:32px}}/* มีป้ายเวลาอยู่: เลขหน้าขยับไปข้างกากบาท · ท้ายแผ่น "มันดียังไง?" เว้นที่ ไม่ให้ป้ายทับปุ่ม */
 #lt.open:not([hidden])~.tm{display:none}
-.tl{display:inline-flex;align-items:baseline;white-space:nowrap;font-weight:700}.tl .d{display:inline-block;width:.66em;text-align:center}.tl .n,.tl .c{line-height:1}.lt-tk .tl{font-size:17.5px}.gcard .tl{color:#D92D20}.lt-tk .tl{color:#FF5A50}/* เลขเวลาสีแดง (เจ้าของสั่ง 27 ธ.ค. 69) พื้นมืดใช้แดงสว่างกว่า */
+.tl{display:inline-flex;align-items:baseline;white-space:nowrap;font-weight:700}.tl .d{display:inline-block;width:.66em;text-align:center}.tl .n,.tl .c{line-height:1}.lt-tk .tl{font-size:17.5px}.lt-tk .tl .c,#lt:not([hidden])~.tm .c{display:none}/* หน้าจดหมายไม่โชว์เสี้ยววิ (เจ้าของสั่ง 29 ธ.ค. 69) */.gcard .tl{color:#D92D20}.lt-tk .tl{color:#FF5A50}/* เลขเวลาสีแดง (เจ้าของสั่ง 27 ธ.ค. 69) พื้นมืดใช้แดงสว่างกว่า */
 .bar .pr.hit{animation:pr-hit .5s cubic-bezier(.3,1.5,.45,1)}.bar .pr.hit span{color:#7FF5E2}
 @keyframes pr-hit{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
 /* กล่องแอด LINE ตอนใช้โค้ดแล้ว (.ls.has สคริปต์ใส่): QR เป็นอันที่มีโค้ดอยู่ในตัว หน้าตาเหมือน QR ของ LINE (ใต้ QR ไม่ต้องมีคำบอกโค้ด) + แถวโค้ดกดคัดลอกได้ (เจ้าของสั่ง 26 ธ.ค. 69) */
@@ -803,6 +803,8 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
 @keyframes run-w{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.5,0,.6,.9)}40%{transform:rotate(360deg);animation-timing-function:cubic-bezier(.35,.2,.4,1)}72%,100%{transform:rotate(720deg)}}
 @keyframes run-c{0%{transform:rotate(120deg);animation-timing-function:cubic-bezier(.4,.1,.6,.9)}37%{transform:rotate(362deg);animation-timing-function:cubic-bezier(.35,.2,.4,1)}68%,86%{transform:rotate(720deg);animation-timing-function:cubic-bezier(.6,0,.8,.7)}100%{transform:rotate(840deg)}}
 .duo.off .rg i{animation-play-state:paused}.calm .rg i{animation:none}
+/* แสงวิ่งรอบปุ่ม "ใช้โค้ดนี้" ในจดหมาย (เจ้าของขอ 29 ธ.ค. 69 "เหมือนปุ่มเริ่มทำ"): พื้นปุ่มสว่าง แสงเลยใช้โทนขาวจะได้ไม่จม · ใช้แล้ว / หมดเวลา = ไม่มีแสง */
+.lt-tk .gl{border-radius:14px}.lt-tk .rg .c{background:conic-gradient(from -78deg,rgba(45,212,191,0),#A9FFF0 40deg,#fff 78deg,#A9FFF0 116deg,rgba(45,212,191,0) 156deg)}.lt-tk.used .gl{display:none}
 .author{width:fit-content;max-width:100%;margin:26px auto 0;gap:10px;padding:7px 18px 7px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:#0B100F}
 .author img{width:46px;height:50px;margin-top:-4px}.by{font-size:min(.86rem,3.45vw)}
 /* เหนือแผงเลื่อน = พาดหัวตัวใหญ่ ใต้แผง = .ctx บรรทัดเดียวทุกจอ ชิดแผง (เจ้าของขอสลับ แล้วขอขยาย + semi bold 23 ธ.ค. 69) */
@@ -953,7 +955,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
 </div></div>
 <div class="lt-b lt-ar" aria-hidden="true"><div class="lt-w"><img class="al" data-src="/vocab500/letter-arm.webp" alt="" width="59" height="118"><img class="ar" data-src="/vocab500/letter-arm.webp" alt="" width="59" height="118"></div></div>
 <div class="lt-me"><img data-src="/vocab500/letter-me.webp" alt="พี่เจได" width="121" height="121"></div>
-<div class="lt-tk" id="lt-tk" hidden><p><small class="nm">โค้ดส่วนลด</small><b></b><small class="sv"></small></p><button type="button" id="lt-use">ใช้โค้ดนี้</button></div>
+<div class="lt-tk" id="lt-tk" hidden><p><small class="nm">โค้ดส่วนลด</small><b></b><small class="sv"></small></p><button type="button" id="lt-use">ใช้โค้ดนี้<span class="gl" aria-hidden="true"><span class="rg"><i class="c"></i><i class="w"></i></span></span></button></div>
 <button type="button" class="lt-op" id="lt-op" aria-label="เปิดจดหมาย"></button>
 <p class="lt-tp" aria-hidden="true"></p>
 <div class="lt-bt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -2247,7 +2249,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
       if (!PROMO) return;
       var u = PROMO.used(), late = !u && PROMO.late, off = late || (!u && PROMO.left === 0), t = PROMO.time();
       function say(e, text) { e.textContent = t ? "หมดอายุใน " : text; if (t) { var x = el("span", "tl"); PROMO.show(x, t); e.appendChild(x); } } // จับเวลาอยู่ = บอกเวลา ไม่งั้นบอกข้อความ
-      tk.hidden = false; tk.classList.toggle("used", !!u || off); use.disabled = !!u || off; use.textContent = u ? "ใช้แล้ว ✓" : late ? "หมดอายุ" : off ? "เต็มแล้ว" : "ใช้โค้ดนี้";
+      tk.hidden = false; tk.classList.toggle("used", !!u || off); use.disabled = !!u || off; use.firstChild.data = u ? "ใช้แล้ว ✓" : late ? "หมดอายุ" : off ? "เต็มแล้ว" : "ใช้โค้ดนี้";
       say($(".nm", tk), late ? "ราคาเต็ม" : "โค้ดส่วนลด"); $("b", tk).textContent = late ? C.promo.full + " บาท" : u || PROMO.code; // หมดเวลา = ไม่โชว์โค้ดแล้ว
       $(".sv", tk).textContent = late ? "โค้ดหมดอายุแล้ว" : off ? "สิทธิ์เต็มแล้ว เดี๋ยวเปิดเพิ่มนะ" : "จาก " + C.promo.full + " เป็น " + C.price + " บาท";
       card.className = "gcard on" + (u ? " used" : off ? " off" : "");
@@ -2282,7 +2284,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     if (PROMO) { PROMO.ask = ask; PROMO.onleft = ticket; PROMO.check(); ticket(); }
     use.addEventListener("click", function () {
       if (use.disabled || !PROMO.ok()) return;
-      PROMO.keep(); tk.classList.add("used"); use.disabled = true; use.textContent = "ใช้แล้ว ✓";
+      PROMO.keep(); tk.classList.add("used"); use.disabled = true; use.firstChild.data = "ใช้แล้ว ✓";
       setTimeout(close, 650); setTimeout(function () { PROMO.use(); ticket(); }, 850); // ปิดจดหมายก่อน ราคาค่อยวิ่ง จะได้เห็น
     });
     lt.addEventListener("click", function (e) { if (e.target === lt) close(); });
