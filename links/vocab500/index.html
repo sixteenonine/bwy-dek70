@@ -265,7 +265,7 @@ body::after{content:"";position:absolute;z-index:-1;top:-60vh;left:0;right:0;hei
 background:#0B0B0C;border-radius:calc(var(--book) * .066);pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 0 0 1px rgba(0,0,0,.55),var(--book-shadow)}
 .pad::before{content:"";position:absolute;top:calc(var(--book) * .015);left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#26262B}
 .pad img{display:block;width:100%;height:auto;border-radius:calc(var(--book) * .03)}
-main{max-width:480px;margin:0 auto;padding:calc(var(--hang) + 24px) max(16px,env(safe-area-inset-right,0px)) calc(var(--barh,150px) + 44px) max(16px,env(safe-area-inset-left,0px))}
+main{max-width:480px;margin:0 auto;padding:calc(var(--hang) + 24px) max(16px,env(safe-area-inset-right,0px)) calc(var(--barh,150px) + 20px) max(16px,env(safe-area-inset-left,0px))}
 .view:focus{outline:0}
 
 /* ---------- รายละเอียด (เรียงตามแบบที่เจ้าของวาด 4 ธ.ค. 69: ชื่อ → ปุ่ม 2 ปุ่ม → จุดเด่น → ผู้ทำ → บท → ของแถม) ---------- */
@@ -587,7 +587,7 @@ body::after{display:none}
 .stage .in{max-width:none;margin:0}
 .crumb{position:absolute;top:24px;left:24px}
 .hero{margin:0;transform:translateX(calc(var(--over) * 100%))}
-main{max-width:none;margin:0 0 0 var(--side);padding:48px 48px calc(var(--barh,150px) + 44px) calc(var(--book) * var(--over) + var(--gap))}
+main{max-width:none;margin:0 0 0 var(--side);padding:48px 48px calc(var(--barh,150px) + 28px) calc(var(--book) * var(--over) + var(--gap))}
 main>*{max-width:540px}
 .bar{left:var(--side);padding-left:calc(var(--book) * var(--over) + var(--gap));padding-right:48px}
 .bar .in{max-width:540px;margin:0}
@@ -606,7 +606,7 @@ html.qfull{background:#EEEEF0}
 .qfull .back{position:absolute;z-index:2;top:12px;left:calc(max(16px,env(safe-area-inset-left,0px)) - 8px);width:40px;height:40px;margin:0;padding:0;justify-content:center;border-radius:14px;color:var(--ink);font-size:0}
 .qfull .back svg{width:22px;height:22px;margin-left:-2px}
 @media (hover:hover){.qfull .back:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}}
-.qfull .quiz.asq{display:flex;flex-direction:column;min-height:calc(100vh - var(--barh,150px));min-height:calc(100svh - var(--barh,150px) - env(safe-area-inset-top,0px));padding:8px 0 44px;border:0;border-radius:0;background:none}
+.qfull .quiz.asq{display:flex;flex-direction:column;min-height:calc(100vh - var(--barh,150px));min-height:calc(100svh - var(--barh,150px) - env(safe-area-inset-top,0px));padding:8px 0 24px;border:0;border-radius:0;background:none}
 .qfull .qv{flex:1;display:flex;flex-direction:column}
 .qfull .qv .inner{width:100%;max-width:600px;margin:auto}
 @media (min-width:768px){.qfull #quiz{padding:0 48px}.qfull .back{left:40px}}
@@ -724,22 +724,20 @@ html.qfull{background:#EEEEF0}
 /* ---------- เวลาของโค้ด (เจ้าของขอ 27 ธ.ค. 69 "เปิดไปหน้าไหนก็เห็นเวลานับ แบบไม่รกจอ") ----------
    ป้ายเล็กป้ายเดียว #tm คร่อมขอบบนแถบซื้อ แตะแล้วเปิดจดหมาย · จอที่บังแถบซื้อ (ดูตัวอย่างเต็มจอ / กล่องแอด LINE / จดหมายที่ยังไม่แกะ) ป้ายย้ายไปมุมซ้ายบน
    ตอนการ์ดขาว #gcard หรือตั๋วโค้ดอยู่บนจอ ป้ายซ่อน เพราะตรงนั้นบอกเวลาอยู่แล้ว ทั้งจอมีเวลาที่เดียวเสมอ · นาทีสุดท้าย = ป้ายแดงทั้งอัน · หมดเวลา = บอก 4 วิแล้วหายไป */
-.tm{position:fixed;left:50%;bottom:calc(var(--barh,72px) - 8px);z-index:21;display:flex;align-items:center;gap:7px;height:40px;margin:0;padding:0 16px 0 12px;border:0;border-radius:999px;background:#07100E;color:#fff;box-shadow:inset 0 0 0 1px rgba(45,212,191,.6),0 6px 16px -6px rgba(0,0,0,.7);font:600 .9rem/1 "Prompt",sans-serif;white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .25s,transform .25s,visibility 0s .25s;-webkit-tap-highlight-color:transparent}
+.tm{position:fixed;left:50%;bottom:calc(var(--barh,72px) - 8px);z-index:21;display:flex;align-items:center;gap:6px;height:27px;margin:0;padding:0 12px 0 9px;border:0;border-radius:999px;background:#07100E;color:#fff;box-shadow:inset 0 0 0 1px rgba(45,212,191,.6),0 6px 16px -6px rgba(0,0,0,.7);font:600 .82rem/1 "Prompt",sans-serif;white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .25s,transform .25s,visibility 0s .25s;-webkit-tap-highlight-color:transparent}
 .tm[hidden]{display:none}
 .tm.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
 body:has(.why:not([hidden])) .tm{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}/* แยกกฎ: เครื่องเก่าที่ไม่รู้จัก :has จะได้ไม่ทิ้งบรรทัดบนไปด้วย */
-.tm::after{content:"";position:absolute;inset:-6px -8px 0}/* ที่แตะขยายขึ้นบน ไม่ลงไปทับปุ่มสั่งซื้อ */
-.tm svg{width:18px;height:18px;color:#2DD4BF}.tm i{font-style:normal}.tm b{color:#FF5A50}
+.tm::after{content:"";position:absolute;inset:-13px -8px 0}/* ที่แตะขยายขึ้นบน ไม่ลงไปทับปุ่มสั่งซื้อ */
+.tm svg{width:15px;height:15px;color:#2DD4BF}.tm i{font-style:normal}.tm b{color:#FF5A50}
 .tm:focus-visible{outline:3px solid #4C8DFF;outline-offset:2px}
 .tm.end{background:#DC2626;color:#fff;box-shadow:0 6px 16px -6px rgba(0,0,0,.7)}.tm.end svg,.tm.end b{color:#fff}
 .tm.late{background:#C9D3D1;color:#10201D;box-shadow:0 6px 16px -6px rgba(0,0,0,.7);padding:0 13px;cursor:default}.tm.late svg,.tm.late b{display:none}
-#ls:not([hidden])~.tm,#lb:not([hidden])~.tm,#lt:not([hidden]):not(.open)~.tm{opacity:1;visibility:visible;z-index:61;left:calc(12px + env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));bottom:auto;transform:none;transition:none}
+#ls:not([hidden])~.tm,#lb:not([hidden])~.tm,#lt:not([hidden]):not(.open)~.tm{opacity:1;visibility:visible;z-index:61;left:calc(12px + env(safe-area-inset-left,0px));top:calc(20px + env(safe-area-inset-top,0px));bottom:auto;transform:none;transition:none}
 #lb:not([hidden])~.tm i{display:none}/* ดูตัวอย่างเต็มจอ: ย่อเหลือ "หมดอายุใน" ไม่ให้ชนเลขหน้า */
-@media (max-width:599px){body:has(.tm:not([hidden])) .lb .cnt{left:auto;right:66px}body:has(.tm:not([hidden])) .why-in{padding-bottom:46px}}/* มีป้ายเวลาอยู่: เลขหน้าขยับไปข้างกากบาท · ท้ายแผ่น "มันดียังไง?" เว้นที่ ไม่ให้ป้ายทับปุ่ม */
-@media (max-width:350px){.tm{height:34px;gap:5px;padding:0 12px 0 10px;font-size:.78rem}.tm svg{width:15px;height:15px}.tm .tl .n{font-size:1.25rem}.tm .tl .c{font-size:1rem}}
-@media (max-height:600px){#ls:not([hidden])~.tm{top:calc(6px + env(safe-area-inset-top,0px))}}
+@media (max-width:599px){body:has(.tm:not([hidden])) .lb .cnt{left:auto;right:66px}body:has(.tm:not([hidden])) .why-in{padding-bottom:32px}}/* มีป้ายเวลาอยู่: เลขหน้าขยับไปข้างกากบาท · ท้ายแผ่น "มันดียังไง?" เว้นที่ ไม่ให้ป้ายทับปุ่ม */
 #lt.open:not([hidden])~.tm{display:none}
-.tl{display:inline-flex;align-items:baseline;white-space:nowrap;font-weight:700}.tl .d{display:inline-block;width:.66em;text-align:center}.tl .n{font-size:1.5rem;line-height:1}.tl .c{font-size:1.2rem;line-height:1}.gcard .tl .n{font-size:2rem}.gcard .tl .c{font-size:1.56rem}.lt-tk .tl .n{font-size:22px}.lt-tk .tl .c{font-size:17.5px}.gcard .tl{color:#D92D20}.lt-tk .tl{color:#FF5A50}/* เลขเวลาสีแดง (เจ้าของสั่ง 27 ธ.ค. 69) พื้นมืดใช้แดงสว่างกว่า */
+.tl{display:inline-flex;align-items:baseline;white-space:nowrap;font-weight:700}.tl .d{display:inline-block;width:.66em;text-align:center}.tl .n,.tl .c{line-height:1}.gcard .tl .n{font-size:2rem}.gcard .tl .c{font-size:1.56rem}.lt-tk .tl .n{font-size:22px}.lt-tk .tl .c{font-size:17.5px}.gcard .tl{color:#D92D20}.lt-tk .tl{color:#FF5A50}/* เลขเวลาสีแดง (เจ้าของสั่ง 27 ธ.ค. 69) พื้นมืดใช้แดงสว่างกว่า */
 .bar .pr.hit{animation:pr-hit .5s cubic-bezier(.3,1.5,.45,1)}.bar .pr.hit span{color:#7FF5E2}
 @keyframes pr-hit{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
 /* กล่องแอด LINE ตอนใช้โค้ดแล้ว (.ls.has สคริปต์ใส่): QR เป็นอันที่มีโค้ดอยู่ในตัว หน้าตาเหมือน QR ของ LINE (ใต้ QR ไม่ต้องมีคำบอกโค้ด) + แถวโค้ดกดคัดลอกได้ (เจ้าของสั่ง 26 ธ.ค. 69) */
@@ -1125,7 +1123,7 @@ h1{font-size:min(2.6rem,11.3vw);font-weight:600;white-space:nowrap}
     // ---------- เวลาของโค้ด ----------
     function rest() { return Math.min(MS, MS - (Date.now() - t0)); }
     self.time = function () { if (!t0 || on || self.late || self.left === 0) return ""; var c = Math.max(0, Math.floor(rest() / 10)), s = Math.floor(c / 100); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2) + "." + ("0" + c % 100).slice(-2); };
-    // "9:58.47" → .n = นาที:วินาที · .c = เสี้ยววิ (ตัวเล็กกว่านิดหน่อย) · เลขแต่ละตัวอยู่ในช่องกว้างเท่ากัน (.d) เพราะเลขของฟอนต์ Prompt กว้างไม่เท่ากัน ไม่ล็อกแล้วทั้งป้ายสั่น
+    // "9:58.47" → .n = นาที:วินาที · .c = เสี้ยววิ (ในการ์ดกับตั๋วตัวเล็กกว่านิดหน่อย ในป้ายเท่ากันหมด) · เลขแต่ละตัวอยู่ในช่องกว้างเท่ากัน (.d) เพราะเลขของฟอนต์ Prompt กว้างไม่เท่ากัน ไม่ล็อกแล้วทั้งป้ายสั่น
     self.show = function (e, s) {
       var d = e.cells, i, w = s.slice(0, s.indexOf("."));
       if (!d || d.length !== s.length) {
